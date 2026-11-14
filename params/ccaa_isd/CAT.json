@@ -1,0 +1,712 @@
+{
+ "ccaa": "CAT",
+ "_meta": {
+  "fuente": "Hacienda, Tributación Autonómica. Medidas <año>, Cap. IV, sección ISD Cataluña (fuentes/txt/<año>/ISD_CAT.txt), todos los años 2011-2026 cotejados por diff consecutivo.",
+  "criterio_anual": "Cada año de devengo se asigna al régimen vigente la mayor parte del año y a 31-dic. Ley 2/2014 rige desde 1-2-2014 (enero de 2014 = régimen 2011-2013); Ley 5/2020 rige desde 1-5-2020 (enero-abril de 2020 = régimen 2014-2019).",
+  "pendientes": "Bonificación de grupos I y II 2014-2026 (porcentaje medio ponderado por tramos de base imponible) y reducción adicional 2011-2013 (50 % del exceso de base con máximo): tipos no soportados por motor/isd.py; ver notas y extraccion/hacienda/isd_CAT_notas.md."
+ },
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2013
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 275000,
+     "por_anio_menor_21": 33000,
+     "maximo": 539000
+    },
+    "II": {
+     "base": 275000
+    },
+    "III": {
+     "base": 50000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "tipo": "pct_exceso_base_con_maximo",
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "pct": 0.5,
+     "maximo": 125000
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 500000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0,
+     0,
+     0.07
+    ],
+    [
+     50000,
+     3500,
+     0.11
+    ],
+    [
+     150000,
+     14500,
+     0.17
+    ],
+    [
+     400000,
+     57000,
+     0.24
+    ],
+    [
+     800000,
+     153000,
+     0.32
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.5882,
+     1.5882,
+     1.5882
+    ],
+    "IV": [
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": [
+      [
+       0,
+       0,
+       0.07
+      ],
+      [
+       50000,
+       3500,
+       0.11
+      ],
+      [
+       150000,
+       14500,
+       0.17
+      ],
+      [
+       400000,
+       57000,
+       0.24
+      ],
+      [
+       800000,
+       153000,
+       0.32
+      ]
+     ]
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2011, ISD_CAT.txt líneas 22-58 (reducciones por parentesco, 100 % desde 2011)",
+    "Cap. IV 2011, ISD_CAT.txt líneas 132-142 (vivienda habitual 95 %, límite 500.000 prorrateado, mínimo individual 180.000)",
+    "Cap. IV 2011, ISD_CAT.txt líneas 209-240 (reducción adicional 50 % del exceso)",
+    "Cap. IV 2011, ISD_CAT.txt líneas 403-435 (tarifa general 7-32 %)",
+    "Cap. IV 2011, ISD_CAT.txt líneas 439-453 (tarifa inter vivos grupos I-II en escritura pública 5-7-9 %)",
+    "Cap. IV 2011, ISD_CAT.txt líneas 455-469 (coeficientes sin patrimonio preexistente: 1 / 1,5882 / 2)",
+    "Cap. IV 2011, ISD_CAT.txt líneas 473-480 (bonificación 99 % grupos I-II, Ley 3/2011, desde 1-1-2011)",
+    "Cap. IV 2012 y 2013, ISD_CAT.txt: sin cambios en estos parámetros (diff normalizado)"
+   ],
+   "notas": "Grupo II: cónyuge 500.000, hijo 275.000, resto de descendientes 150.000, ascendientes 100.000 (se modela hijo). Grupo III (hermanos y sobrinos, sin distinción de grado): 50.000. Grupo IV: no regulado (estatal, 0). Importes de parentesco y reducción adicional a la mitad si se opta por ciertas reducciones (art. 31 Ley 19/2010; no aplica al caso tipo). Vivienda habitual: 95 % con límite de 500.000 € por el valor conjunto de la vivienda, prorrateado entre sujetos pasivos según participación, con límite individual no inferior a 180.000 €; maximo=500.000 es el de un heredero único; también colaterales >65 años con 2 años de convivencia (no caso tipo). Reducción propia de 275.000 € para herederos de 75 años o más (cualquier grupo en 2011-2013; incompatible con discapacidad): no afecta a los herederos tipo. PENDIENTE: reducción adicional del art. 30 (ver campo formula); hasta que se implemente, el motor no liquida grupos I-II en 2011-2013. Bonificación 99 % de la cuota para grupos I y II (art. 58 bis, Ley 3/2011). Donaciones: tarifa propia 5/7/9 % para grupos I-II si se formaliza en escritura pública (en 1 mes desde la entrega), sin reducción por parentesco ni bonificación. Excluidos (solo nota): discapacidad (275.000/650.000), seguros de vida (100 % límite 25.000), empresa familiar y participaciones (95 %/97 %), fincas forestales, explotación agraria, patrimonio cultural y natural, reiteración de transmisiones; donaciones con destino: primera empresa de descendientes (95 %, máx. 125.000, edad ≤40), primera vivienda de descendiente (95 %, máx. 60.000, edad ≤36, BI IRPF ≤36.000), patrimonio protegido (90 %).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2014,
+    2019
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 100000,
+     "por_anio_menor_21": 12000,
+     "maximo": 196000
+    },
+    "II": {
+     "base": 100000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 500000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0,
+     0,
+     0.07
+    ],
+    [
+     50000,
+     3500,
+     0.11
+    ],
+    [
+     150000,
+     14500,
+     0.17
+    ],
+    [
+     400000,
+     57000,
+     0.24
+    ],
+    [
+     800000,
+     153000,
+     0.32
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.5882,
+     1.5882,
+     1.5882
+    ],
+    "IV": [
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "media_ponderada",
+     "base": "base_imponible",
+     "tramos": [
+      [
+       0,
+       0.0,
+       0.99
+      ],
+      [
+       100000,
+       0.99,
+       0.97
+      ],
+      [
+       200000,
+       0.98,
+       0.95
+      ],
+      [
+       300000,
+       0.97,
+       0.9
+      ],
+      [
+       500000,
+       0.9420000000000001,
+       0.8
+      ],
+      [
+       750000,
+       0.8946999999999999,
+       0.7
+      ],
+      [
+       1000000,
+       0.846,
+       0.6
+      ],
+      [
+       1500000,
+       0.764,
+       0.5
+      ],
+      [
+       2000000,
+       0.698,
+       0.4
+      ],
+      [
+       2500000,
+       0.6384000000000001,
+       0.25
+      ],
+      [
+       3000000,
+       0.5737,
+       0.2
+      ]
+     ],
+     "formula": "Filas [BI_desde, % medio ponderado publicado en BI_desde, % marginal del tramo]. Bonificación = cuota tributaria * p, con p = (pct_acum_publicado(d) * d + pct_marginal * (BI - d)) / BI, d = umbral inferior del tramo de la BASE IMPONIBLE (antes de reducciones). Reproduce REAF 2019 al céntimo: BI 800.000 -> p = (0,8947*750.000 + 0,70*50.000)/800.000 = 88,253125 %; 83.400 * p = 73.603,11."
+    },
+    "II": {
+     "tipo": "media_ponderada",
+     "base": "base_imponible",
+     "tramos": [
+      [
+       0,
+       0.0,
+       0.99
+      ],
+      [
+       100000,
+       0.99,
+       0.97
+      ],
+      [
+       200000,
+       0.98,
+       0.95
+      ],
+      [
+       300000,
+       0.97,
+       0.9
+      ],
+      [
+       500000,
+       0.9420000000000001,
+       0.8
+      ],
+      [
+       750000,
+       0.8946999999999999,
+       0.7
+      ],
+      [
+       1000000,
+       0.846,
+       0.6
+      ],
+      [
+       1500000,
+       0.764,
+       0.5
+      ],
+      [
+       2000000,
+       0.698,
+       0.4
+      ],
+      [
+       2500000,
+       0.6384000000000001,
+       0.25
+      ],
+      [
+       3000000,
+       0.5737,
+       0.2
+      ]
+     ],
+     "formula": "Igual que grupo I (misma tabla para grupos I y II salvo cónyuge, que tiene 99 %)."
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": [
+      [
+       0,
+       0,
+       0.07
+      ],
+      [
+       50000,
+       3500,
+       0.11
+      ],
+      [
+       150000,
+       14500,
+       0.17
+      ],
+      [
+       400000,
+       57000,
+       0.24
+      ],
+      [
+       800000,
+       153000,
+       0.32
+      ]
+     ]
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2014, ISD_CAT.txt líneas 22-38 (parentesco Ley 2/2014, efectos 1-2-2014)",
+    "Cap. IV 2014, ISD_CAT.txt líneas 131-140 (vivienda habitual, sin cambios); reducción adicional del art. 30 suprimida (ausente desde Cap. IV 2014)",
+    "Cap. IV 2014, ISD_CAT.txt líneas 393-433 (tarifas general e inter vivos, sin cambios)",
+    "Cap. IV 2014, ISD_CAT.txt líneas 441-449 (coeficientes sin cambios)",
+    "Cap. IV 2014, ISD_CAT.txt líneas 454-520 (bonificación 99 % solo cónyuge; resto de grupos I-II: porcentaje medio ponderado por tramos de base imponible, art. 58 bis según art. 122.6 Ley 2/2014, vigor 1-2-2014)",
+    "Cap. IV 2015-2019, ISD_CAT.txt: sin cambios en estos parámetros (diff normalizado); Cap. IV 2019 líneas 29-45, 139-143, 407-441, 454-462, 465-530"
+   ],
+   "notas": "Ley 2/2014 (efectos 1-2-2014; enero de 2014 sigue el régimen anterior). Grupo II: cónyuge 100.000, hijo 100.000, resto de descendientes 50.000, ascendientes 30.000. Grupo III 8.000 (hermanos y sobrinos igual). Reducción 75 años (275.000) limitada desde 1-2-2014 al grupo II: no afecta a los herederos tipo. Se suprime la reducción adicional del art. 30. Cónyuge: bonificación 99 % (no modelado: el grupo II tipo es hijo). PENDIENTE bonificación grupos I-II (ver formula): porcentaje medio ponderado de la tabla por tramos de BASE IMPONIBLE (99 % hasta 100.000; 97 % 100-200 k; 95 % 200-300 k; 90 % 300-500 k; 80 % 500-750 k; 70 % 750 k-1 M; 60 % 1-1,5 M; 50 % 1,5-2 M; 40 % 2-2,5 M; 25 % 2,5-3 M; 20 % >3 M; % medios publicados 99; 98; 97; 94,20; 89,47; 84,60; 76,40; 69,80; 63,84; 57,37), aplicado sobre la cuota tributaria. No equivale a tramos_base_liquidable (daría 77.460 en lugar de 73.603,11 en el caso REAF). Los porcentajes se reducen a la mitad si se opta por reducciones de empresa familiar, forestales, agrarias, cultura, etc. (no caso tipo). Donaciones sin cambios: tarifa 5/7/9 % grupos I-II en escritura pública (Ley 5/2017 solo precisa plazo de elevación a público). Excluidos: los mismos que en 2011-2013 (Ley 5/2017 retoca la reducción por donación para primera empresa: destino, no caso tipo).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2020,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 100000,
+     "por_anio_menor_21": 12000,
+     "maximo": 196000
+    },
+    "II": {
+     "base": 100000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 500000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0,
+     0,
+     0.07
+    ],
+    [
+     50000,
+     3500,
+     0.11
+    ],
+    [
+     150000,
+     14500,
+     0.17
+    ],
+    [
+     400000,
+     57000,
+     0.24
+    ],
+    [
+     800000,
+     153000,
+     0.32
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     500000,
+     2000000,
+     4000000
+    ],
+    "I_II": [
+     1.0,
+     1.1,
+     1.15,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.5882,
+     1.5882,
+     1.5882
+    ],
+    "IV": [
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "media_ponderada",
+     "base": "base_imponible",
+     "tramos": [
+      [
+       0,
+       0.0,
+       0.99
+      ],
+      [
+       100000,
+       0.99,
+       0.97
+      ],
+      [
+       200000,
+       0.98,
+       0.95
+      ],
+      [
+       300000,
+       0.97,
+       0.9
+      ],
+      [
+       500000,
+       0.9420000000000001,
+       0.8
+      ],
+      [
+       750000,
+       0.8946999999999999,
+       0.7
+      ],
+      [
+       1000000,
+       0.846,
+       0.6
+      ],
+      [
+       1500000,
+       0.764,
+       0.5
+      ],
+      [
+       2000000,
+       0.698,
+       0.4
+      ],
+      [
+       2500000,
+       0.6384000000000001,
+       0.25
+      ],
+      [
+       3000000,
+       0.5737,
+       0.2
+      ]
+     ],
+     "formula": "Grupo I: tabla de 2014 sin cambios. Bonificación = cuota tributaria * p, p = (pct_acum_publicado(d) * d + pct_marginal * (BI - d)) / BI sobre la BASE IMPONIBLE."
+    },
+    "II": {
+     "tipo": "media_ponderada",
+     "base": "base_imponible",
+     "tramos": [
+      [
+       0,
+       0.0,
+       0.6
+      ],
+      [
+       100000,
+       0.6,
+       0.55
+      ],
+      [
+       200000,
+       0.575,
+       0.5
+      ],
+      [
+       300000,
+       0.55,
+       0.45
+      ],
+      [
+       500000,
+       0.51,
+       0.4
+      ],
+      [
+       750000,
+       0.4733,
+       0.35
+      ],
+      [
+       1000000,
+       0.4425,
+       0.3
+      ],
+      [
+       1500000,
+       0.395,
+       0.25
+      ],
+      [
+       2000000,
+       0.3588,
+       0.2
+      ],
+      [
+       2500000,
+       0.327,
+       0.1
+      ],
+      [
+       3000000,
+       0.2892,
+       0.0
+      ]
+     ],
+     "formula": "Grupo II salvo cónyuge (Ley 5/2020, desde 1-5-2020). Misma fórmula. Reproduce REAF 2022 al céntimo: BI 800.000 -> p = (0,4733*750.000 + 0,35*50.000)/800.000 = 46,559375 %; 83.400 * p = 38.830,52; a ingresar 44.569,48."
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": [
+      [
+       0,
+       0,
+       0.07
+      ],
+      [
+       50000,
+       3500,
+       0.11
+      ],
+      [
+       150000,
+       14500,
+       0.17
+      ],
+      [
+       400000,
+       57000,
+       0.24
+      ],
+      [
+       800000,
+       153000,
+       0.32
+      ]
+     ]
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2020, ISD_CAT.txt líneas 30-46 (parentesco, sin cambios)",
+    "Cap. IV 2020, ISD_CAT.txt líneas 141-146 (vivienda habitual, sin cambios)",
+    "Cap. IV 2020, ISD_CAT.txt líneas 457-502 (tarifas; inter vivos ampliada a sentencia judicial y negocio equiparable, Ley 5/2020)",
+    "Cap. IV 2020, ISD_CAT.txt líneas 508-521 (coeficientes por patrimonio preexistente para grupos I-II, art. 89.4 Ley 5/2020, vigor 1-5-2020)",
+    "Cap. IV 2020, ISD_CAT.txt líneas 524-634 (bonificación: grupo I tabla 2014; grupo II salvo cónyuge nueva tabla 60-0 %, art. 89.5 Ley 5/2020, vigor 1-5-2020; pérdida total de bonificación si se opta por reducciones de empresa, etc.)",
+    "Cap. IV 2021-2023, ISD_CAT.txt: sin cambios en estos parámetros (diff normalizado)",
+    "Cap. IV 2024, ISD_CAT.txt líneas 33-53, 136-156, 560-700 (refundición en el Libro sexto del Código tributario de Cataluña, D.Leg. 1/2024, mismas cuantías)",
+    "Cap. IV 2025-2026, ISD_CAT.txt: sin cambios en estos parámetros; Cap. IV 2026 líneas 33-53, 139-144, 685-831"
+   ],
+   "notas": "Ley 5/2020 (efectos 1-5-2020; enero-abril de 2020 sigue el régimen 2014-2019). Coeficientes multiplicadores de grupos I-II en función del patrimonio preexistente (0-500.000: 1,00; 500.000,01-2.000.000: 1,10; 2.000.000,01-4.000.000: 1,15; >4.000.000: 1,20); III 1,5882 y IV 2,0 sin cambio. Cónyuge: 99 % (no modelado). PENDIENTE bonificaciones grupo I (tabla 99-20 %) y grupo II salvo cónyuge (tabla 60 % hasta 100.000; 55 % 100-200 k; 50 % 200-300 k; 45 % 300-500 k; 40 % 500-750 k; 35 % 750 k-1 M; 30 % 1-1,5 M; 25 % 1,5-2 M; 20 % 2-2,5 M; 10 % 2,5-3 M; 0 % >3 M; % medios publicados 60; 57,50; 55; 51; 47,33; 44,25; 39,50; 35,88; 32,70; 28,92), ver formula. Desde 1-5-2020 se pierde toda la bonificación (antes, la mitad) si se opta por reducciones de empresa familiar, forestales, agrarias, etc. Desde 1-1-2022 asimilación de acogidos a hijos (art. 60 bis). 2024: refundición D.Leg. 1/2024 sin cambio de cuantías. 2025 (DL 5/2025, vigor 27-6-2025): bonificación 99 % a descendientes/ascendientes de causante víctima mortal de violencia machista y reducción 95 % por donación de vivienda a víctimas (no caso tipo); DL 21/2025 (vigor 1-12-2025) y Ley 5/2026/11/2026: explotaciones agrarias y fincas forestales (excluidas). Ley 3/2023 (vigor 18-3-2023): donación para primera empresa sube a 200.000/400.000 y patrimonio del donatario a 500.000, suprime el límite de edad; donación primera vivienda admite terreno (destino, no caso tipo). Desde 1-5-2020 reducción 95 % de donaciones recibidas de fundaciones y asociaciones de interés general (no caso tipo). Donaciones del caso tipo: tarifa 5/7/9 % sin reducciones ni bonificación.",
+   "provisional": true
+  }
+ ]
+}

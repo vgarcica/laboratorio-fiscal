@@ -1,0 +1,1501 @@
+{
+ "ccaa": "BAL",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2014
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 25000,
+     "por_anio_menor_21": 6250,
+     "maximo": 50000
+    },
+    "II": {
+     "base": 25000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": {
+     "base": 1000
+    }
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 180000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0765
+    ],
+    [
+     8000,
+     612,
+     0.085
+    ],
+    [
+     16000,
+     1292,
+     0.0935
+    ],
+    [
+     24000,
+     2040,
+     0.102
+    ],
+    [
+     32000,
+     2856,
+     0.1105
+    ],
+    [
+     40000,
+     3740,
+     0.119
+    ],
+    [
+     48000,
+     4692,
+     0.1275
+    ],
+    [
+     56000,
+     5712,
+     0.136
+    ],
+    [
+     64000,
+     6800,
+     0.1445
+    ],
+    [
+     72000,
+     7956,
+     0.153
+    ],
+    [
+     80000,
+     9180,
+     0.1615
+    ],
+    [
+     120000,
+     15640,
+     0.187
+    ],
+    [
+     160000,
+     23120,
+     0.2125
+    ],
+    [
+     240000,
+     40120,
+     0.255
+    ],
+    [
+     400000,
+     80920,
+     0.2975
+    ],
+    [
+     800000,
+     199920,
+     0.34
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     400000,
+     2000000,
+     4000000
+    ],
+    "I_II": [
+     1,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "secuencia",
+     "pasos": [
+      {
+       "tipo": "porcentaje",
+       "pct": 0.99
+      },
+      {
+       "tipo": "tipo_minimo_base",
+       "pct": 0.01,
+       "base": "base_imponible"
+      }
+     ]
+    },
+    "II": {
+     "tipo": "tipo_minimo_base",
+     "pct": 0.01,
+     "base": "base_imponible"
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ],
+    "coeficientes": {
+     "tramos_patrimonio_preexistente": [
+      0,
+      400000,
+      2000000,
+      4000000
+     ],
+     "I_II": [
+      1,
+      1.05,
+      1.1,
+      1.2
+     ],
+     "III": [
+      1.5882,
+      1.6676,
+      1.7471,
+      1.9059
+     ],
+     "IV": [
+      2.0,
+      2.1,
+      2.2,
+      2.4
+     ]
+    },
+    "bonificacion": {
+     "I": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     },
+     "II": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2011-2014 ISD_BAL (Ley 22/2006; TR DLeg 1/2014 arts. 21, 23, 33, 34, 36, 38, 54)"
+   ],
+   "provisional": true,
+   "notas": "Sucesiones I-II: deducción que limita la cuota (tras la bonificación del 99 % del grupo I) al 1 % de la base imponible. Donaciones I-II: deducción que limita la cuota al 7 % de la base liquidable. Coeficientes iguales en mortis causa e inter vivos. Coeficientes: columna III = colaterales 2º-3º por consanguinidad y ascendientes/descendientes por afinidad. Requisitos documentales (escritura pública, origen de fondos en metálico, valor de referencia +20 %) se suponen cumplidos."
+  },
+  {
+   "vigencia": [
+    2015,
+    2015
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 25000,
+     "por_anio_menor_21": 6250,
+     "maximo": 50000
+    },
+    "II": {
+     "base": 25000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": {
+     "base": 1000
+    }
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 180000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0765
+    ],
+    [
+     8000,
+     612,
+     0.085
+    ],
+    [
+     16000,
+     1292,
+     0.0935
+    ],
+    [
+     24000,
+     2040,
+     0.102
+    ],
+    [
+     32000,
+     2856,
+     0.1105
+    ],
+    [
+     40000,
+     3740,
+     0.119
+    ],
+    [
+     48000,
+     4692,
+     0.1275
+    ],
+    [
+     56000,
+     5712,
+     0.136
+    ],
+    [
+     64000,
+     6800,
+     0.1445
+    ],
+    [
+     72000,
+     7956,
+     0.153
+    ],
+    [
+     80000,
+     9180,
+     0.1615
+    ],
+    [
+     120000,
+     15640,
+     0.187
+    ],
+    [
+     160000,
+     23120,
+     0.2125
+    ],
+    [
+     240000,
+     40120,
+     0.255
+    ],
+    [
+     400000,
+     80920,
+     0.2975
+    ],
+    [
+     800000,
+     199920,
+     0.34
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     400000,
+     2000000,
+     4000000
+    ],
+    "I_II": [
+     1,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.2706,
+     1.3341,
+     1.3977,
+     1.5247
+    ],
+    "IV": [
+     1.7,
+     1.785,
+     1.87,
+     2.04
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "secuencia",
+     "pasos": [
+      {
+       "tipo": "porcentaje",
+       "pct": 0.99
+      },
+      {
+       "tipo": "tipo_minimo_base",
+       "pct": 0.01,
+       "base": "base_imponible"
+      }
+     ]
+    },
+    "II": {
+     "tipo": "tipo_minimo_base",
+     "pct": 0.01,
+     "base": "base_imponible"
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ],
+    "coeficientes": {
+     "tramos_patrimonio_preexistente": [
+      0,
+      400000,
+      2000000,
+      4000000
+     ],
+     "I_II": [
+      1,
+      1.05,
+      1.1,
+      1.2
+     ],
+     "III": [
+      1.5882,
+      1.6676,
+      1.7471,
+      1.9059
+     ],
+     "IV": [
+      2.0,
+      2.1,
+      2.2,
+      2.4
+     ]
+    },
+    "bonificacion": {
+     "I": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     },
+     "II": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2015 ISD_BAL (DF 2ª.14 Ley 13/2014: coeficientes III-IV mortis causa)"
+   ],
+   "provisional": true,
+   "notas": "Como 2011-2014 con coeficientes mortis causa III-IV reducidos (Ley 13/2014). Coeficientes: columna III = colaterales 2º-3º por consanguinidad y ascendientes/descendientes por afinidad. Requisitos documentales (escritura pública, origen de fondos en metálico, valor de referencia +20 %) se suponen cumplidos."
+  },
+  {
+   "vigencia": [
+    2016,
+    2022
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 25000,
+     "por_anio_menor_21": 6250,
+     "maximo": 50000
+    },
+    "II": {
+     "base": 25000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": {
+     "base": 1000
+    }
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 180000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.01
+     ],
+     [
+      700000,
+      7000,
+      0.08
+     ],
+     [
+      1000000,
+      31000,
+      0.11
+     ],
+     [
+      2000000,
+      141000,
+      0.15
+     ],
+     [
+      3000000,
+      291000,
+      0.2
+     ]
+    ],
+    "III_IV": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ]
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     400000,
+     2000000,
+     4000000
+    ],
+    "I_II": [
+     1,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.2706,
+     1.3341,
+     1.3977,
+     1.5247
+    ],
+    "IV": [
+     1.7,
+     1.785,
+     1.87,
+     2.04
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ],
+    "coeficientes": {
+     "tramos_patrimonio_preexistente": [
+      0,
+      400000,
+      2000000,
+      4000000
+     ],
+     "I_II": [
+      1,
+      1.05,
+      1.1,
+      1.2
+     ],
+     "III": [
+      1.5882,
+      1.6676,
+      1.7471,
+      1.9059
+     ],
+     "IV": [
+      2.0,
+      2.1,
+      2.2,
+      2.4
+     ]
+    },
+    "bonificacion": {
+     "I": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     },
+     "II": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2016-2022 ISD_BAL (art. 33.2 TR, DF 2ª.18 Ley 12/2015)"
+   ],
+   "provisional": true,
+   "notas": "Escala específica mortis causa I-II (1 % hasta 700.000 €). Se suprime la deducción del 1 % de la BI. Coeficientes: columna III = colaterales 2º-3º por consanguinidad y ascendientes/descendientes por afinidad. Requisitos documentales (escritura pública, origen de fondos en metálico, valor de referencia +20 %) se suponen cumplidos."
+  },
+  {
+   "vigencia": [
+    2023,
+    2024
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 25000,
+     "por_anio_menor_21": 6250,
+     "maximo": 50000
+    },
+    "II": {
+     "base": 25000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": {
+     "base": 1000
+    }
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 180000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.01
+     ],
+     [
+      700000,
+      7000,
+      0.08
+     ],
+     [
+      1000000,
+      31000,
+      0.11
+     ],
+     [
+      2000000,
+      141000,
+      0.15
+     ],
+     [
+      3000000,
+      291000,
+      0.2
+     ]
+    ],
+    "III_IV": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ]
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     400000,
+     2000000,
+     4000000
+    ],
+    "I_II": [
+     1,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.2706,
+     1.3341,
+     1.3977,
+     1.5247
+    ],
+    "IV": [
+     1.7,
+     1.785,
+     1.87,
+     2.04
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "III": {
+     "tipo": "porcentaje",
+     "pct": 0.5
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ],
+    "coeficientes": {
+     "tramos_patrimonio_preexistente": [
+      0,
+      400000,
+      2000000,
+      4000000
+     ],
+     "I_II": [
+      1,
+      1.05,
+      1.1,
+      1.2
+     ],
+     "III": [
+      1.5882,
+      1.6676,
+      1.7471,
+      1.9059
+     ],
+     "IV": [
+      2.0,
+      2.1,
+      2.2,
+      2.4
+     ]
+    },
+    "bonificacion": {
+     "I": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     },
+     "II": {
+      "tipo": "tipo_minimo_base",
+      "pct": 0.07,
+      "base": "base_liquidable"
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2023-2024 ISD_BAL (art. 36 y 36 bis TR; DL 4/2023, vigor 18-7-2023; Ley 11/2023)"
+   ],
+   "provisional": true,
+   "notas": "Bonificación 100 % grupos I-II mortis causa desde 18-7-2023 (se toma la vigente a 31-12). Grupo III: 50 % colaterales 2º-3º por consanguinidad sin concurrir con descendientes (25 % resto, no modelado). Coeficientes: columna III = colaterales 2º-3º por consanguinidad y ascendientes/descendientes por afinidad. Requisitos documentales (escritura pública, origen de fondos en metálico, valor de referencia +20 %) se suponen cumplidos."
+  },
+  {
+   "vigencia": [
+    2025,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 25000,
+     "por_anio_menor_21": 6250,
+     "maximo": 50000
+    },
+    "II": {
+     "base": 25000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": {
+     "base": 1000
+    }
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 180000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.01
+     ],
+     [
+      700000,
+      7000,
+      0.08
+     ],
+     [
+      1000000,
+      31000,
+      0.11
+     ],
+     [
+      2000000,
+      141000,
+      0.15
+     ],
+     [
+      3000000,
+      291000,
+      0.2
+     ]
+    ],
+    "III_IV": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ]
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     400000,
+     2000000,
+     4000000
+    ],
+    "I_II": [
+     1,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.2706,
+     1.3341,
+     1.3977,
+     1.5247
+    ],
+    "IV": [
+     1.7,
+     1.785,
+     1.87,
+     2.04
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "III": {
+     "tipo": "porcentaje",
+     "pct": 0.6
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": [
+     [
+      0,
+      0,
+      0.0765
+     ],
+     [
+      8000,
+      612,
+      0.085
+     ],
+     [
+      16000,
+      1292,
+      0.0935
+     ],
+     [
+      24000,
+      2040,
+      0.102
+     ],
+     [
+      32000,
+      2856,
+      0.1105
+     ],
+     [
+      40000,
+      3740,
+      0.119
+     ],
+     [
+      48000,
+      4692,
+      0.1275
+     ],
+     [
+      56000,
+      5712,
+      0.136
+     ],
+     [
+      64000,
+      6800,
+      0.1445
+     ],
+     [
+      72000,
+      7956,
+      0.153
+     ],
+     [
+      80000,
+      9180,
+      0.1615
+     ],
+     [
+      120000,
+      15640,
+      0.187
+     ],
+     [
+      160000,
+      23120,
+      0.2125
+     ],
+     [
+      240000,
+      40120,
+      0.255
+     ],
+     [
+      400000,
+      80920,
+      0.2975
+     ],
+     [
+      800000,
+      199920,
+      0.34
+     ]
+    ],
+    "coeficientes": {
+     "tramos_patrimonio_preexistente": [
+      0,
+      400000,
+      2000000,
+      4000000
+     ],
+     "I_II": [
+      1,
+      1.05,
+      1.1,
+      1.2
+     ],
+     "III": [
+      1.5882,
+      1.6676,
+      1.7471,
+      1.9059
+     ],
+     "IV": [
+      2.0,
+      2.1,
+      2.2,
+      2.4
+     ]
+    },
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2026 ISD_BAL (Ley 6/2025, DF 2ª.8, 9 y 11; vigor 25-7-2025)"
+   ],
+   "provisional": true,
+   "notas": "Ley 6/2025: deducción del 100 % en donaciones I-II y bonificación grupo III al 60 % (35 % resto) desde 25-7-2025 (se toma la vigente a 31-12). Coeficientes: columna III = colaterales 2º-3º por consanguinidad y ascendientes/descendientes por afinidad. Requisitos documentales (escritura pública, origen de fondos en metálico, valor de referencia +20 %) se suponen cumplidos."
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "anio": 2020,
+ "minimo_exento": {
+  "AND": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "ARA": {
+   "valor": 400000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "AST": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "BAL": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "CAN": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "CNT": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "CLM": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "CYL": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "CAT": {
+   "valor": 500000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "EXT": {
+   "valor": 500000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "GAL": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "MAD": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "MUR": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "RIO": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  },
+  "VAL": {
+   "valor": 600000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p"
+  }
+ },
+ "bonificaciones": {
+  "AND": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "ARA": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "AST": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "BAL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CAN": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CNT": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CLM": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CYL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CAT": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "EXT": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "GAL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "MAD": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2020 (bonificaciones generales en overrides_ip.json)"
+  },
+  "MUR": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "RIO": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "VAL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  }
+ }
+}

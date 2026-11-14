@@ -1,0 +1,681 @@
+{
+ "ccaa": "MAD",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2018
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 16000,
+     "por_anio_menor_21": 4000,
+     "maximo": 48000
+    },
+    "II": {
+     "base": 16000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 123000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     8313.2,
+     635.96,
+     0.085
+    ],
+    [
+     16001.35,
+     1289.45,
+     0.0935
+    ],
+    [
+     24002.01,
+     2037.51,
+     0.102
+    ],
+    [
+     32002.7,
+     2853.58,
+     0.1105
+    ],
+    [
+     40003.36,
+     3737.66,
+     0.11900000000000001
+    ],
+    [
+     48004.04,
+     4689.74,
+     0.1275
+    ],
+    [
+     56004.71,
+     5709.82,
+     0.136
+    ],
+    [
+     64005.39,
+     6797.92,
+     0.1445
+    ],
+    [
+     72006.05,
+     7954.01,
+     0.153
+    ],
+    [
+     80006.73,
+     9178.12,
+     0.16149999999999998
+    ],
+    [
+     119947.58,
+     15628.56,
+     0.187
+    ],
+    [
+     159888.45,
+     23097.51,
+     0.2125
+    ],
+    [
+     239770.16,
+     40072.37,
+     0.255
+    ],
+    [
+     399408.59,
+     80780.17,
+     0.2975
+    ],
+    [
+     798817.2,
+     199604.23,
+     0.34
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2008000,
+     4021000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2011-2018 ISD_MAD.txt (arts. 21-25 TR DLeg 1/2010)"
+   ],
+   "provisional": true,
+   "notas": "Grupo III = sobrino (3er grado): 10 % en 2019-2021 (hermanos 15 %); 25 % desde 28-10-2022 (Ley 7/2022); 50 % desde 1-7-2025 (Ley 2/2025). Regla vigente a 31-dic. Donaciones I-II: 99 % con escritura pública y justificación del origen de fondos."
+  },
+  {
+   "vigencia": [
+    2019,
+    2021
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 16000,
+     "por_anio_menor_21": 4000,
+     "maximo": 48000
+    },
+    "II": {
+     "base": 16000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 123000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     8313.2,
+     635.96,
+     0.085
+    ],
+    [
+     16001.35,
+     1289.45,
+     0.0935
+    ],
+    [
+     24002.01,
+     2037.51,
+     0.102
+    ],
+    [
+     32002.7,
+     2853.58,
+     0.1105
+    ],
+    [
+     40003.36,
+     3737.66,
+     0.11900000000000001
+    ],
+    [
+     48004.04,
+     4689.74,
+     0.1275
+    ],
+    [
+     56004.71,
+     5709.82,
+     0.136
+    ],
+    [
+     64005.39,
+     6797.92,
+     0.1445
+    ],
+    [
+     72006.05,
+     7954.01,
+     0.153
+    ],
+    [
+     80006.73,
+     9178.12,
+     0.16149999999999998
+    ],
+    [
+     119947.58,
+     15628.56,
+     0.187
+    ],
+    [
+     159888.45,
+     23097.51,
+     0.2125
+    ],
+    [
+     239770.16,
+     40072.37,
+     0.255
+    ],
+    [
+     399408.59,
+     80780.17,
+     0.2975
+    ],
+    [
+     798817.2,
+     199604.23,
+     0.34
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2008000,
+     4021000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "III": {
+     "tipo": "porcentaje",
+     "pct": 0.1
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "III": {
+      "tipo": "porcentaje",
+      "pct": 0.1
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2019-2021 (Ley 6/2018)"
+   ],
+   "provisional": true,
+   "notas": "Grupo III = sobrino (3er grado): 10 % en 2019-2021 (hermanos 15 %); 25 % desde 28-10-2022 (Ley 7/2022); 50 % desde 1-7-2025 (Ley 2/2025). Regla vigente a 31-dic. Donaciones I-II: 99 % con escritura pública y justificación del origen de fondos."
+  },
+  {
+   "vigencia": [
+    2022,
+    2024
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 16000,
+     "por_anio_menor_21": 4000,
+     "maximo": 48000
+    },
+    "II": {
+     "base": 16000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 123000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     8313.2,
+     635.96,
+     0.085
+    ],
+    [
+     16001.35,
+     1289.45,
+     0.0935
+    ],
+    [
+     24002.01,
+     2037.51,
+     0.102
+    ],
+    [
+     32002.7,
+     2853.58,
+     0.1105
+    ],
+    [
+     40003.36,
+     3737.66,
+     0.11900000000000001
+    ],
+    [
+     48004.04,
+     4689.74,
+     0.1275
+    ],
+    [
+     56004.71,
+     5709.82,
+     0.136
+    ],
+    [
+     64005.39,
+     6797.92,
+     0.1445
+    ],
+    [
+     72006.05,
+     7954.01,
+     0.153
+    ],
+    [
+     80006.73,
+     9178.12,
+     0.16149999999999998
+    ],
+    [
+     119947.58,
+     15628.56,
+     0.187
+    ],
+    [
+     159888.45,
+     23097.51,
+     0.2125
+    ],
+    [
+     239770.16,
+     40072.37,
+     0.255
+    ],
+    [
+     399408.59,
+     80780.17,
+     0.2975
+    ],
+    [
+     798817.2,
+     199604.23,
+     0.34
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2008000,
+     4021000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "III": {
+     "tipo": "porcentaje",
+     "pct": 0.25
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "III": {
+      "tipo": "porcentaje",
+      "pct": 0.25
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2022-2024 (Ley 7/2022)"
+   ],
+   "provisional": true,
+   "notas": "Grupo III = sobrino (3er grado): 10 % en 2019-2021 (hermanos 15 %); 25 % desde 28-10-2022 (Ley 7/2022); 50 % desde 1-7-2025 (Ley 2/2025). Regla vigente a 31-dic. Donaciones I-II: 99 % con escritura pública y justificación del origen de fondos."
+  },
+  {
+   "vigencia": [
+    2025,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 16000,
+     "por_anio_menor_21": 4000,
+     "maximo": 48000
+    },
+    "II": {
+     "base": 16000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 123000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     8313.2,
+     635.96,
+     0.085
+    ],
+    [
+     16001.35,
+     1289.45,
+     0.0935
+    ],
+    [
+     24002.01,
+     2037.51,
+     0.102
+    ],
+    [
+     32002.7,
+     2853.58,
+     0.1105
+    ],
+    [
+     40003.36,
+     3737.66,
+     0.11900000000000001
+    ],
+    [
+     48004.04,
+     4689.74,
+     0.1275
+    ],
+    [
+     56004.71,
+     5709.82,
+     0.136
+    ],
+    [
+     64005.39,
+     6797.92,
+     0.1445
+    ],
+    [
+     72006.05,
+     7954.01,
+     0.153
+    ],
+    [
+     80006.73,
+     9178.12,
+     0.16149999999999998
+    ],
+    [
+     119947.58,
+     15628.56,
+     0.187
+    ],
+    [
+     159888.45,
+     23097.51,
+     0.2125
+    ],
+    [
+     239770.16,
+     40072.37,
+     0.255
+    ],
+    [
+     399408.59,
+     80780.17,
+     0.2975
+    ],
+    [
+     798817.2,
+     199604.23,
+     0.34
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2008000,
+     4021000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "III": {
+     "tipo": "porcentaje",
+     "pct": 0.5
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "III": {
+      "tipo": "porcentaje",
+      "pct": 0.5
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2025-2026 (Ley 2/2025)"
+   ],
+   "provisional": true,
+   "notas": "Grupo III = sobrino (3er grado): 10 % en 2019-2021 (hermanos 15 %); 25 % desde 28-10-2022 (Ley 7/2022); 50 % desde 1-7-2025 (Ley 2/2025). Regla vigente a 31-dic. Donaciones I-II: 99 % con escritura pública y justificación del origen de fondos."
+  }
+ ]
+}

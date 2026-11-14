@@ -1,0 +1,25 @@
+muestra,regresor,resultado,beta_pct_por_pp,ee,p_wild,n
+todas,tipo_legal,lbi,36.78,9.91,0.069,195
+todas,tipo_legal,ln,82.76,39.68,0.046,195
+todas,tipo_legal,lmedia,-18.49,13.8,0.025,195
+todas,tipo_con_limite,lbi,79.88,17.3,0.003,195
+todas,tipo_con_limite,ln,204.21,72.16,0.007,195
+todas,tipo_con_limite,lmedia,-54.4,22.35,0.001,195
+sin Madrid,tipo_legal,lbi,52.23,23.27,0.012,182
+sin Madrid,tipo_legal,ln,164.26,65.9,0.004,182
+sin Madrid,tipo_legal,lmedia,-52.71,13.04,0.002,182
+sin Madrid,tipo_con_limite,lbi,84.14,26.46,0.006,182
+sin Madrid,tipo_con_limite,ln,262.36,88.89,0.003,182
+sin Madrid,tipo_con_limite,lmedia,-84.11,15.75,0.002,182
+2012-2021,tipo_legal,lbi,4.18,14.54,0.738,150
+2012-2021,tipo_legal,ln,35.8,31.1,0.03,150
+2012-2021,tipo_legal,lmedia,-29.66,16.11,0.03,150
+2012-2021,tipo_con_limite,lbi,18.09,33.25,0.62,150
+2012-2021,tipo_con_limite,ln,89.85,69.32,0.027,150
+2012-2021,tipo_con_limite,lmedia,-66.26,34.38,0.021,150
+"sin MAD, 2012-2021",tipo_legal,lbi,6.29,16.12,0.677,140
+"sin MAD, 2012-2021",tipo_legal,ln,36.34,31.42,0.021,140
+"sin MAD, 2012-2021",tipo_legal,lmedia,-27.96,14.7,0.037,140
+"sin MAD, 2012-2021",tipo_con_limite,lbi,22.91,35.9,0.577,140
+"sin MAD, 2012-2021",tipo_con_limite,ln,91.4,70.34,0.016,140
+"sin MAD, 2012-2021",tipo_con_limite,lmedia,-62.69,32.01,0.021,140

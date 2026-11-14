@@ -1,0 +1,16 @@
+2020 AND: sin tabla gp_ahorro
+2020 ARA: sin tabla gp_ahorro
+2020 AST: sin tabla gp_ahorro
+2020 BAL: sin tabla gp_ahorro
+2020 CAN: sin tabla gp_ahorro
+2020 CAT: sin tabla gp_ahorro
+2020 CLM: sin tabla gp_ahorro
+2020 CNT: sin tabla gp_ahorro
+2020 CYL: sin tabla gp_ahorro
+2020 EXT: sin tabla gp_ahorro
+2020 GAL: sin tabla gp_ahorro
+2020 MAD: sin tabla gp_ahorro
+2020 MUR: sin tabla gp_ahorro
+2020 RIO: sin tabla gp_ahorro
+2020 TOT: sin tabla gp_ahorro
+2020 VAL: sin tabla gp_ahorro

@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang="es" xml:lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Estadística de los declarantes del IRPF: 2015</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="expires" content="0" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<meta name="date" content="26/07/17 12:39" />
+<meta name="format-detection" content="telephone=no"/>
+<link rel="stylesheet" type="text/css" href="Temas/comun/css/estudios_internet.css" />
+<link rel="stylesheet" type="text/css" media="print" href="Temas/comun/css/print/estudios_internet_print.css" />
+<link rel="stylesheet" type="text/css" media="screen" href="Temas/comun/css/chord/chord.css" />
+<link rel="stylesheet" type="text/css" media="screen" href="Temas/irpf/css/hoja.css" />
+<link rel="stylesheet" type="text/css" media="screen" href="Temas/irpf/css/tabla.css" />
+<link rel="stylesheet" type="text/css" media="print" href="Temas/irpf/css/print.css" />
+<link rel="stylesheet" type="text/css" href="Temas/js/LiveMenu/themes/eett/eett.css" />
+<script src="Temas/js/varios/tabla.js" type="text/javascript"></script>
+<script type="text/javascript" src="./Temas/js/d3/d3.min.js" charset="utf-8"></script>
+<script type="text/javascript" src="./Temas/js/d3/jrubik_d3.js" charset="utf-8"></script>
+<script src="Temas/js/estudios.js" type="text/javascript"></script>
+<script type="text/javascript" src="./Temas/js/LiveMenu/liveMenu.js"></script>
+<script type="text/javascript">
+liveMenu.initOnLoad('liveMenu1', { effect: 'plain',
+beforeShow: function () {
+this.opener.className = 'lm-selected-item';
+},
+beforeHide: function () {
+this.opener.className = '';
+}
+});
+liveMenu.initOnLoad('liveMenu2', { effect: 'plain',
+beforeShow: function () {
+this.opener.className = 'lm-selected-item';
+},
+beforeHide: function () {
+this.opener.className = '';
+}
+});
+</script>
+</head>
+<body>
+<div id="cuerpo">
+<div class="cab">
+<div class="lat_izquierda">
+<a title="Ir a la p&aacute;gina de inicio de la Agencia Tributaria" href="/"  style="text-decoration:none; border:0">
+<img src="Temas/comun/img/escudo_gobierno.gif" width="117" height="43" alt="Logo del gobierno de Espa&ntilde;a" style="margin-left:5; margin-top:5"/>
+<img src="Temas/comun/img/logomenw.gif" height="43" alt="Logo de la Agencia Tributaria" />
+</a>
+</div>
+<div id="cabecera_derecha">
+<a href="home17ac556700afbe96fc72c84f4e1a1c28181dc3f6.html" title="Página principal"><img width="16" height="16" src="Temas/comun/img/toolbar2/icoHome.png" style="border:none;"  alt="Página principal"/></a>
+<script type="text/javascript" >
+//Esto esta hecho para hacer el siguiente javaScript compatible con XHTML. <![CDATA[
+if(this.name != "pantalla_completa") {
+document.write('<a id="Completa" title="Pantalla completa"><img width="16" height="16" src="Temas/comun/img/toolbar2/icoPant.png" alt="Pantalla completa" style="border:none;"/></a>');
+} else {
+document.write('<a id="Completa" title="Volver a pantalla normal"><img width="16" height="16" src="Temas/comun/img/toolbar2/icoCerrar.png" alt="Volver a pantalla normal" style="border:none;"/></a>');
+}
+//]]>
+</script>
+<noscript><p>Pulse F11 para alternar entre Pantalla completa y normal</p></noscript>
+<a href="docs_mapaf2c43f29cb85bcd9a66cd9e8108e91d029d00a65c.html" title="Metodología"><img width="16" height="16" src="Temas/comun/img/toolbar2/icoMetod.png" style="border:none;" alt="Metodología"/></a>
+<a href="mapa5d2024c7e29b903ed6758e0f7d8a1221591e0290.html" title="Mapa de la estadística"><img width="16" height="16" src="Temas/comun/img/toolbar2/icoMap.png" style="border:none;" alt="Mapa de la estadística"/></a>
+<a href="metadatos.html"><img width="16" height="16" src="Temas/comun/img/toolbar2/icoMetadata.png" style="border:none;" alt="Metadatos de la estadística"/></a>
+<img width="16" height="16" src="Temas/comun/img/toolbar2/icoPrint.png" title="Imprimir hoja" alt="Imprimir hoja" style="border:none;" onclick="window.print();return false;"/>
+</div>
+</div>
+<div class='cabecera'>
+<div id="cabecera_izquierda"><h1>
+</h1></div>
+</div>
+<!-- SUBCABECERA -->
+<div class="subcabecera">
+<div id="subcabecera_izquierda">Mapa de la estadística</div>
+</div>
+<br />
+<div class="jrubikweb_subtitulo">Estadística de los declarantes del Impuesto sobre la Renta de las Personas Físicas: Total&nbsp;2015</div>
+<form action="mapa.jsp" method="post">
+<div id="horizontal-menu" >
+<ul class="lm-horizontal lm-menu" id="liveMenu1">
+<li><a href="#">Comunidad Autónoma</a>
+<ul class="lm-down lm-vertical lm-submenu">
+<li><a href="mapa5d2024c7e29b903ed6758e0f7d8a1221591e0290.html">Total</a></li>
+<li><a href="mapaf5fe8408ef4c2cd9cc493ba9d8c9871e4fef713.html">Andalucía</a></li>
+<li><a href="mapaf57163f3ee7682294c1442299cee592f5272bd6.html">Aragón</a></li>
+<li><a href="mapa350bb821b20b1275cf3c9376138f1a7f81200b39.html">Principado de Asturias</a></li>
+<li><a href="mapa15595565af8fbd1d24e07c6bf595e649dc9b7ed9.html">Canarias</a></li>
+<li><a href="mapaf2fe39ea502dd25e517502cd2d90d9ae88b13535.html">Cantabria</a></li>
+<li><a href="mapa34602b2c423a83c0a916eaa5fb80cc51d66ce464.html">Castilla - La Mancha</a></li>
+<li><a href="mapaf28f38a5853b5557d47d07517f1bfc4379d5c6174.html">Castilla y León</a></li>
+<li><a href="mapaf2a5bfe80eb5f71521fd852ea629cf6b690daee22.html">Cataluña</a></li>
+<li><a href="mapaf23b52f6327b9946e25dbf8d5a7990992c9de44c6.html">Extremadura</a></li>
+<li><a href="mapa309543bff526af445d45751d42580763905648ce.html">Galicia</a></li>
+<li><a href="mapa630b2cba1cad6de5cf9769bdbaee7a01145ab8b3.html">Illes Balears</a></li>
+<li><a href="mapaf1bfb3b832c0d343d39924bc9bf87eec93c21e831.html">Comunidad de Madrid</a></li>
+<li><a href="mapaf29a4d9d546a5a1a4b85c84795d975f8bdee349cb.html">Región de Murcia</a></li>
+<li><a href="mapaf24291104d83e09062cf6e65a7e0ea98dfb933948.html">La Rioja</a></li>
+<li><a href="mapaf2b8b2959b4114ac90bd007c2f27328665c2f4dcb.html">Comunidad Valenciana</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</form>
+<div class="contenido_cuadro">
+<ul id="tree1" class="mktree">
+<li>Estadística de los declarantes del Impuesto sobre la Renta de las Personas Físicas: Total<ul>
+<li><a href="home_parcialf753a8ab9acdecd1872710b21ad6ce65aa7127e.html">CUADROS GENERALES  </a>
+<ul>
+<li><a href="jrubikf712aabc775bf0c4a547a5a71167846e9c3fadbdb.html">Conceptos generales</a></li>
+<li><a href="jrubik54e1a1bd3867ecc261a0fe571b3fc18097e613df.html">Distribución por Comunidades Autónomas y provincias</a></li>
+<li><a href="jrubik6d881ba4756ddb882e2063786f3b5578a5b83cf1.html">Estadística de rendimientos de actividades económicas</a></li>
+</ul>
+</li>
+<li><a href="home_parcialf37bf21b1d418b456e9b72f60e6cb14e488343d54.html">ESTADÍSTICA POR PARTIDAS</a>
+<ul>
+<li><a href="home_parcialf5d7aa94b5d58ec97a46686f6fab89b33b24ba21b.html">Estadística por tramos de rendimiento</a>
+<ul>
+<li><a href="home_parcialf5c3fd91f68bfde563186eabe2ba6997e06579678.html">RENDIMIENTOS DEL TRABAJO</a>
+<ul>
+<li><a href="jrubik6eaaf6bee08c8e1291865ecfa26eded14f91fe19.html">001.Retribuciones dinerarias</a></li>
+<li><a href="jrubik1a9e3c8a8c3626dde1a0eebab858762864000479.html">005.Retribuciones en especie. Importe íntegro </a></li>
+<li><a href="jrubikf53d4c64d2c2d0b18108c65ec0f9d301376a2f515.html">006.Contribuciones empresariales a planes de pensiones, planes de previsión social empresarial y mutualidades de previsión social</a></li>
+<li><a href="jrubikf2aedba363b95f9c428d1d50bb180ed03c6f84039.html">009.Reducciones (art. 18, apartados 2 y 3 y disposiciones transitorias 11ª, 12ª y 25ª de la Ley del Impuesto) </a></li>
+<li><a href="jrubikf560bd3db5bcb636c9361b1dc4cebf828ada8cab5.html">010.Total ingresos computables </a></li>
+<li><a href="jrubikf79d97a3265621a4e9b74b3d39413d57cc7816297.html">011.Cotizaciones a la Seguridad Social o a Mutualidades Generales obligatorias de Funcionarios, detracciones por derechos pasivos y cotizaciones a Colegios de Huérfanos o entidades similares </a></li>
+<li><a href="jrubik90f2b62b0c3c99ccba0dadf3a8896637add6c4b.html">012.Cuotas satisfechas a sindicatos  </a></li>
+<li><a href="jrubikf1d0ec22b7e9403bec489305f7306396adebd9fcc.html">013.Cuotas satisfechas a colegios profesionales</a></li>
+<li><a href="jrubikf44ba9873e27c0ec005be594cdddbb6b1d45d8f7c.html">014.Gastos en defensa jurídica</a></li>
+<li><a href="jrubikf1d58a1fd66b4ee9e9e65d099d3466620e3941c39.html">015.Rendimiento neto previo</a></li>
+<li><a href="jrubik20da13d6ad3e2836e822b80ceaacf469ebc041aa.html">022.Rendimiento neto reducido </a></li>
+<li><a href="home_parcial480c94e640609ab9d3affdca2c4adc66ad2d8d77.html">Reducciones del trabajo</a>
+<ul>
+<li><a href="jrubik75ebbc2c5f8509cb7d5b152e2dadf11382d3dd71.html">016.Otros gastos deducibles</a></li>
+<li><a href="jrubikf6160745ff7f24227ebe1f6b0adb72bb2d96147cb.html">017.Contribuyentes desempleados que acepten un trabajo que exija trasladar su residencia de municipio  </a></li>
+<li><a href="jrubikf5bef665d8cbf2ab1786bc7df12e036bcc4dbabf2.html">018.Trabajadores activos con discapacidad </a></li>
+<li><a href="jrubikf0e27a20d6bdc6a2d891658466c3b757458db32.html">020.Reducción por rendimiento del trabajo. Cuantía general</a></li>
+<li><a href="jrubik578e8510a359d32888a176bfe781cb65b2ec9844.html">021.Reducción por rendimiento del trabajo. Por movilidad geográfica de contribuyentes con derecho en 2014</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcial285e180ec7122052cd123ef4fdd4f3902c771bd5.html">RENDIMIENTOS DEL CAPITAL MOBILIARIO</a>
+<ul>
+<li><a href="home_parcialf7bd7456c1a114657350bcc5903fd3fc8daa86f0.html">INTEGRADOS EN LA BASE IMPONIBLE DEL AHORRO</a>
+<ul>
+<li><a href="home_parcial63f93c9f683d1dcf351a6887514f5a1918eba4bd.html">INGRESOS ÍNTEGROS</a>
+<ul>
+<li><a href="jrubikf315be3b3fb620c7f8ebd7e2282a862373ae7c669.html">033.Total ingresos íntegros</a></li>
+<li><a href="jrubik748cc9891af807641ca7125ae9b273f9501916f6.html">033 a) Total ingresos íntegros (Positivos) </a></li>
+<li><a href="jrubikf1cbeeb1ee78c5b392f279b4dbce2492c6f2bdbd.html">033 b) Total ingresos íntegros (Negativos) </a></li>
+<li><a href="jrubik46f3d8dbaaa88960ef2abd055d32b785e7e5c6b5.html">023.Intereses de cuentas, depósitos y activos financieros en general </a></li>
+<li><a href="jrubik692c4c58f984b1823ad278ecb2c0a3996c233796.html">024.Intereses de activos financieros con derecho a la bonificación prevista en la disposición transitoria 6ª de la Ley del Impuesto sobre Sociedades </a></li>
+<li><a href="jrubikf49dd54a5fd38bb78a63e0ee3cec02a76b5870642.html">025.Dividendos y demás rendimientos por la participación en fondos propios de entidades </a></li>
+<li><a href="jrubikf395ea46270f2775c7b45cb5f2680b7d9f259ffae.html">026.Rendimientos procedentes de la transmisión o amortización de Letras del Tesoro </a></li>
+<li><a href="jrubikf4d8770ff2e86b58640a7490993ae161eb6eea392.html">027.Rendimientos procedentes de la transmisión, amortización o reembolso de otros activos financieros </a></li>
+<li><a href="jrubik3659e6500415537882a97887a6ae410d9863c180.html">028.Rendimientos procedentes de contratos de seguro de vida o invalidez y de operaciones de capitalización </a></li>
+<li><a href="jrubikf725966cf7c53d411f2d046691e8ac1af51c5e2.html">030.Rendimientos procedentes de rentas que tengan por causa la imposición de capitales</a></li>
+<li><a href="jrubik66226af71e70417883af2ea0dfcd8540f362e2d2.html">031.Rendimientos del capital mobiliario derivados de valores de deuda subordinada o de participaciones preferentes</a></li>
+<li><a href="jrubikf64662c236252cb3d8bbb33c651c5a5decda2f77f.html">032.Rendimientos procedentes de seguros de vida, dépositos y contratos financieros que instrumenten Planes de Ahorro a largo plazo</a></li>
+</ul>
+</li>
+<li><a href="jrubik791b76630909a2efbfb8499a055401b95fffde75.html">034.Gastos fiscalmente deducibles </a></li>
+<li><a href="jrubikf4a6f245b487669e5602fe56e75db1b06be3f0451.html">035.Rendimiento neto</a></li>
+<li><a href="jrubikf2af5098815aa2284b6a35c7058b446dc977076ad.html">036.Reducción aplicable a rendimientos derivados de determinados contratos de seguro </a></li>
+<li><a href="jrubikf7451e1151525cdb4533879bfc1b395e477331a6.html">037.Rendimiento neto reducido</a></li>
+</ul>
+</li>
+<li><a href="home_parcialf2cc804d3fc3952be209ba7ac5e64e15de3d1ba0c.html">INTEGRADOS EN LA BASE IMPONIBLE GENERAL</a>
+<ul>
+<li><a href="home_parcial656dd7d65cae82d6f3e2643313e2b249e88c52b4.html">INGRESOS ÍNTEGROS</a>
+<ul>
+<li><a href="jrubik3e112811e422d8e1393e088b343e2cd80469dca5.html">043.Total ingresos íntegros</a></li>
+<li><a href="jrubikf5105e066050b213e8a34aefd23297c54f7b10701.html">038.Rendimientos procedentes del arrendamiento de bienes muebles, negocios o minas o de subarrendamientos </a></li>
+<li><a href="jrubik28b97a66e6da3a2699ccec741a93c56f99554cc8.html">039.Rendimientos procedentes de la asistencia técnica, salvo en el ámbito de una actividad económica </a></li>
+<li><a href="jrubikf355a51f5484c7d5941bd4aa384bd615954e863cc.html">040.Rendimientos procedentes de la propiedad intelectual cuando el contribuyente no sea el autor </a></li>
+<li><a href="jrubik618275fd2dcd19182efaed2ecde68d2a31f27d8.html">041.Rendimientos procedentes de la propiedad industrial que no se encuentre afecta a una actividad económica </a></li>
+<li><a href="jrubikf5e2b07b321f9a3d9b90498356365e98be072bddf.html">042.Otros rendimientos del capital mobiliario a integrar en la base imponible general </a></li>
+</ul>
+</li>
+<li><a href="jrubikf56a11d08bf79fa66f8256eeb765af3dc7c59af1c.html">044.Gastos fiscalmente deducibles </a></li>
+<li><a href="jrubik2ae972a686af8933b459b1f55d20f19be0b6bd55.html">045.Rendimiento neto</a></li>
+<li><a href="jrubikf57c1966dfb9842f4308db596a75163d248f1953.html">046.Reducciones del artículo 26.2 y disposición transitoria 25ª de la Ley del Impuesto </a></li>
+<li><a href="jrubik578ed7c27c4fdba905fc89fcf04a2bd62147b28b.html">047.Rendimiento neto reducido</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcial48d6672a270628618846d195623a994d4ec861a9.html">BIENES INMUEBLES NO AFECTOS A ACTIVIDADES ECONÓMICAS</a>
+<ul>
+<li><a href="jrubikf794f260a3dbaf454651dcdc6b044ce40727228dc.html">060.Ingresos íntegros de Capital Inmobiliario  </a></li>
+<li><a href="jrubikf1ba22e39f002ae1c6bb03ccd490e981709a4818f.html">061.Gastos deducibles. Importe pendiente de deducir de los ejercicios 2011, 2012, 2013 y 2014 que se aplica en esta declaración </a></li>
+<li><a href="jrubik58faba54068fbacfa6dc327189d855feca8ca3a5.html">062.Gastos deducibles. Importe de 2015 que se aplica en esta declaración </a></li>
+<li><a href="jrubik7e6892aecb8a783b4c1743a12d2d2e4984abc624.html">064.Otros gastos fiscalmente deducibles </a></li>
+<li><a href="jrubikf6daeb05e52c4380afe953bf1f435114a797509c5.html">065.Rendimiento neto </a></li>
+<li><a href="jrubik63d488256a76172ea18f68d80e2c0e5d8b5fbf6a.html">066.Reducción por arrendamiento de inmuebles destinados a vivienda (artículo 23.2 de la Ley del Impuesto) </a></li>
+<li><a href="jrubikf739278e8b117c08665056b42bc40c626595dfc97.html">067.Reducción de rendimientos generados en más de dos años u obtenidos de forma notoriamente irregular </a></li>
+<li><a href="jrubik5fb0a2a2a61475de98822022e70eb96b87143025.html">068.Rendimiento mínimo computable en caso de parentesco </a></li>
+<li><a href="jrubikf896a7e5d6273df6bedfec3aa624cb58f78bd04b.html">070.Suma de rentas inmobiliarias imputadas derivadas de los inmuebles a disposición de sus titulares</a></li>
+<li><a href="jrubikf2ba1e399fc8ce912ee5e23307421f507e09b521b.html">071.Suma de los rendimientos netos reducidos del capital inmobiliario derivados de los inmuebles arrendados o cedidos a terceros </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf49259b1707b8ab1190acee8a64a1f1e51bb075ae.html">RENDIMIENTOS DE ACTIVIDADES ECONÓMICAS</a>
+<ul>
+<li><a href="home_parcial3537baae66f80fec8482f78d2d4d0c95f0ad0f46.html">Estimación directa</a>
+<ul>
+<li><a href="jrubikf28c744afd6ad64923a98d8272653a9f9b9dffddc.html">121.Suma de rendimientos netos reducidos de actividades económicas</a></li>
+<li><a href="jrubikf44177b10c1284fc4162f3dc66938a75c16fd0500.html">122.Reducción por el ejercicio de determinadas actividades económicas (artículo 32.2.1 de la Ley del Impuesto)</a></li>
+<li><a href="jrubikf79670e4708f52ccd02443b64cf7862460c566b7b.html">123.Reducción por el ejercicio de determinadas actividades económicas (artículo 32.2.3 de la Ley del Impuesto)</a></li>
+<li><a href="jrubikfca7a033d7739c36a34b058768c3d915d8726322.html">124.Reducción por inicio de una actividad económica  </a></li>
+<li><a href="jrubik5402d5a61f72b744c334b29bf05b6af35d9772b.html">125.Rendimiento neto reducido total de actividades económicas</a></li>
+</ul>
+</li>
+<li><a href="home_parcialfbefc51b717f8c6b463dd0559e7ccdc665d646e4.html">Estimación objetiva (actividades no agrícolas)</a>
+<ul>
+<li><a href="jrubik7a670f8650d575152ce834623244a522173d4fbf.html">148.Suma de rendimientos netos reducidos de actividades económicas</a></li>
+<li><a href="jrubikf4926aadf1fffe41c1ea72092053ac79569a24398.html">149.Reducción por el ejercicio de determinadas actividades económicas (artículo 32.2.3 de la Ley del Impuesto)</a></li>
+<li><a href="jrubikf48e1c0ed4e7ba2fd2b9f9d1148460ed4c9c577a4.html">150.Rendimiento neto reducido total de actividades económicas</a></li>
+</ul>
+</li>
+<li><a href="home_parcial22769d708f942c32fa975afe7b08668b50a6bb2a.html">Estimación objetiva (actividades agrícolas, forestales y ganaderas)</a>
+<ul>
+<li><a href="jrubik637c677ad007fc2c56e18119bc9dc8937e907838.html">178.Suma de rendimientos netos reducidos de actividades económicas</a></li>
+<li><a href="jrubikf1aa73f63b7acb162bfd8e508a7306320d8c5d379.html">179.Reducción por el ejercicio de determinadas actividades económicas (artículo 32.2.3 de la Ley del Impuesto)</a></li>
+<li><a href="jrubik7ee0a6bd2201c3f32b1c96ec13ed698289cc35ed.html">180.Rendimiento neto reducido total de actividades económicas</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcial321888b01b0baf16a6585d8a3832ebc12c48f2ad.html">REGÍMENES ESPECIALES</a>
+<ul>
+<li><a href="jrubikf263b0941749decb30e293ec4b40ce30611a52e15.html">212.Rendimiento neto computable del capital mobiliario a integrar en la base imponible general </a></li>
+<li><a href="jrubikf46a0cbb2ed694e6382e989a39709607dbc9ff2f0.html">213.Rendimiento neto computable del capital mobiliario a integrar en la base imponible del ahorro </a></li>
+<li><a href="jrubikf13b96cb4598109ac6e714e2b8146dc22feda5004.html">215.Rendimiento neto computable del capital inmobiliario </a></li>
+<li><a href="jrubik23331a8eb89a7aeff2a91542aab65bd271ef5d0.html">216.Rendimiento neto computable de actividades económicas </a></li>
+<li><a href="jrubikf1fb467a6a6e34b8ac945bfe95e206f7fc2f38ea9.html">235.Base imponible imputada de agrupaciones de interés económico y uniones temporales de empresas </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf7b2172b56f55eadea99da39171339e7f63e60ea8.html">BASE IMPONIBLE GENERAL Y DEL AHORRO</a>
+<ul>
+<li><a href="home_parcial38e23378ede10fd8d883a4a8b033bc27318a546d.html">BASE IMPONIBLE GENERAL </a>
+<ul>
+<li><a href="jrubik2d6dd72d2976bbca162f095e26b6146a7ef00d8b.html">366.Saldo neto positivo de ganancias y pérdidas patrimoniales imputables a 2015 a integrar en la base imponible general</a></li>
+<li><a href="jrubikf70c15dc7538ae042dc4dab1019c3146660207e34.html">377.Saldo neto de los rendimientos a integrar en la base imponible general y de las imputaciones de renta </a></li>
+<li><a href="jrubikf17b9d1e5a17d5d066c84965b4b74488ca23164d3.html">380.Base imponible general </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf183f161b0fbaa9cb109fc80659a4e31f53a960fc.html">BASE IMPONIBLE DEL AHORRO</a>
+<ul>
+<li><a href="jrubikf7eb0cc7b65a0aef205a70232a9206edacb21f080.html">370.Saldo neto positivo de ganancias y pérdidas patrimoniales imputables a 2015 a integrar en la base imponible del ahorro</a></li>
+<li><a href="jrubik7b10de7dcf7743be23c97fa637c00d329237d366.html">372.Saldo rendimientos positivos del capital mobiliario a integrar en la base imponible del ahorro  </a></li>
+<li><a href="jrubik7a74c9f9ce8754cef9a7270360178b20afc4aeb.html">395.Base imponible del ahorro </a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcialf62ff5b9d445c2d01211e8f9a0cd026179b2014e9.html">REDUCCIONES DE LA BASE IMPONIBLE</a>
+<ul>
+<li><a href="jrubik76d231a46355b51a15ca4ae3a288d1e9e47b1ef1.html">399.Reducción por tributación conjunta</a></li>
+<li><a href="jrubik7db8a87feda9f086dea5bc4fa23cf21327c47746.html">403.Aportaciones y contribuciones en el 2015 a los sistemas de previsión social: régimen general </a></li>
+<li><a href="jrubikf1c21cac0b1ccabb17416498f62e6331f97bc1c4e.html">406.Total con derecho a reducción por aportaciones y contribuciones a los sistemas de previsión social: régimen general </a></li>
+<li><a href="jrubikf17e8c13d69b1afad8217baa33019e34a71178e07.html">407.Total con derecho a reducción por aportaciones a sistemas de previsión social de los que es partícipe, mutualista o titular el cónyuge del contribuyente </a></li>
+<li><a href="jrubikfb40f82167828c9e2531e9b98936ad2352a1955f.html">411.Aportaciones y contribuciones en el 2015 a los sistemas de previsión social de personas con discapacidad realizadas por la propia persona </a></li>
+<li><a href="jrubikf35131914ab1e59fd8a3d4fc3ff8b2554828a1f22.html">412.Aportaciones y contribuciones en el 2015 a los sistemas de previsión social de personas con discapacidad realizadas por parientes o tutores </a></li>
+<li><a href="jrubikf1afba10609900b38bd0f395f493d9399cf40689a.html">413.Total con derecho a reducción por aportaciones y contribuciones a los sistemas de previsión social constituidos a favor de personas con discapacidad </a></li>
+<li><a href="jrubikf7a6831de173f4bc5445f3c8fbd6219aa5818543f.html">417.Aportaciones realizadas en el 2015 al patrimonio protegido de personas con discapacidad </a></li>
+<li><a href="jrubik7abfa90ff80cf776e2392ad280dd9006bf73a526.html">418.Total con derecho a reducción por aportaciones a patrimonios protegidos de personas con discapacidad </a></li>
+<li><a href="jrubikfe422ce59b2c352d2d1e10c659d75ef3910a30ef.html">422.Importe de la pensión o anualidad satisfecha en 2015 por decisión judicial a favor del cónyuge y anualidades por alimentos, excepto en favor de los hijos</a></li>
+<li><a href="jrubik39acf479d8300616871b074d7d3f6e85d692ca22.html">423.Total con derecho a reducción por pensiones compensatorias a favor del cónyuge y anualidades por alimentos, excepto en favor de los hijos</a></li>
+<li><a href="jrubik19a606d9ab1a9282b911021154c274fd36193261.html">426.Aportaciones realizadas en el 2015 a la mutualidad de previsión social de deportistas profesionales </a></li>
+<li><a href="jrubik74f5f88fa89996e1f471c271fade50843768e5d.html">427.Total con derecho a reducción por aportaciones a la mutualidad de previsión social de deportistas profesionales</a></li>
+</ul>
+</li>
+<li><a href="home_parcialf71e37c2abd8fbc2138d7435d74c59c70937c6b58.html">REDUCCIONES APLICADAS A LA BASE IMPONIBLE GENERAL</a>
+<ul>
+<li><a href="jrubik78bafaeeb64a1f6523bf1c3da62ade4f80840a46.html">428.Reducción por tributación conjunta </a></li>
+<li><a href="jrubik624b8b23ded0203a1083d7d5519abc616345f7b7.html">429.Reducción por aportaciones y contribuciones a sistemas de previsión social: régimen general</a></li>
+<li><a href="jrubik2df9867837d672a8713e62b3315fc2ffdf5d8eb3.html">430.Reducción por aportaciones a sistemas de previsión social de los que es partícipe, mutualista o titular el cónyuge </a></li>
+<li><a href="jrubikf1b4210f8ca0249b465554990e1506f384c1b80f3.html">431.Reducción por aportaciones y contribuciones a sistemas de previsión social constituidos a favor de personas con discapacidad </a></li>
+<li><a href="jrubikf34870be9f7100d012c2266a90e6138c834a3552e.html">432.Reducción por aportaciones a los patrimonios protegidos de personas con discapacidad </a></li>
+<li><a href="jrubik7a905527ddd8dc5c07a1e866ca436334534a1b8d.html">433.Reducción por pensiones compensatorias y anualidades por alimentos </a></li>
+<li><a href="jrubikf53037d36a378bb34c92ba16528481b2a37081878.html">434.Reducción por aportaciones a la mutualidad de previsión social de deportistas profesionales </a></li>
+</ul>
+</li>
+<li><a href="home_parcial62a2d5bb6eef598b74b5cba1f84bec71250e0f18.html">REDUCCIONES APLICADAS A LA BASE IMPONIBLE DEL AHORRO</a>
+<ul>
+<li><a href="jrubikf69be2ec7005ee20636922e1999738c99284a0ef1.html">441.Reducción por tributación conjunta</a></li>
+<li><a href="jrubikf1768ff40b4ad81da7bb7ea2fedef7a39a0529770.html">442.Reducción por pensiones compensatorias y anualidades por alimentos </a></li>
+</ul>
+</li>
+<li><a href="home_parcial620dd3d18c42d5952434921506f3b58a93444905.html">BASE LIQUIDABLE GENERAL Y DEL AHORRO</a>
+<ul>
+<li><a href="home_parcial7b7534164968109a2703121e03859921435f228b.html">BASE LIQUIDABLE GENERAL</a>
+<ul>
+<li><a href="jrubikce14a81b645e5c52b6b7a719ccfceb187c6c8dc.html">435.Base liquidable general </a></li>
+<li><a href="jrubikf59defe06bad64ab7223620128a76ccf9f239e41f.html">436.Compensación bases negativas de 2011 a 2014 </a></li>
+<li><a href="jrubik6438bf16342188ef4049bd2c57765a1851ea304b.html">440.Base liquidable general sometida a gravamen </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf612e51b168a45024e8fa34b7db13f14ab4c014db.html">BASE LIQUIDABLE DEL AHORRO</a>
+<ul>
+<li><a href="jrubikf23ff90927242128ddee61ec08a42a39dffe69337.html">445.Base liquidable del ahorro </a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcialf4666c35e0bdcae045a40413074726b626f648da6.html">CIRCUNSTANCIAS PERSONALES Y FAMILIARES: MÍNIMO PERSONAL Y FAMILIAR</a>
+<ul>
+<li><a href="home_parcial7373ea8b21237299d01d6cf72d637d9ebc465fc0.html">Mínimo personal y familiar</a>
+<ul>
+<li><a href="home_parcial930b744ef2d20e63c214ad31320d7ba92a1b89c.html">Parte estatal</a>
+<ul>
+<li><a href="jrubik4fecaf96e1c13c4dda15eead5d5b06c40263fd23.html">463.Minimo personal y familiar</a></li>
+<li><a href="jrubik66200f26075969f2e3be87586a65df415033256e.html">455.Mínimo del contribuyente  </a></li>
+<li><a href="jrubik61dc356d62593d4fb8f7972cb55dd3fd4f57bcde.html">457.Mínimo por descendientes </a></li>
+<li><a href="jrubik75f037390a75207270032373f800cea1bb02e6fc.html">459.Mínimo por ascendientes  </a></li>
+<li><a href="jrubikf7d849361737cb8c2f49558e90f1ecbddbd60f805.html">461.Mínimo por discapacidad </a></li>
+<li><a href="jrubik509dd0f6d24d83642d882d79acf94cd358539e36.html">465.Mínimo personal y familiar de la B.L.general </a></li>
+<li><a href="jrubikf230195970e5058d69cd654f1403de1f4f71ede96.html">466.Mínimo personal y familiar de la B.L.ahorro </a></li>
+</ul>
+</li>
+<li><a href="home_parcial7277764a2accab0fd4ebcab97e82a82470d5a247.html">Parte autonómica</a>
+<ul>
+<li><a href="jrubikf3b212c18aefffcc1c9317883aec7fa3ec404c99f.html">464.Mínimo personal y familiar </a></li>
+<li><a href="jrubikf1cfee8d5ae48e2da1199f8553d779380a721afff.html">456.Mínimo del contribuyente </a></li>
+<li><a href="jrubikf7bc234e9f66c006a88b8b04e7043f18ee2083f41.html">458.Mínimo por descendientes </a></li>
+<li><a href="jrubikf5b0b3a6d73cd5e855c22c7aac44e28d01e186e7f.html">460.Mínimo por ascendientes </a></li>
+<li><a href="jrubikf16ccf24d21807ad29ce0477a523795223bd8245d.html">462.Mínimo por discapacidad </a></li>
+<li><a href="jrubikf555a535395bb8ad05078420d353526a5971fcd08.html">467.Mínimo personal y familiar de la B.L.general </a></li>
+<li><a href="jrubik623fd45d634f165a2d2bbb9258ec8f69f56c5203.html">468.Mínimo personal y familiar de la B.L.ahorro </a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcialf45f78a435bf653c8e093c38b572ce871e8408bdf.html">DATOS ADICIONALES</a>
+<ul>
+<li><a href="jrubikf7eda0343352a0bc812bc5cf9712287a5de67eb4.html">469.Importe de las rentas obtenidas que están exentas de IRPF, excepto para determinar el tipo de gravamen de la base liquidable ahorro </a></li>
+<li><a href="jrubikf7459959710ba8019598cf546c7929aa7d764ebc5.html">470.Importe de las rentas obtenidas que están exentas de IRPF, excepto para determinar el tipo de gravamen de la base liquidable general </a></li>
+<li><a href="jrubik5825a239db9a96e4418c50ac26c2d97743fa6c4b.html">471.Importe de las anualidades por alimentos a favor de los hijos satisfechas por decisión judicial </a></li>
+</ul>
+</li>
+<li><a href="home_parcial9cb13e64825b7f1b84549cc8278e742d2d4ac3d.html">CUOTAS ÍNTEGRAS</a>
+<ul>
+<li><a href="home_parcialf10245f4dc87c37b5eeeeaaa2549a629e2ebf0be3.html">Parte estatal</a>
+<ul>
+<li><a href="jrubik11d3f44d9c8fce080d829967f7b204fdc47d80d4.html">490.Cuota íntegra estatal </a></li>
+<li><a href="jrubik2a83c4333211c5b7302b251855129c81411f13e1.html">474.Gravamen de la B.L.general: parte correspondiente al mínimo personal y familiar estatal</a></li>
+<li><a href="jrubikf1fa97caccc8a71da40370e09c5ab7fba6f443999.html">476.Cuota íntegra general (parte estatal) </a></li>
+<li><a href="jrubik22e44459047f7a50164553b38bbb0b2914441edd.html">482.Gravamen de la B.L.ahorro: parte correspondiente al mínimo personal y familiar estatal</a></li>
+<li><a href="jrubik608a122a6c42bcc892819ea06cc32c0ba11f3de4.html">484.Cuota íntegra del ahorro (parte estatal) </a></li>
+</ul>
+</li>
+<li><a href="home_parcial129d883e8f19043ab31d4b79728c5f6cf6dbfcb2.html">Parte autonómica</a>
+<ul>
+<li><a href="jrubikf4bb4eacedfb9dc719937c71b6e94f70e3db22cbe.html">491.Cuota íntegra autonómica </a></li>
+<li><a href="jrubik4ddee7416e11bbe1d0b591d31c763ba080e1364e.html">475.Gravamen de la B.L.general: parte correspondiente al mínimo personal y familiar autonómica</a></li>
+<li><a href="jrubik418be9260d636e8fc2564c9309228475d1efb8ef.html">477.Cuota íntegra general (parte autonómica) </a></li>
+<li><a href="jrubikf28bceac86eea86f3c31d31cb0386b5fd1f3e0d19.html">483.Gravamen de la B.L.ahorro: parte correspondiente al mínimo personal y familiar autonómica</a></li>
+<li><a href="jrubikf2ac5b984929e795b923dedf2b1beea25241c5be3.html">485.Cuota íntegra del ahorro (parte autonómica) </a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcial3a4646c4e175907c0dbf7cc67162b17200a03c01.html">DEDUCCIONES GENERALES</a>
+<ul>
+<li><a href="home_parcialf58e3eb77e32b0105c04d335606f230dd5d89dc67.html">Inversión en vivienda habitual</a>
+<ul>
+<li><a href="home_parcial607467de0022136024846852a6b34b4d0a72c50d.html">Parte estatal</a>
+<ul>
+<li><a href="jrubikf475c030535bb117fabef537f3e0464759dea97fe.html">492.Total deducción por inversión en vivienda habitual (parte estatal)</a></li>
+<li><a href="jrubik5ddd9f325d34a11748e098d9ce95f8d04cf55b9d.html">614.Deducción por adquisición de la vivienda habitual (parte estatal) </a></li>
+<li><a href="jrubikf2573dcef01a7c2dcf4997c5b0bafcbbc67441f72.html">616.Deducción por construcción de la vivienda habitual (parte estatal) </a></li>
+<li><a href="jrubik2e1d152225182ba5f089865401fed9765951e286.html">618.Deducción por rehabilitación o ampliación de la vivienda habitual (parte estatal) </a></li>
+<li><a href="jrubikf1ac9a3e28a4f058c98eab5607b223ec9f10dbcee.html">620.Deducción por obras e instalaciones de adecuación de la vivienda habitual de personas con discapacidad (parte estatal) </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf2e96d5e9bf533d8aa3c21643293c9245e232a7d9.html">Parte autonómica</a>
+<ul>
+<li><a href="jrubikf2ea1de312c83d8272690b3b5e2cfad273b79df59.html">493.Total deducción por inversión en vivienda habitual (parte autonómica) </a></li>
+<li><a href="jrubik3d1481cbf605415a5791f39d27c6efbd272d6f04.html">615.Deducción por adquisición de la vivienda habitual (parte autonómica) </a></li>
+<li><a href="jrubikf77181845048493f336fb2caa76f5f67f3ef3e0c9.html">617.Deducción por construcción de la vivienda habitual (parte autonómica) </a></li>
+<li><a href="jrubik319a13bb6211a74b2c11ef148bbb9f5e6feae81c.html">619.Deducción por rehabilitación o ampliación de la vivienda habitual (parte autonómica) </a></li>
+<li><a href="jrubik23772bf4c8717ab60783509208557fc2114984fa.html">621.Deducción por obras e instalaciones de adecuación de la vivienda habitual de personas con discapacidad (parte autonómica) </a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcialf3099d5720e1d4021267c366115c0c913ea3307ec.html">De actividades económicas</a>
+<ul>
+<li><a href="home_parcial29d1cfae93860051ced16e34e085c98008af441a.html">Parte estatal</a>
+<ul>
+<li><a href="jrubik3b56e907c242d3f11a769abf275e072948cfb346.html">494.Deducción por inversión en empresas de nueva o reciente creación </a></li>
+<li><a href="jrubikf5d319a224479288008f3bbfdbcf752c9f19f3ec4.html">499.Deducción por incentivos y estímulos a la inversión empresarial (parte estatal) </a></li>
+<li><a href="jrubikf34835c2ff545b87a91dd8c8e9e1727957492bba5.html">501.Deducción por dotaciones a la reserva para inversiones en Canarias (parte estatal) </a></li>
+<li><a href="jrubik2b9501a0449b454f5ffb493e1ddde7e10b9fea1.html">503.Deducción por rendimientos derivados de la venta de bienes corporales producidos en Canarias (parte estatal) </a></li>
+</ul>
+</li>
+<li><a href="home_parcial5851b7107c3e388fc1820ff140950661b4b87e1b.html">Parte autonómica</a>
+<ul>
+<li><a href="jrubikf2e40ad7f656fe1cc12ffd5c1d4982f02fc2dfd3c.html">500.Deducción por incentivos y estímulos a la inversión empresarial (parte autonómica) </a></li>
+<li><a href="jrubikf187db317fe5f593b9cd54a66449f0cdafd6b30f7.html">502.Deducción por dotaciones a la reserva para inversiones en Canarias (parte autonómica) </a></li>
+<li><a href="jrubikf6083d2f931651e5acacd0f1e6764afa266f7068e.html">504.Deducción por rendimientos derivados de la venta de bienes corporales producidos en Canarias (parte autonómica) </a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcialf1180b5638b6c951c43a845cbb1e7f028cf439e97.html">Resto</a>
+<ul>
+<li><a href="home_parcialf2146519fc4dacd4cafa2adb71666260076397289.html">Parte estatal</a>
+<ul>
+<li><a href="jrubikf1a80dfa269bb077a01a838e643b5c76a6d590554.html">495.Deducción por inversiones y gastos de interés cultural (parte estatal) </a></li>
+<li><a href="jrubik73e89a9ac5622212bb00b3576c8a1ef093d6dc71.html">497.Deducción por donativos y otras aportaciones (parte estatal) </a></li>
+<li><a href="jrubikf7365e4efb5ff379e22dea920588515d6f8456daa.html">505.Deducción por rentas obtenidas en Ceuta o Melilla (parte estatal) </a></li>
+<li><a href="jrubik81de02f919b5f989ebd92d790c236fbd9ec5f5d.html">507.Deducción por alquiler de vivienda habitual (parte estatal) </a></li>
+<li><a href="jrubikf79c13ffda0f1294a85628f1b00d19ceffaabbdfc.html">509.Deducciones por obras de mejora en la vivienda</a></li>
+<li><a href="jrubik6b8f5e1ad1174fbdad439fce0172f72b6f1a1134.html">510.Deducciones por obras de mejora en la vivienda habitual   </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf2daebbd17fad071161c7e279ee072b72209bedfd.html">Parte autonómica</a>
+<ul>
+<li><a href="jrubikf218a56d7adab69922cbdd4af2964d39c25fc5479.html">496.Deducción por inversiones y gastos de interés cultural (parte autonómica) </a></li>
+<li><a href="jrubikfda271dd3f496d61d30e0a8d1b6f09539218615f.html">498.Deducción por donativos y otras aportaciones (parte autonómica) </a></li>
+<li><a href="jrubikf745b1c45ba5f5395a04e55c0096450da418019.html">506.Deducción por rentas obtenidas en Ceuta o Melilla (parte autonómica) </a></li>
+<li><a href="jrubik6cb8c1781fa23f1fe4e7c88cf5f944da89881141.html">508.Deducción por alquiler de vivienda habitual (parte autonómica) </a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcialf3ff1d7b255f380e7c93e5afde5b66691c3836399.html">DEDUCCIONES AUTONÓMICAS</a>
+<ul>
+<li><a href="jrubikf5806738b23ecec84748cd9114913d4313e0b56bd.html">511.Total deducciones autonómicas </a></li>
+</ul>
+</li>
+<li><a href="home_parcial2703c83f530ceaa3e7c53fa7a50cc391c45a4c0e.html">CUOTAS LÍQUIDAS</a>
+<ul>
+<li><a href="jrubikf50476da32576d0a8c2a2f98fd9c88bb5491c3da9.html">515.Cuota líquida estatal </a></li>
+<li><a href="jrubikf46119379c60a4ea1fb48e57dc27e4fd5fffa530a.html">516.Cuota líquida autonómica </a></li>
+</ul>
+</li>
+<li><a href="home_parcial50c65811accd7a14c541536aed0d5ecbe7704939.html">CUOTAS LÍQUIDAS INCREMENTADAS</a>
+<ul>
+<li><a href="jrubik48f444a4298b3d46aad10ca2a10f8b373ecd86c5.html">525.Cuota líquida incrementada estatal </a></li>
+<li><a href="jrubikf26978e08d79513f8683ff5014fe6f56fa4882e31.html">526.Cuota líquida incrementada autonómica </a></li>
+<li><a href="jrubikf7282636e1a8d1264ccda3fa49ef5a20bbe8f2991.html">527.Cuota líquida incrementada total </a></li>
+</ul>
+</li>
+<li><a href="home_parcial256bff1a3a8fbfd334ab388dd165a330ecc5b272.html">DEDUCCIONES DE LA CUOTA LÍQUIDA INCREMENTADA TOTAL</a>
+<ul>
+<li><a href="jrubikf387333d11ad157868d00a077ad295f6bfeb8bed2.html">528.Deducción por doble imposición internacional, por razón de las rentas obtenidas y gravadas en el extranjero </a></li>
+<li><a href="jrubikf4fb0ec3b8d41fe0bd6b4be854b3513478936ba8f.html">529.Deducción por doble imposición internacional en los supuestos de aplicación de régimen de transparencia fiscal internacional </a></li>
+<li><a href="jrubik7f925d9ffcbea5a68baf04a16eaf849c83fa9684.html">531.Retenciones no practicadas que tienen la consideración de deducibles de la cuota </a></li>
+</ul>
+</li>
+<li><a href="home_parcial36d98354178e45d46153ed8821e32ae37fb74b18.html">CUOTA RESULTANTE DE LA AUTOLIQUIDACIÓN</a>
+<ul>
+<li><a href="jrubik1afd6604dcf480f6a17a64bbd6945c9c007a460e.html">532.Cuota resultante de la autoliquidación </a></li>
+</ul>
+</li>
+<li><a href="home_parcialf2f639c0db91ea84015327a4861ed69d1fa73e3da.html">RETENCIONES Y DEMÁS PAGOS A CUENTA</a>
+<ul>
+<li><a href="jrubikf2874d97b0c16e917ee5c03e1b82fb6910a9a7de4.html">533.Retención por rendimientos del trabajo </a></li>
+<li><a href="jrubik43311ad4020bb709da31554c999195a44b126cdb.html">534.Retención por rendimientos del capital mobiliario </a></li>
+<li><a href="jrubikf1b3c8b11d8d216500833aa87c82b248ef6ea8a4.html">535.Retención por arrendamiento de inmuebles urbanos </a></li>
+<li><a href="jrubikf3f67313f523bf84a492f85a15fd77b6917bb642d.html">536.Retención por rendimientos de actividades económicas </a></li>
+<li><a href="jrubik8c836c873601929b4fd6cd8f1b8a87be3a40b8a.html">537.Retención e ingreso a cuenta atribuidos por entidades en régimen de atribución de rentas </a></li>
+<li><a href="jrubik22d827d939455c8c1a0fd2f0d519f10a0a0f8e91.html">538.Retenciones y demás pagos a cuenta imputados por agrupaciones de interés económico y UTE´s </a></li>
+<li><a href="jrubik2bd35674c9c1d27315eda5b2695c477c14a880d7.html">539.Ingresos a cuenta del artículo 92.8 de la Ley del Impuesto </a></li>
+<li><a href="jrubikf1253af3e45922f14630d759a336d5def76f5ae1d.html">540.Retención e ingresos a cuenta por ganancias patrimoniales, incluidos premios </a></li>
+<li><a href="jrubik4afea25d1a973ce8256bab88c0afb29a5a4e421a.html">541.Pagos fraccionados ingresados (actividades económicas) </a></li>
+<li><a href="jrubik70aa6df575ef6eba92aafa40bec75d75f35f5836.html">542.Cuotas del Impuesto sobre la Renta de no Residentes </a></li>
+<li><a href="jrubikf24e20199ca176d395738d8a100cd1d34f85fb38b.html">543.Retenciones art. 11 de la Directiva 2003/48/CE del Consejo </a></li>
+<li><a href="jrubikf5c62734975a691e723fe2e077a487901aa36656.html">544.Total pagos a cuenta </a></li>
+</ul>
+</li>
+<li><a href="home_parciale5b7e37d726d91f26c6081ec8b8ede30e66fe26.html">RESULTADO DE LA DECLARACIÓN</a>
+<ul>
+<li><a href="jrubikf54a54106bc610319c5a10dfb4d4463f581502907.html">545.Cuota diferencial </a></li>
+<li><a href="jrubik559a10710a384d56361d0151525500a76afef37.html">545 a) Cuota diferencial (Positiva) </a></li>
+<li><a href="jrubikf3d335499ff0ae827078797c40417b9089e3904b1.html">545 b) Cuota diferencial (Negativa) </a></li>
+<li><a href="jrubik5b3e952964727b63e1c64a65347cfba2e462eab9.html">546.Deducción por maternidad: importe de la deducción </a></li>
+<li><a href="jrubik1dc6f0c30f6550ec7e5becc9617f6c2fa9c6331b.html">547.Deducción por maternidad: importe del abono anticipado correspondiente a 2015 </a></li>
+<li><a href="jrubikf7f79d98866e57600eb4425a7e94ba9511dc56141.html">557.Deducción por descendientes con discapacidad a cargo: importe de la deducción</a></li>
+<li><a href="jrubik48d09316844c2ea1c5b6fe69bb56740dc5bd25d3.html">558.Deducción por descendientes con discapacidad a cargo: importe del abono anticipado correspondiente a 2015</a></li>
+<li><a href="jrubik30d87cbeab1faee5db4257d1f5ae31afced61c96.html">572.Deducción por ascendientes con discapacidad a cargo: importe de la deducción</a></li>
+<li><a href="jrubikf24a302ffd78222eeb0a35a49be372c610353eeab.html">573.Deducción por ascendientes con discapacidad a cargo: importe del abono anticipado correspondiente a 2015</a></li>
+<li><a href="jrubikf7a362c5faed3d196b122ffde8d2b47e17b31b6ec.html">588.Deducción por familia numerosa: importe de la deducción</a></li>
+<li><a href="jrubikf1ff93cb2f1c9036ea65708b36f7d71fbab31690f.html">588 a).Deducción por familia numerosa (general): importe de la deducción </a></li>
+<li><a href="jrubikf6f45d3a8299608a64d07d53cfc55b4047302bc0f.html">588 b).Deducción por familia numerosa (especial): importe de la deducción </a></li>
+<li><a href="jrubikf4895f8cc4709c1b15b16224f3c96ebc927b22338.html">589.Deducción por familia numerosa: importe del abono anticipado correspondiente a 2015 </a></li>
+<li><a href="jrubikf4f825e08a27c66ab1835c2a53eda2e9fee5fd9ce.html">589 a) Deducción por familia numerosa (general): importe del abono anticipado correspondiente a 2015 </a></li>
+<li><a href="jrubikf464b339099cea9d724bd9df37962b719973ba44a.html">589 b) Deducción por familia numerosa (especial): importe del abono anticipado correspondiente a 2015 </a></li>
+<li><a href="jrubik5807be14fae4fe4ff721263411ba46809eea366c.html">590.Deducción por ascendiente con dos hijos sin derecho a percibir anualidades por alimentos: importe de la deducción</a></li>
+<li><a href="jrubikf298ab9283d8a4ef122d85a86ae3bd49c7df68a86.html">591.Deducción por ascendiente con dos hijos sin derecho a percibir anualidades por alimentos: importe del abono anticipado correspondiente a 2015</a></li>
+<li><a href="jrubik67e97f950cd03f22907867ec9bc2bf8878060fc3.html">595.Resultado de la declaración </a></li>
+<li><a href="jrubikf289c0f9def0fb844fc5e800f7d3f0a298de284bf.html">595 a) Resultado de la declaración (Positiva)</a></li>
+<li><a href="jrubik773e80913ac811ec7fdff6a60f84ae6579fe0f7.html">595 b) Resultado de la declaración (Negativa)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parciald7c3f7b727a382ed668095ffcf75ab08480e76.html">Estadística por nacionalidad</a>
+<ul>
+<li><a href="jrubik65e7d20363a042e6ee6325a9c848739b60c390fa.html">Rendimientos del trabajo</a></li>
+<li><a href="jrubik4a5cd37f2f45978f4c8df60fddd7ffc1b8e5b3fb.html">Rendimientos del capital mobiliario</a></li>
+<li><a href="jrubikf6ee01400439ca11189a91538650006e5ae38a702.html">Bienes inmobiliarios</a></li>
+<li><a href="jrubikf581538511d3915d35f18d5ef6fb53786ccff8df4.html">Rendimientos de actividades económicas</a></li>
+<li><a href="jrubik63311297a280d87d5eac9ac7579364480e2f6fa.html">Base imponible general y del ahorro</a></li>
+<li><a href="jrubik20fee558b7ff94ecd3e7cf34faa96b69bdd1ea9a.html">Base liquidable general y del ahorro</a></li>
+<li><a href="jrubikf39ee4822e5dbb1ee953655e24bf6282f000b8277.html">Mínimo personal y familiar</a></li>
+<li><a href="jrubikf7a2d6f4c681ed15d15d9e0907c25d5768e50f734.html">Cuotas íntegras</a></li>
+<li><a href="jrubikf207193888b0ec4e98727b83b45baac97a019c7de.html">Cuotas líquidas</a></li>
+<li><a href="jrubik3c92dd642e666a78a33aa05741b5723004e00f42.html">Cuota resultante de la autoliquidación y resultado de la declaración</a></li>
+<li><a href="jrubik24296039406ae17c5bdfe19ce469e9087c6b45f7.html">Deducciones por inversión en vivienda habitual</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="home_parcial16469b1e27e65209a43212773c1cbcd1fe312cc7.html">RESUMEN DEL IMPUESTO SOBRE LA RENTA DE LAS PERSONAS FÍSICAS</a>
+<ul>
+<li><a href="home_parcial6dc9cc733276513837d43a8765fd46f9cb2a8e7.html">Resumen del impuesto por género</a>
+<ul>
+<li><a href="jrubikf5fc45e585f881201963e11428ff49bc5b6fa906b.html">Resumen del impuesto sobre la renta de las personas físicas</a></li>
+<li><a href="jrubik327419272d22fac8d6b44c01bed4f2005ccbe085.html">Datos económicos del impuesto</a></li>
+<li><a href="jrubikf144e633a6c870815e5cb6d70790a37c4043e2e5a.html">Liquidación del impuesto</a></li>
+<li><a href="jrubikf2e3ab2aa3a6a1e34429addb104f550dd8b6b1cdb.html">Deducciones, retenciones y cuota resultante</a></li>
+<li><a href="jrubik4b8543c92635224f053e7f86f8c44f34e9867b23.html">Situación familiar</a></li>
+<li><a href="jrubikf3526df9fedf02047b212caca9fdd54b595595ede.html">Importe del IRPF que corresponde a la Comunidad Autónoma de residencia</a></li>
+</ul>
+</li>
+<li><a href="home_parcial279f4266138176ea3362ba77bc4ec9dcdd31e64a.html">Resumen del impuesto por nacionalidad</a>
+<ul>
+<li><a href="jrubikfd5d38d7d85b1a7f7e229aa8db008277b35d42f7.html">Resumen del impuesto sobre la renta de las personas físicas</a></li>
+<li><a href="jrubik3a9c7f9bd42792b2b09612ad40872d32fc35c6c5.html">Datos económicos del impuesto</a></li>
+<li><a href="jrubik16c1249e228df1938034963df53299b2313916db.html">Liquidación del impuesto</a></li>
+<li><a href="jrubik44a2944dcb26a851ffa72ae007cf343c20047898.html">Deducciones, retenciones y cuota resultante</a></li>
+<li><a href="jrubikf685ac430c869bbc56c50a6d80d2f988fa317c226.html">Situación familiar</a></li>
+<li><a href="jrubik28284fb008dc46b25e5207bb2cf2f9f51f2c0939.html">Importe del IRPF que corresponde a la Comunidad Autónoma de residencia</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<br />
+<br />
+<div class="pie">
+<div style="display:inline; float:right; text-align:right;"><a href="http://www.w3.org/WAI/WCAG1A-Conformance" onclick="target='_blank'" title="Icono de conformidad con el nivel AA de las directrices de accesibilidad del W3C-WAI"><img src="Temas/comun/img/selloTechnositeAA.jpg" width="81" height="29" alt="Icono de conformidad con el nivel AA de las directrices de accesibilidad del W3C-WAI" style="border:none;"/></a></div>
+</div>
+<div class="carga_img">
+<img width="16" height="16" src="Temas/comun/img/toolbar2/icoPant.png" alt=""/>
+<img width="16" height="16" src="Temas/comun/img/toolbar2/icoCerrar.png" alt=""/>
+</div>
+</div><!-- cuerpo -->
+</body>
+</html>

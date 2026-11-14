@@ -1,0 +1,280 @@
+{
+ "ccaa": "CNT",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2016
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_CNT.txt",
+    "Hacienda Cap. IV 2012, IP_CNT.txt",
+    "Hacienda Cap. IV 2013, IP_CNT.txt",
+    "Hacienda Cap. IV 2014, IP_CNT.txt",
+    "Hacienda Cap. IV 2015, IP_CNT.txt",
+    "Hacienda Cap. IV 2016, IP_CNT.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2017,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.0060999999999999995
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.015700000000000002
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.030299999999999997
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2017, IP_CNT.txt",
+    "Hacienda Cap. IV 2017, IP_CNT.txt línea 39",
+    "Hacienda Cap. IV 2018, IP_CNT.txt",
+    "Hacienda Cap. IV 2018, IP_CNT.txt línea 37",
+    "Hacienda Cap. IV 2019, IP_CNT.txt línea 38",
+    "Hacienda Cap. IV 2020, IP_CNT.txt línea 37",
+    "Hacienda Cap. IV 2021, IP_CNT.txt línea 27",
+    "Hacienda Cap. IV 2022, IP_CNT.txt línea 27"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2023
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.0061
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.0157
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.0303
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2024/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_3-comunidad-autonoma-cantabria.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2024,
+    2025
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.0061
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.0157
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.0303
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "umbral",
+    "umbral": 3700000,
+    "debajo": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "encima": {
+     "tipo": "diferencia_itsgf"
+    }
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2024/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_3-comunidad-autonoma-cantabria.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-cantabria.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2026,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.0060999999999999995
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.015700000000000002
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.030299999999999997
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "umbral",
+    "umbral": 3700000,
+    "debajo": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "encima": {
+     "tipo": "diferencia_itsgf"
+    }
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2026, IP_CNT.txt",
+    "Hacienda Cap. IV 2026, IP_CNT.txt línea 23"
+   ],
+   "provisional": true
+  }
+ ]
+}

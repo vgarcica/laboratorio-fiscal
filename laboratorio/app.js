@@ -1,0 +1,204 @@
+const $ = id => document.getElementById(id);
+const miles = x => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const eur = x => (x < 0 ? '−' : '') + miles(Math.abs(x)) + ' €';
+const dec = (x, n) => x.toLocaleString('es-ES', { minimumFractionDigits: n, maximumFractionDigits: n });
+const meur = x => (Math.abs(x) >= 100 ? miles(x) : dec(x, 1)) + ' M€';
+const pct = x => dec(100 * x, 2) + ' %';
+const sig = x => (x > 0 ? '+' : x < 0 ? '−' : '');
+const smeur = x => Math.abs(x) < 0.05 ? '0 M€' : sig(x) + meur(Math.abs(x));
+function interp(xs, ys, x) {
+  if (x <= xs[0]) return ys[0];
+  for (let i = 1; i < xs.length; i++) if (x <= xs[i]) { const t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + t * (ys[i] - ys[i - 1]); }
+  return ys[ys.length - 1];
+}
+function redondo(x) { const m = x < 1e6 ? 1e4 : x < 1e7 ? 5e4 : 5e5; return Math.round(x / m) * m; }
+function seg(id, fn) { $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { $(id).querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); fn(b.dataset.v); })); }
+function fila(nom, partes, max, val, sub) {
+  const anch = partes.map(p => `<i class="${p[0]}" style="width:${max > 0 ? Math.max(0, 100 * p[1] / max) : 0}%"></i>`).join('');
+  return `<div class="fila"><span class="nom" title="${nom}">${nom}</span><span class="pista">${anch}</span><span class="val">${val}${sub ? `<small>${sub}</small>` : ''}</span></div>`;
+}
+
+/* ================= Calculadora ================= */
+const C = { imp: 'ip' };
+function limites() { const g = C.imp === 'ip' ? D.P : D.B; return [g[0], g[g.length - 1]]; }
+function importe() { const [a, b] = limites(); return redondo(a * Math.pow(b / a, $('c-rango').value / 1000)); }
+function calc() {
+  const x = importe(), anio = $('c-anio').value, esIP = C.imp === 'ip';
+  $('c-importe').textContent = eur(x);
+  $('c-etq-imp').textContent = esIP ? 'Patrimonio neto sujeto' : 'Importe que recibe el heredero';
+  $('c-bloque-rend').hidden = !esIP; $('c-bloque-gr').hidden = esIP; $('c-ley-e').hidden = !esIP || anio < 2022;
+  const filas = D.ccaa.map(cc => {
+    if (esIP) { const [c, e] = D.ip[cc][anio][$('c-rend').value]; return { cc, c: interp(D.P, c, x), e: interp(D.P, e, x) }; }
+    return { cc, c: interp(D.B, D.isd[cc][anio][$('c-gr').value], x), e: 0 };
+  }).sort((a, b) => (b.c + b.e) - (a.c + a.e));
+  const max = Math.max(...filas.map(f => f.c + f.e), 1), tot = filas.map(f => f.c + f.e);
+  $('c-titulo').textContent = esIP ? `Cuota anual por un patrimonio de ${eur(x)} en ${anio}` : `Impuesto por una herencia de ${eur(x)} en ${anio}`;
+  $('c-resumen').innerHTML =
+    `<div class="dato t"><b>${eur(tot[0])}</b><span>Máximo: ${D.nombres[filas[0].cc]}</span></div>` +
+    `<div class="dato t"><b>${eur(tot[tot.length - 1])}</b><span>Mínimo: ${D.nombres[filas[filas.length - 1].cc]}</span></div>` +
+    `<div class="dato"><b>${tot.filter(t => t < 1).length} de 15</b><span>comunidades sin cuota</span></div>`;
+  $('c-barras').innerHTML = filas.map(f => fila(D.nombres[f.cc], [['c', f.c], ['e', f.e]], max, eur(f.c + f.e), pct((f.c + f.e) / x))).join('');
+  $('c-ayuda').textContent = esIP
+    ? 'Patrimonio ya descontada la vivienda habitual exenta. Con poca renta, el límite conjunto con el IRPF reduce la cuota hasta un 80 %.'
+    : 'Herencia sin vivienda habitual ni empresa familiar, y heredero sin patrimonio previo.';
+  $('c-nota').textContent = esIP
+    ? (anio >= 2022 ? 'Desde 2022, lo que la comunidad deja de cobrar por encima de 3 M€ lo cobra el Estado con el Impuesto de Grandes Fortunas.' : 'Antes de 2022 no existía el Impuesto de Grandes Fortunas.') + ' El porcentaje es el tipo medio sobre el patrimonio.'
+    : 'El porcentaje es el tipo medio sobre lo heredado. Las reglas para hermanos y sobrinos están pendientes de revisión.';
+}
+
+/* ================= Configurador ================= */
+const VIG = [[3.7, 1.7], [6.04799803, 2.1], [11.39599606, 3.5]];
+const G = { pest: 'pat', lim: 'vig', tabla: VIG.map(r => r.slice()) };
+function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
+  let q = 0;
+  for (let i = 0; i < tabla.length; i++) {
+    const d = tabla[i][0] * 1e6, h = i + 1 < tabla.length ? tabla[i + 1][0] * 1e6 : Infinity;
+    if (base > d) q += (Math.min(base, h) - d) * tabla[i][1] / 100;
+  }
+  return q;
+}
+function proponer() {                      // valores propuestos: umbrales que se duplican, tipos lineales
+  const m = +$('p-min').value, top = +$('p-top').value, k = +$('p-k').value;
+  G.tabla = Array.from({ length: k }, (_, i) => [Math.round((m + (Math.pow(2, i) - 1)) * 100) / 100, Math.round(top * (i + 1) / k * 100) / 100]);
+}
+function pintaTabla() {
+  $('p-tabla').innerHTML = G.tabla.map((r, i) => `<tr><td><input id="p-d${i}" inputmode="decimal" value="${dec(r[0], 2)}" aria-label="Tramo ${i + 1}: desde"></td><td><input id="p-t${i}" inputmode="decimal" value="${dec(r[1], 2)}" aria-label="Tramo ${i + 1}: tipo"></td></tr>`).join('');
+  G.tabla.forEach((_, i) => ['d', 't'].forEach((c, j) => $(`p-${c}${i}`).addEventListener('change', e => {
+    const v = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.'));
+    if (isFinite(v) && v >= 0) G.tabla[i][j] = v;
+    G.tabla.sort((a, b) => a[0] - b[0]); pintaTabla(); balance();
+  })));
+}
+function tarifaISD(bl, niv, inc) {
+  const t = D.isd_estatal.tarifa; let q = 0;
+  for (let i = 0; i < t.length; i++) {
+    const d = t[i][0], h = i + 1 < t.length ? t[i + 1][0] : Infinity;
+    if (bl > d) q += (Math.min(bl, h) - d) * t[i][1] * niv * Math.max(0, 1 + inc * (i - 7.5) / 7.5);
+  }
+  return q;
+}
+function bonif(spec, base, tl, g) {       // réplica de motor.ip._bonificacion con el impuesto estatal vigente
+  const t = spec.tipo || 'ninguna';
+  if (t === 'ninguna') return 0;
+  if (t === 'porcentaje') return spec.pct * tl;
+  if (t === 'diferencia_itsgf') return Math.max(0, tl - g);
+  if (t === 'umbral') return bonif(base <= spec.umbral ? spec.debajo : spec.encima, base, tl, g);
+  if (t === 'porcentaje_menos_itsgf') return Math.max(0, spec.pct * tl - g);
+  throw new Error('bonificación desconocida: ' + t);
+}
+function pagos(cc, base, tl, g) {          // [comunidad, Estado]: el estatal descuenta lo pagado a la comunidad
+  const c = tl - Math.min(tl, bonif(D.bonif[cc], base, tl, g));
+  return [c, Math.max(0, g - c)];
+}
+function patrimonio(cc) {
+  let d = 0;
+  for (const [n, m, f, tlL, tlNL] of D.pat[cc]) {
+    const g = tarifa(G.tabla, m), g0 = tarifa(VIG, m) * (1 - Math.min(0.8, D.mu * f));
+    const hoy = pagos(cc, m, tlL, g0), nuevo = G.lim === 'vig' ? pagos(cc, m, tlL, g * (1 - Math.min(0.8, D.mu * f))) : pagos(cc, m, tlNL, g);
+    d += n * (nuevo[0] + nuevo[1] - hoy[0] - hoy[1]);
+  }
+  return d / 1e6;
+}
+function sucesiones(cc) {
+  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100; if (!niv) return 0;
+  let d = 0;
+  for (const [w, , bl, coef, vig] of D.suc[cc]) d += w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig);
+  return d / 1e6;
+}
+const capital = cc => $('k-pts').value / 100 * D.irpf_ahorro[cc];
+function arquetipos(cc) {
+  const pts = $('k-pts').value / 100, z = $('p-zuc').value / 100;
+  return D.arq_def.map((a, i) => {
+    const [bi, irpf0, hoyC, hoyE, tlL, tlNL] = D.arq[cc][i], W = a.patrimonio, irpf = irpf0 + pts * bi, g = tarifa(G.tabla, W);
+    let pat;
+    if (G.lim === 'vig') {
+      // el IRPF adicional agranda la reducción por límite de la cuota autonómica y de la estatal
+      const redC = Math.min(Math.max(0, irpf + tlNL - D.limite.pct * bi), D.limite.red_max * tlNL), tl = tlNL - redC;
+      const gl = g - Math.min(Math.max(0, irpf + tl + g - D.limite.pct * bi), D.limite.red_max * g);
+      const p = pagos(cc, W, tl, gl); pat = p[0] + p[1];
+    } else { const p = pagos(cc, W, tlNL, g); pat = p[0] + p[1]; if (G.lim === 'zuc') pat += Math.max(0, z * W - irpf - pat); }
+    return { a, bi, hoy: irpf0 + hoyC + hoyE, nuevo: irpf + pat };
+  });
+}
+function balance() {
+  ['p-min', 'p-top', 'p-k', 'p-zuc', 's-niv', 's-inc', 'k-pts'].forEach(id => {
+    const v = +$(id).value, o = $(id + '-o');
+    o.textContent = id === 'p-min' ? dec(v, 1) + ' M€' : id === 'p-k' ? v : id === 's-niv' ? (v ? v + ' % de la norma estatal' : 'sin mínimo') :
+      id === 's-inc' ? (v > 0 ? 'más carga arriba (+' + v + ' %)' : v < 0 ? 'más carga abajo (' + v + ' %)' : 'como la tarifa estatal') : dec(v, id === 'k-pts' ? 2 : 1) + (id === 'k-pts' ? ' puntos' : ' %');
+  });
+  $('p-zuc-b').hidden = G.lim !== 'zuc';
+  const filas = D.ccaa.map(cc => ({ cc, pat: patrimonio(cc), suc: sucesiones(cc), cap: capital(cc) }));
+  const T = k => filas.reduce((s, r) => s + r[k], 0), t = { pat: T('pat'), suc: T('suc'), cap: T('cap') }, total = t.pat + t.suc + t.cap;
+  $('g-r-pat').textContent = smeur(t.pat); $('g-r-suc').textContent = smeur(t.suc); $('g-r-cap').textContent = smeur(t.cap);
+  $('g-total').textContent = smeur(total);
+  $('g-total-n').innerHTML = 'al año para el conjunto de las 15 comunidades y el Estado. Efecto mecánico: Patrimonio con datos de 2024, Sucesiones de 2023 e IRPF de 2024.' +
+    (G.lim === 'zuc' ? ' <span class="chip">No incluye el mínimo Zucman</span>' : '');
+  const pos = ['pat', 'suc', 'cap'].map(k => [k, Math.max(0, t[k])]), sp = pos.reduce((s, r) => s + r[1], 0);
+  $('g-apila').innerHTML = pos.map(([k, v]) => `<i class="t-${k}" style="width:${sp > 0 ? 100 * v / sp : 0}%"></i>`).join('');
+  const nom = { pat: 'Patrimonio', suc: 'Sucesiones', cap: 'IRPF capital' };
+  $('g-ley').innerHTML = ['pat', 'suc', 'cap'].map(k => `<span><i class="t-${k}"></i>${nom[k]}: ${smeur(t[k])}</span>`).join('') + '<span><i class="t-tra"></i>IRPF trabajo: sin datos</span>';
+  filas.sort((a, b) => (b.pat + b.suc + b.cap) - (a.pat + a.suc + a.cap));
+  const max = Math.max(...filas.map(r => Math.max(0, r.pat) + r.suc + r.cap), 1);
+  $('g-ccaa').innerHTML = filas.map(r => fila(D.nombres[r.cc], [['t-pat', r.pat], ['t-suc', r.suc], ['t-cap', r.cap]], max, smeur(r.pat + r.suc + r.cap))).join('');
+  const arq = arquetipos($('g-res').value);
+  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${dec(r.a.patrimonio / 1e6, 1)} M€</td><td>${eur(r.bi)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
+  $('g-chip').innerHTML = '<span class="chip">supuestos ilustrativos</span>';
+  $('g-nota').textContent = 'Paga hoy y pagaría suman IRPF del ahorro, Patrimonio y Grandes Fortunas del año. Las herencias no entran en los contribuyentes tipo. ' +
+    (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : G.lim === 'sin' ? 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada.' : 'Con el mínimo Zucman, quien paga menos de ese porcentaje de su patrimonio entre IRPF e impuestos patrimoniales abona la diferencia.');
+}
+
+/* ================= Histórico ================= */
+const H = { imp: 'IP', cc: null };
+const COL = { I: 'var(--izq)', D: 'var(--der)', O: 'var(--otr)' }, ETQ = { I: 'Izquierda', D: 'Derecha', O: 'Regionalista o coalición transversal' };
+function historico() {
+  const d = D.hist[H.imp], an = [...new Set(D.ccaa.flatMap(cc => Object.keys(d[cc] || {}).map(Number)))].sort(), a0 = an[0], a1 = an[an.length - 1];
+  const vals = D.ccaa.flatMap(cc => Object.values(d[cc] || {})), ymax = Math.max(...vals) * 1.05, ymin = Math.min(0, ...vals);
+  const L = 46, R = 130, T = 12, B = 30, W = 1000 - L - R, Hh = 420 - T - B;
+  const x = a => L + (a - a0) / (a1 - a0) * W, y = v => T + Hh - (v - ymin) / (ymax - ymin) * Hh;
+  let s = '';
+  if (H.cc) for (const [de, ha, tipo] of D.gob[H.cc]) { const xa = Math.max(L, x(de)), xb = Math.min(L + W, x(ha)); if (xb > xa) s += `<rect x="${xa}" y="${T}" width="${xb - xa}" height="${Hh}" fill="${COL[tipo]}" opacity=".16"/>`; }
+  const paso = ymax > 8 ? 2 : ymax > 3 ? 1 : 0.5;
+  for (let v = 0; v <= ymax; v += paso) s += `<line x1="${L}" x2="${L + W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linea)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${dec(v, paso < 1 ? 1 : 0)}</text>`;
+  an.forEach(a => s += `<text x="${x(a)}" y="${T + Hh + 18}" text-anchor="middle">${a}</text>`);
+  const orden = D.ccaa.slice().sort((p, q) => (d[q]?.[a1] ?? 0) - (d[p]?.[a1] ?? 0)), rot = H.cc ? [H.cc] : orden.slice(0, 5);
+  let ult = -99;
+  for (const cc of D.ccaa.filter(c => c !== H.cc).concat(H.cc ? [H.cc] : [])) {
+    const pts = an.filter(a => d[cc] && d[cc][a] !== undefined).map(a => `${x(a).toFixed(1)},${y(d[cc][a]).toFixed(1)}`).join(' ');
+    const sel = cc === H.cc;
+    s += `<polyline points="${pts}" fill="none" stroke="${sel ? 'var(--tinta)' : 'var(--ccaa)'}" stroke-width="${sel ? 3 : 1.4}" opacity="${H.cc && !sel ? .25 : sel ? 1 : .75}" stroke-linejoin="round"/>`;
+  }
+  for (const cc of rot.slice().sort((p, q) => y(d[p][a1]) - y(d[q][a1]))) {
+    const yy = Math.max(y(d[cc][a1]) + 4, ult + 13); ult = yy;
+    s += `<text x="${L + W + 8}" y="${yy}" style="fill:var(--tinta);font-weight:${cc === H.cc ? 600 : 400}">${D.nombres[cc]} ${dec(d[cc][a1], 1)}</text>`;
+  }
+  $('h-svg').innerHTML = s;
+  $('h-titulo').textContent = `${H.imp === 'IP' ? 'Impuesto sobre el Patrimonio' : 'Impuesto sobre Sucesiones y Donaciones'}: recaudación por cada 1.000 € de renta, ${a0}–${a1}`;
+  $('h-ley').innerHTML = H.cc ? [...new Set(D.gob[H.cc].map(p => p[2]))].map(t => `<span><i style="background:${COL[t]};opacity:.5"></i>${ETQ[t]}: ${[...new Set(D.gob[H.cc].filter(p => p[2] === t).map(p => p[3]))].join(', ')}</span>`).join('') : '<span>Las cinco comunidades con mayor valor en el último año llevan etiqueta.</span>';
+  $('h-nota').textContent = H.cc ? `${D.nombres[H.cc]}: recaudó ${meur(D.hist_meur[H.imp][H.cc][a1])} en ${a1}. La recaudación de un año refleja normas aprobadas antes y, en Sucesiones, herencias devengadas hasta dos años atrás: el color del gobierno no implica causa.` :
+    (H.imp === 'IP' ? 'Madrid aparece cerca de cero por su bonificación; desde 2022 su recaudación la absorbe el Impuesto de Grandes Fortunas, que es estatal.' : 'Incluye donaciones y liquidaciones de ejercicios anteriores, por lo que hay saltos de un año a otro.');
+  $('h-ccaa').innerHTML = `<button type="button" data-v="" aria-pressed="${!H.cc}">Todas</button>` + D.ccaa.map(cc => `<button type="button" data-v="${cc}" aria-pressed="${cc === H.cc}">${D.nombres[cc]}</button>`).join('');
+  $('h-ccaa').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { H.cc = b.dataset.v || null; historico(); }));
+}
+
+/* ================= Arranque ================= */
+$('c-anio').innerHTML = D.anios.slice().reverse().map(a => `<option>${a}</option>`).join('');
+$('g-res').innerHTML = D.ccaa.map(cc => `<option value="${cc}"${cc === 'MAD' ? ' selected' : ''}>${D.nombres[cc]}</option>`).join('');
+function ponImporte(v) { const [a, b] = limites(); $('c-rango').value = Math.round(1000 * Math.log(v / a) / Math.log(b / a)); }
+ponImporte(5e6);
+seg('c-imp', v => { C.imp = v; ponImporte(v === 'ip' ? 5e6 : 8e5); calc(); });
+['c-rango', 'c-anio', 'c-rend', 'c-gr'].forEach(id => $(id).addEventListener('input', calc));
+seg('g-pest', v => { G.pest = v; ['pat', 'suc', 'cap', 'tra'].forEach(k => $('g-' + k).hidden = k !== v); });
+seg('p-lim', v => { G.lim = v; balance(); });
+['p-min', 'p-top', 'p-k'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
+['p-zuc', 's-niv', 's-inc', 'k-pts', 'g-res'].forEach(id => $(id).addEventListener('input', balance));
+$('p-vig').addEventListener('click', () => {
+  G.tabla = VIG.map(r => r.slice()); G.lim = 'vig'; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
+  $('p-lim').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o.dataset.v === 'vig')); pintaTabla(); balance();
+});
+seg('h-imp', v => { H.imp = v; historico(); });
+function ruta() {
+  const h = ['calculadora', 'configurador', 'historico', 'metodo'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'calculadora';
+  document.querySelectorAll('.vista').forEach(v => v.classList.toggle('activa', v.id === h));
+  document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange', ruta); ruta(); calc(); pintaTabla(); balance(); historico();

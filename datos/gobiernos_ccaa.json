@@ -1,0 +1,18 @@
+{"_meta": {"descripcion": "Presidencia de cada comunidad autónoma, 2011-2024, por fecha de toma de posesión (año con decimales de mes). Clasificación por el partido de la presidencia: I = izquierda (PSOE, PSC, ERC), D = derecha (PP, FAC, CiU), O = regionalista o coalición transversal (CC, PRC, Junts pel Sí y JxCat+ERC, aplicación del art. 155).", "aviso": "Clasificación simplificada y discutible, pensada solo para sombrear el gráfico. Elaborada de conocimiento general; fechas de cambio redondeadas al mes. Pendiente de cotejo con fuente oficial."},
+ "periodos": {
+  "AND": [[2011.0, 2019.05, "I", "PSOE"], [2019.05, 2025.0, "D", "PP"]],
+  "ARA": [[2011.0, 2011.55, "I", "PSOE"], [2011.55, 2015.5, "D", "PP"], [2015.5, 2023.6, "I", "PSOE"], [2023.6, 2025.0, "D", "PP"]],
+  "AST": [[2011.0, 2011.55, "I", "PSOE"], [2011.55, 2012.4, "D", "FAC"], [2012.4, 2025.0, "I", "PSOE"]],
+  "BAL": [[2011.0, 2011.45, "I", "PSOE"], [2011.45, 2015.5, "D", "PP"], [2015.5, 2023.5, "I", "PSOE"], [2023.5, 2025.0, "D", "PP"]],
+  "CAN": [[2011.0, 2019.55, "O", "CC"], [2019.55, 2023.55, "I", "PSOE"], [2023.55, 2025.0, "O", "CC"]],
+  "CNT": [[2011.0, 2011.5, "O", "PRC"], [2011.5, 2015.5, "D", "PP"], [2015.5, 2023.5, "O", "PRC"], [2023.5, 2025.0, "D", "PP"]],
+  "CLM": [[2011.0, 2011.47, "I", "PSOE"], [2011.47, 2015.5, "D", "PP"], [2015.5, 2025.0, "I", "PSOE"]],
+  "CYL": [[2011.0, 2025.0, "D", "PP"]],
+  "CAT": [[2011.0, 2016.03, "D", "CiU"], [2016.03, 2021.4, "O", "JxSí / JxCat-ERC / art. 155"], [2021.4, 2024.6, "I", "ERC"], [2024.6, 2025.0, "I", "PSC"]],
+  "EXT": [[2011.0, 2011.52, "I", "PSOE"], [2011.52, 2015.5, "D", "PP"], [2015.5, 2023.55, "I", "PSOE"], [2023.55, 2025.0, "D", "PP"]],
+  "GAL": [[2011.0, 2025.0, "D", "PP"]],
+  "MAD": [[2011.0, 2025.0, "D", "PP"]],
+  "MUR": [[2011.0, 2025.0, "D", "PP"]],
+  "RIO": [[2011.0, 2019.65, "D", "PP"], [2019.65, 2023.5, "I", "PSOE"], [2023.5, 2025.0, "D", "PP"]],
+  "VAL": [[2011.0, 2015.48, "D", "PP"], [2015.48, 2023.55, "I", "PSOE"], [2023.55, 2025.0, "D", "PP"]]
+ }}

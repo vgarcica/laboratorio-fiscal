@@ -1,0 +1,400 @@
+{
+ "ccaa": "CNT",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 50000,
+     "por_anio_menor_21": 5000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 50000
+    },
+    "III": {
+     "base": 7993.46
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.98,
+    "maximo": null,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "umbral_base",
+     "umbral": 175000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "umbral_base",
+      "umbral": 250000,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base",
+       "umbral": 325000,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "ninguna"
+       }
+      }
+     }
+    },
+    "II": {
+     "tipo": "umbral_base",
+     "umbral": 175000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "umbral_base",
+      "umbral": 250000,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base",
+       "umbral": 325000,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "ninguna"
+       }
+      }
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2011 ISD_CNT (Ley 6/2009)"
+   ],
+   "notas": "Grupo III 2011-2017: 8.000 (se usa 7.993,46 estatal, texto da 8.000 redondeado; ver 2018).",
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2007000,
+     4020000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2017
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 50000,
+     "por_anio_menor_21": 5000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 50000
+    },
+    "III": {
+     "base": 7993.46
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.98,
+    "maximo": null,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2012-2017 (Ley 1/2012)"
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2007000,
+     4020000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2018,
+    2018
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 50000,
+     "por_anio_menor_21": 5000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 50000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 125000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "umbral_base",
+     "umbral": 99999.99,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "encima": {
+      "tipo": "porcentaje",
+      "pct": 0.9
+     }
+    },
+    "II": {
+     "tipo": "umbral_base",
+     "umbral": 99999.99,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "encima": {
+      "tipo": "porcentaje",
+      "pct": 0.9
+     }
+    }
+   },
+   "donaciones": {
+    "tarifa": [
+     [
+      0,
+      0,
+      0.01
+     ],
+     [
+      50000,
+      500,
+      0.1
+     ],
+     [
+      100000,
+      5500,
+      0.2
+     ],
+     [
+      400000,
+      65500,
+      0.3
+     ]
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2018 (Ley 9/2017)"
+   ],
+   "notas": "Grupo III: colaterales de 2º grado 25.000; sobrino (3º) 8.000. Donaciones I-II: tarifa propia 1-30 %.",
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2007000,
+     4020000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2019,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 50000,
+     "por_anio_menor_21": 5000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 50000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 125000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    }
+   },
+   "donaciones": {
+    "tarifa": [
+     [
+      0,
+      0,
+      0.01
+     ],
+     [
+      50000,
+      500,
+      0.1
+     ],
+     [
+      100000,
+      5500,
+      0.2
+     ],
+     [
+      400000,
+      65500,
+      0.3
+     ]
+    ],
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2019-2026 (Ley 11/2018)"
+   ],
+   "notas": "Desde 2024 bonificación del 50 % para colaterales de 2º grado (no afecta al sobrino tipo).",
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2007000,
+     4020000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "provisional": true
+  }
+ ]
+}

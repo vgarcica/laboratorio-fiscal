@@ -1,0 +1,77 @@
+{
+ "anio": 2021,
+ "fuente": "Sin lectura válida. El índice 4.3.3 del Manual de presentación 2021 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2021/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra.html) dio error de servidor en todos los intentos. El Manual práctico 2021 (es y va_es, p. ej. principales-novedades.html) dio robots_disallowed. El PDF ManualPatrimonio2021_es_es.pdf solo se extrae hasta el capítulo 3 (91.823 caracteres) y no llega a las escalas.",
+ "ccaa": {},
+ "ccaa_escala_estatal": [
+  "ARA",
+  "CAN",
+  "CLM",
+  "CYL",
+  "MAD",
+  "RIO"
+ ],
+ "ccaa_escala_estatal_fuente": "No leída: no se pudo determinar con el manual qué CCAA aplicaban la escala estatal en 2021.",
+ "no_leidas": [
+  {
+   "ccaa": "AND",
+   "motivo": "No se pudo leer el índice 4.3.3 ni las subpáginas autonómicas del ejercicio 2021 (error de servidor / robots_disallowed)."
+  },
+  {
+   "ccaa": "ARA",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "AST",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "BAL",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "CAN",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "CNT",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "CLM",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "CYL",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "CAT",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "EXT",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "GAL",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "MAD",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "MUR",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "RIO",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "VAL",
+   "motivo": "Ídem."
+  }
+ ],
+ "complemento_manual": "ARA, CAN, CLM, CYL, MAD y RIO con escala estatal por continuidad: los índices AEAT de 2020 y 2022 (Manual de ayuda, 4.3.3) las listan con escala estatal y ninguna ha aprobado escala propia en el periodo."
+}

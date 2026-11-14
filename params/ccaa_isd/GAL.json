@@ -1,0 +1,732 @@
+{
+ "ccaa": "GAL",
+ "_meta": {
+  "fuente": "Hacienda, Tributación Autonómica. Medidas <año>, Cap. IV, sección ISD Galicia (fuentes/txt/<año>/ISD_GAL.txt), todos los años 2011-2026 cotejados por diff consecutivo.",
+  "criterio_anual": "Todas las modificaciones relevantes rigen desde el 1 de enero del año indicado (Ley 13/2015 -> 2016; Ley 3/2018 -> 2019; Ley 7/2019 -> 2020; Ley 5/2024 -> 2025).",
+  "aviso_vivienda": "La reducción por vivienda habitual del causante es escalonada por el valor real del inmueble (99 % / 97 % / 95 %); el motor solo admite un porcentaje: se fija 0,97 (tramo 150.000,01-300.000, el del caso REAF de 200.000) y la escala completa va en reduccion_vivienda.escala_valor_real y en notas."
+ },
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2015
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 1000000,
+     "por_anio_menor_21": 100000,
+     "maximo": 1500000
+    },
+    "II": {
+     "base": 18000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.97,
+    "maximo": 600000,
+    "grupos": [
+     "I",
+     "II"
+    ],
+    "escala_valor_real": [
+     [
+      0,
+      0.99
+     ],
+     [
+      150000.01,
+      0.97
+     ],
+     [
+      300000.01,
+      0.95
+     ]
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.05
+     ],
+     [
+      50000,
+      2500,
+      0.07
+     ],
+     [
+      125000,
+      7750,
+      0.09
+     ],
+     [
+      300000,
+      23500,
+      0.11
+     ],
+     [
+      800000,
+      78500,
+      0.15
+     ],
+     [
+      1600000,
+      198500,
+      0.18
+     ]
+    ],
+    "III_IV": "estatal"
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "umbral_base",
+     "umbral": 125000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "encima": {
+      "tipo": "ninguna"
+     }
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": "estatal"
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2011, ISD_GAL.txt líneas 11-25 (parentesco: grupo I 1.000.000 + 100.000/año, máx. 1.500.000; grupo II subgrupo de 21-24 años 900.000 - 100.000/año; resto 18.000; grupo III 8.000)",
+    "Cap. IV 2011, ISD_GAL.txt líneas 60-78 (vivienda habitual escalonada por valor, límite 600.000)",
+    "Cap. IV 2011, ISD_GAL.txt líneas 201-268 (tarifas: mortis causa I-II; inter vivos I-II en escritura pública; III-IV y donaciones sin escritura = escala estatal)",
+    "Cap. IV 2011, ISD_GAL.txt líneas 272-294 (coeficientes: grupos I-II = 1 siempre; III-IV = estatales)",
+    "Cap. IV 2011, ISD_GAL.txt líneas 298-306 (deducción 99 % grupo I; 100 % grupo II si BI <= 125.000)",
+    "Cap. IV 2012-2015, ISD_GAL.txt: sin cambios en estos parámetros (diff normalizado)"
+   ],
+   "notas": "Grupo II: subgrupo i) descendientes de 21 a 24 años, 900.000 menos 100.000 por año mayor de 21 (no modelado: el caso tipo de grupo II tiene 30 años); subgrupo ii) resto de descendientes, cónyuge, ascendientes: 18.000. Grupo III (colaterales de 2º y 3º grado, afines): 8.000, igual para hermanos y sobrinos. Vivienda habitual del causante: cónyuge 100 % (límite 600.000); descendientes, ascendientes y colaterales >65 años convivientes: 99 % si el valor real del inmueble <= 150.000; 97 % de 150.000,01 a 300.000; 95 % si > 300.000; límite 600.000 (el porcentaje se aplica a todo el valor según el tramo en que cae; se modela pct=0,97). Deducción en cuota: grupo I 99 %; grupo II 100 % si BI <= 125.000 (art. 11.Dos TR). La tarifa de grupos III-IV (y donaciones I-II sin escritura) es la estatal (la del texto 2011-2020 trae la errata 156.634,83 por 159.634,83, corregida en Cap. IV 2021). Donaciones: tarifa 5/7/9 % para grupos I-II en escritura pública; sin reducción por parentesco ni bonificación. Excluidos: discapacidad (150.000/300.000; 100 % de la base para grupos I-II con >=65 % y patrimonio <=3.000.000), empresa familiar y explotación agraria (99 %), fincas forestales (95 %/99 %), síndrome tóxico y terrorismo (99 %), deducción de la tasa de valoración previa; desde 2013 (Ley 2/2013) reducción 95 % (límite 118.750) por herencia o donación a descendientes destinada a empresa o negocio en Galicia; donación de dinero para primera vivienda a menores de 35 años o víctimas de violencia de género: 95 % (máx. donación 60.000; destino, no caso tipo).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2016,
+    2018
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 1000000,
+     "por_anio_menor_21": 100000,
+     "maximo": 1500000
+    },
+    "II": {
+     "base": 400000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.97,
+    "maximo": 600000,
+    "grupos": [
+     "I",
+     "II"
+    ],
+    "escala_valor_real": [
+     [
+      0,
+      0.99
+     ],
+     [
+      150000.01,
+      0.97
+     ],
+     [
+      300000.01,
+      0.95
+     ]
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.05
+     ],
+     [
+      50000,
+      2500,
+      0.07
+     ],
+     [
+      125000,
+      7750,
+      0.09
+     ],
+     [
+      300000,
+      23500,
+      0.11
+     ],
+     [
+      800000,
+      78500,
+      0.15
+     ],
+     [
+      1600000,
+      198500,
+      0.18
+     ]
+    ],
+    "III_IV": "estatal"
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": "estatal"
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2016, ISD_GAL.txt líneas 16-33 (grupo II subgrupo ii: 18.000 -> 400.000 por Ley 13/2015, vigor 2016)",
+    "Cap. IV 2016, ISD_GAL.txt líneas 75-88 (vivienda sin cambios)",
+    "Cap. IV 2016, ISD_GAL.txt líneas 311-399 (tarifas y coeficientes sin cambios)",
+    "Cap. IV 2016, ISD_GAL.txt líneas 409-418 (deducción 99 % grupo I; la de grupo II con BI <= 125.000 se suprime desde 2016, art. 2.Tres Ley 13/2015)",
+    "Cap. IV 2017-2018, ISD_GAL.txt: sin cambios en estos parámetros (diff normalizado)"
+   ],
+   "notas": "Ley 13/2015 (vigor 2016): reducción del subgrupo ii del grupo II (descendientes de 25 o más años, cónyuge, ascendientes) pasa de 18.000 a 400.000; subgrupo i (21-24 años) sigue en 900.000 - 100.000/año. Se suprime la deducción del 100 % para grupo II con BI <= 125.000. Resto como 2011-2015 (vivienda escalonada 99/97/95 % con límite 600.000, modelada a 0,97; tarifas y coeficientes; deducción 99 % grupo I; donaciones 5/7/9 % sin reducciones).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2019,
+    2019
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 1000000,
+     "por_anio_menor_21": 100000,
+     "maximo": 1500000
+    },
+    "II": {
+     "base": 400000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.97,
+    "maximo": 600000,
+    "grupos": [
+     "I",
+     "II"
+    ],
+    "escala_valor_real": [
+     [
+      0,
+      0.99
+     ],
+     [
+      150000.01,
+      0.97
+     ],
+     [
+      300000.01,
+      0.95
+     ]
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.05
+     ],
+     [
+      50000,
+      2500,
+      0.07
+     ],
+     [
+      125000,
+      7750,
+      0.09
+     ],
+     [
+      300000,
+      23500,
+      0.11
+     ],
+     [
+      800000,
+      78500,
+      0.15
+     ],
+     [
+      1600000,
+      198500,
+      0.18
+     ]
+    ],
+    "III_IV": "estatal"
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": "estatal"
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2019, ISD_GAL.txt líneas 16-45 (grupo III dividido: colaterales de 2º grado por consanguinidad 16.000; resto 8.000; Ley 3/2018, vigor 2019)",
+    "Cap. IV 2019, ISD_GAL.txt líneas 76-97 (vivienda), 294-372 (tarifas y coeficientes), 382-391 (deducciones): sin cambios"
+   ],
+   "notas": "Ley 3/2018 (vigor 2019): grupo III subgrupo i) colaterales de 2º grado por consanguinidad (hermanos) 16.000; subgrupo ii) resto (sobrinos = 3º grado, afines) 8.000. Se modela el sobrino (8.000); para hermanos la reducción sería 16.000. Grupo II sin cambios (400.000 para hijo de 30 años). Resto como 2016-2018.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2020,
+    2024
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 1000000,
+     "por_anio_menor_21": 100000,
+     "maximo": 1500000
+    },
+    "II": {
+     "base": 1000000
+    },
+    "III": {
+     "base": 8000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.97,
+    "maximo": 600000,
+    "grupos": [
+     "I",
+     "II"
+    ],
+    "escala_valor_real": [
+     [
+      0,
+      0.99
+     ],
+     [
+      150000.01,
+      0.97
+     ],
+     [
+      300000.01,
+      0.95
+     ]
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.05
+     ],
+     [
+      50000,
+      2500,
+      0.07
+     ],
+     [
+      125000,
+      7750,
+      0.09
+     ],
+     [
+      300000,
+      23500,
+      0.11
+     ],
+     [
+      800000,
+      78500,
+      0.15
+     ],
+     [
+      1600000,
+      198500,
+      0.18
+     ]
+    ],
+    "III_IV": "estatal"
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": "estatal"
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2020, ISD_GAL.txt líneas 16-33 (grupo II único: descendientes de 21 o más años, cónyuges, ascendientes: 1.000.000, art. 2.Uno Ley 7/2019, en vigor desde 2020)",
+    "Cap. IV 2020, ISD_GAL.txt líneas 87-100 (vivienda), 320-399 (tarifas y coeficientes), 409-418 (deducciones): sin cambios",
+    "Cap. IV 2021-2024, ISD_GAL.txt: sin cambios en estos parámetros (diff normalizado; 2021 corrige la errata 156.634,83 de la escala estatal; 2024 solo reordena el texto, Ley 10/2023 amplía la equiparación de parejas)"
+   ],
+   "notas": "Ley 7/2019 (vigor 2020): desaparecen los subgrupos del grupo II; reducción única de 1.000.000 para descendientes de 21 o más años, cónyuges, ascendientes y adoptantes. Grupo III: hermanos 16.000; sobrinos y afines 8.000 (se modela sobrino). Ley 11/2021 (vigor 22-5-2021): cambios en explotaciones agrarias y fincas rústicas (excluidos). Ley 7/2022: retoques de la reducción de empresa familiar (excluida). Ley 10/2023 (vigor 2024): equiparación de parejas inscritas en cualquier registro público análogo (no afecta al caso tipo). Resto como 2019.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2025,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 1000000,
+     "por_anio_menor_21": 100000,
+     "maximo": 1500000
+    },
+    "II": {
+     "base": 1000000
+    },
+    "III": {
+     "base": 25000
+    },
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": {
+    "pct": 0.97,
+    "maximo": 600000,
+    "grupos": [
+     "I",
+     "II"
+    ],
+    "escala_valor_real": [
+     [
+      0,
+      0.99
+     ],
+     [
+      150000.01,
+      0.97
+     ],
+     [
+      300000.01,
+      0.95
+     ]
+    ]
+   },
+   "tarifa": {
+    "I_II": [
+     [
+      0,
+      0,
+      0.05
+     ],
+     [
+      50000,
+      2500,
+      0.07
+     ],
+     [
+      125000,
+      7750,
+      0.09
+     ],
+     [
+      300000,
+      23500,
+      0.11
+     ],
+     [
+      800000,
+      78500,
+      0.15
+     ],
+     [
+      1600000,
+      198500,
+      0.18
+     ]
+    ],
+    "III_IV": "estatal"
+   },
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": {
+     "I_II": [
+      [
+       0,
+       0,
+       0.05
+      ],
+      [
+       200000,
+       10000,
+       0.07
+      ],
+      [
+       600000,
+       38000,
+       0.09
+      ]
+     ],
+     "III_IV": "estatal"
+    },
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2025, ISD_GAL.txt líneas 17-32 (grupo III único 25.000, art. 3 Ley 5/2024)",
+    "Cap. IV 2025, ISD_GAL.txt líneas 96-111 (vivienda sin cambios)",
+    "Cap. IV 2025, ISD_GAL.txt líneas 489-588 (tarifas: inter vivos I-II redacción Ley 5/2024, mismas cifras; donaciones I-II sin escritura pasan a la tarifa mortis causa I-II; coeficientes sin cambios)",
+    "Cap. IV 2025, ISD_GAL.txt líneas 595-604 (deducción 99 % grupo I)",
+    "Cap. IV 2026, ISD_GAL.txt líneas 17-50 (parentesco; nueva regla de reducciones únicas por causante-causahabiente, art. 3 Ley 5/2025, vigor 2026), 96-111, 489-612: resto sin cambios"
+   ],
+   "notas": "Ley 5/2024 (en el Cap. IV 2025; vigencia 2025, el texto no da fecha expresa): grupo III unificado en 25.000 (hermanos y sobrinos). Donaciones I-II no formalizadas en escritura pública: tarifa mortis causa I-II (art. 9.a) en lugar de la estatal (no caso tipo; el título de la tabla 44 de 2025 conserva la redacción antigua). 2026 (Ley 5/2025): las reducciones por parentesco y discapacidad son únicas para todas las adquisiciones sucesorias entre el mismo causante y causahabiente (no altera la herencia única del caso tipo); contratos de vitalicio (grupos III-IV) con tarifa y coeficiente de grupos I-II (excluido). 2025 (Ley 5/2025, vigor 28-7-2025): reducción 100 % de donaciones para reponer bienes dañados por los incendios de 2025, hasta 250.000 (destino, no caso tipo). Resto como 2020-2024.",
+   "provisional": true
+  }
+ ]
+}

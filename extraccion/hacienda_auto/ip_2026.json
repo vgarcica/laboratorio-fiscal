@@ -1,0 +1,621 @@
+{
+ "anio": 2026,
+ "ccaa": {
+  "AND": {
+   "tarifas": [
+    {
+     "linea": 15,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.002
+      ],
+      [
+       167150.0,
+       334.3,
+       0.003
+      ],
+      [
+       334250.0,
+       835.6,
+       0.005
+      ],
+      [
+       668500.0,
+       2506.85,
+       0.009000000000000001
+      ],
+      [
+       1337000.0,
+       8523.35,
+       0.013000000000000001
+      ],
+      [
+       2674000.0,
+       25904.35,
+       0.017
+      ],
+      [
+       5348000.0,
+       71362.35,
+       0.021
+      ],
+      [
+       10696000.0,
+       183670.35,
+       0.025
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 1250000.0,
+   "minimo_texto": " - Contribuyente con discapacidad en grado igual o superior al 33 % e inferior al 65 % (art. 24 Ley 5/2021, regulado por primera vez en art. 2 Ley 3/2004, vigor 2005): 1.250.000 € - Contribuyente con discapacidad en grado igual o superior al 65 % (art. 24 Ley 5/2021, regulado por primera vez en art. 2 Ley 3/2004, vigor 2005): 1.500.000 €",
+   "fuente": "Hacienda Cap. IV 2026, IP_AND.txt"
+  },
+  "ARA": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " General: 700.000 € (art. 150.2 TR aprobado por D.Leg. 1/2005, introducido por art. 4 Ley 10/2015, vigor 31-12-2015, redacción actual dada por art. 64. Nueve Ley 17/2023). 182 Secretaría General de Financiación Autonómica y Local Subdirección General de Relaciones Tributarias con las Comunidades Autónomas Tributación Autonómica. Medidas 2026 Capítulo IV (El art. 4 Ley 10/2015 estableció un mínimo ",
+   "fuente": "Hacienda Cap. IV 2026, IP_ARA.txt"
+  },
+  "AST": {
+   "tarifas": [
+    {
+     "linea": 14,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0022
+      ],
+      [
+       167129.45,
+       367.68,
+       0.0033
+      ],
+      [
+       334252.88,
+       919.19,
+       0.005600000000000001
+      ],
+      [
+       668499.75,
+       2790.97,
+       0.0102
+      ],
+      [
+       1336999.51,
+       9609.67,
+       0.0148
+      ],
+      [
+       2673999.01,
+       29397.26,
+       0.0197
+      ],
+      [
+       5347998.03,
+       82075.05,
+       0.0248
+      ],
+      [
+       10695996.06,
+       214705.4,
+       0.03
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": " No ha ejercido competencias.",
+   "fuente": "Hacienda Cap. IV 2026, IP_AST.txt"
+  },
+  "BAL": {
+   "tarifas": [
+    {
+     "linea": 16,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0028000000000000004
+      ],
+      [
+       170472.04,
+       477.32,
+       0.0040999999999999995
+      ],
+      [
+       340937.04,
+       1176.23,
+       0.0069
+      ],
+      [
+       681869.75,
+       3528.67,
+       0.0124
+      ],
+      [
+       1336739.51,
+       11649.06,
+       0.0179
+      ],
+      [
+       2727479.0,
+       36543.3,
+       0.0235
+      ],
+      [
+       5454958.0,
+       100639.06,
+       0.028999999999999998
+      ],
+      [
+       10909915.99,
+       258832.84,
+       0.0345
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 3000000.0,
+   "minimo_texto": " General (art. 8 TR aprobado por D. Leg. 1/2014; la cuantía actual, en vigor desde 2024, se fija en la redacción dada por DF segunda.13 Ley 12/2023; regulado por primera vez en art. 9 Ley 6/2007, vigor 2008): 3.000.000 €.",
+   "fuente": "Hacienda Cap. IV 2026, IP_BAL.txt"
+  },
+  "CAN": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 120000.0,
+   "minimo_texto": " General (art. 29 TR aprobado por D.Leg. 1/2009, redacción actual dada por art. 4.Seis Ley 9/2014; se reguló por primera vez con una cuantía de 120.000 € en DA 26ª Ley 12/2006, vigor 2007; la cuantía actual, en vigor desde 31-12-2011, se fijó por art. 3.Cinco Ley 11/2011): 700.000 € Exención patrimonios especialmente protegidos de personas con discapacidad Se declaran exentos los bienes y derechos",
+   "fuente": "Hacienda Cap. IV 2026, IP_CAN.txt"
+  },
+  "CNT": {
+   "tarifas": [
+    {
+     "linea": 23,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0024
+      ],
+      [
+       167129.45,
+       401.11,
+       0.0036
+      ],
+      [
+       334252.88,
+       1002.75,
+       0.0060999999999999995
+      ],
+      [
+       668499.75,
+       3041.66,
+       0.0109
+      ],
+      [
+       1336999.51,
+       10328.31,
+       0.015700000000000002
+      ],
+      [
+       2673999.01,
+       31319.2,
+       0.0206
+      ],
+      [
+       5347998.03,
+       86403.58,
+       0.0254
+      ],
+      [
+       10695996.06,
+       222242.73,
+       0.030299999999999997
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 3 TR aprobado por D.Leg. 62/2008, redacción actual dada por art. 10.Dos Ley 2/2017, regulado por primera vez en art. 9 Ley 11/2002 según redacción dada por art. 11.tres Ley 6/2005, vigor 2006): 700.000 €",
+   "fuente": "Hacienda Cap. IV 2026, IP_CNT.txt"
+  },
+  "CLM": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": "",
+   "fuente": "Hacienda Cap. IV 2026, IP_CLM.txt"
+  },
+  "CYL": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": " No lo regula. Exención patrimonios especialmente protegidos de discapacitados Se declaran exentos los bienes y derechos de contenido económico que formen parte de patrimonios especialmente protegidos de contribuyentes con discapacidad, conforme a lo establecido en la DA 2ª de la Ley 41/2003, de 18 de noviembre, de protección patrimonial de las personas con discapacidad y de modificación del Códig",
+   "fuente": "Hacienda Cap. IV 2026, IP_CYL.txt"
+  },
+  "CAT": {
+   "tarifas": [
+    {
+     "linea": 18,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0021
+      ],
+      [
+       167129.45,
+       350.97,
+       0.00315
+      ],
+      [
+       334252.88,
+       877.41,
+       0.00525
+      ],
+      [
+       668499.75,
+       2632.21,
+       0.00945
+      ],
+      [
+       1336999.75,
+       8949.54,
+       0.01365
+      ],
+      [
+       2673999.01,
+       27199.58,
+       0.017849999999999998
+      ],
+      [
+       5347998.03,
+       74930.46,
+       0.02205
+      ],
+      [
+       10695996.06,
+       192853.82,
+       0.0275
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    },
+    {
+     "linea": 40,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0021
+      ],
+      [
+       167129.45,
+       350.97,
+       0.00315
+      ],
+      [
+       334252.88,
+       877.41,
+       0.00525
+      ],
+      [
+       668499.75,
+       2632.21,
+       0.00945
+      ],
+      [
+       1336999.75,
+       8949.54,
+       0.01365
+      ],
+      [
+       2673999.01,
+       27199.58,
+       0.017849999999999998
+      ],
+      [
+       5347998.03,
+       74930.46,
+       0.02205
+      ],
+      [
+       10695996.06,
+       192853.82,
+       0.0275
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 500000.0,
+   "minimo_texto": " General (art. 621-1 Libro sexto del Código tributario de Cataluña aprobado por D.Leg. 1/2024): 500.000€. (Se reguló por primera vez el mínimo exento fijándose una cuantía de 108.200 € en art. 2 Ley 31/2002, vigor 2003; el art. 59 Ley 5/2012 lo fijó con efectos de 31-12-2011 en 700.000 €; la cuantía actual, en vigor desde 31-12-2012, se fija por art. único.1 Decreto-ley 7/2012).",
+   "fuente": "Hacienda Cap. IV 2026, IP_CAT.txt"
+  },
+  "EXT": {
+   "tarifas": [
+    {
+     "linea": 27,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.003
+      ],
+      [
+       167129.45,
+       501.39,
+       0.0045000000000000005
+      ],
+      [
+       334252.88,
+       1253.44,
+       0.0075
+      ],
+      [
+       668499.75,
+       3760.3,
+       0.013500000000000002
+      ],
+      [
+       1336999.51,
+       12785.04,
+       0.0195
+      ],
+      [
+       2673999.01,
+       38856.53,
+       0.0255
+      ],
+      [
+       5347998.03,
+       107043.51,
+       0.0315
+      ],
+      [
+       10695996.06,
+       275505.45,
+       0.0375
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 500000.0,
+   "minimo_texto": " - General (art. 14 TR aprobado por D.Leg. 1/2018, redacción actual dada por DF primera.Cuatro Ley 1/2024; regulado por primera vez en art. 8 TR aprobado por D.Leg. 1/2006 según redacción dada por DA séptima Ley 1/2012, vigor 31-12-2011; la cuantía actual se fija con efectos desde 1-1-2016 por art. 1 Ley 8/2016): 500.000 € - Contribuyentes que tengan la consideración legal de personas con discapac",
+   "fuente": "Hacienda Cap. IV 2026, IP_EXT.txt"
+  },
+  "GAL": {
+   "tarifas": [
+    {
+     "linea": 21,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.002
+      ],
+      [
+       167129.45,
+       334.26,
+       0.003
+      ],
+      [
+       334252.88,
+       835.63,
+       0.005
+      ],
+      [
+       668499.75,
+       2506.86,
+       0.009000000000000001
+      ],
+      [
+       1336999.51,
+       8523.36,
+       0.013000000000000001
+      ],
+      [
+       2673999.01,
+       25904.35,
+       0.017
+      ],
+      [
+       5347998.03,
+       71362.33,
+       0.021
+      ],
+      [
+       10695996.06,
+       183670.29,
+       0.025
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    },
+    {
+     "linea": 48,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.002
+      ],
+      [
+       167129.45,
+       334.26,
+       0.003
+      ],
+      [
+       334252.88,
+       835.63,
+       0.005
+      ],
+      [
+       668499.75,
+       2506.86,
+       0.009000000000000001
+      ],
+      [
+       1336999.51,
+       8523.36,
+       0.013000000000000001
+      ],
+      [
+       2673999.01,
+       25904.35,
+       0.017
+      ],
+      [
+       5347998.03,
+       71362.33,
+       0.021
+      ],
+      [
+       10695996.06,
+       183670.29,
+       0.035
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 13 TR aprobado por D.Leg. 1/2011, redacción actual dada, con efectos desde 31-12-2011, por art. 2 Ley 12/2011, regulado por primera vez con una cuantía inferior en art. 2 Ley 14/2004, vigor 2005): 700.000€ Contribuyente con discapacidad (hasta 2010 se fijaba la cuantía del mínimo exento para contribuyentes con discapacidad en grado igual o superior al 65 % en 216.400 € en el art. ",
+   "fuente": "Hacienda Cap. IV 2026, IP_GAL.txt"
+  },
+  "MAD": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " General (art. 19 TR aprobado por D.Leg. 1/2010, redacción actual, en vigor desde 2012, dada por art. 1.Dos Ley 6/2011; regulado por primera vez con una cuantía inferior en art. 2 Ley 2/2004, vigor 2-6-2004): 700.000 €.",
+   "fuente": "Hacienda Cap. IV 2026, IP_MAD.txt"
+  },
+  "MUR": {
+   "tarifas": [
+    {
+     "linea": 25,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.002
+      ],
+      [
+       167129.45,
+       334.26,
+       0.003
+      ],
+      [
+       334252.88,
+       835.63,
+       0.005
+      ],
+      [
+       668499.75,
+       2506.86,
+       0.009000000000000001
+      ],
+      [
+       1336999.51,
+       8523.36,
+       0.013000000000000001
+      ],
+      [
+       2673999.01,
+       25904.35,
+       0.017
+      ],
+      [
+       5347998.03,
+       71362.33,
+       0.021
+      ],
+      [
+       10695996.06,
+       183670.29,
+       0.035
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 3700000.0,
+   "minimo_texto": " Se aprobó, con vigencia exclusiva para devengos producidos en fecha 31 de diciembre de 2023 y 31 de diciembre de 2024, un mínimo exento general de 3.700.000 € (DA 8ª TR aprobado por D.Leg. 1/2010, medida introducida por art. 56. Cinco Ley 12/2022, vigor 2023, redacción dada por art. 55. Dieciocho Ley 4/2023).",
+   "fuente": "Hacienda Cap. IV 2026, IP_MUR.txt"
+  },
+  "RIO": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 33 Ley 10/2017, medida introducida por art. 1.Uno Ley 6/2024, vigor 2025): 700.000 €.",
+   "fuente": "Hacienda Cap. IV 2026, IP_RIO.txt"
+  },
+  "VAL": {
+   "tarifas": [
+    {
+     "linea": 34,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0025
+      ],
+      [
+       167129.45,
+       417.82,
+       0.0037
+      ],
+      [
+       334252.88,
+       1036.18,
+       0.0062
+      ],
+      [
+       668499.75,
+       3108.51,
+       0.011200000000000002
+      ],
+      [
+       1336999.51,
+       10595.71,
+       0.016200000000000003
+      ],
+      [
+       2673999.01,
+       32255.1,
+       0.0212
+      ],
+      [
+       5347998.03,
+       88943.88,
+       0.0262
+      ],
+      [
+       10695996.06,
+       229061.43,
+       0.035
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 2000000.0,
+   "minimo_texto": " - General (art. 8 Ley 13/1997, vigor 1998, redacción actual dada por art. 19 Ley 5/2026): 2.000.000 € (La cuantía del mínimo exento aplicable con carácter general se reguló por primera vez en art. 8 Ley 13/1997, vigor 1998; la cuantía actual, en vigor desde 11/08/2026, se fija en 2.000.000 €; desde el 31/12/2025 hasta el 10/08/2026 el mínimo exento se estableció por el art. 30 Ley 5/2025 en 1.000",
+   "fuente": "Hacienda Cap. IV 2026, IP_VAL.txt"
+  }
+ }
+}

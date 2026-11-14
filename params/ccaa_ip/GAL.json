@@ -1,0 +1,238 @@
+{
+ "ccaa": "GAL",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2012
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_GAL.txt",
+    "Hacienda Cap. IV 2012, IP_GAL.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2013,
+    2018
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.76,
+     0.0060999999999999995
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.015700000000000002
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.030299999999999997
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2013, IP_GAL.txt",
+    "Hacienda Cap. IV 2013, IP_GAL.txt línea 32",
+    "Hacienda Cap. IV 2014, IP_GAL.txt",
+    "Hacienda Cap. IV 2014, IP_GAL.txt línea 40",
+    "Hacienda Cap. IV 2015, IP_GAL.txt",
+    "Hacienda Cap. IV 2015, IP_GAL.txt línea 32",
+    "Hacienda Cap. IV 2016, IP_GAL.txt",
+    "Hacienda Cap. IV 2016, IP_GAL.txt línea 31",
+    "Hacienda Cap. IV 2017, IP_GAL.txt",
+    "Hacienda Cap. IV 2017, IP_GAL.txt línea 31",
+    "Hacienda Cap. IV 2018, IP_GAL.txt",
+    "Hacienda Cap. IV 2018, IP_GAL.txt línea 39"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2019,
+    2020
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2021,
+    2021
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.002
+    ],
+    [
+     167129.45,
+     334.26,
+     0.003
+    ],
+    [
+     334252.88,
+     835.63,
+     0.005
+    ],
+    [
+     668499.75,
+     2506.86,
+     0.009000000000000001
+    ],
+    [
+     1336999.51,
+     8523.36,
+     0.013000000000000001
+    ],
+    [
+     2673999.01,
+     25904.35,
+     0.017
+    ],
+    [
+     5347998.03,
+     71362.33,
+     0.021
+    ],
+    [
+     10695996.06,
+     183670.29,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "Hacienda Cap. IV 2021, IP_GAL.txt línea 31"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2022,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.002
+    ],
+    [
+     167129.45,
+     334.26,
+     0.003
+    ],
+    [
+     334252.88,
+     835.63,
+     0.005
+    ],
+    [
+     668499.75,
+     2506.86,
+     0.009000000000000001
+    ],
+    [
+     1336999.51,
+     8523.36,
+     0.013000000000000001
+    ],
+    [
+     2673999.01,
+     25904.35,
+     0.017
+    ],
+    [
+     5347998.03,
+     71362.33,
+     0.021
+    ],
+    [
+     10695996.06,
+     183670.29,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 0.25
+   },
+   "fuentes": [
+    "AEAT",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2022, IP_GAL.txt línea 31"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "porcentaje_menos_itsgf",
+    "pct": 0.5
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2026, IP_GAL.txt"
+   ],
+   "provisional": true
+  }
+ ]
+}

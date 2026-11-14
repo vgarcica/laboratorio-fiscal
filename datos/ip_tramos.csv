@@ -1,0 +1,2017 @@
+anio,tramo_desde,tramo_hasta,variable,declarantes,importe_meur,fuente
+2011,0.0,700.0,bi,10437,3705.0779,DGT libro IP 2011 Excel A.05.xlsx
+2011,700.0,800.0,bi,14586,10955.0832,DGT libro IP 2011 Excel A.05.xlsx
+2011,800.0,900.0,bi,13649,11588.7587,DGT libro IP 2011 Excel A.05.xlsx
+2011,900.0,1000.0,bi,11630,11032.152,DGT libro IP 2011 Excel A.05.xlsx
+2011,1000.0,1250.0,bi,21121,23571.2559,DGT libro IP 2011 Excel A.05.xlsx
+2011,1250.0,1500.0,bi,13362,18262.2529,DGT libro IP 2011 Excel A.05.xlsx
+2011,1500.0,2000.0,bi,14892,25645.0671,DGT libro IP 2011 Excel A.05.xlsx
+2011,2000.0,2500.0,bi,9051,20175.2186,DGT libro IP 2011 Excel A.05.xlsx
+2011,2500.0,3000.0,bi,5422,14800.6633,DGT libro IP 2011 Excel A.05.xlsx
+2011,3000.0,3500.0,bi,3367,10906.707,DGT libro IP 2011 Excel A.05.xlsx
+2011,3500.0,4000.0,bi,2473,9225.6077,DGT libro IP 2011 Excel A.05.xlsx
+2011,4000.0,4500.0,bi,1712,7250.4063,DGT libro IP 2011 Excel A.05.xlsx
+2011,4500.0,5000.0,bi,1258,5961.1332,DGT libro IP 2011 Excel A.05.xlsx
+2011,5000.0,7500.0,bi,3181,19151.2319,DGT libro IP 2011 Excel A.05.xlsx
+2011,7500.0,10000.0,bi,1209,10341.8603,DGT libro IP 2011 Excel A.05.xlsx
+2011,10000.0,25000.0,bi,1596,23317.1255,DGT libro IP 2011 Excel A.05.xlsx
+2011,25000.0,50000.0,bi,332,11613.4199,DGT libro IP 2011 Excel A.05.xlsx
+2011,50000.0,75000.0,bi,60,3604.8503,DGT libro IP 2011 Excel A.05.xlsx
+2011,75000.0,100000.0,bi,18,1524.7046,DGT libro IP 2011 Excel A.05.xlsx
+2011,100000.0,inf,bi,44,7702.2667,DGT libro IP 2011 Excel A.05.xlsx
+2011,TOTAL,TOTAL,bi,129400,250334.843,DGT libro IP 2011 Excel A.05.xlsx
+2011,0.0,700.0,minimo,11253,6129.76,DGT libro IP 2011 Excel A.06.xlsx
+2011,700.0,800.0,minimo,14586,10017.644,DGT libro IP 2011 Excel A.06.xlsx
+2011,800.0,900.0,minimo,13649,9389.444,DGT libro IP 2011 Excel A.06.xlsx
+2011,900.0,1000.0,minimo,11630,7970.752,DGT libro IP 2011 Excel A.06.xlsx
+2011,1000.0,1250.0,minimo,21121,14414.516,DGT libro IP 2011 Excel A.06.xlsx
+2011,1250.0,1500.0,minimo,13362,9019.248,DGT libro IP 2011 Excel A.06.xlsx
+2011,1500.0,2000.0,minimo,14892,9719.556,DGT libro IP 2011 Excel A.06.xlsx
+2011,2000.0,2500.0,minimo,9051,5199.968,DGT libro IP 2011 Excel A.06.xlsx
+2011,2500.0,3000.0,minimo,5422,2992.08,DGT libro IP 2011 Excel A.06.xlsx
+2011,3000.0,3500.0,minimo,3367,1777.12,DGT libro IP 2011 Excel A.06.xlsx
+2011,3500.0,4000.0,minimo,2473,1294.888,DGT libro IP 2011 Excel A.06.xlsx
+2011,4000.0,4500.0,minimo,1712,873.88,DGT libro IP 2011 Excel A.06.xlsx
+2011,4500.0,5000.0,minimo,1258,633.136,DGT libro IP 2011 Excel A.06.xlsx
+2011,5000.0,7500.0,minimo,3181,1543.584,DGT libro IP 2011 Excel A.06.xlsx
+2011,7500.0,10000.0,minimo,1209,563.92,DGT libro IP 2011 Excel A.06.xlsx
+2011,10000.0,25000.0,minimo,1596,707.672,DGT libro IP 2011 Excel A.06.xlsx
+2011,25000.0,50000.0,minimo,332,139.608,DGT libro IP 2011 Excel A.06.xlsx
+2011,50000.0,75000.0,minimo,60,24.472,DGT libro IP 2011 Excel A.06.xlsx
+2011,75000.0,100000.0,minimo,18,9.072,DGT libro IP 2011 Excel A.06.xlsx
+2011,100000.0,inf,minimo,44,16.688,DGT libro IP 2011 Excel A.06.xlsx
+2011,TOTAL,TOTAL,minimo,130216,82437.008,DGT libro IP 2011 Excel A.06.xlsx
+2011,0.0,700.0,bl,2619,650.7341,DGT libro IP 2011 Excel A.07.xlsx
+2011,700.0,800.0,bl,14586,937.4392,DGT libro IP 2011 Excel A.07.xlsx
+2011,800.0,900.0,bl,13649,2199.3147,DGT libro IP 2011 Excel A.07.xlsx
+2011,900.0,1000.0,bl,11630,3061.4,DGT libro IP 2011 Excel A.07.xlsx
+2011,1000.0,1250.0,bl,21121,9156.7399,DGT libro IP 2011 Excel A.07.xlsx
+2011,1250.0,1500.0,bl,13362,9243.0049,DGT libro IP 2011 Excel A.07.xlsx
+2011,1500.0,2000.0,bl,14892,15925.5111,DGT libro IP 2011 Excel A.07.xlsx
+2011,2000.0,2500.0,bl,9051,14975.2506,DGT libro IP 2011 Excel A.07.xlsx
+2011,2500.0,3000.0,bl,5422,11808.5833,DGT libro IP 2011 Excel A.07.xlsx
+2011,3000.0,3500.0,bl,3367,9129.587,DGT libro IP 2011 Excel A.07.xlsx
+2011,3500.0,4000.0,bl,2473,7930.7197,DGT libro IP 2011 Excel A.07.xlsx
+2011,4000.0,4500.0,bl,1712,6376.5263,DGT libro IP 2011 Excel A.07.xlsx
+2011,4500.0,5000.0,bl,1258,5327.9972,DGT libro IP 2011 Excel A.07.xlsx
+2011,5000.0,7500.0,bl,3181,17607.6479,DGT libro IP 2011 Excel A.07.xlsx
+2011,7500.0,10000.0,bl,1209,9777.9403,DGT libro IP 2011 Excel A.07.xlsx
+2011,10000.0,25000.0,bl,1596,22609.4535,DGT libro IP 2011 Excel A.07.xlsx
+2011,25000.0,50000.0,bl,332,11473.8119,DGT libro IP 2011 Excel A.07.xlsx
+2011,50000.0,75000.0,bl,60,3580.3783,DGT libro IP 2011 Excel A.07.xlsx
+2011,75000.0,100000.0,bl,18,1515.6326,DGT libro IP 2011 Excel A.07.xlsx
+2011,100000.0,inf,bl,44,7685.5787,DGT libro IP 2011 Excel A.07.xlsx
+2011,TOTAL,TOTAL,bl,121582,170973.2512,DGT libro IP 2011 Excel A.07.xlsx
+2011,0.0,700.0,ci,2619,1.8036,DGT libro IP 2011 Excel A.08.xlsx
+2011,700.0,800.0,ci,14586,2.2581,DGT libro IP 2011 Excel A.08.xlsx
+2011,800.0,900.0,ci,13649,5.0031,DGT libro IP 2011 Excel A.08.xlsx
+2011,900.0,1000.0,ci,11630,7.845,DGT libro IP 2011 Excel A.08.xlsx
+2011,1000.0,1250.0,ci,21121,29.5316,DGT libro IP 2011 Excel A.08.xlsx
+2011,1250.0,1500.0,ci,13362,38.4963,DGT libro IP 2011 Excel A.08.xlsx
+2011,1500.0,2000.0,ci,14892,93.7539,DGT libro IP 2011 Excel A.08.xlsx
+2011,2000.0,2500.0,ci,9051,115.5701,DGT libro IP 2011 Excel A.08.xlsx
+2011,2500.0,3000.0,ci,5422,106.615,DGT libro IP 2011 Excel A.08.xlsx
+2011,3000.0,3500.0,ci,3367,91.5303,DGT libro IP 2011 Excel A.08.xlsx
+2011,3500.0,4000.0,ci,2473,87.1161,DGT libro IP 2011 Excel A.08.xlsx
+2011,4000.0,4500.0,ci,1712,75.3983,DGT libro IP 2011 Excel A.08.xlsx
+2011,4500.0,5000.0,ci,1258,66.3233,DGT libro IP 2011 Excel A.08.xlsx
+2011,5000.0,7500.0,ci,3181,243.6991,DGT libro IP 2011 Excel A.08.xlsx
+2011,7500.0,10000.0,ci,1209,156.6183,DGT libro IP 2011 Excel A.08.xlsx
+2011,10000.0,25000.0,ci,1596,434.1721,DGT libro IP 2011 Excel A.08.xlsx
+2011,25000.0,50000.0,ci,332,259.9246,DGT libro IP 2011 Excel A.08.xlsx
+2011,50000.0,75000.0,ci,60,84.6289,DGT libro IP 2011 Excel A.08.xlsx
+2011,75000.0,100000.0,ci,18,36.3845,DGT libro IP 2011 Excel A.08.xlsx
+2011,100000.0,inf,ci,44,188.75,DGT libro IP 2011 Excel A.08.xlsx
+2011,TOTAL,TOTAL,ci,121582,2125.4222,DGT libro IP 2011 Excel A.08.xlsx
+2011,0.0,700.0,ajuste_limite,42,0.0125,DGT libro IP 2011 Excel A.09.xlsx
+2011,700.0,800.0,ajuste_limite,98,0.0129,DGT libro IP 2011 Excel A.09.xlsx
+2011,800.0,900.0,ajuste_limite,115,0.033,DGT libro IP 2011 Excel A.09.xlsx
+2011,900.0,1000.0,ajuste_limite,121,0.0734,DGT libro IP 2011 Excel A.09.xlsx
+2011,1000.0,1250.0,ajuste_limite,269,0.2558,DGT libro IP 2011 Excel A.09.xlsx
+2011,1250.0,1500.0,ajuste_limite,293,0.5315,DGT libro IP 2011 Excel A.09.xlsx
+2011,1500.0,2000.0,ajuste_limite,647,2.2376,DGT libro IP 2011 Excel A.09.xlsx
+2011,2000.0,2500.0,ajuste_limite,1064,6.0907,DGT libro IP 2011 Excel A.09.xlsx
+2011,2500.0,3000.0,ajuste_limite,1118,9.2593,DGT libro IP 2011 Excel A.09.xlsx
+2011,3000.0,3500.0,ajuste_limite,1023,11.9356,DGT libro IP 2011 Excel A.09.xlsx
+2011,3500.0,4000.0,ajuste_limite,945,14.9205,DGT libro IP 2011 Excel A.09.xlsx
+2011,4000.0,4500.0,ajuste_limite,767,15.2118,DGT libro IP 2011 Excel A.09.xlsx
+2011,4500.0,5000.0,ajuste_limite,639,15.6536,DGT libro IP 2011 Excel A.09.xlsx
+2011,5000.0,7500.0,ajuste_limite,1933,75.7087,DGT libro IP 2011 Excel A.09.xlsx
+2011,7500.0,10000.0,ajuste_limite,834,58.8998,DGT libro IP 2011 Excel A.09.xlsx
+2011,10000.0,25000.0,ajuste_limite,1206,206.0752,DGT libro IP 2011 Excel A.09.xlsx
+2011,25000.0,50000.0,ajuste_limite,284,153.7569,DGT libro IP 2011 Excel A.09.xlsx
+2011,50000.0,75000.0,ajuste_limite,52,48.0604,DGT libro IP 2011 Excel A.09.xlsx
+2011,75000.0,100000.0,ajuste_limite,15,21.2795,DGT libro IP 2011 Excel A.09.xlsx
+2011,100000.0,inf,ajuste_limite,38,118.2845,DGT libro IP 2011 Excel A.09.xlsx
+2011,TOTAL,TOTAL,ajuste_limite,11503,758.2931,DGT libro IP 2011 Excel A.09.xlsx
+2011,0.0,700.0,ci_ajustada,2619,1.791,DGT libro IP 2011 Excel A.10.xlsx
+2011,700.0,800.0,ci_ajustada,14586,2.2452,DGT libro IP 2011 Excel A.10.xlsx
+2011,800.0,900.0,ci_ajustada,13649,4.9701,DGT libro IP 2011 Excel A.10.xlsx
+2011,900.0,1000.0,ci_ajustada,11630,7.7716,DGT libro IP 2011 Excel A.10.xlsx
+2011,1000.0,1250.0,ci_ajustada,21121,29.2757,DGT libro IP 2011 Excel A.10.xlsx
+2011,1250.0,1500.0,ci_ajustada,13362,37.9649,DGT libro IP 2011 Excel A.10.xlsx
+2011,1500.0,2000.0,ci_ajustada,14892,91.5163,DGT libro IP 2011 Excel A.10.xlsx
+2011,2000.0,2500.0,ci_ajustada,9051,109.4794,DGT libro IP 2011 Excel A.10.xlsx
+2011,2500.0,3000.0,ci_ajustada,5422,97.3557,DGT libro IP 2011 Excel A.10.xlsx
+2011,3000.0,3500.0,ci_ajustada,3367,79.5947,DGT libro IP 2011 Excel A.10.xlsx
+2011,3500.0,4000.0,ci_ajustada,2473,72.1956,DGT libro IP 2011 Excel A.10.xlsx
+2011,4000.0,4500.0,ci_ajustada,1712,60.1865,DGT libro IP 2011 Excel A.10.xlsx
+2011,4500.0,5000.0,ci_ajustada,1258,50.6698,DGT libro IP 2011 Excel A.10.xlsx
+2011,5000.0,7500.0,ci_ajustada,3181,167.9905,DGT libro IP 2011 Excel A.10.xlsx
+2011,7500.0,10000.0,ci_ajustada,1209,97.7185,DGT libro IP 2011 Excel A.10.xlsx
+2011,10000.0,25000.0,ci_ajustada,1596,228.0969,DGT libro IP 2011 Excel A.10.xlsx
+2011,25000.0,50000.0,ci_ajustada,332,106.1677,DGT libro IP 2011 Excel A.10.xlsx
+2011,50000.0,75000.0,ci_ajustada,60,36.5686,DGT libro IP 2011 Excel A.10.xlsx
+2011,75000.0,100000.0,ci_ajustada,18,15.105,DGT libro IP 2011 Excel A.10.xlsx
+2011,100000.0,inf,ci_ajustada,44,70.4655,DGT libro IP 2011 Excel A.10.xlsx
+2011,TOTAL,TOTAL,ci_ajustada,121582,1367.1291,DGT libro IP 2011 Excel A.10.xlsx
+2011,0.0,700.0,bonif,2619,1.7899,DGT libro IP 2011 Excel A.11.xlsx
+2011,700.0,800.0,bonif,634,0.7983,DGT libro IP 2011 Excel A.11.xlsx
+2011,800.0,900.0,bonif,567,0.9507,DGT libro IP 2011 Excel A.11.xlsx
+2011,900.0,1000.0,bonif,533,1.2723,DGT libro IP 2011 Excel A.11.xlsx
+2011,1000.0,1250.0,bonif,1132,4.0554,DGT libro IP 2011 Excel A.11.xlsx
+2011,1250.0,1500.0,bonif,994,5.3673,DGT libro IP 2011 Excel A.11.xlsx
+2011,1500.0,2000.0,bonif,1810,17.729,DGT libro IP 2011 Excel A.11.xlsx
+2011,2000.0,2500.0,bonif,2758,42.1417,DGT libro IP 2011 Excel A.11.xlsx
+2011,2500.0,3000.0,bonif,1892,39.1519,DGT libro IP 2011 Excel A.11.xlsx
+2011,3000.0,3500.0,bonif,1304,34.8012,DGT libro IP 2011 Excel A.11.xlsx
+2011,3500.0,4000.0,bonif,971,31.1564,DGT libro IP 2011 Excel A.11.xlsx
+2011,4000.0,4500.0,bonif,708,27.1763,DGT libro IP 2011 Excel A.11.xlsx
+2011,4500.0,5000.0,bonif,509,22.1518,DGT libro IP 2011 Excel A.11.xlsx
+2011,5000.0,7500.0,bonif,1439,82.0825,DGT libro IP 2011 Excel A.11.xlsx
+2011,7500.0,10000.0,bonif,589,51.034,DGT libro IP 2011 Excel A.11.xlsx
+2011,10000.0,25000.0,bonif,826,131.1949,DGT libro IP 2011 Excel A.11.xlsx
+2011,25000.0,50000.0,bonif,174,64.0255,DGT libro IP 2011 Excel A.11.xlsx
+2011,50000.0,75000.0,bonif,33,20.099,DGT libro IP 2011 Excel A.11.xlsx
+2011,75000.0,100000.0,bonif,9,7.2265,DGT libro IP 2011 Excel A.11.xlsx
+2011,100000.0,inf,bonif,26,40.1716,DGT libro IP 2011 Excel A.11.xlsx
+2011,TOTAL,TOTAL,bonif,19527,624.3762,DGT libro IP 2011 Excel A.11.xlsx
+2011,0.0,700.0,cuota,0,0.0,DGT libro IP 2011 Excel A.12.xlsx
+2011,700.0,800.0,cuota,13974,1.4425,DGT libro IP 2011 Excel A.12.xlsx
+2011,800.0,900.0,cuota,13109,4.0098,DGT libro IP 2011 Excel A.12.xlsx
+2011,900.0,1000.0,cuota,11116,6.4845,DGT libro IP 2011 Excel A.12.xlsx
+2011,1000.0,1250.0,cuota,20028,25.1443,DGT libro IP 2011 Excel A.12.xlsx
+2011,1250.0,1500.0,cuota,12396,32.4834,DGT libro IP 2011 Excel A.12.xlsx
+2011,1500.0,2000.0,cuota,13122,73.4422,DGT libro IP 2011 Excel A.12.xlsx
+2011,2000.0,2500.0,cuota,6317,66.9918,DGT libro IP 2011 Excel A.12.xlsx
+2011,2500.0,3000.0,cuota,3546,57.8935,DGT libro IP 2011 Excel A.12.xlsx
+2011,3000.0,3500.0,cuota,2070,44.6696,DGT libro IP 2011 Excel A.12.xlsx
+2011,3500.0,4000.0,cuota,1505,40.8401,DGT libro IP 2011 Excel A.12.xlsx
+2011,4000.0,4500.0,cuota,1006,32.8379,DGT libro IP 2011 Excel A.12.xlsx
+2011,4500.0,5000.0,cuota,751,28.3776,DGT libro IP 2011 Excel A.12.xlsx
+2011,5000.0,7500.0,cuota,1749,85.4593,DGT libro IP 2011 Excel A.12.xlsx
+2011,7500.0,10000.0,cuota,621,46.0283,DGT libro IP 2011 Excel A.12.xlsx
+2011,10000.0,25000.0,cuota,775,96.7041,DGT libro IP 2011 Excel A.12.xlsx
+2011,25000.0,50000.0,cuota,158,42.0378,DGT libro IP 2011 Excel A.12.xlsx
+2011,50000.0,75000.0,cuota,27,16.4686,DGT libro IP 2011 Excel A.12.xlsx
+2011,75000.0,100000.0,cuota,9,7.8785,DGT libro IP 2011 Excel A.12.xlsx
+2011,100000.0,inf,cuota,18,30.2938,DGT libro IP 2011 Excel A.12.xlsx
+2011,TOTAL,TOTAL,cuota,102297,739.4875,DGT libro IP 2011 Excel A.12.xlsx
+2012,0.0,700.0,ajuste_limite,157,0.0206,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,700.0,800.0,ajuste_limite,169,0.0361,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,800.0,900.0,ajuste_limite,183,0.0825,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,900.0,1000.0,ajuste_limite,176,0.12,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,1000.0,1250.0,ajuste_limite,441,0.5062,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,1250.0,1500.0,ajuste_limite,452,0.9193,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,1500.0,2000.0,ajuste_limite,1157,3.7147,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,2000.0,2500.0,ajuste_limite,1539,8.1219,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,2500.0,3000.0,ajuste_limite,1645,12.4697,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,3000.0,3500.0,ajuste_limite,1541,16.7427,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,3500.0,4000.0,ajuste_limite,1411,20.9124,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,4000.0,4500.0,ajuste_limite,1059,20.9507,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,4500.0,5000.0,ajuste_limite,962,24.404,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,5000.0,7500.0,ajuste_limite,2716,112.8592,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,7500.0,10000.0,ajuste_limite,1047,82.0379,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,10000.0,25000.0,ajuste_limite,1534,281.6504,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,25000.0,50000.0,ajuste_limite,340,194.5017,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,50000.0,75000.0,ajuste_limite,72,67.7813,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,75000.0,100000.0,ajuste_limite,30,46.6303,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,100000.0,inf,ajuste_limite,46,157.6395,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,TOTAL,TOTAL,ajuste_limite,16677,1052.1012,DGT libro IP 2012 Excel c_A_IX.xlsx
+2012,0.0,700.0,bi,26518,13767.2213,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,700.0,800.0,bi,18756,14078.2023,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,800.0,900.0,bi,17363,14732.6767,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,900.0,1000.0,bi,14588,13841.0703,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,1000.0,1250.0,bi,26574,29640.9488,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,1250.0,1500.0,bi,16572,22631.868,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,1500.0,2000.0,bi,18150,31267.5584,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,2000.0,2500.0,bi,10251,22821.2935,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,2500.0,3000.0,bi,6111,16672.7414,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,3000.0,3500.0,bi,3927,12696.759,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,3500.0,4000.0,bi,2777,10385.879,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,4000.0,4500.0,bi,1906,8049.4272,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,4500.0,5000.0,bi,1471,6969.3744,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,5000.0,7500.0,bi,3814,23006.9976,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,7500.0,10000.0,bi,1378,11797.0469,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,10000.0,25000.0,bi,1920,28188.695,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,25000.0,50000.0,bi,400,13952.6877,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,50000.0,75000.0,bi,83,4826.7505,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,75000.0,100000.0,bi,34,2939.4602,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,100000.0,inf,bi,52,10000.4781,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,TOTAL,TOTAL,bi,172645,312267.1366,DGT libro IP 2012 Excel c_A_V.xlsx
+2012,0.0,700.0,minimo,27378,15206.8,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,700.0,800.0,minimo,18756,11669.6,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,800.0,900.0,minimo,17363,10939.0,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,900.0,1000.0,minimo,14588,9259.0,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,1000.0,1250.0,minimo,26574,16860.7,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,1250.0,1500.0,minimo,16572,10544.2,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,1500.0,2000.0,minimo,18150,11589.0,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,2000.0,2500.0,minimo,10251,6589.4,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,2500.0,3000.0,minimo,6111,3953.8,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,3000.0,3500.0,minimo,3927,2534.2,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,3500.0,4000.0,minimo,2777,1802.3,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,4000.0,4500.0,minimo,1906,1241.4,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,4500.0,5000.0,minimo,1471,950.3,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,5000.0,7500.0,minimo,3814,2481.2,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,7500.0,10000.0,minimo,1378,886.8,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,10000.0,25000.0,minimo,1920,1239.0,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,25000.0,50000.0,minimo,400,260.4,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,50000.0,75000.0,minimo,83,54.7,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,75000.0,100000.0,minimo,34,21.4,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,100000.0,inf,minimo,52,34.0,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,TOTAL,TOTAL,minimo,173505,108117.2,DGT libro IP 2012 Excel c_A_VI.xlsx
+2012,0.0,700.0,bl,17961,1786.2847,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,700.0,800.0,bl,18756,2408.6023,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,800.0,900.0,bl,17363,3793.6767,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,900.0,1000.0,bl,14587,4582.1387,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,1000.0,1250.0,bl,26574,12780.2488,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,1250.0,1500.0,bl,16572,12087.668,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,1500.0,2000.0,bl,18150,19678.5584,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,2000.0,2500.0,bl,10251,16231.8935,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,2500.0,3000.0,bl,6111,12718.9414,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,3000.0,3500.0,bl,3927,10162.559,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,3500.0,4000.0,bl,2777,8583.579,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,4000.0,4500.0,bl,1906,6808.0272,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,4500.0,5000.0,bl,1471,6019.0744,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,5000.0,7500.0,bl,3814,20525.7976,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,7500.0,10000.0,bl,1378,10910.2469,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,10000.0,25000.0,bl,1920,26949.695,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,25000.0,50000.0,bl,400,13692.2877,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,50000.0,75000.0,bl,83,4772.0505,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,75000.0,100000.0,bl,34,2918.0602,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,100000.0,inf,bl,52,9966.4781,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,TOTAL,TOTAL,bl,164087,207375.8684,DGT libro IP 2012 Excel c_A_VII.xlsx
+2012,0.0,700.0,ci,17961,3.7989,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,700.0,800.0,ci,18756,5.6844,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,800.0,900.0,ci,17363,9.4441,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,900.0,1000.0,ci,14587,13.0136,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,1000.0,1250.0,ci,26574,44.3188,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,1250.0,1500.0,ci,16572,54.6922,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,1500.0,2000.0,ci,18150,119.1708,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,2000.0,2500.0,ci,10251,124.8795,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,2500.0,3000.0,ci,6111,115.1751,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,3000.0,3500.0,ci,3927,101.0994,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,3500.0,4000.0,ci,2777,94.3868,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,4000.0,4500.0,ci,1906,80.5764,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,4500.0,5000.0,ci,1471,75.6256,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,5000.0,7500.0,ci,3814,286.3587,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,7500.0,10000.0,ci,1378,176.7948,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,10000.0,25000.0,ci,1920,527.4484,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,25000.0,50000.0,ci,400,317.6449,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,50000.0,75000.0,ci,83,114.7482,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,75000.0,100000.0,ci,34,72.8588,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,100000.0,inf,ci,52,250.1315,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,TOTAL,TOTAL,ci,164087,2587.8509,DGT libro IP 2012 Excel c_A_VIII.xlsx
+2012,0.0,700.0,ci_ajustada,17961,3.7782,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,700.0,800.0,ci_ajustada,18756,5.6484,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,800.0,900.0,ci_ajustada,17363,9.3616,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,900.0,1000.0,ci_ajustada,14587,12.8936,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,1000.0,1250.0,ci_ajustada,26574,43.8126,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,1250.0,1500.0,ci_ajustada,16572,53.7729,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,1500.0,2000.0,ci_ajustada,18150,115.4561,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,2000.0,2500.0,ci_ajustada,10251,116.7575,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,2500.0,3000.0,ci_ajustada,6111,102.7054,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,3000.0,3500.0,ci_ajustada,3927,84.3568,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,3500.0,4000.0,ci_ajustada,2777,73.4744,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,4000.0,4500.0,ci_ajustada,1906,59.6257,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,4500.0,5000.0,ci_ajustada,1471,51.2216,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,5000.0,7500.0,ci_ajustada,3814,173.4995,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,7500.0,10000.0,ci_ajustada,1378,94.7569,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,10000.0,25000.0,ci_ajustada,1920,245.798,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,25000.0,50000.0,ci_ajustada,400,123.1432,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,50000.0,75000.0,ci_ajustada,83,46.9669,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,75000.0,100000.0,ci_ajustada,34,26.2285,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,100000.0,inf,ci_ajustada,52,92.4919,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,TOTAL,TOTAL,ci_ajustada,164087,1535.7497,DGT libro IP 2012 Excel c_A_X.xlsx
+2012,0.0,700.0,bonif,11,0.0002,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,700.0,800.0,bonif,280,0.0271,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,800.0,900.0,bonif,308,0.094,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,900.0,1000.0,bonif,305,0.1755,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,1000.0,1250.0,bonif,676,0.8495,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,1250.0,1500.0,bonif,611,1.5764,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,1500.0,2000.0,bonif,1408,8.2341,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,2000.0,2500.0,bonif,2120,22.3789,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,2500.0,3000.0,bonif,1705,27.8422,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,3000.0,3500.0,bonif,1246,26.1259,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,3500.0,4000.0,bonif,950,25.3308,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,4000.0,4500.0,bonif,717,23.043,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,4500.0,5000.0,bonif,538,19.8043,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,5000.0,7500.0,bonif,1583,78.3507,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,7500.0,10000.0,bonif,585,45.1744,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,10000.0,25000.0,bonif,967,142.5954,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,25000.0,50000.0,bonif,228,75.6831,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,50000.0,75000.0,bonif,48,28.1149,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,75000.0,100000.0,bonif,18,18.2178,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,100000.0,inf,bonif,31,58.9199,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,TOTAL,TOTAL,bonif,14335,602.538,DGT libro IP 2012 Excel c_A_XI.xlsx
+2012,0.0,700.0,cuota,17961,3.778,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,700.0,800.0,cuota,18486,5.6157,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,800.0,900.0,cuota,17068,9.2586,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,900.0,1000.0,cuota,14287,12.6956,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,1000.0,1250.0,cuota,25905,42.888,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,1250.0,1500.0,cuota,15974,52.0652,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,1500.0,2000.0,cuota,16758,106.8612,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,2000.0,2500.0,cuota,8138,94.0543,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,2500.0,3000.0,cuota,4412,74.4656,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,3000.0,3500.0,cuota,2684,58.0068,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,3500.0,4000.0,cuota,1829,47.9623,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,4000.0,4500.0,cuota,1191,36.4963,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,4500.0,5000.0,cuota,935,31.1271,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,5000.0,7500.0,cuota,2234,94.5558,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,7500.0,10000.0,cuota,794,49.0532,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,10000.0,25000.0,cuota,953,102.7486,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,25000.0,50000.0,cuota,172,47.3457,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,50000.0,75000.0,cuota,35,18.852,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,75000.0,100000.0,cuota,16,8.0107,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,100000.0,inf,cuota,21,33.5721,DGT libro IP 2012 Excel c_A_XII.xlsx
+2012,TOTAL,TOTAL,cuota,149853,929.4126,DGT libro IP 2012 Excel c_A_XII.xlsx
+2013,0.0,700.0,ajuste_limite,138,0.0208,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,700.0,800.0,ajuste_limite,163,0.0361,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,800.0,900.0,ajuste_limite,190,0.0749,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,900.0,1000.0,ajuste_limite,170,0.1137,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,1000.0,1250.0,ajuste_limite,490,0.5769,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,1250.0,1500.0,ajuste_limite,493,0.9359,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,1500.0,2000.0,ajuste_limite,1245,4.03,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,2000.0,2500.0,ajuste_limite,1718,8.9784,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,2500.0,3000.0,ajuste_limite,1838,14.0329,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,3000.0,3500.0,ajuste_limite,1736,19.3677,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,3500.0,4000.0,ajuste_limite,1519,23.2639,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,4000.0,4500.0,ajuste_limite,1231,25.4321,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,4500.0,5000.0,ajuste_limite,960,25.3684,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,5000.0,7500.0,ajuste_limite,2849,124.6953,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,7500.0,10000.0,ajuste_limite,1154,94.4789,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,10000.0,25000.0,ajuste_limite,1643,315.9001,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,25000.0,50000.0,ajuste_limite,370,213.3317,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,50000.0,75000.0,ajuste_limite,76,78.6304,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,75000.0,100000.0,ajuste_limite,30,46.2429,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,100000.0,inf,ajuste_limite,50,189.6309,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,TOTAL,TOTAL,ajuste_limite,18063,1185.1418,DGT libro IP 2013 Excel c_A_IX.xlsx
+2013,0.0,700.0,bi,26494,13896.7149,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,700.0,800.0,bi,18387,13800.803,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,800.0,900.0,bi,17406,14767.8081,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,900.0,1000.0,bi,15328,14538.3541,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,1000.0,1250.0,bi,27731,30959.1793,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,1250.0,1500.0,bi,17499,23908.2642,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,1500.0,2000.0,bi,19374,33351.5544,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,2000.0,2500.0,bi,10548,23487.8098,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,2500.0,3000.0,bi,6445,17584.9306,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,3000.0,3500.0,bi,4050,13100.0795,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,3500.0,4000.0,bi,2822,10548.9648,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,4000.0,4500.0,bi,2096,8873.7101,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,4500.0,5000.0,bi,1473,6986.0369,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,5000.0,7500.0,bi,3878,23445.2629,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,7500.0,10000.0,bi,1460,12533.2674,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,10000.0,25000.0,bi,2034,29759.6881,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,25000.0,50000.0,bi,427,14731.9736,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,50000.0,75000.0,bi,92,5411.0691,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,75000.0,100000.0,bi,33,2777.5066,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,100000.0,inf,bi,56,10372.1953,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,TOTAL,TOTAL,bi,177633,324835.1726,DGT libro IP 2013 Excel c_A_V.xlsx
+2013,0.0,700.0,minimo,27342,15127.5,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,700.0,800.0,minimo,18387,11349.7,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,800.0,900.0,minimo,17406,10948.8,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,900.0,1000.0,minimo,15328,9694.1,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,1000.0,1250.0,minimo,27731,17586.6,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,1250.0,1500.0,minimo,17499,11142.7,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,1500.0,2000.0,minimo,19374,12366.6,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,2000.0,2500.0,minimo,10548,6804.3,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,2500.0,3000.0,minimo,6445,4152.9,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,3000.0,3500.0,minimo,4050,2627.0,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,3500.0,4000.0,minimo,2822,1831.0,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,4000.0,4500.0,minimo,2096,1359.4,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,4500.0,5000.0,minimo,1473,956.3,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,5000.0,7500.0,minimo,3878,2526.8,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,7500.0,10000.0,minimo,1460,948.8,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,10000.0,25000.0,minimo,2034,1319.0,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,25000.0,50000.0,minimo,427,277.7,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,50000.0,75000.0,minimo,92,61.6,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,75000.0,100000.0,minimo,33,21.1,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,100000.0,inf,minimo,56,36.0,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,TOTAL,TOTAL,minimo,178481,111137.9,DGT libro IP 2013 Excel c_A_VI.xlsx
+2013,0.0,700.0,bl,18255,1829.6344,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,700.0,800.0,bl,18387,2451.103,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,800.0,900.0,bl,17406,3819.0081,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,900.0,1000.0,bl,15328,4844.2541,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,1000.0,1250.0,bl,27731,13372.5793,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,1250.0,1500.0,bl,17499,12765.5642,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,1500.0,2000.0,bl,19374,20984.9544,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,2000.0,2500.0,bl,10548,16683.5098,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,2500.0,3000.0,bl,6445,13432.0306,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,3000.0,3500.0,bl,4050,10473.0795,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,3500.0,4000.0,bl,2822,8717.9648,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,4000.0,4500.0,bl,2096,7514.3101,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,4500.0,5000.0,bl,1473,6029.7369,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,5000.0,7500.0,bl,3878,20918.4629,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,7500.0,10000.0,bl,1460,11584.4674,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,10000.0,25000.0,bl,2034,28440.6881,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,25000.0,50000.0,bl,427,14454.2736,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,50000.0,75000.0,bl,92,5349.4691,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,75000.0,100000.0,bl,33,2756.4066,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,100000.0,inf,bl,56,10336.1953,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,TOTAL,TOTAL,bl,169394,216757.6921,DGT libro IP 2013 Excel c_A_VII.xlsx
+2013,0.0,700.0,ci,18255,3.8906,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,700.0,800.0,ci,18387,5.8224,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,800.0,900.0,ci,17406,9.5969,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,900.0,1000.0,ci,15328,13.9198,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,1000.0,1250.0,ci,27731,46.966,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,1250.0,1500.0,ci,17499,58.4725,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,1500.0,2000.0,ci,19374,128.5105,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,2000.0,2500.0,ci,10548,129.6581,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,2500.0,3000.0,ci,6445,122.7361,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,3000.0,3500.0,ci,4050,104.8369,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,3500.0,4000.0,ci,2822,96.7678,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,4000.0,4500.0,ci,2096,89.9206,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,4500.0,5000.0,ci,1473,76.165,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,5000.0,7500.0,ci,3878,294.0466,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,7500.0,10000.0,ci,1460,188.5658,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,10000.0,25000.0,ci,2034,557.1675,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,25000.0,50000.0,ci,427,334.8902,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,50000.0,75000.0,ci,92,129.9811,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,75000.0,100000.0,ci,33,68.0338,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,100000.0,inf,ci,56,270.9113,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,TOTAL,TOTAL,ci,169394,2730.8596,DGT libro IP 2013 Excel c_A_VIII.xlsx
+2013,0.0,700.0,ci_ajustada,18255,3.8698,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,700.0,800.0,ci_ajustada,18387,5.7863,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,800.0,900.0,ci_ajustada,17406,9.522,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,900.0,1000.0,ci_ajustada,15328,13.8061,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,1000.0,1250.0,ci_ajustada,27731,46.3891,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,1250.0,1500.0,ci_ajustada,17499,57.5366,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,1500.0,2000.0,ci_ajustada,19374,124.4805,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,2000.0,2500.0,ci_ajustada,10548,120.6796,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,2500.0,3000.0,ci_ajustada,6445,108.7032,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,3000.0,3500.0,ci_ajustada,4050,85.4693,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,3500.0,4000.0,ci_ajustada,2822,73.5039,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,4000.0,4500.0,ci_ajustada,2096,64.4885,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,4500.0,5000.0,ci_ajustada,1473,50.7967,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,5000.0,7500.0,ci_ajustada,3878,169.3513,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,7500.0,10000.0,ci_ajustada,1460,94.0869,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,10000.0,25000.0,ci_ajustada,2034,241.2674,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,25000.0,50000.0,ci_ajustada,427,121.5584,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,50000.0,75000.0,ci_ajustada,92,51.3507,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,75000.0,100000.0,ci_ajustada,33,21.7909,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,100000.0,inf,ci_ajustada,56,81.2805,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,TOTAL,TOTAL,ci_ajustada,169394,1545.7178,DGT libro IP 2013 Excel c_A_X.xlsx
+2013,0.0,700.0,bonif,17,0.0012,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,700.0,800.0,bonif,263,0.0253,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,800.0,900.0,bonif,279,0.0841,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,900.0,1000.0,bonif,306,0.1737,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,1000.0,1250.0,bonif,648,0.8239,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,1250.0,1500.0,bonif,631,1.6335,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,1500.0,2000.0,bonif,1491,8.876,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,2000.0,2500.0,bonif,2138,22.5787,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,2500.0,3000.0,bonif,1777,28.3818,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,3000.0,3500.0,bonif,1355,28.1606,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,3500.0,4000.0,bonif,987,25.8782,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,4000.0,4500.0,bonif,786,25.0399,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,4500.0,5000.0,bonif,592,21.869,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,5000.0,7500.0,bonif,1652,79.1461,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,7500.0,10000.0,bonif,681,51.0809,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,10000.0,25000.0,bonif,1087,146.6376,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,25000.0,50000.0,bonif,245,77.8571,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,50000.0,75000.0,bonif,58,35.8543,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,75000.0,100000.0,bonif,20,15.6291,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,100000.0,inf,bonif,30,42.5174,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,TOTAL,TOTAL,bonif,15043,612.2483,DGT libro IP 2013 Excel c_A_XI.xlsx
+2013,0.0,700.0,cuota,18255,3.8683,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,700.0,800.0,cuota,18127,5.7568,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,800.0,900.0,cuota,17137,9.428,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,900.0,1000.0,cuota,15019,13.6058,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,1000.0,1250.0,cuota,27088,45.4829,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,1250.0,1500.0,cuota,16881,55.7495,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,1500.0,2000.0,cuota,17899,115.2462,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,2000.0,2500.0,cuota,8424,97.7551,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,2500.0,3000.0,cuota,4673,79.9289,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,3000.0,3500.0,cuota,2701,57.0623,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,3500.0,4000.0,cuota,1836,47.4229,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,4000.0,4500.0,cuota,1310,39.2507,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,4500.0,5000.0,cuota,882,28.8561,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,5000.0,7500.0,cuota,2228,89.498,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,7500.0,10000.0,cuota,779,42.4102,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,10000.0,25000.0,cuota,948,94.167,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,25000.0,50000.0,cuota,182,43.6996,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,50000.0,75000.0,cuota,34,15.4892,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,75000.0,100000.0,cuota,13,6.1618,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,100000.0,inf,cuota,26,38.7573,DGT libro IP 2013 Excel c_A_XII.xlsx
+2013,TOTAL,TOTAL,cuota,154442,929.5966,DGT libro IP 2013 Excel c_A_XII.xlsx
+2014,0.0,700.0,ajuste_limite,155,0.0228,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,700.0,800.0,ajuste_limite,164,0.0433,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,800.0,900.0,ajuste_limite,194,0.0808,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,900.0,1000.0,ajuste_limite,201,0.1271,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,1000.0,1250.0,ajuste_limite,495,0.5522,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,1250.0,1500.0,ajuste_limite,578,1.0467,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,1500.0,2000.0,ajuste_limite,1476,4.7822,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,2000.0,2500.0,ajuste_limite,1933,10.2339,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,2500.0,3000.0,ajuste_limite,2044,15.9483,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,3000.0,3500.0,ajuste_limite,1862,21.0834,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,3500.0,4000.0,ajuste_limite,1697,26.6003,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,4000.0,4500.0,ajuste_limite,1353,28.7793,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,4500.0,5000.0,ajuste_limite,1083,29.7126,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,5000.0,7500.0,ajuste_limite,2970,133.6127,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,7500.0,10000.0,ajuste_limite,1283,107.3838,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,10000.0,25000.0,ajuste_limite,1740,344.3223,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,25000.0,50000.0,ajuste_limite,408,229.1124,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,50000.0,75000.0,ajuste_limite,95,105.9836,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,75000.0,100000.0,ajuste_limite,34,53.7046,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,100000.0,inf,ajuste_limite,57,227.4381,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,TOTAL,TOTAL,ajuste_limite,19822,1340.5702,DGT libro IP 2014 Excel c_A_IX.xlsx
+2014,0.0,700.0,bi,26728,14059.3828,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,700.0,800.0,bi,18334,13762.2721,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,800.0,900.0,bi,17545,14900.301,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,900.0,1000.0,bi,15149,14376.2797,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,1000.0,1250.0,bi,28392,31707.4443,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,1250.0,1500.0,bi,18163,24797.5088,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,1500.0,2000.0,bi,20014,34430.0966,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,2000.0,2500.0,bi,10997,24480.2634,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,2500.0,3000.0,bi,6449,17599.9106,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,3000.0,3500.0,bi,4238,13707.3368,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,3500.0,4000.0,bi,2958,11055.9492,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,4000.0,4500.0,bi,2137,9053.9403,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,4500.0,5000.0,bi,1540,7303.0925,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,5000.0,7500.0,bi,4012,24250.8646,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,7500.0,10000.0,bi,1609,13830.361,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,10000.0,25000.0,bi,2119,31130.1138,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,25000.0,50000.0,bi,466,15843.1129,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,50000.0,75000.0,bi,113,6839.7616,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,75000.0,100000.0,bi,38,3290.8011,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,100000.0,inf,bi,61,12558.1542,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,TOTAL,TOTAL,bi,181062,338976.9473,DGT libro IP 2014 Excel c_A_V.xlsx
+2014,0.0,700.0,minimo,27540,15217.9,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,700.0,800.0,minimo,18334,11258.1,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,800.0,900.0,minimo,17545,10998.5,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,900.0,1000.0,minimo,15149,9569.9,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,1000.0,1250.0,minimo,28392,17971.6,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,1250.0,1500.0,minimo,18163,11561.8,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,1500.0,2000.0,minimo,20014,12757.3,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,2000.0,2500.0,minimo,10997,7093.4,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,2500.0,3000.0,minimo,6449,4150.7,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,3000.0,3500.0,minimo,4238,2741.1,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,3500.0,4000.0,minimo,2958,1919.4,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,4000.0,4500.0,minimo,2137,1385.9,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,4500.0,5000.0,minimo,1540,997.8,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,5000.0,7500.0,minimo,4012,2610.6,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,7500.0,10000.0,minimo,1609,1041.9,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,10000.0,25000.0,minimo,2119,1370.9,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,25000.0,50000.0,minimo,466,304.0,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,50000.0,75000.0,minimo,113,74.9,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,75000.0,100000.0,minimo,38,24.6,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,100000.0,inf,minimo,61,39.7,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,TOTAL,TOTAL,minimo,181874,113090.0,DGT libro IP 2014 Excel c_A_VI.xlsx
+2014,0.0,700.0,bl,18484,1869.4884,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,700.0,800.0,bl,18331,2504.7451,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,800.0,900.0,bl,17543,3902.0647,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,900.0,1000.0,bl,15149,4806.3797,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,1000.0,1250.0,bl,28392,13735.8443,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,1250.0,1500.0,bl,18163,13235.7088,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,1500.0,2000.0,bl,20014,21672.7966,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,2000.0,2500.0,bl,10997,17386.8634,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,2500.0,3000.0,bl,6449,13449.2106,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,3000.0,3500.0,bl,4238,10966.2368,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,3500.0,4000.0,bl,2958,9136.5492,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,4000.0,4500.0,bl,2137,7668.0403,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,4500.0,5000.0,bl,1540,6305.2925,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,5000.0,7500.0,bl,4012,21640.2646,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,7500.0,10000.0,bl,1609,12788.461,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,10000.0,25000.0,bl,2119,29759.2138,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,25000.0,50000.0,bl,466,15539.1129,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,50000.0,75000.0,bl,113,6764.8616,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,75000.0,100000.0,bl,38,3266.2011,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,100000.0,inf,bl,61,12518.4542,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,TOTAL,TOTAL,bl,172813,228915.7895,DGT libro IP 2014 Excel c_A_VII.xlsx
+2014,0.0,700.0,ci,18484,3.9751,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,700.0,800.0,ci,18331,5.9597,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,800.0,900.0,ci,17543,9.8342,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,900.0,1000.0,ci,15149,13.8231,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,1000.0,1250.0,ci,28392,48.2966,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,1250.0,1500.0,ci,18163,60.4915,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,1500.0,2000.0,ci,20014,132.5656,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,2000.0,2500.0,ci,10997,135.0053,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,2500.0,3000.0,ci,6449,122.8171,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,3000.0,3500.0,ci,4238,109.6608,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,3500.0,4000.0,ci,2958,101.3537,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,4000.0,4500.0,ci,2137,91.5962,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,4500.0,5000.0,ci,1540,79.7235,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,5000.0,7500.0,ci,4012,303.6903,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,7500.0,10000.0,ci,1609,208.3873,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,10000.0,25000.0,ci,2119,584.8378,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,25000.0,50000.0,ci,466,359.675,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,50000.0,75000.0,ci,113,164.6637,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,75000.0,100000.0,ci,38,80.7939,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,100000.0,inf,ci,61,324.6851,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,TOTAL,TOTAL,ci,172813,2941.8353,DGT libro IP 2014 Excel c_A_VIII.xlsx
+2014,0.0,700.0,ci_ajustada,18484,3.9524,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,700.0,800.0,ci_ajustada,18331,5.9164,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,800.0,900.0,ci_ajustada,17543,9.7534,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,900.0,1000.0,ci_ajustada,15149,13.696,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,1000.0,1250.0,ci_ajustada,28392,47.7444,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,1250.0,1500.0,ci_ajustada,18163,59.4448,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,1500.0,2000.0,ci_ajustada,20014,127.7833,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,2000.0,2500.0,ci_ajustada,10997,124.7714,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,2500.0,3000.0,ci_ajustada,6449,106.8687,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,3000.0,3500.0,ci_ajustada,4238,88.5774,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,3500.0,4000.0,ci_ajustada,2958,74.7534,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,4000.0,4500.0,ci_ajustada,2137,62.8168,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,4500.0,5000.0,ci_ajustada,1540,50.0109,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,5000.0,7500.0,ci_ajustada,4012,170.0775,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,7500.0,10000.0,ci_ajustada,1609,101.0035,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,10000.0,25000.0,ci_ajustada,2119,240.5155,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,25000.0,50000.0,ci_ajustada,466,130.5626,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,50000.0,75000.0,ci_ajustada,113,58.68,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,75000.0,100000.0,ci_ajustada,38,27.0893,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,100000.0,inf,ci_ajustada,61,97.247,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,TOTAL,TOTAL,ci_ajustada,172813,1601.2651,DGT libro IP 2014 Excel c_A_X.xlsx
+2014,0.0,700.0,bonif,14,0.0015,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,700.0,800.0,bonif,284,0.0299,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,800.0,900.0,bonif,267,0.0829,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,900.0,1000.0,bonif,258,0.1464,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,1000.0,1250.0,bonif,675,0.8476,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,1250.0,1500.0,bonif,643,1.6923,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,1500.0,2000.0,bonif,1537,9.132,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,2000.0,2500.0,bonif,2284,23.9678,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,2500.0,3000.0,bonif,1730,27.3765,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,3000.0,3500.0,bonif,1405,29.1974,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,3500.0,4000.0,bonif,1058,27.3955,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,4000.0,4500.0,bonif,837,25.9288,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,4500.0,5000.0,bonif,617,21.7652,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,5000.0,7500.0,bonif,1777,84.2012,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,7500.0,10000.0,bonif,728,53.8944,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,10000.0,25000.0,bonif,1119,146.9602,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,25000.0,50000.0,bonif,284,90.6588,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,50000.0,75000.0,bonif,66,38.1455,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,75000.0,100000.0,bonif,24,19.6129,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,100000.0,inf,bonif,38,59.8152,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,TOTAL,TOTAL,bonif,15645,660.852,DGT libro IP 2014 Excel c_A_XI.xlsx
+2014,0.0,700.0,cuota,18484,3.9503,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,700.0,800.0,cuota,18058,5.8824,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,800.0,900.0,cuota,17281,9.6575,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,900.0,1000.0,cuota,14894,13.5347,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,1000.0,1250.0,cuota,27730,46.8209,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,1250.0,1500.0,cuota,17532,57.599,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,1500.0,2000.0,cuota,18496,118.318,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,2000.0,2500.0,cuota,8725,100.4221,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,2500.0,3000.0,cuota,4726,79.1901,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,3000.0,3500.0,cuota,2840,59.1289,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,3500.0,4000.0,cuota,1900,47.0648,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,4000.0,4500.0,cuota,1300,36.7415,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,4500.0,5000.0,cuota,924,28.17,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,5000.0,7500.0,cuota,2237,85.2905,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,7500.0,10000.0,cuota,881,46.6344,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,10000.0,25000.0,cuota,1001,93.2875,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,25000.0,50000.0,cuota,182,39.9004,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,50000.0,75000.0,cuota,47,20.5346,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,75000.0,100000.0,cuota,14,7.4764,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,100000.0,inf,cuota,23,37.426,DGT libro IP 2014 Excel c_A_XII.xlsx
+2014,TOTAL,TOTAL,cuota,157275,937.0297,DGT libro IP 2014 Excel c_A_XII.xlsx
+2015,0.0,700.0,ajuste_limite,166,0.0243,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,700.0,800.0,ajuste_limite,157,0.0459,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,800.0,900.0,ajuste_limite,181,0.0741,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,900.0,1000.0,ajuste_limite,190,0.1228,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,1000.0,1250.0,ajuste_limite,537,0.5687,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,1250.0,1500.0,ajuste_limite,584,1.062,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,1500.0,2000.0,ajuste_limite,1424,4.5685,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,2000.0,2500.0,ajuste_limite,1799,9.3697,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,2500.0,3000.0,ajuste_limite,1902,15.0214,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,3000.0,3500.0,ajuste_limite,1830,20.0824,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,3500.0,4000.0,ajuste_limite,1517,24.0578,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,4000.0,4500.0,ajuste_limite,1245,26.6829,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,4500.0,5000.0,ajuste_limite,1084,28.921,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,5000.0,7500.0,ajuste_limite,2952,128.014,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,7500.0,10000.0,ajuste_limite,1261,103.9625,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,10000.0,25000.0,ajuste_limite,1741,324.659,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,25000.0,50000.0,ajuste_limite,424,222.449,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,50000.0,75000.0,ajuste_limite,121,132.1718,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,75000.0,100000.0,ajuste_limite,27,43.2705,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,100000.0,inf,ajuste_limite,58,297.4029,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,TOTAL,TOTAL,ajuste_limite,19200,1382.5311,DGT libro IP 2015 Excel c_A_IX.xlsx
+2015,0.0,700.0,bi,26955,14175.3821,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,700.0,800.0,bi,18117,13370.4094,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,800.0,900.0,bi,17636,14665.306,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,900.0,1000.0,bi,15475,14304.1784,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,1000.0,1250.0,bi,29199,31603.5797,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,1250.0,1500.0,bi,19286,25379.3199,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,1500.0,2000.0,bi,21221,34905.9019,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,2000.0,2500.0,bi,11796,25034.4285,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,2500.0,3000.0,bi,7092,18456.3032,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,3000.0,3500.0,bi,4521,13926.1983,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,3500.0,4000.0,bi,3256,11520.5087,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,4000.0,4500.0,bi,2247,9084.7651,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,4500.0,5000.0,bi,1796,8062.2837,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,5000.0,7500.0,bi,4388,25287.7536,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,7500.0,10000.0,bi,1736,14325.5439,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,10000.0,25000.0,bi,2315,32351.8205,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,25000.0,50000.0,bi,527,17076.2004,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,50000.0,75000.0,bi,143,8433.6704,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,75000.0,100000.0,bi,32,2754.4287,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,100000.0,inf,bi,71,18252.6689,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,TOTAL,TOTAL,bi,187809,352970.6512,DGT libro IP 2015 Excel c_A_V.xlsx
+2015,0.0,700.0,minimo,27535,15000.3,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,700.0,800.0,minimo,18138,10869.1,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,800.0,900.0,minimo,17650,10842.9,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,900.0,1000.0,minimo,15491,9590.7,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,1000.0,1250.0,minimo,29232,18194.3,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,1250.0,1500.0,minimo,19317,12109.1,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,1500.0,2000.0,minimo,21258,13329.9,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,2000.0,2500.0,minimo,11827,7521.2,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,2500.0,3000.0,minimo,7126,4539.3,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,3000.0,3500.0,minimo,4545,2907.0,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,3500.0,4000.0,minimo,3262,2097.9,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,4000.0,4500.0,minimo,2250,1442.8,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,4500.0,5000.0,minimo,1798,1160.8,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,5000.0,7500.0,minimo,4406,2840.0,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,7500.0,10000.0,minimo,1742,1125.8,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,10000.0,25000.0,minimo,2326,1492.4,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,25000.0,50000.0,minimo,530,345.6,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,50000.0,75000.0,minimo,144,95.0,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,75000.0,100000.0,minimo,32,21.2,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,100000.0,inf,minimo,71,46.9,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,TOTAL,TOTAL,minimo,188680,115572.2,DGT libro IP 2015 Excel c_A_VI.xlsx
+2015,0.0,700.0,bl,19464,1906.9132,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,700.0,800.0,bl,17801,2554.1411,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,800.0,900.0,bl,17463,3861.2212,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,900.0,1000.0,bl,15364,4746.315,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,1000.0,1250.0,bl,29063,13458.3046,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,1250.0,1500.0,bl,19216,13304.9478,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,1500.0,2000.0,bl,21129,21622.8474,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,2000.0,2500.0,bl,11756,17543.3732,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,2500.0,3000.0,bl,7068,13943.3014,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,3000.0,3500.0,bl,4503,11041.6872,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,3500.0,4000.0,bl,3247,9428.8557,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,4000.0,4500.0,bl,2239,7646.756,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,4500.0,5000.0,bl,1788,6906.0798,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,5000.0,7500.0,bl,4375,22464.3697,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,7500.0,10000.0,bl,1735,13203.785,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,10000.0,25000.0,bl,2313,30867.2924,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,25000.0,50000.0,bl,527,16732.7004,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,50000.0,75000.0,bl,143,8339.3704,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,75000.0,100000.0,bl,32,2733.2287,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,100000.0,inf,bl,71,18205.7689,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,TOTAL,TOTAL,bl,179297,240511.2591,DGT libro IP 2015 Excel c_A_VII.xlsx
+2015,0.0,700.0,ci,19464,4.0263,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,700.0,800.0,ci,17801,6.0538,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,800.0,900.0,ci,17463,9.8138,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,900.0,1000.0,ci,15364,13.7887,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,1000.0,1250.0,ci,29063,47.2621,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,1250.0,1500.0,ci,19216,60.5233,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,1500.0,2000.0,ci,21129,131.0244,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,2000.0,2500.0,ci,11756,134.7864,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,2500.0,3000.0,ci,7068,126.1471,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,3000.0,3500.0,ci,4503,109.9871,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,3500.0,4000.0,ci,3247,102.982,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,4000.0,4500.0,ci,2239,90.6732,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,4500.0,5000.0,ci,1788,86.6184,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,5000.0,7500.0,ci,4375,313.906,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,7500.0,10000.0,ci,1735,215.3898,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,10000.0,25000.0,ci,2313,607.7967,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,25000.0,50000.0,ci,527,386.1741,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,50000.0,75000.0,ci,143,207.4805,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,75000.0,100000.0,ci,32,67.3229,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,100000.0,inf,ci,71,472.808,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,TOTAL,TOTAL,ci,179297,3194.5645,DGT libro IP 2015 Excel c_A_VIII.xlsx
+2015,0.0,700.0,ci_ajustada,19464,4.002,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,700.0,800.0,ci_ajustada,17801,6.0079,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,800.0,900.0,ci_ajustada,17463,9.7397,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,900.0,1000.0,ci_ajustada,15364,13.6658,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,1000.0,1250.0,ci_ajustada,29063,46.6935,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,1250.0,1500.0,ci_ajustada,19216,59.4613,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,1500.0,2000.0,ci_ajustada,21129,126.456,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,2000.0,2500.0,ci_ajustada,11756,125.4167,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,2500.0,3000.0,ci_ajustada,7068,111.1257,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,3000.0,3500.0,ci_ajustada,4503,89.9047,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,3500.0,4000.0,ci_ajustada,3247,78.9242,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,4000.0,4500.0,ci_ajustada,2239,63.9903,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,4500.0,5000.0,ci_ajustada,1788,57.6975,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,5000.0,7500.0,ci_ajustada,4375,185.8919,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,7500.0,10000.0,ci_ajustada,1735,111.4273,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,10000.0,25000.0,ci_ajustada,2313,283.1377,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,25000.0,50000.0,ci_ajustada,527,163.725,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,50000.0,75000.0,ci_ajustada,143,75.3087,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,75000.0,100000.0,ci_ajustada,32,24.0525,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,100000.0,inf,ci_ajustada,71,175.4051,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,TOTAL,TOTAL,ci_ajustada,179297,1812.0335,DGT libro IP 2015 Excel c_A_X.xlsx
+2015,0.0,700.0,bonif,12,0.0011,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,700.0,800.0,bonif,393,0.0325,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,800.0,900.0,bonif,457,0.0995,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,900.0,1000.0,bonif,461,0.1818,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,1000.0,1250.0,bonif,1035,0.9125,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,1250.0,1500.0,bonif,871,1.6591,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,1500.0,2000.0,bonif,1637,7.8736,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,2000.0,2500.0,bonif,2426,22.9426,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,2500.0,3000.0,bonif,1987,29.1711,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,3000.0,3500.0,bonif,1460,28.4917,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,3500.0,4000.0,bonif,1233,30.3309,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,4000.0,4500.0,bonif,890,26.3829,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,4500.0,5000.0,bonif,746,25.6424,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,5000.0,7500.0,bonif,1946,91.0021,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,7500.0,10000.0,bonif,832,61.3965,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,10000.0,25000.0,bonif,1197,168.9482,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,25000.0,50000.0,bonif,329,110.4347,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,50000.0,75000.0,bonif,85,49.2146,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,75000.0,100000.0,bonif,22,17.038,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,100000.0,inf,bonif,48,133.6106,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,TOTAL,TOTAL,bonif,18067,805.3664,DGT libro IP 2015 Excel c_A_XI.xlsx
+2015,0.0,700.0,cuota,19463,4.0005,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,700.0,800.0,cuota,17611,5.9722,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,800.0,900.0,cuota,17239,9.6294,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,900.0,1000.0,cuota,15132,13.4688,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,1000.0,1250.0,cuota,28467,45.7122,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,1250.0,1500.0,cuota,18657,57.6813,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,1500.0,2000.0,cuota,19809,118.2484,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,2000.0,2500.0,cuota,9488,102.0401,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,2500.0,3000.0,cuota,5188,81.6109,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,3000.0,3500.0,cuota,3093,61.1654,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,3500.0,4000.0,cuota,2051,48.3349,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,4000.0,4500.0,cuota,1373,37.4261,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,4500.0,5000.0,cuota,1068,31.9961,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,5000.0,7500.0,cuota,2463,94.1087,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,7500.0,10000.0,cuota,916,49.6999,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,10000.0,25000.0,cuota,1132,113.749,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,25000.0,50000.0,cuota,206,53.2884,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,50000.0,75000.0,cuota,60,26.0941,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,75000.0,100000.0,cuota,10,7.0145,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,100000.0,inf,cuota,23,41.7878,DGT libro IP 2015 Excel c_A_XII.xlsx
+2015,TOTAL,TOTAL,cuota,163449,1003.0283,DGT libro IP 2015 Excel c_A_XII.xlsx
+2016,0.0,700.0,ajuste_limite,233,0.0343,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,700.0,800.0,ajuste_limite,215,0.0577,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,800.0,900.0,ajuste_limite,218,0.1008,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,900.0,1000.0,ajuste_limite,216,0.1562,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,1000.0,1250.0,ajuste_limite,636,0.7375,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,1250.0,1500.0,ajuste_limite,737,1.4932,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,1500.0,2000.0,ajuste_limite,1769,5.9683,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,2000.0,2500.0,ajuste_limite,2055,12.0941,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,2500.0,3000.0,ajuste_limite,2074,17.9412,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,3000.0,3500.0,ajuste_limite,1833,22.4672,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,3500.0,4000.0,ajuste_limite,1541,27.7671,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,4000.0,4500.0,ajuste_limite,1313,30.8958,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,4500.0,5000.0,ajuste_limite,1016,30.1646,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,5000.0,7500.0,ajuste_limite,2819,135.3584,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,7500.0,10000.0,ajuste_limite,1181,105.9381,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,10000.0,25000.0,ajuste_limite,1732,349.7802,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,25000.0,50000.0,ajuste_limite,442,250.0225,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,50000.0,75000.0,ajuste_limite,98,110.5141,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,75000.0,100000.0,ajuste_limite,32,52.6003,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,100000.0,inf,ajuste_limite,64,234.4525,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,TOTAL,TOTAL,ajuste_limite,20224,1388.5439,DGT libro IP 2016 Excel c_A_IX.xlsx
+2016,0.0,700.0,bi,36037,19195.4253,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,700.0,800.0,bi,20533,15396.5908,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,800.0,900.0,bi,18591,15781.3983,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,900.0,1000.0,bi,15968,15149.5377,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,1000.0,1250.0,bi,29198,32605.4021,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,1250.0,1500.0,bi,18675,25496.5829,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,1500.0,2000.0,bi,20374,35022.6909,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,2000.0,2500.0,bi,11054,24603.9888,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,2500.0,3000.0,bi,6447,17591.0389,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,3000.0,3500.0,bi,4261,13774.7833,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,3500.0,4000.0,bi,2992,11171.7338,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,4000.0,4500.0,bi,2240,9491.3992,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,4500.0,5000.0,bi,1609,7626.3973,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,5000.0,7500.0,bi,4133,24875.1072,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,7500.0,10000.0,bi,1666,14349.8486,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,10000.0,25000.0,bi,2305,33731.2351,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,25000.0,50000.0,bi,525,17895.7108,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,50000.0,75000.0,bi,114,6830.903,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,75000.0,100000.0,bi,38,3372.0516,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,100000.0,inf,bi,83,15501.4448,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,TOTAL,TOTAL,bi,196843,359463.2703,DGT libro IP 2016 Excel c_A_V.xlsx
+2016,0.0,700.0,minimo,36962,19562.5,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,700.0,800.0,minimo,20533,12074.7,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,800.0,900.0,minimo,18591,11118.0,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,900.0,1000.0,minimo,15968,9620.5,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,1000.0,1250.0,minimo,29198,17687.6,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,1250.0,1500.0,minimo,18675,11395.0,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,1500.0,2000.0,minimo,20374,12437.1,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,2000.0,2500.0,minimo,11054,6877.6,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,2500.0,3000.0,minimo,6447,4024.0,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,3000.0,3500.0,minimo,4261,2682.2,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,3500.0,4000.0,minimo,2992,1894.8,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,4000.0,4500.0,minimo,2240,1417.6,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,4500.0,5000.0,minimo,1609,1011.5,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,5000.0,7500.0,minimo,4133,2636.5,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,7500.0,10000.0,minimo,1666,1064.1,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,10000.0,25000.0,minimo,2305,1470.5,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,25000.0,50000.0,minimo,525,341.7,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,50000.0,75000.0,minimo,114,74.4,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,75000.0,100000.0,minimo,38,24.9,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,100000.0,inf,minimo,83,54.9,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,TOTAL,TOTAL,minimo,197768,117470.1,DGT libro IP 2016 Excel c_A_VI.xlsx
+2016,0.0,700.0,bl,26977,2860.6464,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,700.0,800.0,bl,20524,3323.5159,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,800.0,900.0,bl,18584,4664.4669,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,900.0,1000.0,bl,15960,5529.3673,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,1000.0,1250.0,bl,29198,14917.8021,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,1250.0,1500.0,bl,18675,14101.583,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,1500.0,2000.0,bl,20374,22585.5909,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,2000.0,2500.0,bl,11054,17726.3888,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,2500.0,3000.0,bl,6447,13567.0389,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,3000.0,3500.0,bl,4261,11092.5833,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,3500.0,4000.0,bl,2992,9276.9338,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,4000.0,4500.0,bl,2240,8073.7992,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,4500.0,5000.0,bl,1609,6614.8973,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,5000.0,7500.0,bl,4133,22238.6072,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,7500.0,10000.0,bl,1666,13285.7486,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,10000.0,25000.0,bl,2305,32260.7351,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,25000.0,50000.0,bl,525,17554.0108,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,50000.0,75000.0,bl,114,6756.503,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,75000.0,100000.0,bl,38,3347.1516,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,100000.0,inf,bl,83,15446.5448,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,TOTAL,TOTAL,bl,187759,245223.9147,DGT libro IP 2016 Excel c_A_VII.xlsx
+2016,0.0,700.0,ci,26977,6.1913,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,700.0,800.0,ci,20524,8.2014,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,800.0,900.0,ci,18584,12.604,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,900.0,1000.0,ci,15960,17.0809,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,1000.0,1250.0,ci,29198,56.2009,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,1250.0,1500.0,ci,18675,69.2882,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,1500.0,2000.0,ci,20374,146.1607,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,2000.0,2500.0,ci,11054,144.5287,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,2500.0,3000.0,ci,6447,129.0498,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,3000.0,3500.0,ci,4261,114.9827,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,3500.0,4000.0,ci,2992,106.3775,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,4000.0,4500.0,ci,2240,99.6304,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,4500.0,5000.0,ci,1609,86.3146,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,5000.0,7500.0,ci,4133,320.1047,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,7500.0,10000.0,ci,1666,223.2228,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,10000.0,25000.0,ci,2305,648.4752,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,25000.0,50000.0,ci,525,412.0224,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,50000.0,75000.0,ci,114,169.7637,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,75000.0,100000.0,ci,38,84.8784,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,100000.0,inf,ci,83,401.9426,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,TOTAL,TOTAL,ci,187759,3257.021,DGT libro IP 2016 Excel c_A_VIII.xlsx
+2016,0.0,700.0,ci_ajustada,26977,6.1571,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,700.0,800.0,ci_ajustada,20524,8.1437,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,800.0,900.0,ci_ajustada,18584,12.5032,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,900.0,1000.0,ci_ajustada,15960,16.9247,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,1000.0,1250.0,ci_ajustada,29198,55.4634,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,1250.0,1500.0,ci_ajustada,18675,67.7949,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,1500.0,2000.0,ci_ajustada,20374,140.1924,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,2000.0,2500.0,ci_ajustada,11054,132.4346,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,2500.0,3000.0,ci_ajustada,6447,111.1086,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,3000.0,3500.0,ci_ajustada,4261,92.5156,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,3500.0,4000.0,ci_ajustada,2992,78.6103,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,4000.0,4500.0,ci_ajustada,2240,68.7346,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,4500.0,5000.0,ci_ajustada,1609,56.15,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,5000.0,7500.0,ci_ajustada,4133,184.7463,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,7500.0,10000.0,ci_ajustada,1666,117.2847,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,10000.0,25000.0,ci_ajustada,2305,298.695,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,25000.0,50000.0,ci_ajustada,525,161.9999,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,50000.0,75000.0,ci_ajustada,114,59.2496,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,75000.0,100000.0,ci_ajustada,38,32.2781,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,100000.0,inf,ci_ajustada,83,167.4902,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,TOTAL,TOTAL,ci_ajustada,187759,1868.4771,DGT libro IP 2016 Excel c_A_X.xlsx
+2016,0.0,700.0,bonif,20,0.0014,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,700.0,800.0,bonif,501,0.0418,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,800.0,900.0,bonif,537,0.1288,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,900.0,1000.0,bonif,502,0.2192,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,1000.0,1250.0,bonif,1117,1.126,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,1250.0,1500.0,bonif,924,2.0373,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,1500.0,2000.0,bonif,1890,10.1458,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,2000.0,2500.0,bonif,2443,24.8855,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,2500.0,3000.0,bonif,1874,29.3204,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,3000.0,3500.0,bonif,1499,31.1517,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,3500.0,4000.0,bonif,1152,30.1523,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,4000.0,4500.0,bonif,908,28.3688,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,4500.0,5000.0,bonif,676,25.0954,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,5000.0,7500.0,bonif,1964,95.8183,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,7500.0,10000.0,bonif,825,64.7141,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,10000.0,25000.0,bonif,1239,181.8117,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,25000.0,50000.0,bonif,334,113.7867,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,50000.0,75000.0,bonif,69,38.8684,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,75000.0,100000.0,bonif,24,23.7975,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,100000.0,inf,bonif,59,123.619,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,TOTAL,TOTAL,bonif,18557,825.0902,DGT libro IP 2016 Excel c_A_XI.xlsx
+2016,0.0,700.0,cuota,26976,6.1551,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,700.0,800.0,cuota,20245,8.0981,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,800.0,900.0,cuota,18283,12.3599,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,900.0,1000.0,cuota,15700,16.6864,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,1000.0,1250.0,cuota,28548,54.2603,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,1250.0,1500.0,cuota,18056,65.6158,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,1500.0,2000.0,cuota,18789,129.6838,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,2000.0,2500.0,cuota,8773,107.2597,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,2500.0,3000.0,cuota,4663,81.4852,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,3000.0,3500.0,cuota,2816,61.1596,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,3500.0,4000.0,cuota,1874,48.1536,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,4000.0,4500.0,cuota,1363,40.2593,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,4500.0,5000.0,cuota,953,30.8615,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,5000.0,7500.0,cuota,2200,88.1631,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,7500.0,10000.0,cuota,853,52.2612,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,10000.0,25000.0,cuota,1086,116.3889,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,25000.0,50000.0,cuota,198,48.2113,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,50000.0,75000.0,cuota,46,20.3812,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,75000.0,100000.0,cuota,14,8.4787,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,100000.0,inf,cuota,24,43.8054,DGT libro IP 2016 Excel c_A_XII.xlsx
+2016,TOTAL,TOTAL,cuota,171460,1039.7279,DGT libro IP 2016 Excel c_A_XII.xlsx
+2017,0.0,700.0,ajuste_limite,272,0.0404,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,700.0,800.0,ajuste_limite,220,0.0628,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,800.0,900.0,ajuste_limite,245,0.1171,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,900.0,1000.0,ajuste_limite,230,0.1586,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,1000.0,1250.0,ajuste_limite,619,0.7543,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,1250.0,1500.0,ajuste_limite,817,1.6912,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,1500.0,2000.0,ajuste_limite,1821,6.4343,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,2000.0,2500.0,ajuste_limite,2165,12.5957,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,2500.0,3000.0,ajuste_limite,2118,18.8294,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,3000.0,3500.0,ajuste_limite,1874,23.2241,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,3500.0,4000.0,ajuste_limite,1681,29.3777,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,4000.0,4500.0,ajuste_limite,1342,31.7243,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,4500.0,5000.0,ajuste_limite,1054,31.136,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,5000.0,7500.0,ajuste_limite,2998,143.3589,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,7500.0,10000.0,ajuste_limite,1267,112.4615,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,10000.0,25000.0,ajuste_limite,1879,379.3758,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,25000.0,50000.0,ajuste_limite,438,248.6496,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,50000.0,75000.0,ajuste_limite,96,104.7795,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,75000.0,100000.0,ajuste_limite,47,76.1392,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,100000.0,inf,ajuste_limite,59,245.2661,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,TOTAL,TOTAL,ajuste_limite,21242,1466.1765,DGT libro IP 2017 Excel c_A_IX.xlsx
+2017,0.0,700.0,bi,36123,19243.0952,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,700.0,800.0,bi,20236,15180.0934,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,800.0,900.0,bi,19070,16196.2134,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,900.0,1000.0,bi,16231,15403.3356,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,1000.0,1250.0,bi,29925,33388.0718,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,1250.0,1500.0,bi,19443,26534.862,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,1500.0,2000.0,bi,21220,36505.2081,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,2000.0,2500.0,bi,11421,25434.1994,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,2500.0,3000.0,bi,6843,18699.3315,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,3000.0,3500.0,bi,4343,14050.4939,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,3500.0,4000.0,bi,3178,11863.9643,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,4000.0,4500.0,bi,2289,9694.8684,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,4500.0,5000.0,bi,1691,8007.7018,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,5000.0,7500.0,bi,4406,26569.8393,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,7500.0,10000.0,bi,1763,15131.6597,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,10000.0,25000.0,bi,2493,36747.2322,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,25000.0,50000.0,bi,558,19168.0697,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,50000.0,75000.0,bi,115,6880.4203,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,75000.0,100000.0,bi,54,4685.7,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,100000.0,inf,bi,84,20584.2298,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,TOTAL,TOTAL,bi,201486,379968.5899,DGT libro IP 2017 Excel c_A_V.xlsx
+2017,0.0,700.0,minimo,37074,19630.0,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,700.0,800.0,minimo,20236,11811.6,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,800.0,900.0,minimo,19070,11371.6,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,900.0,1000.0,minimo,16231,9762.9,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,1000.0,1250.0,minimo,29925,18140.9,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,1250.0,1500.0,minimo,19443,11842.7,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,1500.0,2000.0,minimo,21220,12965.2,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,2000.0,2500.0,minimo,11421,7099.6,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,2500.0,3000.0,minimo,6843,4272.6,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,3000.0,3500.0,minimo,4343,2730.0,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,3500.0,4000.0,minimo,3178,2010.0,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,4000.0,4500.0,minimo,2289,1450.4,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,4500.0,5000.0,minimo,1691,1074.0,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,5000.0,7500.0,minimo,4406,2807.8,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,7500.0,10000.0,minimo,1763,1123.5,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,10000.0,25000.0,minimo,2493,1588.5,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,25000.0,50000.0,minimo,558,364.7,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,50000.0,75000.0,minimo,115,74.5,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,75000.0,100000.0,minimo,54,35.3,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,100000.0,inf,minimo,84,55.7,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,TOTAL,TOTAL,minimo,202437,120211.5,DGT libro IP 2017 Excel c_A_VI.xlsx
+2017,0.0,700.0,bl,27012,2867.4299,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,700.0,800.0,bl,20224,3371.236,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,800.0,900.0,bl,19063,4825.6614,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,900.0,1000.0,bl,16227,5640.5898,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,1000.0,1250.0,bl,29925,15247.1718,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,1250.0,1500.0,bl,19443,14692.162,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,1500.0,2000.0,bl,21220,23540.0081,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,2000.0,2500.0,bl,11421,18334.5994,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,2500.0,3000.0,bl,6843,14426.7315,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,3000.0,3500.0,bl,4343,11320.4939,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,3500.0,4000.0,bl,3178,9853.9643,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,4000.0,4500.0,bl,2289,8244.4684,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,4500.0,5000.0,bl,1691,6933.7018,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,5000.0,7500.0,bl,4406,23762.0393,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,7500.0,10000.0,bl,1763,14008.1597,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,10000.0,25000.0,bl,2493,35158.7322,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,25000.0,50000.0,bl,558,18803.3697,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,50000.0,75000.0,bl,115,6805.9203,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,75000.0,100000.0,bl,54,4650.4,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,100000.0,inf,bl,84,20528.5298,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,TOTAL,TOTAL,bl,192352,263015.3694,DGT libro IP 2017 Excel c_A_VII.xlsx
+2017,0.0,700.0,ci,27012,6.2082,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,700.0,800.0,ci,20224,8.3375,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,800.0,900.0,ci,19063,13.0896,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,900.0,1000.0,ci,16227,17.4734,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,1000.0,1250.0,ci,29925,57.486,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,1250.0,1500.0,ci,19443,72.3585,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,1500.0,2000.0,ci,21220,152.7901,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,2000.0,2500.0,ci,11421,149.9685,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,2500.0,3000.0,ci,6843,137.7432,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,3000.0,3500.0,ci,4343,117.7479,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,3500.0,4000.0,ci,3178,113.0696,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,4000.0,4500.0,ci,2289,101.9199,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,4500.0,5000.0,ci,1691,90.4852,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,5000.0,7500.0,ci,4406,343.1732,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,7500.0,10000.0,ci,1763,234.9301,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,10000.0,25000.0,ci,2493,708.8226,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,25000.0,50000.0,ci,558,442.5503,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,50000.0,75000.0,ci,115,170.3916,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,75000.0,100000.0,ci,54,116.7509,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,100000.0,inf,ci,84,534.9149,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,TOTAL,TOTAL,ci,192352,3590.2113,DGT libro IP 2017 Excel c_A_VIII.xlsx
+2017,0.0,700.0,ci_ajustada,27012,6.1679,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,700.0,800.0,ci_ajustada,20224,8.2747,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,800.0,900.0,ci_ajustada,19063,12.9724,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,900.0,1000.0,ci_ajustada,16227,17.3148,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,1000.0,1250.0,ci_ajustada,29925,56.7317,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,1250.0,1500.0,ci_ajustada,19443,70.6673,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,1500.0,2000.0,ci_ajustada,21220,146.3558,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,2000.0,2500.0,ci_ajustada,11421,137.3728,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,2500.0,3000.0,ci_ajustada,6843,118.9138,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,3000.0,3500.0,ci_ajustada,4343,94.5238,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,3500.0,4000.0,ci_ajustada,3178,83.6919,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,4000.0,4500.0,ci_ajustada,2289,70.1956,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,4500.0,5000.0,ci_ajustada,1691,59.3492,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,5000.0,7500.0,ci_ajustada,4406,199.8143,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,7500.0,10000.0,ci_ajustada,1763,122.4686,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,10000.0,25000.0,ci_ajustada,2493,329.4468,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,25000.0,50000.0,ci_ajustada,558,193.9007,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,50000.0,75000.0,ci_ajustada,115,65.6122,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,75000.0,100000.0,ci_ajustada,54,40.6117,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,100000.0,inf,ci_ajustada,84,289.6488,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,TOTAL,TOTAL,ci_ajustada,192352,2124.0348,DGT libro IP 2017 Excel c_A_X.xlsx
+2017,0.0,700.0,bonif,25,0.0023,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,700.0,800.0,bonif,457,0.036,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,800.0,900.0,bonif,513,0.1181,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,900.0,1000.0,bonif,497,0.2241,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,1000.0,1250.0,bonif,1150,1.1502,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,1250.0,1500.0,bonif,969,2.1084,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,1500.0,2000.0,bonif,1960,10.5351,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,2000.0,2500.0,bonif,2519,25.3299,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,2500.0,3000.0,bonif,1977,31.2495,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,3000.0,3500.0,bonif,1509,31.7811,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,3500.0,4000.0,bonif,1219,31.5994,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,4000.0,4500.0,bonif,937,28.8291,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,4500.0,5000.0,bonif,738,27.2695,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,5000.0,7500.0,bonif,2068,101.8359,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,7500.0,10000.0,bonif,882,69.2796,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,10000.0,25000.0,bonif,1336,204.5156,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,25000.0,50000.0,bonif,366,138.9036,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,50000.0,75000.0,bonif,71,47.3707,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,75000.0,100000.0,bonif,34,26.0866,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,100000.0,inf,bonif,58,230.2067,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,TOTAL,TOTAL,bonif,19285,1008.4317,DGT libro IP 2017 Excel c_A_XI.xlsx
+2017,0.0,700.0,cuota,27011,6.1648,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,700.0,800.0,cuota,19978,8.2347,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,800.0,900.0,cuota,18794,12.841,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,900.0,1000.0,cuota,15946,17.0762,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,1000.0,1250.0,cuota,29262,55.4969,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,1250.0,1500.0,cuota,18784,68.4218,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,1500.0,2000.0,cuota,19606,135.4381,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,2000.0,2500.0,cuota,9088,111.7113,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,2500.0,3000.0,cuota,4956,87.3055,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,3000.0,3500.0,cuota,2887,62.5588,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,3500.0,4000.0,cuota,2003,51.8578,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,4000.0,4500.0,cuota,1384,41.1969,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,4500.0,5000.0,cuota,979,31.8167,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,5000.0,7500.0,cuota,2377,97.1757,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,7500.0,10000.0,cuota,896,52.9778,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,10000.0,25000.0,cuota,1177,124.5172,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,25000.0,50000.0,cuota,198,54.9929,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,50000.0,75000.0,cuota,46,18.2415,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,75000.0,100000.0,cuota,20,14.5233,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,100000.0,inf,cuota,26,59.4315,DGT libro IP 2017 Excel c_A_XII.xlsx
+2017,TOTAL,TOTAL,cuota,175418,1111.9803,DGT libro IP 2017 Excel c_A_XII.xlsx
+2018,0.0,700.0,bi,37666,20050.0,DGT libro IP 2018 PDF anexo A.V
+2018,700.0,800.0,bi,20839,15630.2,DGT libro IP 2018 PDF anexo A.V
+2018,800.0,900.0,bi,19288,16380.4,DGT libro IP 2018 PDF anexo A.V
+2018,900.0,1000.0,bi,16490,15650.6,DGT libro IP 2018 PDF anexo A.V
+2018,1000.0,1250.0,bi,30563,34097.2,DGT libro IP 2018 PDF anexo A.V
+2018,1250.0,1500.0,bi,19290,26335.1,DGT libro IP 2018 PDF anexo A.V
+2018,1500.0,2000.0,bi,21402,36841.6,DGT libro IP 2018 PDF anexo A.V
+2018,2000.0,2500.0,bi,11625,25901.6,DGT libro IP 2018 PDF anexo A.V
+2018,2500.0,3000.0,bi,6844,18698.2,DGT libro IP 2018 PDF anexo A.V
+2018,3000.0,3500.0,bi,4459,14423.9,DGT libro IP 2018 PDF anexo A.V
+2018,3500.0,4000.0,bi,3234,12097.5,DGT libro IP 2018 PDF anexo A.V
+2018,4000.0,4500.0,bi,2256,9562.0,DGT libro IP 2018 PDF anexo A.V
+2018,4500.0,5000.0,bi,1609,7624.4,DGT libro IP 2018 PDF anexo A.V
+2018,5000.0,7500.0,bi,4383,26362.3,DGT libro IP 2018 PDF anexo A.V
+2018,7500.0,10000.0,bi,1782,15336.8,DGT libro IP 2018 PDF anexo A.V
+2018,10000.0,25000.0,bi,2460,35879.2,DGT libro IP 2018 PDF anexo A.V
+2018,25000.0,50000.0,bi,579,19817.4,DGT libro IP 2018 PDF anexo A.V
+2018,50000.0,75000.0,bi,124,7457.0,DGT libro IP 2018 PDF anexo A.V
+2018,75000.0,100000.0,bi,48,4235.4,DGT libro IP 2018 PDF anexo A.V
+2018,100000.0,inf,bi,75,16445.2,DGT libro IP 2018 PDF anexo A.V
+2018,TOTAL,TOTAL,bi,205016,378826.1,DGT libro IP 2018 PDF anexo A.V
+2018,0.0,700.0,minimo,38687,20499.2,DGT libro IP 2018 PDF anexo A.VI
+2018,700.0,800.0,minimo,20839,12209.7,DGT libro IP 2018 PDF anexo A.VI
+2018,800.0,900.0,minimo,19288,11483.3,DGT libro IP 2018 PDF anexo A.VI
+2018,900.0,1000.0,minimo,16490,9924.9,DGT libro IP 2018 PDF anexo A.VI
+2018,1000.0,1250.0,minimo,30563,18507.7,DGT libro IP 2018 PDF anexo A.VI
+2018,1250.0,1500.0,minimo,19290,11767.7,DGT libro IP 2018 PDF anexo A.VI
+2018,1500.0,2000.0,minimo,21402,13080.1,DGT libro IP 2018 PDF anexo A.VI
+2018,2000.0,2500.0,minimo,11625,7210.9,DGT libro IP 2018 PDF anexo A.VI
+2018,2500.0,3000.0,minimo,6844,4274.2,DGT libro IP 2018 PDF anexo A.VI
+2018,3000.0,3500.0,minimo,4459,2802.7,DGT libro IP 2018 PDF anexo A.VI
+2018,3500.0,4000.0,minimo,3234,2048.5,DGT libro IP 2018 PDF anexo A.VI
+2018,4000.0,4500.0,minimo,2256,1429.2,DGT libro IP 2018 PDF anexo A.VI
+2018,4500.0,5000.0,minimo,1609,1017.4,DGT libro IP 2018 PDF anexo A.VI
+2018,5000.0,7500.0,minimo,4383,2792.9,DGT libro IP 2018 PDF anexo A.VI
+2018,7500.0,10000.0,minimo,1782,1132.0,DGT libro IP 2018 PDF anexo A.VI
+2018,10000.0,25000.0,minimo,2460,1568.7,DGT libro IP 2018 PDF anexo A.VI
+2018,25000.0,50000.0,minimo,579,380.5,DGT libro IP 2018 PDF anexo A.VI
+2018,50000.0,75000.0,minimo,124,81.0,DGT libro IP 2018 PDF anexo A.VI
+2018,75000.0,100000.0,minimo,48,31.5,DGT libro IP 2018 PDF anexo A.VI
+2018,100000.0,inf,minimo,75,49.5,DGT libro IP 2018 PDF anexo A.VI
+2018,TOTAL,TOTAL,minimo,206037,122291.6,DGT libro IP 2018 PDF anexo A.VI
+2018,0.0,700.0,bl,28001,2966.2,DGT libro IP 2018 PDF anexo A.VII
+2018,700.0,800.0,bl,20829,3422.9,DGT libro IP 2018 PDF anexo A.VII
+2018,800.0,900.0,bl,19275,4899.1,DGT libro IP 2018 PDF anexo A.VII
+2018,900.0,1000.0,bl,16485,5726.0,DGT libro IP 2018 PDF anexo A.VII
+2018,1000.0,1250.0,bl,30563,15589.5,DGT libro IP 2018 PDF anexo A.VII
+2018,1250.0,1500.0,bl,19290,14567.4,DGT libro IP 2018 PDF anexo A.VII
+2018,1500.0,2000.0,bl,21402,23761.5,DGT libro IP 2018 PDF anexo A.VII
+2018,2000.0,2500.0,bl,11625,18690.7,DGT libro IP 2018 PDF anexo A.VII
+2018,2500.0,3000.0,bl,6844,14424.0,DGT libro IP 2018 PDF anexo A.VII
+2018,3000.0,3500.0,bl,4459,11621.2,DGT libro IP 2018 PDF anexo A.VII
+2018,3500.0,4000.0,bl,3234,10049.0,DGT libro IP 2018 PDF anexo A.VII
+2018,4000.0,4500.0,bl,2256,8132.8,DGT libro IP 2018 PDF anexo A.VII
+2018,4500.0,5000.0,bl,1609,6607.0,DGT libro IP 2018 PDF anexo A.VII
+2018,5000.0,7500.0,bl,4383,23569.4,DGT libro IP 2018 PDF anexo A.VII
+2018,7500.0,10000.0,bl,1782,14204.8,DGT libro IP 2018 PDF anexo A.VII
+2018,10000.0,25000.0,bl,2460,34310.5,DGT libro IP 2018 PDF anexo A.VII
+2018,25000.0,50000.0,bl,579,19436.9,DGT libro IP 2018 PDF anexo A.VII
+2018,50000.0,75000.0,bl,124,7376.0,DGT libro IP 2018 PDF anexo A.VII
+2018,75000.0,100000.0,bl,48,4203.9,DGT libro IP 2018 PDF anexo A.VII
+2018,100000.0,inf,bl,75,16395.7,DGT libro IP 2018 PDF anexo A.VII
+2018,TOTAL,TOTAL,bl,195323,259954.5,DGT libro IP 2018 PDF anexo A.VII
+2018,0.0,700.0,ci,28000,6.4,DGT libro IP 2018 PDF anexo A.VIII
+2018,700.0,800.0,ci,20827,8.5,DGT libro IP 2018 PDF anexo A.VIII
+2018,800.0,900.0,ci,19275,13.3,DGT libro IP 2018 PDF anexo A.VIII
+2018,900.0,1000.0,ci,16485,17.7,DGT libro IP 2018 PDF anexo A.VIII
+2018,1000.0,1250.0,ci,30563,58.7,DGT libro IP 2018 PDF anexo A.VIII
+2018,1250.0,1500.0,ci,19290,71.6,DGT libro IP 2018 PDF anexo A.VIII
+2018,1500.0,2000.0,ci,21402,154.0,DGT libro IP 2018 PDF anexo A.VIII
+2018,2000.0,2500.0,ci,11625,152.7,DGT libro IP 2018 PDF anexo A.VIII
+2018,2500.0,3000.0,ci,6844,137.3,DGT libro IP 2018 PDF anexo A.VIII
+2018,3000.0,3500.0,ci,4459,120.7,DGT libro IP 2018 PDF anexo A.VIII
+2018,3500.0,4000.0,ci,3234,115.6,DGT libro IP 2018 PDF anexo A.VIII
+2018,4000.0,4500.0,ci,2256,100.0,DGT libro IP 2018 PDF anexo A.VIII
+2018,4500.0,5000.0,ci,1609,86.1,DGT libro IP 2018 PDF anexo A.VIII
+2018,5000.0,7500.0,ci,4383,340.5,DGT libro IP 2018 PDF anexo A.VIII
+2018,7500.0,10000.0,ci,1782,238.8,DGT libro IP 2018 PDF anexo A.VIII
+2018,10000.0,25000.0,ci,2460,686.9,DGT libro IP 2018 PDF anexo A.VIII
+2018,25000.0,50000.0,ci,579,458.5,DGT libro IP 2018 PDF anexo A.VIII
+2018,50000.0,75000.0,ci,124,182.4,DGT libro IP 2018 PDF anexo A.VIII
+2018,75000.0,100000.0,ci,48,104.4,DGT libro IP 2018 PDF anexo A.VIII
+2018,100000.0,inf,ci,75,431.2,DGT libro IP 2018 PDF anexo A.VIII
+2018,TOTAL,TOTAL,ci,195320,3485.3,DGT libro IP 2018 PDF anexo A.VIII
+2018,0.0,700.0,ajuste_limite,319,0.0,DGT libro IP 2018 PDF anexo A.IX
+2018,700.0,800.0,ajuste_limite,205,0.1,DGT libro IP 2018 PDF anexo A.IX
+2018,800.0,900.0,ajuste_limite,241,0.1,DGT libro IP 2018 PDF anexo A.IX
+2018,900.0,1000.0,ajuste_limite,281,0.2,DGT libro IP 2018 PDF anexo A.IX
+2018,1000.0,1250.0,ajuste_limite,721,0.8,DGT libro IP 2018 PDF anexo A.IX
+2018,1250.0,1500.0,ajuste_limite,903,1.8,DGT libro IP 2018 PDF anexo A.IX
+2018,1500.0,2000.0,ajuste_limite,1832,6.7,DGT libro IP 2018 PDF anexo A.IX
+2018,2000.0,2500.0,ajuste_limite,2181,13.1,DGT libro IP 2018 PDF anexo A.IX
+2018,2500.0,3000.0,ajuste_limite,2171,18.7,DGT libro IP 2018 PDF anexo A.IX
+2018,3000.0,3500.0,ajuste_limite,1856,23.8,DGT libro IP 2018 PDF anexo A.IX
+2018,3500.0,4000.0,ajuste_limite,1637,29.0,DGT libro IP 2018 PDF anexo A.IX
+2018,4000.0,4500.0,ajuste_limite,1275,29.3,DGT libro IP 2018 PDF anexo A.IX
+2018,4500.0,5000.0,ajuste_limite,976,29.2,DGT libro IP 2018 PDF anexo A.IX
+2018,5000.0,7500.0,ajuste_limite,2837,137.1,DGT libro IP 2018 PDF anexo A.IX
+2018,7500.0,10000.0,ajuste_limite,1272,113.7,DGT libro IP 2018 PDF anexo A.IX
+2018,10000.0,25000.0,ajuste_limite,1812,361.3,DGT libro IP 2018 PDF anexo A.IX
+2018,25000.0,50000.0,ajuste_limite,423,242.7,DGT libro IP 2018 PDF anexo A.IX
+2018,50000.0,75000.0,ajuste_limite,102,106.8,DGT libro IP 2018 PDF anexo A.IX
+2018,75000.0,100000.0,ajuste_limite,34,54.3,DGT libro IP 2018 PDF anexo A.IX
+2018,100000.0,inf,ajuste_limite,63,265.4,DGT libro IP 2018 PDF anexo A.IX
+2018,TOTAL,TOTAL,ajuste_limite,21141,1434.2,DGT libro IP 2018 PDF anexo A.IX
+2018,0.0,700.0,ci_ajustada,28000,6.4,DGT libro IP 2018 PDF anexo A.X
+2018,700.0,800.0,ci_ajustada,20827,8.4,DGT libro IP 2018 PDF anexo A.X
+2018,800.0,900.0,ci_ajustada,19275,13.2,DGT libro IP 2018 PDF anexo A.X
+2018,900.0,1000.0,ci_ajustada,16485,17.5,DGT libro IP 2018 PDF anexo A.X
+2018,1000.0,1250.0,ci_ajustada,30563,57.9,DGT libro IP 2018 PDF anexo A.X
+2018,1250.0,1500.0,ci_ajustada,19290,69.8,DGT libro IP 2018 PDF anexo A.X
+2018,1500.0,2000.0,ci_ajustada,21402,147.3,DGT libro IP 2018 PDF anexo A.X
+2018,2000.0,2500.0,ci_ajustada,11625,139.6,DGT libro IP 2018 PDF anexo A.X
+2018,2500.0,3000.0,ci_ajustada,6844,118.6,DGT libro IP 2018 PDF anexo A.X
+2018,3000.0,3500.0,ci_ajustada,4459,96.9,DGT libro IP 2018 PDF anexo A.X
+2018,3500.0,4000.0,ci_ajustada,3234,86.6,DGT libro IP 2018 PDF anexo A.X
+2018,4000.0,4500.0,ci_ajustada,2256,70.7,DGT libro IP 2018 PDF anexo A.X
+2018,4500.0,5000.0,ci_ajustada,1609,56.9,DGT libro IP 2018 PDF anexo A.X
+2018,5000.0,7500.0,ci_ajustada,4383,203.4,DGT libro IP 2018 PDF anexo A.X
+2018,7500.0,10000.0,ci_ajustada,1782,125.1,DGT libro IP 2018 PDF anexo A.X
+2018,10000.0,25000.0,ci_ajustada,2460,325.5,DGT libro IP 2018 PDF anexo A.X
+2018,25000.0,50000.0,ci_ajustada,579,215.8,DGT libro IP 2018 PDF anexo A.X
+2018,50000.0,75000.0,ci_ajustada,124,75.6,DGT libro IP 2018 PDF anexo A.X
+2018,75000.0,100000.0,ci_ajustada,48,50.1,DGT libro IP 2018 PDF anexo A.X
+2018,100000.0,inf,ci_ajustada,75,165.8,DGT libro IP 2018 PDF anexo A.X
+2018,TOTAL,TOTAL,ci_ajustada,195320,2051.1,DGT libro IP 2018 PDF anexo A.X
+2018,0.0,700.0,bonif,26,0.0,DGT libro IP 2018 PDF anexo A.XI
+2018,700.0,800.0,bonif,502,0.0,DGT libro IP 2018 PDF anexo A.XI
+2018,800.0,900.0,bonif,512,0.1,DGT libro IP 2018 PDF anexo A.XI
+2018,900.0,1000.0,bonif,519,0.3,DGT libro IP 2018 PDF anexo A.XI
+2018,1000.0,1250.0,bonif,1194,1.4,DGT libro IP 2018 PDF anexo A.XI
+2018,1250.0,1500.0,bonif,970,2.3,DGT libro IP 2018 PDF anexo A.XI
+2018,1500.0,2000.0,bonif,2163,12.1,DGT libro IP 2018 PDF anexo A.XI
+2018,2000.0,2500.0,bonif,2586,26.6,DGT libro IP 2018 PDF anexo A.XI
+2018,2500.0,3000.0,bonif,2010,31.7,DGT libro IP 2018 PDF anexo A.XI
+2018,3000.0,3500.0,bonif,1586,33.4,DGT libro IP 2018 PDF anexo A.XI
+2018,3500.0,4000.0,bonif,1233,32.7,DGT libro IP 2018 PDF anexo A.XI
+2018,4000.0,4500.0,bonif,989,32.2,DGT libro IP 2018 PDF anexo A.XI
+2018,4500.0,5000.0,bonif,682,25.5,DGT libro IP 2018 PDF anexo A.XI
+2018,5000.0,7500.0,bonif,2036,102.5,DGT libro IP 2018 PDF anexo A.XI
+2018,7500.0,10000.0,bonif,888,70.4,DGT libro IP 2018 PDF anexo A.XI
+2018,10000.0,25000.0,bonif,1341,202.1,DGT libro IP 2018 PDF anexo A.XI
+2018,25000.0,50000.0,bonif,380,151.7,DGT libro IP 2018 PDF anexo A.XI
+2018,50000.0,75000.0,bonif,81,51.6,DGT libro IP 2018 PDF anexo A.XI
+2018,75000.0,100000.0,bonif,36,41.9,DGT libro IP 2018 PDF anexo A.XI
+2018,100000.0,inf,bonif,49,105.6,DGT libro IP 2018 PDF anexo A.XI
+2018,TOTAL,TOTAL,bonif,19783,924.2,DGT libro IP 2018 PDF anexo A.XI
+2018,0.0,700.0,cuota,27999,6.4,DGT libro IP 2018 PDF anexo A.XII
+2018,700.0,800.0,cuota,20547,8.3,DGT libro IP 2018 PDF anexo A.XII
+2018,800.0,900.0,cuota,18992,13.0,DGT libro IP 2018 PDF anexo A.XII
+2018,900.0,1000.0,cuota,16203,17.2,DGT libro IP 2018 PDF anexo A.XII
+2018,1000.0,1250.0,cuota,29869,56.5,DGT libro IP 2018 PDF anexo A.XII
+2018,1250.0,1500.0,cuota,18631,67.4,DGT libro IP 2018 PDF anexo A.XII
+2018,1500.0,2000.0,cuota,19598,134.7,DGT libro IP 2018 PDF anexo A.XII
+2018,2000.0,2500.0,cuota,9213,112.7,DGT libro IP 2018 PDF anexo A.XII
+2018,2500.0,3000.0,cuota,4934,86.7,DGT libro IP 2018 PDF anexo A.XII
+2018,3000.0,3500.0,cuota,2931,63.3,DGT libro IP 2018 PDF anexo A.XII
+2018,3500.0,4000.0,cuota,2046,53.6,DGT libro IP 2018 PDF anexo A.XII
+2018,4000.0,4500.0,cuota,1298,38.3,DGT libro IP 2018 PDF anexo A.XII
+2018,4500.0,5000.0,cuota,945,31.1,DGT libro IP 2018 PDF anexo A.XII
+2018,5000.0,7500.0,cuota,2387,100.4,DGT libro IP 2018 PDF anexo A.XII
+2018,7500.0,10000.0,cuota,914,54.4,DGT libro IP 2018 PDF anexo A.XII
+2018,10000.0,25000.0,cuota,1137,123.2,DGT libro IP 2018 PDF anexo A.XII
+2018,25000.0,50000.0,cuota,204,64.1,DGT libro IP 2018 PDF anexo A.XII
+2018,50000.0,75000.0,cuota,45,24.0,DGT libro IP 2018 PDF anexo A.XII
+2018,75000.0,100000.0,cuota,12,8.2,DGT libro IP 2018 PDF anexo A.XII
+2018,100000.0,inf,cuota,26,60.2,DGT libro IP 2018 PDF anexo A.XII
+2018,TOTAL,TOTAL,cuota,177931,1123.4,DGT libro IP 2018 PDF anexo A.XII
+2019,0.0,700.0,bi,37051,19591.7,DGT libro IP 2019 PDF anexo A.V
+2019,700.0,800.0,bi,20697,15535.5,DGT libro IP 2019 PDF anexo A.V
+2019,800.0,900.0,bi,19419,16492.3,DGT libro IP 2019 PDF anexo A.V
+2019,900.0,1000.0,bi,17080,16203.3,DGT libro IP 2019 PDF anexo A.V
+2019,1000.0,1250.0,bi,31418,35062.3,DGT libro IP 2019 PDF anexo A.V
+2019,1250.0,1500.0,bi,20542,28042.8,DGT libro IP 2019 PDF anexo A.V
+2019,1500.0,2000.0,bi,22609,38908.0,DGT libro IP 2019 PDF anexo A.V
+2019,2000.0,2500.0,bi,12371,27536.3,DGT libro IP 2019 PDF anexo A.V
+2019,2500.0,3000.0,bi,7344,20050.3,DGT libro IP 2019 PDF anexo A.V
+2019,3000.0,3500.0,bi,4735,15308.8,DGT libro IP 2019 PDF anexo A.V
+2019,3500.0,4000.0,bi,3366,12598.8,DGT libro IP 2019 PDF anexo A.V
+2019,4000.0,4500.0,bi,2441,10344.5,DGT libro IP 2019 PDF anexo A.V
+2019,4500.0,5000.0,bi,1840,8724.2,DGT libro IP 2019 PDF anexo A.V
+2019,5000.0,7500.0,bi,4735,28635.6,DGT libro IP 2019 PDF anexo A.V
+2019,7500.0,10000.0,bi,1933,16629.6,DGT libro IP 2019 PDF anexo A.V
+2019,10000.0,25000.0,bi,2776,41049.3,DGT libro IP 2019 PDF anexo A.V
+2019,25000.0,50000.0,bi,629,21513.1,DGT libro IP 2019 PDF anexo A.V
+2019,50000.0,75000.0,bi,133,8096.5,DGT libro IP 2019 PDF anexo A.V
+2019,75000.0,100000.0,bi,58,4907.7,DGT libro IP 2019 PDF anexo A.V
+2019,100000.0,inf,bi,100,22346.0,DGT libro IP 2019 PDF anexo A.V
+2019,TOTAL,TOTAL,bi,211277,407576.5,DGT libro IP 2019 PDF anexo A.V
+2019,0.0,700.0,minimo,38058,20181.2,DGT libro IP 2019 PDF anexo A.VI
+2019,700.0,800.0,minimo,20697,12062.7,DGT libro IP 2019 PDF anexo A.VI
+2019,800.0,900.0,minimo,19419,11545.7,DGT libro IP 2019 PDF anexo A.VI
+2019,900.0,1000.0,minimo,17080,10248.6,DGT libro IP 2019 PDF anexo A.VI
+2019,1000.0,1250.0,minimo,31418,18993.7,DGT libro IP 2019 PDF anexo A.VI
+2019,1250.0,1500.0,minimo,20542,12519.0,DGT libro IP 2019 PDF anexo A.VI
+2019,1500.0,2000.0,minimo,22609,13792.8,DGT libro IP 2019 PDF anexo A.VI
+2019,2000.0,2500.0,minimo,12371,7661.6,DGT libro IP 2019 PDF anexo A.VI
+2019,2500.0,3000.0,minimo,7344,4574.1,DGT libro IP 2019 PDF anexo A.VI
+2019,3000.0,3500.0,minimo,4735,2977.2,DGT libro IP 2019 PDF anexo A.VI
+2019,3500.0,4000.0,minimo,3366,2123.5,DGT libro IP 2019 PDF anexo A.VI
+2019,4000.0,4500.0,minimo,2441,1544.3,DGT libro IP 2019 PDF anexo A.VI
+2019,4500.0,5000.0,minimo,1840,1169.6,DGT libro IP 2019 PDF anexo A.VI
+2019,5000.0,7500.0,minimo,4735,3014.4,DGT libro IP 2019 PDF anexo A.VI
+2019,7500.0,10000.0,minimo,1933,1235.0,DGT libro IP 2019 PDF anexo A.VI
+2019,10000.0,25000.0,minimo,2776,1772.0,DGT libro IP 2019 PDF anexo A.VI
+2019,25000.0,50000.0,minimo,629,411.3,DGT libro IP 2019 PDF anexo A.VI
+2019,50000.0,75000.0,minimo,133,87.8,DGT libro IP 2019 PDF anexo A.VI
+2019,75000.0,100000.0,minimo,58,37.8,DGT libro IP 2019 PDF anexo A.VI
+2019,100000.0,inf,minimo,100,66.0,DGT libro IP 2019 PDF anexo A.VI
+2019,TOTAL,TOTAL,minimo,212284,126018.3,DGT libro IP 2019 PDF anexo A.VI
+2019,0.0,700.0,bl,27232,2955.5,DGT libro IP 2019 PDF anexo A.VII
+2019,700.0,800.0,bl,20687,3474.7,DGT libro IP 2019 PDF anexo A.VII
+2019,800.0,900.0,bl,19411,4947.9,DGT libro IP 2019 PDF anexo A.VII
+2019,900.0,1000.0,bl,17073,5955.1,DGT libro IP 2019 PDF anexo A.VII
+2019,1000.0,1250.0,bl,31418,16068.6,DGT libro IP 2019 PDF anexo A.VII
+2019,1250.0,1500.0,bl,20542,15523.8,DGT libro IP 2019 PDF anexo A.VII
+2019,1500.0,2000.0,bl,22609,25115.2,DGT libro IP 2019 PDF anexo A.VII
+2019,2000.0,2500.0,bl,12371,19874.7,DGT libro IP 2019 PDF anexo A.VII
+2019,2500.0,3000.0,bl,7344,15476.2,DGT libro IP 2019 PDF anexo A.VII
+2019,3000.0,3500.0,bl,4735,12331.6,DGT libro IP 2019 PDF anexo A.VII
+2019,3500.0,4000.0,bl,3366,10475.3,DGT libro IP 2019 PDF anexo A.VII
+2019,4000.0,4500.0,bl,2441,8800.2,DGT libro IP 2019 PDF anexo A.VII
+2019,4500.0,5000.0,bl,1840,7554.6,DGT libro IP 2019 PDF anexo A.VII
+2019,5000.0,7500.0,bl,4735,25621.2,DGT libro IP 2019 PDF anexo A.VII
+2019,7500.0,10000.0,bl,1933,15394.6,DGT libro IP 2019 PDF anexo A.VII
+2019,10000.0,25000.0,bl,2776,39277.3,DGT libro IP 2019 PDF anexo A.VII
+2019,25000.0,50000.0,bl,629,21101.8,DGT libro IP 2019 PDF anexo A.VII
+2019,50000.0,75000.0,bl,133,8008.7,DGT libro IP 2019 PDF anexo A.VII
+2019,75000.0,100000.0,bl,58,4869.9,DGT libro IP 2019 PDF anexo A.VII
+2019,100000.0,inf,bl,100,22280.0,DGT libro IP 2019 PDF anexo A.VII
+2019,TOTAL,TOTAL,bl,201433,285106.8,DGT libro IP 2019 PDF anexo A.VII
+2019,0.0,700.0,ci,27232,6.4,DGT libro IP 2019 PDF anexo A.VIII
+2019,700.0,800.0,ci,20687,8.6,DGT libro IP 2019 PDF anexo A.VIII
+2019,800.0,900.0,ci,19411,13.4,DGT libro IP 2019 PDF anexo A.VIII
+2019,900.0,1000.0,ci,17073,18.3,DGT libro IP 2019 PDF anexo A.VIII
+2019,1000.0,1250.0,ci,31418,60.2,DGT libro IP 2019 PDF anexo A.VIII
+2019,1250.0,1500.0,ci,20542,75.7,DGT libro IP 2019 PDF anexo A.VIII
+2019,1500.0,2000.0,ci,22609,161.7,DGT libro IP 2019 PDF anexo A.VIII
+2019,2000.0,2500.0,ci,12371,161.3,DGT libro IP 2019 PDF anexo A.VIII
+2019,2500.0,3000.0,ci,7344,146.5,DGT libro IP 2019 PDF anexo A.VIII
+2019,3000.0,3500.0,ci,4735,127.4,DGT libro IP 2019 PDF anexo A.VIII
+2019,3500.0,4000.0,ci,3366,119.8,DGT libro IP 2019 PDF anexo A.VIII
+2019,4000.0,4500.0,ci,2441,108.0,DGT libro IP 2019 PDF anexo A.VIII
+2019,4500.0,5000.0,ci,1840,98.0,DGT libro IP 2019 PDF anexo A.VIII
+2019,5000.0,7500.0,ci,4735,369.5,DGT libro IP 2019 PDF anexo A.VIII
+2019,7500.0,10000.0,ci,1933,256.8,DGT libro IP 2019 PDF anexo A.VIII
+2019,10000.0,25000.0,ci,2776,788.3,DGT libro IP 2019 PDF anexo A.VIII
+2019,25000.0,50000.0,ci,629,496.3,DGT libro IP 2019 PDF anexo A.VIII
+2019,50000.0,75000.0,ci,133,197.7,DGT libro IP 2019 PDF anexo A.VIII
+2019,75000.0,100000.0,ci,58,122.4,DGT libro IP 2019 PDF anexo A.VIII
+2019,100000.0,inf,ci,100,563.3,DGT libro IP 2019 PDF anexo A.VIII
+2019,TOTAL,TOTAL,ci,201433,3899.4,DGT libro IP 2019 PDF anexo A.VIII
+2019,0.0,700.0,ajuste_limite,294,0.0,DGT libro IP 2019 PDF anexo A.IX
+2019,700.0,800.0,ajuste_limite,209,0.1,DGT libro IP 2019 PDF anexo A.IX
+2019,800.0,900.0,ajuste_limite,255,0.1,DGT libro IP 2019 PDF anexo A.IX
+2019,900.0,1000.0,ajuste_limite,285,0.2,DGT libro IP 2019 PDF anexo A.IX
+2019,1000.0,1250.0,ajuste_limite,827,0.9,DGT libro IP 2019 PDF anexo A.IX
+2019,1250.0,1500.0,ajuste_limite,973,1.9,DGT libro IP 2019 PDF anexo A.IX
+2019,1500.0,2000.0,ajuste_limite,2026,7.5,DGT libro IP 2019 PDF anexo A.IX
+2019,2000.0,2500.0,ajuste_limite,2223,13.4,DGT libro IP 2019 PDF anexo A.IX
+2019,2500.0,3000.0,ajuste_limite,2246,19.3,DGT libro IP 2019 PDF anexo A.IX
+2019,3000.0,3500.0,ajuste_limite,1990,24.5,DGT libro IP 2019 PDF anexo A.IX
+2019,3500.0,4000.0,ajuste_limite,1690,29.4,DGT libro IP 2019 PDF anexo A.IX
+2019,4000.0,4500.0,ajuste_limite,1349,31.1,DGT libro IP 2019 PDF anexo A.IX
+2019,4500.0,5000.0,ajuste_limite,1104,32.9,DGT libro IP 2019 PDF anexo A.IX
+2019,5000.0,7500.0,ajuste_limite,3114,149.8,DGT libro IP 2019 PDF anexo A.IX
+2019,7500.0,10000.0,ajuste_limite,1353,121.3,DGT libro IP 2019 PDF anexo A.IX
+2019,10000.0,25000.0,ajuste_limite,2053,412.1,DGT libro IP 2019 PDF anexo A.IX
+2019,25000.0,50000.0,ajuste_limite,495,283.7,DGT libro IP 2019 PDF anexo A.IX
+2019,50000.0,75000.0,ajuste_limite,105,112.4,DGT libro IP 2019 PDF anexo A.IX
+2019,75000.0,100000.0,ajuste_limite,50,79.0,DGT libro IP 2019 PDF anexo A.IX
+2019,100000.0,inf,ajuste_limite,77,335.1,DGT libro IP 2019 PDF anexo A.IX
+2019,TOTAL,TOTAL,ajuste_limite,22718,1654.9,DGT libro IP 2019 PDF anexo A.IX
+2019,0.0,700.0,ci_ajustada,27232,6.4,DGT libro IP 2019 PDF anexo A.X
+2019,700.0,800.0,ci_ajustada,20687,8.5,DGT libro IP 2019 PDF anexo A.X
+2019,800.0,900.0,ci_ajustada,19411,13.2,DGT libro IP 2019 PDF anexo A.X
+2019,900.0,1000.0,ci_ajustada,17073,18.2,DGT libro IP 2019 PDF anexo A.X
+2019,1000.0,1250.0,ci_ajustada,31418,59.3,DGT libro IP 2019 PDF anexo A.X
+2019,1250.0,1500.0,ci_ajustada,20542,73.7,DGT libro IP 2019 PDF anexo A.X
+2019,1500.0,2000.0,ci_ajustada,22609,154.2,DGT libro IP 2019 PDF anexo A.X
+2019,2000.0,2500.0,ci_ajustada,12371,147.9,DGT libro IP 2019 PDF anexo A.X
+2019,2500.0,3000.0,ci_ajustada,7344,127.1,DGT libro IP 2019 PDF anexo A.X
+2019,3000.0,3500.0,ci_ajustada,4735,102.9,DGT libro IP 2019 PDF anexo A.X
+2019,3500.0,4000.0,ci_ajustada,3366,90.4,DGT libro IP 2019 PDF anexo A.X
+2019,4000.0,4500.0,ci_ajustada,2441,76.9,DGT libro IP 2019 PDF anexo A.X
+2019,4500.0,5000.0,ci_ajustada,1840,65.1,DGT libro IP 2019 PDF anexo A.X
+2019,5000.0,7500.0,ci_ajustada,4735,219.6,DGT libro IP 2019 PDF anexo A.X
+2019,7500.0,10000.0,ci_ajustada,1933,135.5,DGT libro IP 2019 PDF anexo A.X
+2019,10000.0,25000.0,ci_ajustada,2776,376.1,DGT libro IP 2019 PDF anexo A.X
+2019,25000.0,50000.0,ci_ajustada,629,212.5,DGT libro IP 2019 PDF anexo A.X
+2019,50000.0,75000.0,ci_ajustada,133,85.3,DGT libro IP 2019 PDF anexo A.X
+2019,75000.0,100000.0,ci_ajustada,58,43.3,DGT libro IP 2019 PDF anexo A.X
+2019,100000.0,inf,ci_ajustada,100,228.2,DGT libro IP 2019 PDF anexo A.X
+2019,TOTAL,TOTAL,ci_ajustada,201433,2244.5,DGT libro IP 2019 PDF anexo A.X
+2019,0.0,700.0,bonif,25,0.0,DGT libro IP 2019 PDF anexo A.XI
+2019,700.0,800.0,bonif,454,0.0,DGT libro IP 2019 PDF anexo A.XI
+2019,800.0,900.0,bonif,484,0.1,DGT libro IP 2019 PDF anexo A.XI
+2019,900.0,1000.0,bonif,538,0.3,DGT libro IP 2019 PDF anexo A.XI
+2019,1000.0,1250.0,bonif,1183,1.3,DGT libro IP 2019 PDF anexo A.XI
+2019,1250.0,1500.0,bonif,1038,2.5,DGT libro IP 2019 PDF anexo A.XI
+2019,1500.0,2000.0,bonif,2036,11.4,DGT libro IP 2019 PDF anexo A.XI
+2019,2000.0,2500.0,bonif,2632,27.3,DGT libro IP 2019 PDF anexo A.XI
+2019,2500.0,3000.0,bonif,2099,33.4,DGT libro IP 2019 PDF anexo A.XI
+2019,3000.0,3500.0,bonif,1608,33.9,DGT libro IP 2019 PDF anexo A.XI
+2019,3500.0,4000.0,bonif,1235,32.7,DGT libro IP 2019 PDF anexo A.XI
+2019,4000.0,4500.0,bonif,1024,33.5,DGT libro IP 2019 PDF anexo A.XI
+2019,4500.0,5000.0,bonif,810,30.3,DGT libro IP 2019 PDF anexo A.XI
+2019,5000.0,7500.0,bonif,2159,108.5,DGT libro IP 2019 PDF anexo A.XI
+2019,7500.0,10000.0,bonif,991,77.3,DGT libro IP 2019 PDF anexo A.XI
+2019,10000.0,25000.0,bonif,1494,230.5,DGT libro IP 2019 PDF anexo A.XI
+2019,25000.0,50000.0,bonif,400,150.0,DGT libro IP 2019 PDF anexo A.XI
+2019,50000.0,75000.0,bonif,93,61.0,DGT libro IP 2019 PDF anexo A.XI
+2019,75000.0,100000.0,bonif,36,30.1,DGT libro IP 2019 PDF anexo A.XI
+2019,100000.0,inf,bonif,69,157.6,DGT libro IP 2019 PDF anexo A.XI
+2019,TOTAL,TOTAL,bonif,20408,1021.6,DGT libro IP 2019 PDF anexo A.XI
+2019,0.0,700.0,cuota,27232,6.4,DGT libro IP 2019 PDF anexo A.XII
+2019,700.0,800.0,cuota,20458,8.5,DGT libro IP 2019 PDF anexo A.XII
+2019,800.0,900.0,cuota,19155,13.1,DGT libro IP 2019 PDF anexo A.XII
+2019,900.0,1000.0,cuota,16765,17.9,DGT libro IP 2019 PDF anexo A.XII
+2019,1000.0,1250.0,cuota,30755,57.9,DGT libro IP 2019 PDF anexo A.XII
+2019,1250.0,1500.0,cuota,19849,71.1,DGT libro IP 2019 PDF anexo A.XII
+2019,1500.0,2000.0,cuota,20939,142.5,DGT libro IP 2019 PDF anexo A.XII
+2019,2000.0,2500.0,cuota,9938,120.2,DGT libro IP 2019 PDF anexo A.XII
+2019,2500.0,3000.0,cuota,5352,93.4,DGT libro IP 2019 PDF anexo A.XII
+2019,3000.0,3500.0,cuota,3179,68.8,DGT libro IP 2019 PDF anexo A.XII
+2019,3500.0,4000.0,cuota,2175,57.3,DGT libro IP 2019 PDF anexo A.XII
+2019,4000.0,4500.0,cuota,1449,43.3,DGT libro IP 2019 PDF anexo A.XII
+2019,4500.0,5000.0,cuota,1057,34.5,DGT libro IP 2019 PDF anexo A.XII
+2019,5000.0,7500.0,cuota,2631,110.5,DGT libro IP 2019 PDF anexo A.XII
+2019,7500.0,10000.0,cuota,956,57.9,DGT libro IP 2019 PDF anexo A.XII
+2019,10000.0,25000.0,cuota,1304,145.3,DGT libro IP 2019 PDF anexo A.XII
+2019,25000.0,50000.0,cuota,234,62.6,DGT libro IP 2019 PDF anexo A.XII
+2019,50000.0,75000.0,cuota,42,24.2,DGT libro IP 2019 PDF anexo A.XII
+2019,75000.0,100000.0,cuota,22,13.2,DGT libro IP 2019 PDF anexo A.XII
+2019,100000.0,inf,cuota,31,70.6,DGT libro IP 2019 PDF anexo A.XII
+2019,TOTAL,TOTAL,cuota,183523,1219.1,DGT libro IP 2019 PDF anexo A.XII
+2020,0.0,700.0,bi,38372,20429.4,DGT libro IP 2020 PDF anexo A.V
+2020,700.0,800.0,bi,21620,16219.6,DGT libro IP 2020 PDF anexo A.V
+2020,800.0,900.0,bi,20132,17103.9,DGT libro IP 2020 PDF anexo A.V
+2020,900.0,1000.0,bi,17499,16601.5,DGT libro IP 2020 PDF anexo A.V
+2020,1000.0,1250.0,bi,32424,36192.1,DGT libro IP 2020 PDF anexo A.V
+2020,1250.0,1500.0,bi,21000,28678.6,DGT libro IP 2020 PDF anexo A.V
+2020,1500.0,2000.0,bi,22999,39555.1,DGT libro IP 2020 PDF anexo A.V
+2020,2000.0,2500.0,bi,12882,28654.7,DGT libro IP 2020 PDF anexo A.V
+2020,2500.0,3000.0,bi,7427,20294.2,DGT libro IP 2020 PDF anexo A.V
+2020,3000.0,3500.0,bi,4930,15945.2,DGT libro IP 2020 PDF anexo A.V
+2020,3500.0,4000.0,bi,3470,12971.5,DGT libro IP 2020 PDF anexo A.V
+2020,4000.0,4500.0,bi,2524,10691.0,DGT libro IP 2020 PDF anexo A.V
+2020,4500.0,5000.0,bi,1833,8684.6,DGT libro IP 2020 PDF anexo A.V
+2020,5000.0,7500.0,bi,5011,30283.0,DGT libro IP 2020 PDF anexo A.V
+2020,7500.0,10000.0,bi,2060,17693.5,DGT libro IP 2020 PDF anexo A.V
+2020,10000.0,25000.0,bi,2841,41873.0,DGT libro IP 2020 PDF anexo A.V
+2020,25000.0,50000.0,bi,632,21627.1,DGT libro IP 2020 PDF anexo A.V
+2020,50000.0,75000.0,bi,169,10309.7,DGT libro IP 2020 PDF anexo A.V
+2020,75000.0,100000.0,bi,53,4603.3,DGT libro IP 2020 PDF anexo A.V
+2020,100000.0,inf,bi,96,20669.6,DGT libro IP 2020 PDF anexo A.V
+2020,TOTAL,TOTAL,bi,217974,419080.6,DGT libro IP 2020 PDF anexo A.V
+2020,0.0,700.0,minimo,39389,20827.6,DGT libro IP 2020 PDF anexo A.VI
+2020,700.0,800.0,minimo,21620,12585.8,DGT libro IP 2020 PDF anexo A.VI
+2020,800.0,900.0,minimo,20132,11968.8,DGT libro IP 2020 PDF anexo A.VI
+2020,900.0,1000.0,minimo,17499,10508.0,DGT libro IP 2020 PDF anexo A.VI
+2020,1000.0,1250.0,minimo,32424,19573.4,DGT libro IP 2020 PDF anexo A.VI
+2020,1250.0,1500.0,minimo,21000,12797.8,DGT libro IP 2020 PDF anexo A.VI
+2020,1500.0,2000.0,minimo,22999,14029.2,DGT libro IP 2020 PDF anexo A.VI
+2020,2000.0,2500.0,minimo,12882,7979.6,DGT libro IP 2020 PDF anexo A.VI
+2020,2500.0,3000.0,minimo,7427,4622.7,DGT libro IP 2020 PDF anexo A.VI
+2020,3000.0,3500.0,minimo,4930,3089.6,DGT libro IP 2020 PDF anexo A.VI
+2020,3500.0,4000.0,minimo,3470,2193.4,DGT libro IP 2020 PDF anexo A.VI
+2020,4000.0,4500.0,minimo,2524,1601.4,DGT libro IP 2020 PDF anexo A.VI
+2020,4500.0,5000.0,minimo,1833,1156.5,DGT libro IP 2020 PDF anexo A.VI
+2020,5000.0,7500.0,minimo,5011,3197.9,DGT libro IP 2020 PDF anexo A.VI
+2020,7500.0,10000.0,minimo,2060,1313.8,DGT libro IP 2020 PDF anexo A.VI
+2020,10000.0,25000.0,minimo,2841,1815.3,DGT libro IP 2020 PDF anexo A.VI
+2020,25000.0,50000.0,minimo,632,412.0,DGT libro IP 2020 PDF anexo A.VI
+2020,50000.0,75000.0,minimo,169,112.2,DGT libro IP 2020 PDF anexo A.VI
+2020,75000.0,100000.0,minimo,53,34.3,DGT libro IP 2020 PDF anexo A.VI
+2020,100000.0,inf,minimo,96,62.9,DGT libro IP 2020 PDF anexo A.VI
+2020,TOTAL,TOTAL,minimo,218991,129882.2,DGT libro IP 2020 PDF anexo A.VI
+2020,0.0,700.0,bl,28392,3089.5,DGT libro IP 2020 PDF anexo A.VII
+2020,700.0,800.0,bl,21611,3635.9,DGT libro IP 2020 PDF anexo A.VII
+2020,800.0,900.0,bl,20124,5136.2,DGT libro IP 2020 PDF anexo A.VII
+2020,900.0,1000.0,bl,17488,6094.2,DGT libro IP 2020 PDF anexo A.VII
+2020,1000.0,1250.0,bl,32424,16618.7,DGT libro IP 2020 PDF anexo A.VII
+2020,1250.0,1500.0,bl,21000,15880.8,DGT libro IP 2020 PDF anexo A.VII
+2020,1500.0,2000.0,bl,22999,25525.9,DGT libro IP 2020 PDF anexo A.VII
+2020,2000.0,2500.0,bl,12882,20675.1,DGT libro IP 2020 PDF anexo A.VII
+2020,2500.0,3000.0,bl,7427,15671.5,DGT libro IP 2020 PDF anexo A.VII
+2020,3000.0,3500.0,bl,4930,12855.6,DGT libro IP 2020 PDF anexo A.VII
+2020,3500.0,4000.0,bl,3470,10778.1,DGT libro IP 2020 PDF anexo A.VII
+2020,4000.0,4500.0,bl,2524,9089.6,DGT libro IP 2020 PDF anexo A.VII
+2020,4500.0,5000.0,bl,1833,7528.1,DGT libro IP 2020 PDF anexo A.VII
+2020,5000.0,7500.0,bl,5011,27085.1,DGT libro IP 2020 PDF anexo A.VII
+2020,7500.0,10000.0,bl,2060,16379.7,DGT libro IP 2020 PDF anexo A.VII
+2020,10000.0,25000.0,bl,2841,40057.7,DGT libro IP 2020 PDF anexo A.VII
+2020,25000.0,50000.0,bl,632,21215.1,DGT libro IP 2020 PDF anexo A.VII
+2020,50000.0,75000.0,bl,169,10197.5,DGT libro IP 2020 PDF anexo A.VII
+2020,75000.0,100000.0,bl,53,4569.0,DGT libro IP 2020 PDF anexo A.VII
+2020,100000.0,inf,bl,96,20606.7,DGT libro IP 2020 PDF anexo A.VII
+2020,TOTAL,TOTAL,bl,207966,292690.0,DGT libro IP 2020 PDF anexo A.VII
+2020,0.0,700.0,ci,28392,6.7,DGT libro IP 2020 PDF anexo A.VIII
+2020,700.0,800.0,ci,21611,9.0,DGT libro IP 2020 PDF anexo A.VIII
+2020,800.0,900.0,ci,20124,13.9,DGT libro IP 2020 PDF anexo A.VIII
+2020,900.0,1000.0,ci,17488,18.8,DGT libro IP 2020 PDF anexo A.VIII
+2020,1000.0,1250.0,ci,32424,62.3,DGT libro IP 2020 PDF anexo A.VIII
+2020,1250.0,1500.0,ci,21000,77.5,DGT libro IP 2020 PDF anexo A.VIII
+2020,1500.0,2000.0,ci,22999,164.1,DGT libro IP 2020 PDF anexo A.VIII
+2020,2000.0,2500.0,ci,12882,167.8,DGT libro IP 2020 PDF anexo A.VIII
+2020,2500.0,3000.0,ci,7427,148.2,DGT libro IP 2020 PDF anexo A.VIII
+2020,3000.0,3500.0,ci,4930,133.3,DGT libro IP 2020 PDF anexo A.VIII
+2020,3500.0,4000.0,ci,3470,122.9,DGT libro IP 2020 PDF anexo A.VIII
+2020,4000.0,4500.0,ci,2524,111.7,DGT libro IP 2020 PDF anexo A.VIII
+2020,4500.0,5000.0,ci,1833,97.9,DGT libro IP 2020 PDF anexo A.VIII
+2020,5000.0,7500.0,ci,5011,390.2,DGT libro IP 2020 PDF anexo A.VIII
+2020,7500.0,10000.0,ci,2060,273.9,DGT libro IP 2020 PDF anexo A.VIII
+2020,10000.0,25000.0,ci,2841,803.1,DGT libro IP 2020 PDF anexo A.VIII
+2020,25000.0,50000.0,ci,632,498.2,DGT libro IP 2020 PDF anexo A.VIII
+2020,50000.0,75000.0,ci,169,251.9,DGT libro IP 2020 PDF anexo A.VIII
+2020,75000.0,100000.0,ci,53,115.5,DGT libro IP 2020 PDF anexo A.VIII
+2020,100000.0,inf,ci,96,522.0,DGT libro IP 2020 PDF anexo A.VIII
+2020,TOTAL,TOTAL,ci,207966,3988.7,DGT libro IP 2020 PDF anexo A.VIII
+2020,0.0,700.0,ajuste_limite,364,0.1,DGT libro IP 2020 PDF anexo A.IX
+2020,700.0,800.0,ajuste_limite,533,0.1,DGT libro IP 2020 PDF anexo A.IX
+2020,800.0,900.0,ajuste_limite,634,0.2,DGT libro IP 2020 PDF anexo A.IX
+2020,900.0,1000.0,ajuste_limite,581,0.3,DGT libro IP 2020 PDF anexo A.IX
+2020,1000.0,1250.0,ajuste_limite,1641,1.2,DGT libro IP 2020 PDF anexo A.IX
+2020,1250.0,1500.0,ajuste_limite,1856,2.6,DGT libro IP 2020 PDF anexo A.IX
+2020,1500.0,2000.0,ajuste_limite,3721,8.8,DGT libro IP 2020 PDF anexo A.IX
+2020,2000.0,2500.0,ajuste_limite,4621,16.9,DGT libro IP 2020 PDF anexo A.IX
+2020,2500.0,3000.0,ajuste_limite,3911,23.2,DGT libro IP 2020 PDF anexo A.IX
+2020,3000.0,3500.0,ajuste_limite,3221,29.9,DGT libro IP 2020 PDF anexo A.IX
+2020,3500.0,4000.0,ajuste_limite,2539,33.8,DGT libro IP 2020 PDF anexo A.IX
+2020,4000.0,4500.0,ajuste_limite,1967,36.5,DGT libro IP 2020 PDF anexo A.IX
+2020,4500.0,5000.0,ajuste_limite,1482,36.3,DGT libro IP 2020 PDF anexo A.IX
+2020,5000.0,7500.0,ajuste_limite,4229,171.5,DGT libro IP 2020 PDF anexo A.IX
+2020,7500.0,10000.0,ajuste_limite,1824,139.5,DGT libro IP 2020 PDF anexo A.IX
+2020,10000.0,25000.0,ajuste_limite,2568,430.3,DGT libro IP 2020 PDF anexo A.IX
+2020,25000.0,50000.0,ajuste_limite,592,289.6,DGT libro IP 2020 PDF anexo A.IX
+2020,50000.0,75000.0,ajuste_limite,161,155.9,DGT libro IP 2020 PDF anexo A.IX
+2020,75000.0,100000.0,ajuste_limite,50,72.1,DGT libro IP 2020 PDF anexo A.IX
+2020,100000.0,inf,ajuste_limite,89,331.0,DGT libro IP 2020 PDF anexo A.IX
+2020,TOTAL,TOTAL,ajuste_limite,36584,1779.8,DGT libro IP 2020 PDF anexo A.IX
+2020,0.0,700.0,ci_ajustada,28392,6.6,DGT libro IP 2020 PDF anexo A.X
+2020,700.0,800.0,ci_ajustada,21611,8.9,DGT libro IP 2020 PDF anexo A.X
+2020,800.0,900.0,ci_ajustada,20124,13.7,DGT libro IP 2020 PDF anexo A.X
+2020,900.0,1000.0,ci_ajustada,17488,18.5,DGT libro IP 2020 PDF anexo A.X
+2020,1000.0,1250.0,ci_ajustada,32424,61.1,DGT libro IP 2020 PDF anexo A.X
+2020,1250.0,1500.0,ci_ajustada,21000,74.9,DGT libro IP 2020 PDF anexo A.X
+2020,1500.0,2000.0,ci_ajustada,22999,155.3,DGT libro IP 2020 PDF anexo A.X
+2020,2000.0,2500.0,ci_ajustada,12882,150.9,DGT libro IP 2020 PDF anexo A.X
+2020,2500.0,3000.0,ci_ajustada,7427,125.0,DGT libro IP 2020 PDF anexo A.X
+2020,3000.0,3500.0,ci_ajustada,4930,103.4,DGT libro IP 2020 PDF anexo A.X
+2020,3500.0,4000.0,ci_ajustada,3470,89.1,DGT libro IP 2020 PDF anexo A.X
+2020,4000.0,4500.0,ci_ajustada,2524,75.1,DGT libro IP 2020 PDF anexo A.X
+2020,4500.0,5000.0,ci_ajustada,1833,61.6,DGT libro IP 2020 PDF anexo A.X
+2020,5000.0,7500.0,ci_ajustada,5011,218.7,DGT libro IP 2020 PDF anexo A.X
+2020,7500.0,10000.0,ci_ajustada,2060,134.4,DGT libro IP 2020 PDF anexo A.X
+2020,10000.0,25000.0,ci_ajustada,2841,372.8,DGT libro IP 2020 PDF anexo A.X
+2020,25000.0,50000.0,ci_ajustada,632,208.6,DGT libro IP 2020 PDF anexo A.X
+2020,50000.0,75000.0,ci_ajustada,169,96.0,DGT libro IP 2020 PDF anexo A.X
+2020,75000.0,100000.0,ci_ajustada,53,43.4,DGT libro IP 2020 PDF anexo A.X
+2020,100000.0,inf,ci_ajustada,96,191.0,DGT libro IP 2020 PDF anexo A.X
+2020,TOTAL,TOTAL,ci_ajustada,207966,2208.9,DGT libro IP 2020 PDF anexo A.X
+2020,0.0,700.0,bonif,33,0.0,DGT libro IP 2020 PDF anexo A.XI
+2020,700.0,800.0,bonif,265,0.0,DGT libro IP 2020 PDF anexo A.XI
+2020,800.0,900.0,bonif,303,0.1,DGT libro IP 2020 PDF anexo A.XI
+2020,900.0,1000.0,bonif,277,0.2,DGT libro IP 2020 PDF anexo A.XI
+2020,1000.0,1250.0,bonif,719,0.9,DGT libro IP 2020 PDF anexo A.XI
+2020,1250.0,1500.0,bonif,779,2.0,DGT libro IP 2020 PDF anexo A.XI
+2020,1500.0,2000.0,bonif,1692,10.0,DGT libro IP 2020 PDF anexo A.XI
+2020,2000.0,2500.0,bonif,2465,26.0,DGT libro IP 2020 PDF anexo A.XI
+2020,2500.0,3000.0,bonif,2010,32.0,DGT libro IP 2020 PDF anexo A.XI
+2020,3000.0,3500.0,bonif,1558,32.4,DGT libro IP 2020 PDF anexo A.XI
+2020,3500.0,4000.0,bonif,1291,33.9,DGT libro IP 2020 PDF anexo A.XI
+2020,4000.0,4500.0,bonif,1015,32.6,DGT libro IP 2020 PDF anexo A.XI
+2020,4500.0,5000.0,bonif,754,27.0,DGT libro IP 2020 PDF anexo A.XI
+2020,5000.0,7500.0,bonif,2247,109.1,DGT libro IP 2020 PDF anexo A.XI
+2020,7500.0,10000.0,bonif,1007,73.9,DGT libro IP 2020 PDF anexo A.XI
+2020,10000.0,25000.0,bonif,1503,231.5,DGT libro IP 2020 PDF anexo A.XI
+2020,25000.0,50000.0,bonif,393,144.3,DGT libro IP 2020 PDF anexo A.XI
+2020,50000.0,75000.0,bonif,118,71.1,DGT libro IP 2020 PDF anexo A.XI
+2020,75000.0,100000.0,bonif,33,30.0,DGT libro IP 2020 PDF anexo A.XI
+2020,100000.0,inf,bonif,61,144.5,DGT libro IP 2020 PDF anexo A.XI
+2020,TOTAL,TOTAL,bonif,18523,1001.5,DGT libro IP 2020 PDF anexo A.XI
+2020,0.0,700.0,cuota,28390,6.6,DGT libro IP 2020 PDF anexo A.XII
+2020,700.0,800.0,cuota,21357,8.8,DGT libro IP 2020 PDF anexo A.XII
+2020,800.0,900.0,cuota,19831,13.6,DGT libro IP 2020 PDF anexo A.XII
+2020,900.0,1000.0,cuota,17222,18.4,DGT libro IP 2020 PDF anexo A.XII
+2020,1000.0,1250.0,cuota,31730,60.1,DGT libro IP 2020 PDF anexo A.XII
+2020,1250.0,1500.0,cuota,20234,72.7,DGT libro IP 2020 PDF anexo A.XII
+2020,1500.0,2000.0,cuota,21321,144.9,DGT libro IP 2020 PDF anexo A.XII
+2020,2000.0,2500.0,cuota,10435,124.5,DGT libro IP 2020 PDF anexo A.XII
+2020,2500.0,3000.0,cuota,5427,92.6,DGT libro IP 2020 PDF anexo A.XII
+2020,3000.0,3500.0,cuota,3380,70.8,DGT libro IP 2020 PDF anexo A.XII
+2020,3500.0,4000.0,cuota,2183,54.9,DGT libro IP 2020 PDF anexo A.XII
+2020,4000.0,4500.0,cuota,1511,42.3,DGT libro IP 2020 PDF anexo A.XII
+2020,4500.0,5000.0,cuota,1082,34.3,DGT libro IP 2020 PDF anexo A.XII
+2020,5000.0,7500.0,cuota,2769,109.0,DGT libro IP 2020 PDF anexo A.XII
+2020,7500.0,10000.0,cuota,1054,60.1,DGT libro IP 2020 PDF anexo A.XII
+2020,10000.0,25000.0,cuota,1341,141.1,DGT libro IP 2020 PDF anexo A.XII
+2020,25000.0,50000.0,cuota,240,64.3,DGT libro IP 2020 PDF anexo A.XII
+2020,50000.0,75000.0,cuota,51,24.8,DGT libro IP 2020 PDF anexo A.XII
+2020,75000.0,100000.0,cuota,20,13.4,DGT libro IP 2020 PDF anexo A.XII
+2020,100000.0,inf,cuota,35,46.5,DGT libro IP 2020 PDF anexo A.XII
+2020,TOTAL,TOTAL,cuota,189613,1203.7,DGT libro IP 2020 PDF anexo A.XII
+2021,0.0,700.0,bi,40578,21721.6,DGT libro IP 2021 PDF anexo A.V
+2021,700.0,800.0,bi,21650,16247.6,DGT libro IP 2021 PDF anexo A.V
+2021,800.0,900.0,bi,20643,17535.6,DGT libro IP 2021 PDF anexo A.V
+2021,900.0,1000.0,bi,18106,17179.6,DGT libro IP 2021 PDF anexo A.V
+2021,1000.0,1250.0,bi,34252,38248.2,DGT libro IP 2021 PDF anexo A.V
+2021,1250.0,1500.0,bi,22424,30648.2,DGT libro IP 2021 PDF anexo A.V
+2021,1500.0,2000.0,bi,25020,43066.8,DGT libro IP 2021 PDF anexo A.V
+2021,2000.0,2500.0,bi,13690,30484.9,DGT libro IP 2021 PDF anexo A.V
+2021,2500.0,3000.0,bi,8113,22158.5,DGT libro IP 2021 PDF anexo A.V
+2021,3000.0,3500.0,bi,5244,16945.1,DGT libro IP 2021 PDF anexo A.V
+2021,3500.0,4000.0,bi,3697,13823.4,DGT libro IP 2021 PDF anexo A.V
+2021,4000.0,4500.0,bi,2774,11760.8,DGT libro IP 2021 PDF anexo A.V
+2021,4500.0,5000.0,bi,2078,9848.0,DGT libro IP 2021 PDF anexo A.V
+2021,5000.0,7500.0,bi,5468,33002.9,DGT libro IP 2021 PDF anexo A.V
+2021,7500.0,10000.0,bi,2299,19829.2,DGT libro IP 2021 PDF anexo A.V
+2021,10000.0,25000.0,bi,3236,47668.3,DGT libro IP 2021 PDF anexo A.V
+2021,25000.0,50000.0,bi,700,23709.5,DGT libro IP 2021 PDF anexo A.V
+2021,50000.0,75000.0,bi,193,11548.5,DGT libro IP 2021 PDF anexo A.V
+2021,75000.0,100000.0,bi,75,6406.0,DGT libro IP 2021 PDF anexo A.V
+2021,100000.0,inf,bi,130,27213.0,DGT libro IP 2021 PDF anexo A.V
+2021,TOTAL,TOTAL,bi,230370,459045.6,DGT libro IP 2021 PDF anexo A.V
+2021,0.0,700.0,minimo,41575,21487.6,DGT libro IP 2021 PDF anexo A.VI
+2021,700.0,800.0,minimo,21650,12254.8,DGT libro IP 2021 PDF anexo A.VI
+2021,800.0,900.0,minimo,20643,11971.6,DGT libro IP 2021 PDF anexo A.VI
+2021,900.0,1000.0,minimo,18106,10641.7,DGT libro IP 2021 PDF anexo A.VI
+2021,1000.0,1250.0,minimo,34252,20223.5,DGT libro IP 2021 PDF anexo A.VI
+2021,1250.0,1500.0,minimo,22424,13388.0,DGT libro IP 2021 PDF anexo A.VI
+2021,1500.0,2000.0,minimo,25020,14978.3,DGT libro IP 2021 PDF anexo A.VI
+2021,2000.0,2500.0,minimo,13690,8334.2,DGT libro IP 2021 PDF anexo A.VI
+2021,2500.0,3000.0,minimo,8113,4973.3,DGT libro IP 2021 PDF anexo A.VI
+2021,3000.0,3500.0,minimo,5244,3236.3,DGT libro IP 2021 PDF anexo A.VI
+2021,3500.0,4000.0,minimo,3697,2294.3,DGT libro IP 2021 PDF anexo A.VI
+2021,4000.0,4500.0,minimo,2774,1734.7,DGT libro IP 2021 PDF anexo A.VI
+2021,4500.0,5000.0,minimo,2078,1303.1,DGT libro IP 2021 PDF anexo A.VI
+2021,5000.0,7500.0,minimo,5468,3447.4,DGT libro IP 2021 PDF anexo A.VI
+2021,7500.0,10000.0,minimo,2299,1455.6,DGT libro IP 2021 PDF anexo A.VI
+2021,10000.0,25000.0,minimo,3236,2047.0,DGT libro IP 2021 PDF anexo A.VI
+2021,25000.0,50000.0,minimo,700,452.1,DGT libro IP 2021 PDF anexo A.VI
+2021,50000.0,75000.0,minimo,193,126.3,DGT libro IP 2021 PDF anexo A.VI
+2021,75000.0,100000.0,minimo,75,49.5,DGT libro IP 2021 PDF anexo A.VI
+2021,100000.0,inf,minimo,130,84.1,DGT libro IP 2021 PDF anexo A.VI
+2021,TOTAL,TOTAL,minimo,231367,134483.4,DGT libro IP 2021 PDF anexo A.VI
+2021,0.0,700.0,bl,31068,3552.0,DGT libro IP 2021 PDF anexo A.VII
+2021,700.0,800.0,bl,21641,3994.9,DGT libro IP 2021 PDF anexo A.VII
+2021,800.0,900.0,bl,20631,5565.8,DGT libro IP 2021 PDF anexo A.VII
+2021,900.0,1000.0,bl,18091,6538.5,DGT libro IP 2021 PDF anexo A.VII
+2021,1000.0,1250.0,bl,34252,18024.7,DGT libro IP 2021 PDF anexo A.VII
+2021,1250.0,1500.0,bl,22424,17260.2,DGT libro IP 2021 PDF anexo A.VII
+2021,1500.0,2000.0,bl,25020,28088.5,DGT libro IP 2021 PDF anexo A.VII
+2021,2000.0,2500.0,bl,13690,22150.7,DGT libro IP 2021 PDF anexo A.VII
+2021,2500.0,3000.0,bl,8113,17185.2,DGT libro IP 2021 PDF anexo A.VII
+2021,3000.0,3500.0,bl,5244,13708.8,DGT libro IP 2021 PDF anexo A.VII
+2021,3500.0,4000.0,bl,3697,11529.1,DGT libro IP 2021 PDF anexo A.VII
+2021,4000.0,4500.0,bl,2774,10026.1,DGT libro IP 2021 PDF anexo A.VII
+2021,4500.0,5000.0,bl,2078,8544.9,DGT libro IP 2021 PDF anexo A.VII
+2021,5000.0,7500.0,bl,5468,29555.5,DGT libro IP 2021 PDF anexo A.VII
+2021,7500.0,10000.0,bl,2299,18373.6,DGT libro IP 2021 PDF anexo A.VII
+2021,10000.0,25000.0,bl,3236,45621.3,DGT libro IP 2021 PDF anexo A.VII
+2021,25000.0,50000.0,bl,700,23257.4,DGT libro IP 2021 PDF anexo A.VII
+2021,50000.0,75000.0,bl,193,11422.2,DGT libro IP 2021 PDF anexo A.VII
+2021,75000.0,100000.0,bl,75,6356.5,DGT libro IP 2021 PDF anexo A.VII
+2021,100000.0,inf,bl,130,27128.9,DGT libro IP 2021 PDF anexo A.VII
+2021,TOTAL,TOTAL,bl,220824,327884.8,DGT libro IP 2021 PDF anexo A.VII
+2021,0.0,700.0,ci,31068,7.9,DGT libro IP 2021 PDF anexo A.VIII
+2021,700.0,800.0,ci,21641,10.1,DGT libro IP 2021 PDF anexo A.VIII
+2021,800.0,900.0,ci,20631,15.4,DGT libro IP 2021 PDF anexo A.VIII
+2021,900.0,1000.0,ci,18091,20.7,DGT libro IP 2021 PDF anexo A.VIII
+2021,1000.0,1250.0,ci,34252,68.4,DGT libro IP 2021 PDF anexo A.VIII
+2021,1250.0,1500.0,ci,22424,85.2,DGT libro IP 2021 PDF anexo A.VIII
+2021,1500.0,2000.0,ci,25020,180.7,DGT libro IP 2021 PDF anexo A.VIII
+2021,2000.0,2500.0,ci,13690,180.0,DGT libro IP 2021 PDF anexo A.VIII
+2021,2500.0,3000.0,ci,8113,162.2,DGT libro IP 2021 PDF anexo A.VIII
+2021,3000.0,3500.0,ci,5244,141.7,DGT libro IP 2021 PDF anexo A.VIII
+2021,3500.0,4000.0,ci,3697,131.5,DGT libro IP 2021 PDF anexo A.VIII
+2021,4000.0,4500.0,ci,2774,123.3,DGT libro IP 2021 PDF anexo A.VIII
+2021,4500.0,5000.0,ci,2078,110.3,DGT libro IP 2021 PDF anexo A.VIII
+2021,5000.0,7500.0,ci,5468,425.0,DGT libro IP 2021 PDF anexo A.VIII
+2021,7500.0,10000.0,ci,2299,306.0,DGT libro IP 2021 PDF anexo A.VIII
+2021,10000.0,25000.0,ci,3236,985.8,DGT libro IP 2021 PDF anexo A.VIII
+2021,25000.0,50000.0,ci,700,650.9,DGT libro IP 2021 PDF anexo A.VIII
+2021,50000.0,75000.0,ci,193,345.6,DGT libro IP 2021 PDF anexo A.VIII
+2021,75000.0,100000.0,ci,75,200.2,DGT libro IP 2021 PDF anexo A.VIII
+2021,100000.0,inf,ci,130,850.8,DGT libro IP 2021 PDF anexo A.VIII
+2021,TOTAL,TOTAL,ci,220824,5001.7,DGT libro IP 2021 PDF anexo A.VIII
+2021,0.0,700.0,ajuste_limite,414,0.1,DGT libro IP 2021 PDF anexo A.IX
+2021,700.0,800.0,ajuste_limite,484,0.1,DGT libro IP 2021 PDF anexo A.IX
+2021,800.0,900.0,ajuste_limite,584,0.2,DGT libro IP 2021 PDF anexo A.IX
+2021,900.0,1000.0,ajuste_limite,595,0.3,DGT libro IP 2021 PDF anexo A.IX
+2021,1000.0,1250.0,ajuste_limite,1597,1.2,DGT libro IP 2021 PDF anexo A.IX
+2021,1250.0,1500.0,ajuste_limite,1794,2.5,DGT libro IP 2021 PDF anexo A.IX
+2021,1500.0,2000.0,ajuste_limite,3812,9.3,DGT libro IP 2021 PDF anexo A.IX
+2021,2000.0,2500.0,ajuste_limite,4656,17.0,DGT libro IP 2021 PDF anexo A.IX
+2021,2500.0,3000.0,ajuste_limite,4120,24.9,DGT libro IP 2021 PDF anexo A.IX
+2021,3000.0,3500.0,ajuste_limite,3420,30.8,DGT libro IP 2021 PDF anexo A.IX
+2021,3500.0,4000.0,ajuste_limite,2677,36.5,DGT libro IP 2021 PDF anexo A.IX
+2021,4000.0,4500.0,ajuste_limite,2177,40.7,DGT libro IP 2021 PDF anexo A.IX
+2021,4500.0,5000.0,ajuste_limite,1689,40.1,DGT libro IP 2021 PDF anexo A.IX
+2021,5000.0,7500.0,ajuste_limite,4680,186.8,DGT libro IP 2021 PDF anexo A.IX
+2021,7500.0,10000.0,ajuste_limite,2081,158.0,DGT libro IP 2021 PDF anexo A.IX
+2021,10000.0,25000.0,ajuste_limite,3000,567.6,DGT libro IP 2021 PDF anexo A.IX
+2021,25000.0,50000.0,ajuste_limite,657,371.9,DGT libro IP 2021 PDF anexo A.IX
+2021,50000.0,75000.0,ajuste_limite,189,229.8,DGT libro IP 2021 PDF anexo A.IX
+2021,75000.0,100000.0,ajuste_limite,72,132.7,DGT libro IP 2021 PDF anexo A.IX
+2021,100000.0,inf,ajuste_limite,124,568.3,DGT libro IP 2021 PDF anexo A.IX
+2021,TOTAL,TOTAL,ajuste_limite,38822,2419.0,DGT libro IP 2021 PDF anexo A.IX
+2021,0.0,700.0,ci_ajustada,31067,7.8,DGT libro IP 2021 PDF anexo A.X
+2021,700.0,800.0,ci_ajustada,21641,10.0,DGT libro IP 2021 PDF anexo A.X
+2021,800.0,900.0,ci_ajustada,20631,15.2,DGT libro IP 2021 PDF anexo A.X
+2021,900.0,1000.0,ci_ajustada,18091,20.4,DGT libro IP 2021 PDF anexo A.X
+2021,1000.0,1250.0,ci_ajustada,34252,67.1,DGT libro IP 2021 PDF anexo A.X
+2021,1250.0,1500.0,ci_ajustada,22424,82.7,DGT libro IP 2021 PDF anexo A.X
+2021,1500.0,2000.0,ci_ajustada,25019,171.4,DGT libro IP 2021 PDF anexo A.X
+2021,2000.0,2500.0,ci_ajustada,13689,163.0,DGT libro IP 2021 PDF anexo A.X
+2021,2500.0,3000.0,ci_ajustada,8113,137.3,DGT libro IP 2021 PDF anexo A.X
+2021,3000.0,3500.0,ci_ajustada,5244,110.9,DGT libro IP 2021 PDF anexo A.X
+2021,3500.0,4000.0,ci_ajustada,3697,95.0,DGT libro IP 2021 PDF anexo A.X
+2021,4000.0,4500.0,ci_ajustada,2774,82.6,DGT libro IP 2021 PDF anexo A.X
+2021,4500.0,5000.0,ci_ajustada,2078,70.1,DGT libro IP 2021 PDF anexo A.X
+2021,5000.0,7500.0,ci_ajustada,5468,238.2,DGT libro IP 2021 PDF anexo A.X
+2021,7500.0,10000.0,ci_ajustada,2299,148.0,DGT libro IP 2021 PDF anexo A.X
+2021,10000.0,25000.0,ci_ajustada,3236,418.2,DGT libro IP 2021 PDF anexo A.X
+2021,25000.0,50000.0,ci_ajustada,700,278.9,DGT libro IP 2021 PDF anexo A.X
+2021,50000.0,75000.0,ci_ajustada,193,115.8,DGT libro IP 2021 PDF anexo A.X
+2021,75000.0,100000.0,ci_ajustada,75,67.5,DGT libro IP 2021 PDF anexo A.X
+2021,100000.0,inf,ci_ajustada,130,282.5,DGT libro IP 2021 PDF anexo A.X
+2021,TOTAL,TOTAL,ci_ajustada,220821,2582.7,DGT libro IP 2021 PDF anexo A.X
+2021,0.0,700.0,bonif,25,0.0,DGT libro IP 2021 PDF anexo A.XI
+2021,700.0,800.0,bonif,255,0.0,DGT libro IP 2021 PDF anexo A.XI
+2021,800.0,900.0,bonif,287,0.1,DGT libro IP 2021 PDF anexo A.XI
+2021,900.0,1000.0,bonif,276,0.2,DGT libro IP 2021 PDF anexo A.XI
+2021,1000.0,1250.0,bonif,724,0.9,DGT libro IP 2021 PDF anexo A.XI
+2021,1250.0,1500.0,bonif,731,1.9,DGT libro IP 2021 PDF anexo A.XI
+2021,1500.0,2000.0,bonif,1683,10.0,DGT libro IP 2021 PDF anexo A.XI
+2021,2000.0,2500.0,bonif,2440,26.1,DGT libro IP 2021 PDF anexo A.XI
+2021,2500.0,3000.0,bonif,2027,32.1,DGT libro IP 2021 PDF anexo A.XI
+2021,3000.0,3500.0,bonif,1652,34.5,DGT libro IP 2021 PDF anexo A.XI
+2021,3500.0,4000.0,bonif,1296,34.2,DGT libro IP 2021 PDF anexo A.XI
+2021,4000.0,4500.0,bonif,1069,34.2,DGT libro IP 2021 PDF anexo A.XI
+2021,4500.0,5000.0,bonif,858,31.4,DGT libro IP 2021 PDF anexo A.XI
+2021,5000.0,7500.0,bonif,2381,117.5,DGT libro IP 2021 PDF anexo A.XI
+2021,7500.0,10000.0,bonif,1158,87.3,DGT libro IP 2021 PDF anexo A.XI
+2021,10000.0,25000.0,bonif,1666,266.6,DGT libro IP 2021 PDF anexo A.XI
+2021,25000.0,50000.0,bonif,430,209.1,DGT libro IP 2021 PDF anexo A.XI
+2021,50000.0,75000.0,bonif,123,84.2,DGT libro IP 2021 PDF anexo A.XI
+2021,75000.0,100000.0,bonif,53,55.8,DGT libro IP 2021 PDF anexo A.XI
+2021,100000.0,inf,bonif,80,200.3,DGT libro IP 2021 PDF anexo A.XI
+2021,TOTAL,TOTAL,bonif,19214,1226.4,DGT libro IP 2021 PDF anexo A.XI
+2021,0.0,700.0,cuota,31065,7.8,DGT libro IP 2021 PDF anexo A.XII
+2021,700.0,800.0,cuota,21400,10.0,DGT libro IP 2021 PDF anexo A.XII
+2021,800.0,900.0,cuota,20352,15.1,DGT libro IP 2021 PDF anexo A.XII
+2021,900.0,1000.0,cuota,17831,20.3,DGT libro IP 2021 PDF anexo A.XII
+2021,1000.0,1250.0,cuota,33551,66.1,DGT libro IP 2021 PDF anexo A.XII
+2021,1250.0,1500.0,cuota,21712,80.7,DGT libro IP 2021 PDF anexo A.XII
+2021,1500.0,2000.0,cuota,23351,161.0,DGT libro IP 2021 PDF anexo A.XII
+2021,2000.0,2500.0,cuota,11265,136.4,DGT libro IP 2021 PDF anexo A.XII
+2021,2500.0,3000.0,cuota,6094,104.9,DGT libro IP 2021 PDF anexo A.XII
+2021,3000.0,3500.0,cuota,3600,76.2,DGT libro IP 2021 PDF anexo A.XII
+2021,3500.0,4000.0,cuota,2406,60.6,DGT libro IP 2021 PDF anexo A.XII
+2021,4000.0,4500.0,cuota,1705,48.2,DGT libro IP 2021 PDF anexo A.XII
+2021,4500.0,5000.0,cuota,1223,38.5,DGT libro IP 2021 PDF anexo A.XII
+2021,5000.0,7500.0,cuota,3090,119.7,DGT libro IP 2021 PDF anexo A.XII
+2021,7500.0,10000.0,cuota,1143,60.4,DGT libro IP 2021 PDF anexo A.XII
+2021,10000.0,25000.0,cuota,1574,151.4,DGT libro IP 2021 PDF anexo A.XII
+2021,25000.0,50000.0,cuota,271,69.7,DGT libro IP 2021 PDF anexo A.XII
+2021,50000.0,75000.0,cuota,70,31.6,DGT libro IP 2021 PDF anexo A.XII
+2021,75000.0,100000.0,cuota,22,11.6,DGT libro IP 2021 PDF anexo A.XII
+2021,100000.0,inf,cuota,50,82.1,DGT libro IP 2021 PDF anexo A.XII
+2021,TOTAL,TOTAL,cuota,201775,1352.3,DGT libro IP 2021 PDF anexo A.XII
+2022,0.0,700.0,bi,42722,22915.0,DGT libro IP 2022 PDF anexo A.V
+2022,700.0,800.0,bi,21415,16068.1,DGT libro IP 2022 PDF anexo A.V
+2022,800.0,900.0,bi,19686,16717.2,DGT libro IP 2022 PDF anexo A.V
+2022,900.0,1000.0,bi,17389,16501.4,DGT libro IP 2022 PDF anexo A.V
+2022,1000.0,1250.0,bi,32314,36079.7,DGT libro IP 2022 PDF anexo A.V
+2022,1250.0,1500.0,bi,21144,28873.4,DGT libro IP 2022 PDF anexo A.V
+2022,1500.0,2000.0,bi,24199,41721.4,DGT libro IP 2022 PDF anexo A.V
+2022,2000.0,2500.0,bi,13832,30807.4,DGT libro IP 2022 PDF anexo A.V
+2022,2500.0,3000.0,bi,8364,22854.8,DGT libro IP 2022 PDF anexo A.V
+2022,3000.0,3500.0,bi,5588,18074.8,DGT libro IP 2022 PDF anexo A.V
+2022,3500.0,4000.0,bi,3971,14837.8,DGT libro IP 2022 PDF anexo A.V
+2022,4000.0,4500.0,bi,2967,12571.6,DGT libro IP 2022 PDF anexo A.V
+2022,4500.0,5000.0,bi,2350,11135.5,DGT libro IP 2022 PDF anexo A.V
+2022,5000.0,7500.0,bi,6129,36966.6,DGT libro IP 2022 PDF anexo A.V
+2022,7500.0,10000.0,bi,2612,22450.2,DGT libro IP 2022 PDF anexo A.V
+2022,10000.0,25000.0,bi,3520,51688.1,DGT libro IP 2022 PDF anexo A.V
+2022,25000.0,50000.0,bi,739,25225.6,DGT libro IP 2022 PDF anexo A.V
+2022,50000.0,75000.0,bi,190,11354.7,DGT libro IP 2022 PDF anexo A.V
+2022,75000.0,100000.0,bi,73,6239.4,DGT libro IP 2022 PDF anexo A.V
+2022,100000.0,inf,bi,123,29029.8,DGT libro IP 2022 PDF anexo A.V
+2022,TOTAL,TOTAL,bi,229327,472112.4,DGT libro IP 2022 PDF anexo A.V
+2022,0.0,700.0,minimo,43760,22616.1,DGT libro IP 2022 PDF anexo A.VI
+2022,700.0,800.0,minimo,21415,12035.2,DGT libro IP 2022 PDF anexo A.VI
+2022,800.0,900.0,minimo,19686,11312.4,DGT libro IP 2022 PDF anexo A.VI
+2022,900.0,1000.0,minimo,17389,10122.4,DGT libro IP 2022 PDF anexo A.VI
+2022,1000.0,1250.0,minimo,32314,18973.7,DGT libro IP 2022 PDF anexo A.VI
+2022,1250.0,1500.0,minimo,21144,12528.5,DGT libro IP 2022 PDF anexo A.VI
+2022,1500.0,2000.0,minimo,24199,14483.8,DGT libro IP 2022 PDF anexo A.VI
+2022,2000.0,2500.0,minimo,13832,8504.2,DGT libro IP 2022 PDF anexo A.VI
+2022,2500.0,3000.0,minimo,8364,5177.7,DGT libro IP 2022 PDF anexo A.VI
+2022,3000.0,3500.0,minimo,5588,3484.2,DGT libro IP 2022 PDF anexo A.VI
+2022,3500.0,4000.0,minimo,3971,2513.2,DGT libro IP 2022 PDF anexo A.VI
+2022,4000.0,4500.0,minimo,2967,1885.1,DGT libro IP 2022 PDF anexo A.VI
+2022,4500.0,5000.0,minimo,2350,1492.6,DGT libro IP 2022 PDF anexo A.VI
+2022,5000.0,7500.0,minimo,6129,3936.7,DGT libro IP 2022 PDF anexo A.VI
+2022,7500.0,10000.0,minimo,2612,1680.9,DGT libro IP 2022 PDF anexo A.VI
+2022,10000.0,25000.0,minimo,3520,2266.4,DGT libro IP 2022 PDF anexo A.VI
+2022,25000.0,50000.0,minimo,739,481.5,DGT libro IP 2022 PDF anexo A.VI
+2022,50000.0,75000.0,minimo,190,125.8,DGT libro IP 2022 PDF anexo A.VI
+2022,75000.0,100000.0,minimo,73,48.1,DGT libro IP 2022 PDF anexo A.VI
+2022,100000.0,inf,minimo,123,81.7,DGT libro IP 2022 PDF anexo A.VI
+2022,TOTAL,TOTAL,minimo,230365,133749.9,DGT libro IP 2022 PDF anexo A.VI
+2022,0.0,700.0,bl,32928,3701.8,DGT libro IP 2022 PDF anexo A.VII
+2022,700.0,800.0,bl,21367,4055.5,DGT libro IP 2022 PDF anexo A.VII
+2022,800.0,900.0,bl,19617,5433.3,DGT libro IP 2022 PDF anexo A.VII
+2022,900.0,1000.0,bl,17326,6398.8,DGT libro IP 2022 PDF anexo A.VII
+2022,1000.0,1250.0,bl,32221,17124.7,DGT libro IP 2022 PDF anexo A.VII
+2022,1250.0,1500.0,bl,21130,16346.8,DGT libro IP 2022 PDF anexo A.VII
+2022,1500.0,2000.0,bl,24199,27237.6,DGT libro IP 2022 PDF anexo A.VII
+2022,2000.0,2500.0,bl,13832,22303.2,DGT libro IP 2022 PDF anexo A.VII
+2022,2500.0,3000.0,bl,8364,17677.1,DGT libro IP 2022 PDF anexo A.VII
+2022,3000.0,3500.0,bl,5588,14590.7,DGT libro IP 2022 PDF anexo A.VII
+2022,3500.0,4000.0,bl,3971,12324.6,DGT libro IP 2022 PDF anexo A.VII
+2022,4000.0,4500.0,bl,2967,10686.5,DGT libro IP 2022 PDF anexo A.VII
+2022,4500.0,5000.0,bl,2350,9642.9,DGT libro IP 2022 PDF anexo A.VII
+2022,5000.0,7500.0,bl,6129,33029.9,DGT libro IP 2022 PDF anexo A.VII
+2022,7500.0,10000.0,bl,2612,20769.3,DGT libro IP 2022 PDF anexo A.VII
+2022,10000.0,25000.0,bl,3520,49421.7,DGT libro IP 2022 PDF anexo A.VII
+2022,25000.0,50000.0,bl,739,24744.1,DGT libro IP 2022 PDF anexo A.VII
+2022,50000.0,75000.0,bl,190,11228.9,DGT libro IP 2022 PDF anexo A.VII
+2022,75000.0,100000.0,bl,73,6191.3,DGT libro IP 2022 PDF anexo A.VII
+2022,100000.0,inf,bl,123,28948.1,DGT libro IP 2022 PDF anexo A.VII
+2022,TOTAL,TOTAL,bl,219246,341856.8,DGT libro IP 2022 PDF anexo A.VII
+2022,0.0,700.0,ci,32928,8.2,DGT libro IP 2022 PDF anexo A.VIII
+2022,700.0,800.0,ci,21367,10.3,DGT libro IP 2022 PDF anexo A.VIII
+2022,800.0,900.0,ci,19617,15.1,DGT libro IP 2022 PDF anexo A.VIII
+2022,900.0,1000.0,ci,17326,20.4,DGT libro IP 2022 PDF anexo A.VIII
+2022,1000.0,1250.0,ci,32221,65.0,DGT libro IP 2022 PDF anexo A.VIII
+2022,1250.0,1500.0,ci,21130,80.9,DGT libro IP 2022 PDF anexo A.VIII
+2022,1500.0,2000.0,ci,24199,174.5,DGT libro IP 2022 PDF anexo A.VIII
+2022,2000.0,2500.0,ci,13832,179.3,DGT libro IP 2022 PDF anexo A.VIII
+2022,2500.0,3000.0,ci,8364,165.3,DGT libro IP 2022 PDF anexo A.VIII
+2022,3000.0,3500.0,ci,5588,149.5,DGT libro IP 2022 PDF anexo A.VIII
+2022,3500.0,4000.0,ci,3971,138.5,DGT libro IP 2022 PDF anexo A.VIII
+2022,4000.0,4500.0,ci,2967,129.4,DGT libro IP 2022 PDF anexo A.VIII
+2022,4500.0,5000.0,ci,2350,123.8,DGT libro IP 2022 PDF anexo A.VIII
+2022,5000.0,7500.0,ci,6129,468.5,DGT libro IP 2022 PDF anexo A.VIII
+2022,7500.0,10000.0,ci,2612,342.2,DGT libro IP 2022 PDF anexo A.VIII
+2022,10000.0,25000.0,ci,3520,1063.8,DGT libro IP 2022 PDF anexo A.VIII
+2022,25000.0,50000.0,ci,739,709.2,DGT libro IP 2022 PDF anexo A.VIII
+2022,50000.0,75000.0,ci,190,350.0,DGT libro IP 2022 PDF anexo A.VIII
+2022,75000.0,100000.0,ci,73,198.9,DGT libro IP 2022 PDF anexo A.VIII
+2022,100000.0,inf,ci,123,953.6,DGT libro IP 2022 PDF anexo A.VIII
+2022,TOTAL,TOTAL,ci,219246,5346.2,DGT libro IP 2022 PDF anexo A.VIII
+2022,0.0,700.0,ajuste_limite,383,0.1,DGT libro IP 2022 PDF anexo A.IX
+2022,700.0,800.0,ajuste_limite,501,0.1,DGT libro IP 2022 PDF anexo A.IX
+2022,800.0,900.0,ajuste_limite,557,0.2,DGT libro IP 2022 PDF anexo A.IX
+2022,900.0,1000.0,ajuste_limite,563,0.2,DGT libro IP 2022 PDF anexo A.IX
+2022,1000.0,1250.0,ajuste_limite,1488,1.1,DGT libro IP 2022 PDF anexo A.IX
+2022,1250.0,1500.0,ajuste_limite,1602,2.2,DGT libro IP 2022 PDF anexo A.IX
+2022,1500.0,2000.0,ajuste_limite,3575,7.8,DGT libro IP 2022 PDF anexo A.IX
+2022,2000.0,2500.0,ajuste_limite,4556,14.9,DGT libro IP 2022 PDF anexo A.IX
+2022,2500.0,3000.0,ajuste_limite,4115,22.4,DGT libro IP 2022 PDF anexo A.IX
+2022,3000.0,3500.0,ajuste_limite,3452,29.6,DGT libro IP 2022 PDF anexo A.IX
+2022,3500.0,4000.0,ajuste_limite,2883,35.0,DGT libro IP 2022 PDF anexo A.IX
+2022,4000.0,4500.0,ajuste_limite,2277,39.1,DGT libro IP 2022 PDF anexo A.IX
+2022,4500.0,5000.0,ajuste_limite,1889,44.6,DGT libro IP 2022 PDF anexo A.IX
+2022,5000.0,7500.0,ajuste_limite,5166,197.1,DGT libro IP 2022 PDF anexo A.IX
+2022,7500.0,10000.0,ajuste_limite,2328,175.0,DGT libro IP 2022 PDF anexo A.IX
+2022,10000.0,25000.0,ajuste_limite,3201,632.7,DGT libro IP 2022 PDF anexo A.IX
+2022,25000.0,50000.0,ajuste_limite,694,461.8,DGT libro IP 2022 PDF anexo A.IX
+2022,50000.0,75000.0,ajuste_limite,178,231.1,DGT libro IP 2022 PDF anexo A.IX
+2022,75000.0,100000.0,ajuste_limite,68,133.4,DGT libro IP 2022 PDF anexo A.IX
+2022,100000.0,inf,ajuste_limite,122,644.8,DGT libro IP 2022 PDF anexo A.IX
+2022,TOTAL,TOTAL,ajuste_limite,39598,2673.1,DGT libro IP 2022 PDF anexo A.IX
+2022,0.0,700.0,ci_ajustada,32928,8.1,DGT libro IP 2022 PDF anexo A.X
+2022,700.0,800.0,ci_ajustada,21367,10.2,DGT libro IP 2022 PDF anexo A.X
+2022,800.0,900.0,ci_ajustada,19617,14.9,DGT libro IP 2022 PDF anexo A.X
+2022,900.0,1000.0,ci_ajustada,17326,20.1,DGT libro IP 2022 PDF anexo A.X
+2022,1000.0,1250.0,ci_ajustada,32221,63.9,DGT libro IP 2022 PDF anexo A.X
+2022,1250.0,1500.0,ci_ajustada,21130,78.7,DGT libro IP 2022 PDF anexo A.X
+2022,1500.0,2000.0,ci_ajustada,24199,166.7,DGT libro IP 2022 PDF anexo A.X
+2022,2000.0,2500.0,ci_ajustada,13832,164.4,DGT libro IP 2022 PDF anexo A.X
+2022,2500.0,3000.0,ci_ajustada,8364,142.9,DGT libro IP 2022 PDF anexo A.X
+2022,3000.0,3500.0,ci_ajustada,5588,119.9,DGT libro IP 2022 PDF anexo A.X
+2022,3500.0,4000.0,ci_ajustada,3971,103.6,DGT libro IP 2022 PDF anexo A.X
+2022,4000.0,4500.0,ci_ajustada,2967,90.3,DGT libro IP 2022 PDF anexo A.X
+2022,4500.0,5000.0,ci_ajustada,2350,79.2,DGT libro IP 2022 PDF anexo A.X
+2022,5000.0,7500.0,ci_ajustada,6129,271.4,DGT libro IP 2022 PDF anexo A.X
+2022,7500.0,10000.0,ci_ajustada,2612,167.2,DGT libro IP 2022 PDF anexo A.X
+2022,10000.0,25000.0,ci_ajustada,3520,431.1,DGT libro IP 2022 PDF anexo A.X
+2022,25000.0,50000.0,ci_ajustada,739,247.4,DGT libro IP 2022 PDF anexo A.X
+2022,50000.0,75000.0,ci_ajustada,190,119.0,DGT libro IP 2022 PDF anexo A.X
+2022,75000.0,100000.0,ci_ajustada,73,65.4,DGT libro IP 2022 PDF anexo A.X
+2022,100000.0,inf,ci_ajustada,123,308.8,DGT libro IP 2022 PDF anexo A.X
+2022,TOTAL,TOTAL,ci_ajustada,219246,2673.1,DGT libro IP 2022 PDF anexo A.X
+2022,0.0,700.0,bonif,28,0.002,DGT libro IP 2022 PDF anexo A.XI
+2022,700.0,800.0,bonif,2129,0.2,DGT libro IP 2022 PDF anexo A.XI
+2022,800.0,900.0,bonif,2284,0.5,DGT libro IP 2022 PDF anexo A.XI
+2022,900.0,1000.0,bonif,2226,0.9,DGT libro IP 2022 PDF anexo A.XI
+2022,1000.0,1250.0,bonif,4353,3.9,DGT libro IP 2022 PDF anexo A.XI
+2022,1250.0,1500.0,bonif,3246,6.1,DGT libro IP 2022 PDF anexo A.XI
+2022,1500.0,2000.0,bonif,4820,22.0,DGT libro IP 2022 PDF anexo A.XI
+2022,2000.0,2500.0,bonif,4532,43.3,DGT libro IP 2022 PDF anexo A.XI
+2022,2500.0,3000.0,bonif,3290,48.7,DGT libro IP 2022 PDF anexo A.XI
+2022,3000.0,3500.0,bonif,2438,47.2,DGT libro IP 2022 PDF anexo A.XI
+2022,3500.0,4000.0,bonif,2016,50.4,DGT libro IP 2022 PDF anexo A.XI
+2022,4000.0,4500.0,bonif,1572,46.7,DGT libro IP 2022 PDF anexo A.XI
+2022,4500.0,5000.0,bonif,1277,41.8,DGT libro IP 2022 PDF anexo A.XI
+2022,5000.0,7500.0,bonif,3592,160.5,DGT libro IP 2022 PDF anexo A.XI
+2022,7500.0,10000.0,bonif,1626,106.4,DGT libro IP 2022 PDF anexo A.XI
+2022,10000.0,25000.0,bonif,2238,283.5,DGT libro IP 2022 PDF anexo A.XI
+2022,25000.0,50000.0,bonif,520,179.3,DGT libro IP 2022 PDF anexo A.XI
+2022,50000.0,75000.0,bonif,142,91.0,DGT libro IP 2022 PDF anexo A.XI
+2022,75000.0,100000.0,bonif,53,46.2,DGT libro IP 2022 PDF anexo A.XI
+2022,100000.0,inf,bonif,99,240.1,DGT libro IP 2022 PDF anexo A.XI
+2022,TOTAL,TOTAL,bonif,42481,1418.8,DGT libro IP 2022 PDF anexo A.XI
+2022,0.0,700.0,cuota,32923,8.1,DGT libro IP 2022 PDF anexo A.XII
+2022,700.0,800.0,cuota,20081,10.0,DGT libro IP 2022 PDF anexo A.XII
+2022,800.0,900.0,cuota,18208,14.4,DGT libro IP 2022 PDF anexo A.XII
+2022,900.0,1000.0,cuota,15976,19.2,DGT libro IP 2022 PDF anexo A.XII
+2022,1000.0,1250.0,cuota,29580,59.9,DGT libro IP 2022 PDF anexo A.XII
+2022,1250.0,1500.0,cuota,19013,72.5,DGT libro IP 2022 PDF anexo A.XII
+2022,1500.0,2000.0,cuota,20612,144.4,DGT libro IP 2022 PDF anexo A.XII
+2022,2000.0,2500.0,cuota,9842,120.7,DGT libro IP 2022 PDF anexo A.XII
+2022,2500.0,3000.0,cuota,5409,93.8,DGT libro IP 2022 PDF anexo A.XII
+2022,3000.0,3500.0,cuota,3360,72.4,DGT libro IP 2022 PDF anexo A.XII
+2022,3500.0,4000.0,cuota,2070,52.9,DGT libro IP 2022 PDF anexo A.XII
+2022,4000.0,4500.0,cuota,1469,43.3,DGT libro IP 2022 PDF anexo A.XII
+2022,4500.0,5000.0,cuota,1142,37.1,DGT libro IP 2022 PDF anexo A.XII
+2022,5000.0,7500.0,cuota,2681,110.3,DGT libro IP 2022 PDF anexo A.XII
+2022,7500.0,10000.0,cuota,1045,60.0,DGT libro IP 2022 PDF anexo A.XII
+2022,10000.0,25000.0,cuota,1354,147.4,DGT libro IP 2022 PDF anexo A.XII
+2022,25000.0,50000.0,cuota,233,67.8,DGT libro IP 2022 PDF anexo A.XII
+2022,50000.0,75000.0,cuota,50,27.9,DGT libro IP 2022 PDF anexo A.XII
+2022,75000.0,100000.0,cuota,21,19.2,DGT libro IP 2022 PDF anexo A.XII
+2022,100000.0,inf,cuota,32,68.6,DGT libro IP 2022 PDF anexo A.XII
+2022,TOTAL,TOTAL,cuota,185101,1250.0,DGT libro IP 2022 PDF anexo A.XII

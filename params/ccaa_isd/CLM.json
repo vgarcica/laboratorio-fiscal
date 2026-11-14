@@ -1,0 +1,166 @@
+{
+ "ccaa": "CLM",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2015
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.95
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.95
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.95
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.95
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2011-2015 ISD_CLM (Ley 9/2008 / Ley 8/2013 art. 17)"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2016,
+    2026
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "umbral_base_liquidable",
+     "umbral": 174999.99,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "encima": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 224999.99,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base_liquidable",
+       "umbral": 274999.99,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "umbral_base_liquidable",
+        "umbral": 299999.99,
+        "debajo": {
+         "tipo": "porcentaje",
+         "pct": 0.85
+        },
+        "encima": {
+         "tipo": "porcentaje",
+         "pct": 0.8
+        }
+       }
+      }
+     }
+    },
+    "II": {
+     "tipo": "umbral_base_liquidable",
+     "umbral": 174999.99,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "encima": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 224999.99,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base_liquidable",
+       "umbral": 274999.99,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "umbral_base_liquidable",
+        "umbral": 299999.99,
+        "debajo": {
+         "tipo": "porcentaje",
+         "pct": 0.85
+        },
+        "encima": {
+         "tipo": "porcentaje",
+         "pct": 0.8
+        }
+       }
+      }
+     }
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 119999.99,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base_liquidable",
+       "umbral": 239999.99,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "porcentaje",
+        "pct": 0.85
+       }
+      }
+     },
+     "II": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 119999.99,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base_liquidable",
+       "umbral": 239999.99,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "porcentaje",
+        "pct": 0.85
+       }
+      }
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2016-2026 ISD_CLM (Ley 3/2016, vigor 1-6-2016)"
+   ],
+   "notas": "Escalas por base liquidable aplicadas a toda la cuota (no marginales). Donaciones con requisitos formales (documento público, origen de fondos). Tarifa, reducciones y coeficientes estatales.",
+   "provisional": true
+  }
+ ]
+}

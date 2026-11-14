@@ -1,0 +1,325 @@
+{
+ "ccaa": "RIO",
+ "_meta": {
+  "fuente": "Hacienda, Tributación Autonómica. Medidas <año>, Cap. IV, sección ISD La Rioja (fuentes/txt/<año>/ISD_RIO.txt), todos los años 2011-2026 cotejados por diff consecutivo.",
+  "criterio_anual": "Cada año de devengo se asigna al régimen vigente la mayor parte del año y a 31-dic: Ley 2/2018 rige desde 1-2-2018 (enero de 2018 sin deducción en donaciones); Ley 2/2020 desde 1-2-2020 (enero de 2020 = régimen 2018-2019); Ley 2/2024 desde 9-2-2024 (1-1 a 8-2-2024 = régimen 2020-2023).",
+  "pendientes": "Desde 2016 la deducción de grupos I-II depende de la BASE LIQUIDABLE (el motor solo admite umbral sobre la base imponible): herencias 2016-2023 y donaciones 2020-2023 en PENDIENTE; ver notas e isd_RIO_notas.md."
+ },
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2015
+   ],
+   "reducciones_parentesco": {
+    "I": "estatal",
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": "estatal",
+   "tarifa": "estatal",
+   "coeficientes": "estatal",
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": "estatal",
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2011, ISD_RIO.txt líneas 47-50 (vivienda habitual: mejora solo del plazo de permanencia, 10 -> 5 años; porcentaje y límite estatales)",
+    "Cap. IV 2011, ISD_RIO.txt líneas 124-128 (tarifa y coeficientes: no ha ejercido competencias)",
+    "Cap. IV 2011, ISD_RIO.txt líneas 140-149 (deducción 99 % grupos I-II mortis causa; desde 2011 exige residencia 5 años en La Rioja u otra CA que no discrimine)",
+    "Cap. IV 2011, ISD_RIO.txt líneas 150-175 (donaciones: solo deducciones con destino vivienda)",
+    "Cap. IV 2012-2015, ISD_RIO.txt: sin cambios en estos parámetros (diff normalizado; 2015 añade deducción por donación para crear empresa y límite de 200.000 a la de dinero para vivienda)"
+   ],
+   "notas": "Reducciones por parentesco, tarifa y coeficientes estatales. Vivienda habitual: reducción estatal (95 %, 122.606,47) con plazo de permanencia reducido a 5 años. Deducción 99 % de la cuota para grupos I y II en adquisiciones mortis causa (art. 8 Ley 10/2010 y sucesivas leyes anuales); en 2011-2015 exige residencia habitual 5 años en La Rioja o en CCAA que no excluyan a los domiciliados en La Rioja (se supone cumplido). Donaciones del caso tipo (metálico sin destino) sin beneficio: tarifa y coeficientes estatales, sin reducción. Excluidos: empresa familiar y explotaciones agrarias (99 %), deducción 100 % por donación de dinero de padres a hijos para vivienda habitual (desde 2015 límite 200.000/300.000), deducción escalonada (0-100 %) por donación de vivienda a hijos <36 años (desde 2015, 16-40 años), desde 2015 deducción 100 % por donación de dinero para crear empresa (máx. 200.000-350.000).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2016,
+    2017
+   ],
+   "reducciones_parentesco": {
+    "I": "estatal",
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": "estatal",
+   "tarifa": "estatal",
+   "coeficientes": "estatal",
+   "bonificacion": {
+    "I": {
+     "tipo": "umbral_base_liquidable",
+     "umbral": 500000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "porcentaje",
+      "pct": 0.98
+     }
+    },
+    "II": {
+     "tipo": "umbral_base_liquidable",
+     "umbral": 500000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "porcentaje",
+      "pct": 0.98
+     }
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": "estatal",
+    "bonificacion": {}
+   },
+   "fuentes": [
+    "Cap. IV 2016, ISD_RIO.txt líneas 57-63 (vivienda: reducción propia del 95 % con límite 122.606,47 por sujeto pasivo, mismos valores que la estatal)",
+    "Cap. IV 2016, ISD_RIO.txt líneas 178-186 (tarifa y coeficientes estatales)",
+    "Cap. IV 2016, ISD_RIO.txt líneas 196-217 (deducción grupos I-II: 99 % si BL <= 500.000; 98 % si supera; Ley 6/2015, vigor 2016; se elimina el requisito de residencia)",
+    "Cap. IV 2017, ISD_RIO.txt: sin cambios en estos parámetros (refundición en Ley 10/2017)"
+   ],
+   "notas": "Ley 6/2015 (vigor 2016): la deducción de grupos I-II en mortis causa pasa a 99 % si la base liquidable es <= 500.000 € y 98 % si la supera (porcentaje aplicado a toda la cuota, como confirma REAF 2019), y se suprime el requisito de residencia. PENDIENTE: el motor compara umbral_base con la base imponible; aquí el umbral es sobre la base liquidable (ver formula). Vivienda: reducción propia 95 % con límite 122.606,47 por sujeto pasivo (= estatal, por eso 'estatal'). Donaciones del caso tipo sin beneficio. Ley 10/2017 (2017) refunde las disposiciones; sin cambios para el caso tipo. Excluidos: los de 2011-2015.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2018,
+    2019
+   ],
+   "reducciones_parentesco": {
+    "I": "estatal",
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": "estatal",
+   "tarifa": "estatal",
+   "coeficientes": "estatal",
+   "bonificacion": {
+    "I": {
+     "tipo": "umbral_base_liquidable",
+     "umbral": 500000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "porcentaje",
+      "pct": 0.98
+     }
+    },
+    "II": {
+     "tipo": "umbral_base_liquidable",
+     "umbral": 500000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "porcentaje",
+      "pct": 0.98
+     }
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": "estatal",
+    "bonificacion": {
+     "I": {
+      "tipo": "umbral_base",
+      "umbral": 500000,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.99
+      },
+      "encima": {
+       "tipo": "porcentaje",
+       "pct": 0.98
+      }
+     },
+     "II": {
+      "tipo": "umbral_base",
+      "umbral": 500000,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.99
+      },
+      "encima": {
+       "tipo": "porcentaje",
+       "pct": 0.98
+      }
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2018, ISD_RIO.txt líneas 34-39 (vivienda), 164-182 (tarifa y coeficientes estatales)",
+    "Cap. IV 2018, ISD_RIO.txt líneas 192-198 (deducción mortis causa I-II 99 %/98 % con umbral de BL 500.000)",
+    "Cap. IV 2018, ISD_RIO.txt líneas 209-214 (nueva deducción inter vivos grupos I-II en documento público, metálico con origen justificado: 99 % si BL <= 500.000, 98 % si supera; art. 1.Seis Ley 2/2018, vigor 1-2-2018)",
+    "Cap. IV 2019, ISD_RIO.txt: sin cambios en estos parámetros"
+   ],
+   "notas": "Ley 2/2018 (vigor 1-2-2018; enero de 2018 sin deducción en donaciones): deducción en donaciones a grupos I-II formalizadas en documento público y, si son en metálico o bienes del art. 12 LIP, con justificación del origen de los fondos: 99 % si BL <= 500.000 y 98 % si la supera. El umbral es sobre la base liquidable; en la donación del caso tipo (metálico sin reducciones) BL = BI, por lo que umbral_base (sobre BI) es exacto para el caso tipo; no lo sería si se aplicasen reducciones (empresa, agrarias). Herencias: PENDIENTE como en 2016-2017. Excluidos: los de 2011-2015; la antigua deducción 100 % por donación de dinero para vivienda y la de donación de vivienda quedan absorbidas por la nueva deducción general (texto 2018).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2020,
+    2023
+   ],
+   "reducciones_parentesco": {
+    "I": "estatal",
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": "estatal",
+   "tarifa": "estatal",
+   "coeficientes": "estatal",
+   "bonificacion": {
+    "I": {
+     "tipo": "media_ponderada",
+     "base": "base_liquidable",
+     "tramos": [
+      [
+       0,
+       0.99
+      ],
+      [
+       400000,
+       0.5
+      ]
+     ],
+     "formula": "Texto Cap. IV: '99 % si la base liquidable es igual o inferior a 400.000 € y 50 % si supera esa cantidad'. El REAF 2021 y 2022 aplica un porcentaje medio ponderado por la BL: p = (0,99*min(BL,400.000) + 0,50*max(0,BL-400.000))/BL, sobre toda la cuota (herencia REAF: BL 661.436,66 -> p = 79,6325 %, deducción 126.453,31, a ingresar 32.342,86). La lectura literal (50 % de toda la cuota si BL > 400.000) daría 79.398,09. Se propone la ponderada (coincide al céntimo con REAF); verificar en el BOR el art. 37.2 Ley 10/2017 en redacción de la Ley 2/2020."
+    },
+    "II": {
+     "tipo": "media_ponderada",
+     "base": "base_liquidable",
+     "tramos": [
+      [
+       0,
+       0.99
+      ],
+      [
+       400000,
+       0.5
+      ]
+     ],
+     "formula": "Igual que grupo I."
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": "estatal",
+    "bonificacion": {
+     "I": {
+      "tipo": "media_ponderada",
+      "base": "base_liquidable",
+      "tramos": [
+       [
+        0,
+        0.99
+       ],
+       [
+        400000,
+        0.5
+       ]
+      ],
+      "formula": "Como en herencias. REAF 2021-2022 donación: BL 800.000 -> p = (0,99*400.000 + 0,50*400.000)/800.000 = 74,5 %; 200.122,67 * 0,745 = 149.091,39; a ingresar 51.031,28. Lectura literal: 50 % -> 100.061,34."
+     },
+     "II": {
+      "tipo": "media_ponderada",
+      "base": "base_liquidable",
+      "tramos": [
+       [
+        0,
+        0.99
+       ],
+       [
+        400000,
+        0.5
+       ]
+      ],
+      "formula": "Igual que grupo I."
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2020, ISD_RIO.txt líneas 41-46 (vivienda), 167-176 (tarifa y coeficientes estatales)",
+    "Cap. IV 2020, ISD_RIO.txt líneas 186-194 (mortis causa I-II: 99 % si BL <= 400.000 y 50 % si supera; art. 1.Cinco Ley 2/2020, vigor 1-2-2020)",
+    "Cap. IV 2020, ISD_RIO.txt líneas 206-221 (inter vivos I-II: mismos porcentajes, art. 1.Seis Ley 2/2020)",
+    "Cap. IV 2021-2023, ISD_RIO.txt: mismos porcentajes (redacción Ley 3/2021 y Ley 2/2021; Cap. IV 2022 líneas 237-288)"
+   ],
+   "notas": "Ley 2/2020 (vigor 1-2-2020): el umbral de la deducción de grupos I-II (mortis causa e inter vivos) baja de 500.000 a 400.000 € de base liquidable y el porcentaje para bases superiores pasa del 98 % al 50 %. Mecánica: el Cap. IV no la precisa; el REAF 2021-2022 aplica la media ponderada por tramos de BL (ver formula), que es la que se propone. PENDIENTE en herencias y donaciones (el motor no tiene umbral ni media ponderada sobre BL). La pista de coordinación situaba el cambio en 2022: el texto lo fecha en 1-2-2020 y el REAF 2021 ya refleja la cuota de 2022. 2021: asimilación de parejas de hecho inscritas (2 años de convivencia) a cónyuges; Ley 3/2021 (vigor 30-4-2021): deducción 25 % por aportaciones a fundaciones, reducción 99,5 % para empresa cultural, reducción por micromecenazgo (excluidas). Ley 7/2021: retoques en empresa familiar (excluida). Excluidos: los anteriores.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2024,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": "estatal",
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [],
+   "reduccion_vivienda": "estatal",
+   "tarifa": "estatal",
+   "coeficientes": "estatal",
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "reducciones_propias": [],
+    "tarifa": "estatal",
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2024, ISD_RIO.txt líneas 52-58 (vivienda), 212-218 (tarifa y coeficientes estatales)",
+    "Cap. IV 2024, ISD_RIO.txt líneas 224-250 (mortis causa I-II: 99 % único, art. único.Uno Ley 2/2024, vigor 9-2-2024)",
+    "Cap. IV 2024, ISD_RIO.txt líneas 268-295 (inter vivos I-II: 99 % único, art. único.Dos Ley 2/2024, vigor 9-2-2024; documento notarial o, en metálico por transferencia, documento privado con autoliquidación en 30 días hábiles)",
+    "Cap. IV 2025-2026, ISD_RIO.txt: mismos porcentajes (Cap. IV 2026 líneas 265-298, 342-376)"
+   ],
+   "notas": "Ley 2/2024 (vigor 9-2-2024; 1-1 a 8-2-2024 rige el régimen 2020-2023): deducción única del 99 % para grupos I-II en mortis causa e inter vivos, sin depender de la base. Donaciones: documento notarial; no se exige si la donación es en metálico entregada por transferencia y se presenta autoliquidación en 30 días hábiles con documento privado y manifestación del origen de los fondos (el caso tipo se formaliza en documento público: cumple). 2025 (Ley 6/2024): las deducciones se extienden a convivientes estables 15 años (no caso tipo); equiparación de parejas de registros análogos. 2025-2026 (Leyes 5/2025, 9/2025, 8/2025): retoques en explotaciones agrarias, empresa familiar y mecenazgo (excluidos).",
+   "provisional": true
+  }
+ ]
+}

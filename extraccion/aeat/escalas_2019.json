@@ -1,0 +1,77 @@
+{
+ "anio": 2019,
+ "fuente": "Sin lectura válida. Las páginas es del Manual de presentación 2019 (p. ej. https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2019/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_4-limite-cuota-integra.html) dieron robots_disallowed. Ni el índice 4.3.3 de 2019 ni las páginas de escalas del Manual práctico 2019 aparecieron en WebSearch, así que no están en la allowlist. Las variantes en_gb que sí aparecen no exponen hipervínculos.",
+ "ccaa": {},
+ "ccaa_escala_estatal": [
+  "ARA",
+  "CAN",
+  "CLM",
+  "CYL",
+  "MAD",
+  "RIO"
+ ],
+ "ccaa_escala_estatal_fuente": "No leída.",
+ "no_leidas": [
+  {
+   "ccaa": "AND",
+   "motivo": "No se pudo leer ninguna página de escalas del ejercicio 2019 (robots_disallowed / no localizable)."
+  },
+  {
+   "ccaa": "ARA",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "AST",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "BAL",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "CAN",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "CNT",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "CLM",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "CYL",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "CAT",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "EXT",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "GAL",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "MAD",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "MUR",
+   "motivo": "Ídem."
+  },
+  {
+   "ccaa": "RIO",
+   "motivo": "Ídem; no se pudo comprobar en el manual si aplica la escala estatal."
+  },
+  {
+   "ccaa": "VAL",
+   "motivo": "Ídem."
+  }
+ ],
+ "complemento_manual": "ARA, CAN, CLM, CYL, MAD y RIO con escala estatal por continuidad: los índices AEAT de 2020 y 2022 (Manual de ayuda, 4.3.3) las listan con escala estatal y ninguna ha aprobado escala propia en el periodo."
+}

@@ -1,0 +1,342 @@
+{
+  "_meta": {
+    "descripcion": "Parámetros estatales del Impuesto sobre el Patrimonio (IP), del Impuesto Temporal de Solidaridad de las Grandes Fortunas (ITSGF) y de la escala del ahorro del IRPF (solo para el límite conjunto).",
+    "convencion_tarifas": "Cada tarifa es una lista de filas [base_desde, cuota_publicada_en_base_desde, tipo_marginal]. El motor integra los tipos y comprueba que reproduce la cuota publicada en cada umbral (tolerancia 0,02 EUR).",
+    "estado_verificacion": "Tarifa ITSGF verificada con 5 fuentes. Tarifa IP estatal 2021+ verificada fila a fila con AEAT, Manual de ayuda Patrimonio 2025 (4.3.3). Tarifa 2011-2020 = misma con último tipo 2,5 % (Ley 11/2020 elevó al 3,5 %). Escala del ahorro: PENDIENTE cotejo literal. Validación externa: cuotas REAF 2024 de CCAA con tarifa estatal (800 k, 4 M, 15 M, 40 M) reproducidas al céntimo."
+  },
+  "ip": {
+    "tarifas_estatales": [
+      {
+        "vigencia": [
+          2011,
+          2020
+        ],
+        "norma": "Ley 19/1991, art. 30 (redacción vigente hasta la Ley 11/2020)",
+        "filas": [
+          [
+            0.0,
+            0.0,
+            0.002
+          ],
+          [
+            167129.45,
+            334.26,
+            0.003
+          ],
+          [
+            334252.88,
+            835.63,
+            0.005
+          ],
+          [
+            668499.75,
+            2506.86,
+            0.009
+          ],
+          [
+            1336999.51,
+            8523.36,
+            0.013
+          ],
+          [
+            2673999.01,
+            25904.35,
+            0.017
+          ],
+          [
+            5347998.03,
+            71362.33,
+            0.021
+          ],
+          [
+            10695996.06,
+            183670.29,
+            0.025
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2021,
+          2099
+        ],
+        "norma": "Ley 19/1991, art. 30, último tramo elevado al 3,5 % por la Ley 11/2020 (PGE 2021)",
+        "filas": [
+          [
+            0.0,
+            0.0,
+            0.002
+          ],
+          [
+            167129.45,
+            334.26,
+            0.003
+          ],
+          [
+            334252.88,
+            835.63,
+            0.005
+          ],
+          [
+            668499.75,
+            2506.86,
+            0.009
+          ],
+          [
+            1336999.51,
+            8523.36,
+            0.013
+          ],
+          [
+            2673999.01,
+            25904.35,
+            0.017
+          ],
+          [
+            5347998.03,
+            71362.33,
+            0.021
+          ],
+          [
+            10695996.06,
+            183670.29,
+            0.035
+          ]
+        ]
+      }
+    ],
+    "minimo_exento_estatal": [
+      {
+        "vigencia": [
+          2011,
+          2099
+        ],
+        "valor": 700000.0,
+        "norma": "Ley 19/1991 art. 28 (RDL 13/2011)"
+      }
+    ],
+    "exencion_vivienda_habitual": [
+      {
+        "vigencia": [
+          2011,
+          2099
+        ],
+        "valor": 300000.0,
+        "norma": "Ley 19/1991 art. 4.Nueve.c (RDL 13/2011)"
+      }
+    ],
+    "limite_conjunto": {
+      "pct_base_irpf": 0.6,
+      "reduccion_maxima": 0.8,
+      "norma": "Ley 19/1991 art. 31.Uno. Base IRPF: general + ahorro, excluido el saldo de ganancias patrimoniales por transmisión de elementos con más de un año de antigüedad (y su cuota). No es reducible la parte de cuota IP que corresponda a elementos no susceptibles de producir rendimientos."
+    },
+    "obligacion_declarar_bienes": 2000000.0,
+    "anios_suprimido": [
+      2008,
+      2009,
+      2010
+    ]
+  },
+  "itsgf": {
+    "vigencia": [
+      2022,
+      2099
+    ],
+    "norma": "Ley 38/2022 art. 3; prorrogado sin fecha por RDL 8/2023 hasta la revisión de la financiación autonómica",
+    "minimo_exento": 700000.0,
+    "filas": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        3000000.0,
+        0.0,
+        0.017
+      ],
+      [
+        5347998.03,
+        39915.97,
+        0.021
+      ],
+      [
+        10695996.06,
+        152223.93,
+        0.035
+      ]
+    ],
+    "limite_conjunto": {
+      "pct_base_irpf": 0.6,
+      "reduccion_maxima": 0.8,
+      "cuotas_sumadas": [
+        "IRPF",
+        "IP",
+        "ITSGF"
+      ],
+      "cuota_ip_computada": "Cuota íntegra del IP tras su propio límite del art. 31 y ANTES de bonificaciones autonómicas (casilla 152 del modelo 718 = casilla 40 del modelo 714; DGT V0420-23 y V0424-23). Lectura 'literal': en CCAA con IP bonificado reduce el ITSGF hasta su suelo del 20 %."
+    },
+    "deduccion": "Se deduce la cuota del IP satisfecha (tras bonificaciones autonómicas); el resultado no puede ser negativo."
+  },
+  "irpf_ahorro": {
+    "_nota": "Escala del ahorro total (estatal + autonómica, no modificable por las CCAA). Solo se usa para el límite conjunto. Filas [base_desde, tipo_marginal]. PENDIENTE cotejo literal.",
+    "escalas": [
+      {
+        "vigencia": [
+          2011,
+          2011
+        ],
+        "filas": [
+          [
+            0,
+            0.19
+          ],
+          [
+            6000,
+            0.21
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2012,
+          2014
+        ],
+        "filas": [
+          [
+            0,
+            0.21
+          ],
+          [
+            6000,
+            0.25
+          ],
+          [
+            24000,
+            0.27
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2015,
+          2015
+        ],
+        "filas": [
+          [
+            0,
+            0.2
+          ],
+          [
+            6000,
+            0.22
+          ],
+          [
+            50000,
+            0.24
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2016,
+          2020
+        ],
+        "filas": [
+          [
+            0,
+            0.19
+          ],
+          [
+            6000,
+            0.21
+          ],
+          [
+            50000,
+            0.23
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2021,
+          2022
+        ],
+        "filas": [
+          [
+            0,
+            0.19
+          ],
+          [
+            6000,
+            0.21
+          ],
+          [
+            50000,
+            0.23
+          ],
+          [
+            200000,
+            0.26
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2023,
+          2024
+        ],
+        "filas": [
+          [
+            0,
+            0.19
+          ],
+          [
+            6000,
+            0.21
+          ],
+          [
+            50000,
+            0.23
+          ],
+          [
+            200000,
+            0.27
+          ],
+          [
+            300000,
+            0.28
+          ]
+        ]
+      },
+      {
+        "vigencia": [
+          2025,
+          2099
+        ],
+        "filas": [
+          [
+            0,
+            0.19
+          ],
+          [
+            6000,
+            0.21
+          ],
+          [
+            50000,
+            0.23
+          ],
+          [
+            200000,
+            0.27
+          ],
+          [
+            300000,
+            0.3
+          ]
+        ]
+      }
+    ]
+  }
+}

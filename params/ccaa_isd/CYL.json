@@ -1,0 +1,247 @@
+{
+ "ccaa": "CYL",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2012
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 60000,
+     "por_anio_menor_21": 6000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 60000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2011-2012 ISD_CYL"
+   ],
+   "provisional": true,
+   "notas": "Reducción variable: total de reducciones (estatal, parentesco, vivienda...) hasta el importe indicado; grupo I sin máximo explícito en el texto."
+  },
+  {
+   "vigencia": [
+    2013,
+    2016
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 60000,
+     "por_anio_menor_21": 6000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 60000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 175000
+    }
+   ],
+   "fuentes": [
+    "Cap. IV 2013-2016 (Ley 9/2012: suprime bonificaciones; reducción variable hasta 175.000)"
+   ],
+   "provisional": true,
+   "notas": "Reducción variable: total de reducciones (estatal, parentesco, vivienda...) hasta el importe indicado; grupo I sin máximo explícito en el texto."
+  },
+  {
+   "vigencia": [
+    2017,
+    2017
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 60000,
+     "por_anio_menor_21": 6000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 60000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 300000
+    }
+   ],
+   "fuentes": [
+    "Cap. IV 2017 (Ley 2/2017)"
+   ],
+   "provisional": true,
+   "notas": "Reducción variable: total de reducciones (estatal, parentesco, vivienda...) hasta el importe indicado; grupo I sin máximo explícito en el texto."
+  },
+  {
+   "vigencia": [
+    2018,
+    2020
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 60000,
+     "por_anio_menor_21": 6000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 60000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 400000
+    }
+   ],
+   "fuentes": [
+    "Cap. IV 2018-2020"
+   ],
+   "provisional": true,
+   "notas": "Reducción variable: total de reducciones (estatal, parentesco, vivienda...) hasta el importe indicado; grupo I sin máximo explícito en el texto."
+  },
+  {
+   "vigencia": [
+    2021,
+    2021
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 60000,
+     "por_anio_menor_21": 6000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 60000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 400000
+    }
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2021 (Ley 3/2021, vigor 9-5-2021)"
+   ],
+   "notas": "REAF 2021 (febrero) es anterior a la Ley 3/2021.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2022,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 60000,
+     "por_anio_menor_21": 6000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 60000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 400000
+    }
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2022-2026"
+   ],
+   "notas": "Donaciones 99 % a cónyuge y descendientes desde 2022 (REAF 2022).",
+   "provisional": true
+  }
+ ]
+}

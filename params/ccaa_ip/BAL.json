@@ -1,0 +1,527 @@
+{
+ "ccaa": "BAL",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.002
+    ],
+    [
+     170472.04,
+     340.95,
+     0.003
+    ],
+    [
+     340937.94,
+     852.35,
+     0.005
+    ],
+    [
+     681869.75,
+     2557.0,
+     0.009
+    ],
+    [
+     1363739.51,
+     8693.83,
+     0.013
+    ],
+    [
+     2727479.0,
+     26422.44,
+     0.017
+    ],
+    [
+     5454958.0,
+     72789.58,
+     0.021
+    ],
+    [
+     10909915.99,
+     187343.7,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_BAL.txt",
+    "Hacienda Cap. IV 2011, IP_BAL.txt línea manual"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2012
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.002
+    ],
+    [
+     170472.04,
+     340.95,
+     0.003
+    ],
+    [
+     340937.94,
+     852.35,
+     0.005
+    ],
+    [
+     681869.75,
+     2557.0,
+     0.009
+    ],
+    [
+     1363739.51,
+     8693.83,
+     0.013
+    ],
+    [
+     2727479.0,
+     26422.44,
+     0.017
+    ],
+    [
+     5454958.0,
+     72789.58,
+     0.021
+    ],
+    [
+     10909915.99,
+     187343.7,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2012, IP_BAL.txt",
+    "Hacienda Cap. IV 2012, IP_BAL.txt línea manual"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2013,
+    2013
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.002
+    ],
+    [
+     170472.04,
+     340.95,
+     0.003
+    ],
+    [
+     340937.94,
+     852.34,
+     0.005
+    ],
+    [
+     681869.75,
+     2557.0,
+     0.009000000000000001
+    ],
+    [
+     1363739.51,
+     8693.83,
+     0.013000000000000001
+    ],
+    [
+     2727479.0,
+     26422.44,
+     0.017
+    ],
+    [
+     5454958.0,
+     72789.58,
+     0.021
+    ],
+    [
+     10909915.99,
+     187343.7,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2013, IP_BAL.txt",
+    "Hacienda Cap. IV 2013, IP_BAL.txt línea 17"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2014,
+    2014
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.002
+    ],
+    [
+     170472.04,
+     340.95,
+     0.003
+    ],
+    [
+     340937.94,
+     852.34,
+     0.005
+    ],
+    [
+     681869.75,
+     2557.0,
+     0.009000000000000001
+    ],
+    [
+     1363739.51,
+     8693.83,
+     0.013000000000000001
+    ],
+    [
+     2727479.0,
+     26422.44,
+     0.017
+    ],
+    [
+     5454958.0,
+     72789.58,
+     0.021
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2014, IP_BAL.txt",
+    "Hacienda Cap. IV 2014, IP_BAL.txt línea 20"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2015,
+    2017
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0028000000000000004
+    ],
+    [
+     170472.04,
+     477.32,
+     0.0040999999999999995
+    ],
+    [
+     340937.94,
+     1176.23,
+     0.0069
+    ],
+    [
+     681869.75,
+     3528.66,
+     0.0124
+    ],
+    [
+     1363739.51,
+     11983.85,
+     0.0179
+    ],
+    [
+     2727479.0,
+     36394.79,
+     0.0235
+    ],
+    [
+     5454958.0,
+     100490.55,
+     0.028999999999999998
+    ],
+    [
+     10909915.99,
+     258684.33,
+     0.0345
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2015, IP_BAL.txt",
+    "Hacienda Cap. IV 2015, IP_BAL.txt línea 34",
+    "Hacienda Cap. IV 2016, IP_BAL.txt",
+    "Hacienda Cap. IV 2016, IP_BAL.txt línea 33",
+    "Hacienda Cap. IV 2017, IP_BAL.txt",
+    "Hacienda Cap. IV 2017, IP_BAL.txt línea 22"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2018,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0028000000000000004
+    ],
+    [
+     170472.04,
+     477.32,
+     0.0040999999999999995
+    ],
+    [
+     340937.94,
+     1176.23,
+     0.0069
+    ],
+    [
+     681869.75,
+     3528.67,
+     0.0124
+    ],
+    [
+     1336739.51,
+     11649.06,
+     0.0179
+    ],
+    [
+     2727479.0,
+     36543.3,
+     0.0235
+    ],
+    [
+     5454958.0,
+     100639.06,
+     0.028999999999999998
+    ],
+    [
+     10909915.99,
+     258832.84,
+     0.0345
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2018, IP_BAL.txt",
+    "Hacienda Cap. IV 2018, IP_BAL.txt línea 22",
+    "Hacienda Cap. IV 2019, IP_BAL.txt línea 29",
+    "Hacienda Cap. IV 2020, IP_BAL.txt línea 22",
+    "Hacienda Cap. IV 2021, IP_BAL.txt línea 21",
+    "Hacienda Cap. IV 2022, IP_BAL.txt línea 30"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2023
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0028
+    ],
+    [
+     170472.04,
+     477.32,
+     0.0041
+    ],
+    [
+     340937.04,
+     1176.23,
+     0.0069
+    ],
+    [
+     681869.75,
+     3528.67,
+     0.0124
+    ],
+    [
+     1336739.51,
+     11649.06,
+     0.0179
+    ],
+    [
+     2727479.0,
+     36543.3,
+     0.0235
+    ],
+    [
+     5454958.0,
+     100639.06,
+     0.029
+    ],
+    [
+     10909915.99,
+     258832.84,
+     0.0345
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2023/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-illes-balears.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2024,
+    2025
+   ],
+   "minimo_exento": 3000000.0,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0028
+    ],
+    [
+     170472.04,
+     477.32,
+     0.0041
+    ],
+    [
+     340937.04,
+     1176.23,
+     0.0069
+    ],
+    [
+     681869.75,
+     3528.67,
+     0.0124
+    ],
+    [
+     1336739.51,
+     11649.06,
+     0.0179
+    ],
+    [
+     2727479.0,
+     36543.3,
+     0.0235
+    ],
+    [
+     5454958.0,
+     100639.06,
+     0.029
+    ],
+    [
+     10909915.99,
+     258832.84,
+     0.0345
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2024/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-illes-balears.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-illes-balears.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2026,
+    2026
+   ],
+   "minimo_exento": 3000000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0028000000000000004
+    ],
+    [
+     170472.04,
+     477.32,
+     0.0040999999999999995
+    ],
+    [
+     340937.04,
+     1176.23,
+     0.0069
+    ],
+    [
+     681869.75,
+     3528.67,
+     0.0124
+    ],
+    [
+     1336739.51,
+     11649.06,
+     0.0179
+    ],
+    [
+     2727479.0,
+     36543.3,
+     0.0235
+    ],
+    [
+     5454958.0,
+     100639.06,
+     0.028999999999999998
+    ],
+    [
+     10909915.99,
+     258832.84,
+     0.0345
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2026, IP_BAL.txt",
+    "Hacienda Cap. IV 2026, IP_BAL.txt línea 16"
+   ],
+   "provisional": true
+  }
+ ]
+}

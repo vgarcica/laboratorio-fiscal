@@ -1,0 +1,213 @@
+{
+ "ccaa": "AST",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_AST.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0022
+    ],
+    [
+     167129.45,
+     367.68,
+     0.0033
+    ],
+    [
+     334252.88,
+     919.19,
+     0.005600000000000001
+    ],
+    [
+     668499.75,
+     2790.97,
+     0.0102
+    ],
+    [
+     1336999.51,
+     9609.67,
+     0.0148
+    ],
+    [
+     2673999.01,
+     29397.26,
+     0.0197
+    ],
+    [
+     5347998.03,
+     82075.05,
+     0.0248
+    ],
+    [
+     10695996.06,
+     214705.4,
+     0.03
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2012, IP_AST.txt",
+    "Hacienda Cap. IV 2012, IP_AST.txt línea 9",
+    "Hacienda Cap. IV 2013, IP_AST.txt",
+    "Hacienda Cap. IV 2013, IP_AST.txt línea 10",
+    "Hacienda Cap. IV 2014, IP_AST.txt",
+    "Hacienda Cap. IV 2014, IP_AST.txt línea 23",
+    "Hacienda Cap. IV 2015, IP_AST.txt",
+    "Hacienda Cap. IV 2015, IP_AST.txt línea 23",
+    "Hacienda Cap. IV 2016, IP_AST.txt",
+    "Hacienda Cap. IV 2016, IP_AST.txt línea 15",
+    "Hacienda Cap. IV 2017, IP_AST.txt",
+    "Hacienda Cap. IV 2017, IP_AST.txt línea 25",
+    "Hacienda Cap. IV 2018, IP_AST.txt",
+    "Hacienda Cap. IV 2018, IP_AST.txt línea 28",
+    "Hacienda Cap. IV 2019, IP_AST.txt línea 24",
+    "Hacienda Cap. IV 2020, IP_AST.txt línea 24",
+    "Hacienda Cap. IV 2021, IP_AST.txt línea 15",
+    "Hacienda Cap. IV 2022, IP_AST.txt línea 15"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2025
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0022
+    ],
+    [
+     167129.45,
+     367.68,
+     0.0033
+    ],
+    [
+     334252.88,
+     919.19,
+     0.0056
+    ],
+    [
+     668499.75,
+     2790.97,
+     0.0102
+    ],
+    [
+     1336999.51,
+     9609.67,
+     0.0148
+    ],
+    [
+     2673999.01,
+     29397.26,
+     0.0197
+    ],
+    [
+     5347998.03,
+     82075.05,
+     0.0248
+    ],
+    [
+     10695996.06,
+     214705.4,
+     0.03
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2023/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_2-comunidad-autonoma-asturias.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2024/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_1-comunidad-autonoma-asturias.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2025/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_1-comunidad-autonoma-asturias.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2026,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0022
+    ],
+    [
+     167129.45,
+     367.68,
+     0.0033
+    ],
+    [
+     334252.88,
+     919.19,
+     0.005600000000000001
+    ],
+    [
+     668499.75,
+     2790.97,
+     0.0102
+    ],
+    [
+     1336999.51,
+     9609.67,
+     0.0148
+    ],
+    [
+     2673999.01,
+     29397.26,
+     0.0197
+    ],
+    [
+     5347998.03,
+     82075.05,
+     0.0248
+    ],
+    [
+     10695996.06,
+     214705.4,
+     0.03
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2026, IP_AST.txt",
+    "Hacienda Cap. IV 2026, IP_AST.txt línea 14"
+   ],
+   "provisional": true
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "anio": 2022,
+  "fuente": "AEAT, Manual de ayuda a la presentación Patrimonio 2022 (apdo. 4.3.3), páginas HTML de la Sede leídas con WebFetch. Filas [base_desde, cuota_en_base_desde, tipo_en_tanto_por_uno], validadas con motor.validar_tarifa (tolerancia 0,02 EUR).",
+  "ccaa": {
+    "AND": {
+      "tarifa": [[0, 0, 0.002], [167150.00, 334.30, 0.003], [334250.00, 835.60, 0.005], [668500.00, 2506.85, 0.009], [1337000.00, 8523.35, 0.013], [2674000.00, 25904.35, 0.017], [5348000.00, 71362.35, 0.021], [10696000.00, 183670.35, 0.025]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2022/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_1-comunidad-autonoma-andalucia.html",
+      "norma": "",
+      "nota": "La página no cita norma. Principales novedades 2022 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2022/principales-novedades.html): Andalucía y Cataluña aprueban nuevas escalas para 2022. Es la escala de la Ley 5/2021 (art. 25), idéntica a la de 2023."
+    }
+  },
+  "escala_estatal": {
+    "tarifa": [[0, 0, 0.002], [167129.45, 334.26, 0.003], [334252.88, 835.63, 0.005], [668499.75, 2506.86, 0.009], [1336999.51, 8523.36, 0.013], [2673999.01, 25904.35, 0.017], [5347998.03, 71362.33, 0.021], [10695996.06, 183670.29, 0.035]],
+    "validada": true,
+    "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2022/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra.html",
+    "norma": "Art. 30.2 Ley 19/1991"
+  },
+  "ccaa_escala_estatal": ["ARA", "CAN", "CLM", "CYL", "MAD", "RIO"],
+  "ccaa_escala_estatal_fuente": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2022/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra.html (si la CA no ha aprobado escala se aplica la del art. 30.2 Ley 19/1991; subapartados para AND, AST, BAL, CNT, CAT, EXT, GAL, MUR, VAL).",
+  "no_leidas": [
+    {"ccaa": "AST", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.2). La subpágina dio error de servidor en varios intentos y luego robots_disallowed. El Manual práctico 2022 tampoco se pudo leer: su índice (https://sede.agenciatributaria.gob.es/Sede/Ayuda/22Manual/714.shtml) dio error de servidor."},
+    {"ccaa": "BAL", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.3). La subpágina dio error de servidor y luego robots_disallowed; Manual práctico 2022 no accesible."},
+    {"ccaa": "CNT", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.4). La subpágina dio robots_disallowed; Manual práctico 2022 no accesible."},
+    {"ccaa": "CAT", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.5). La subpágina dio error de servidor y luego robots_disallowed. Dato normativo leído, no numérico: el Manual práctico 2023 indica que la escala del art. 2 DL 16/2022 se aplica en los dos primeros ejercicios devengados tras la entrada en vigor del ITSGF (29-12-2022), lo que incluye 2022. Novedades 2022: Cataluña aprueba nueva escala para 2022. Cotejar con la escala de 2023 en cuanto se pueda leer la página."},
+    {"ccaa": "EXT", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.6). La subpágina dio error de servidor y luego robots_disallowed; Manual práctico 2022 no accesible."},
+    {"ccaa": "GAL", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.7). La subpágina dio error de servidor y luego robots_disallowed. Según el Manual práctico 2023, el art. 13 bis (escala propia) estuvo vigente hasta su suspensión con efectos 1-1-2023, así que la escala de 2022 no es la transitoria de 2023."},
+    {"ccaa": "MUR", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.8). La subpágina dio error de servidor y luego robots_disallowed; Manual práctico 2022 no accesible."},
+    {"ccaa": "VAL", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.9). La subpágina dio error de servidor y luego robots_disallowed; Manual práctico 2022 no accesible."}
+  ]
+}

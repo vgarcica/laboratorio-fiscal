@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/settings.local.json
+# temporales de Word y de OneDrive
+~$*
+*.tmp
+# PDF y CSV pesados del INE: se descargan con herramientas/descargar_*.py (ver biblio/FUENTES.md)
+fuentes/**/*.pdf

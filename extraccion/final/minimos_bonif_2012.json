@@ -1,0 +1,127 @@
+{
+ "anio": 2012,
+ "minimo_exento": {
+  "AND": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_AND.txt"
+  },
+  "ARA": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_ARA.txt"
+  },
+  "AST": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_AST.txt"
+  },
+  "BAL": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_BAL.txt"
+  },
+  "CAN": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_CAN.txt"
+  },
+  "CNT": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_CNT.txt"
+  },
+  "CLM": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_CLM.txt"
+  },
+  "CYL": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_CYL.txt"
+  },
+  "CAT": {
+   "valor": 500000,
+   "fuente": "Hacienda Cap. IV 2012, IP_CAT.txt"
+  },
+  "EXT": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_EXT.txt"
+  },
+  "GAL": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_GAL.txt"
+  },
+  "MAD": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_MAD.txt"
+  },
+  "MUR": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_MUR.txt"
+  },
+  "RIO": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_RIO.txt"
+  },
+  "VAL": {
+   "valor": 700000,
+   "fuente": "Hacienda Cap. IV 2012, IP_VAL.txt"
+  }
+ },
+ "bonificaciones": {
+  "AND": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "ARA": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "AST": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "BAL": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "CAN": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "CNT": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "CLM": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "CYL": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "CAT": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "EXT": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "GAL": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "MAD": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "MUR": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "RIO": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  },
+  "VAL": {
+   "esquema": "ninguna",
+   "fuente": "Hacienda Cap. IV 2012 (bonificaciones generales en overrides_ip.json)"
+  }
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "ccaa": "VAL",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_VAL.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2015
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2012, IP_VAL.txt",
+    "Hacienda Cap. IV 2013, IP_VAL.txt",
+    "Hacienda Cap. IV 2014, IP_VAL.txt",
+    "Hacienda Cap. IV 2015, IP_VAL.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2016,
+    2020
+   ],
+   "minimo_exento": 600000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0025
+    ],
+    [
+     167129.45,
+     417.82,
+     0.0037
+    ],
+    [
+     334252.88,
+     1036.18,
+     0.0062
+    ],
+    [
+     668499.75,
+     3108.51,
+     0.011200000000000002
+    ],
+    [
+     1336999.51,
+     10595.71,
+     0.016200000000000003
+    ],
+    [
+     2673999.01,
+     32255.1,
+     0.0212
+    ],
+    [
+     5347998.03,
+     88943.88,
+     0.0262
+    ],
+    [
+     10695996.06,
+     229061.43,
+     0.031200000000000002
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "Hacienda Cap. IV 2016, IP_VAL.txt",
+    "Hacienda Cap. IV 2016, IP_VAL.txt línea 39",
+    "Hacienda Cap. IV 2017, IP_VAL.txt",
+    "Hacienda Cap. IV 2017, IP_VAL.txt línea 48",
+    "Hacienda Cap. IV 2018, IP_VAL.txt",
+    "Hacienda Cap. IV 2018, IP_VAL.txt línea 48",
+    "Hacienda Cap. IV 2019, IP_VAL.txt línea 36",
+    "Hacienda Cap. IV 2020, IP_VAL.txt línea 49"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2021,
+    2022
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0025
+    ],
+    [
+     167129.45,
+     417.82,
+     0.0037
+    ],
+    [
+     334252.88,
+     1036.18,
+     0.0062
+    ],
+    [
+     668499.75,
+     3108.51,
+     0.011200000000000002
+    ],
+    [
+     1336999.51,
+     10595.71,
+     0.016200000000000003
+    ],
+    [
+     2673999.01,
+     32255.1,
+     0.0212
+    ],
+    [
+     5347998.03,
+     88943.88,
+     0.0262
+    ],
+    [
+     10695996.06,
+     229061.43,
+     0.035
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2021, IP_VAL.txt línea 44",
+    "Hacienda Cap. IV 2022, IP_VAL.txt línea 35"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2024
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0025
+    ],
+    [
+     167129.45,
+     417.82,
+     0.0037
+    ],
+    [
+     334252.88,
+     1036.18,
+     0.0062
+    ],
+    [
+     668499.75,
+     3108.51,
+     0.0112
+    ],
+    [
+     1336999.51,
+     10595.71,
+     0.0162
+    ],
+    [
+     2673999.01,
+     32255.1,
+     0.0212
+    ],
+    [
+     5347998.03,
+     88943.88,
+     0.0262
+    ],
+    [
+     10695996.06,
+     229061.43,
+     0.035
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2024/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_8-comunidad-valenciana.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2023/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunitat-valenciana.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2025,
+    2025
+   ],
+   "minimo_exento": 1000000.0,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0025
+    ],
+    [
+     167129.45,
+     417.82,
+     0.0037
+    ],
+    [
+     334252.88,
+     1036.18,
+     0.0062
+    ],
+    [
+     668499.75,
+     3108.51,
+     0.0112
+    ],
+    [
+     1336999.51,
+     10595.71,
+     0.0162
+    ],
+    [
+     2673999.01,
+     32255.1,
+     0.0212
+    ],
+    [
+     5347998.03,
+     88943.88,
+     0.0262
+    ],
+    [
+     10695996.06,
+     229061.43,
+     0.035
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunitat-valenciana.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2026,
+    2026
+   ],
+   "minimo_exento": 2000000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0025
+    ],
+    [
+     167129.45,
+     417.82,
+     0.0037
+    ],
+    [
+     334252.88,
+     1036.18,
+     0.0062
+    ],
+    [
+     668499.75,
+     3108.51,
+     0.011200000000000002
+    ],
+    [
+     1336999.51,
+     10595.71,
+     0.016200000000000003
+    ],
+    [
+     2673999.01,
+     32255.1,
+     0.0212
+    ],
+    [
+     5347998.03,
+     88943.88,
+     0.0262
+    ],
+    [
+     10695996.06,
+     229061.43,
+     0.035
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2026, IP_VAL.txt",
+    "Hacienda Cap. IV 2026, IP_VAL.txt línea 34"
+   ],
+   "provisional": true
+  }
+ ]
+}

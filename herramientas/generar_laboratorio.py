@@ -1,0 +1,147 @@
+"""Genera laboratorio/datos.json para el laboratorio v2.
+
+  python3 herramientas/generar_laboratorio.py && python3 herramientas/montar_laboratorio.py
+
+Contenido: rejillas de la calculadora; distribución calibrada del IP por CCAA (2024) para el configurador;
+casos agregados del ISD (2023); base del ahorro del IRPF (2024); arquetipos; histórico de recaudación relativa
+y periodos de gobierno. Todo sale del motor y de datos/, sin cifras escritas a mano salvo los gobiernos.
+"""
+import csv, json, math, sys
+from collections import defaultdict
+sys.path.insert(0, '.')
+from motor import ip, isd, ponderar as P, sucesiones_agregado as S
+
+CC = list(ip.NOMBRES)
+ANIOS = list(range(2011, 2027))
+ANIO_IP, ANIO_ISD, ANIO_IRPF = 2024, 2023, 2024
+out = dict(nombres=ip.NOMBRES, ccaa=CC, anios=ANIOS, anio_ip=ANIO_IP, anio_isd=ANIO_ISD, anio_irpf=ANIO_IRPF)
+
+# ---------- 1. Calculadora
+Pg = [round(3e5 * (2e8 / 3e5) ** (i / 63), -3) for i in range(64)]
+REND = [None, 0.01, 0.03]
+Bg = [round(2e4 * (1e7 / 2e4) ** (i / 47), -3) for i in range(48)]
+GR = [("II", 50), ("III", 60)]
+out.update(P=Pg, B=Bg, ip={}, isd={})
+for cc in CC:
+    out["ip"][cc], out["isd"][cc] = {}, {}
+    for a in ANIOS:
+        filas = []
+        for r in REND:
+            ls = [ip.liquidar(ip.Contribuyente.tipo(p, a, r), cc, a) for p in Pg]
+            filas.append([[round(l.ip_a_ingresar) for l in ls], [round(l.itsgf_a_ingresar) for l in ls]])
+        out["ip"][cc][a] = filas
+        out["isd"][cc][a] = [[round(isd.liquidar(isd.Heredero(b, g, e, 0, 0), cc, a).a_ingresar) for b in Bg] for g, e in GR]
+
+# ---------- 2. Patrimonio: distribución calibrada 2024 y liquidación vigente por punto
+tramos, obs = P.cargar()
+pr = P.preparar(tramos, obs, 2022, "MAD")
+lo, hi = 1.0, 3.0
+for _ in range(40):
+    P.MU = (lo + hi) / 2
+    if P.simular(pr["reg"], 2022, pr["n"], pr["pts"], pr["w"])["itsgf"] > P.ITSGF_MAD_2022:
+        lo = P.MU
+    else:
+        hi = P.MU
+out["mu"] = round(P.MU, 4)
+est = ip.estado()["itsgf"]
+out["itsgf_vigente"] = dict(minimo=est["minimo_exento"], filas=[[f[0], f[2]] for f in ip.tarifa_itsgf().filas]
+                            if hasattr(ip.tarifa_itsgf(), "filas") else None)
+out["pat"] = {}
+for cc in CC:
+    pr = P.preparar(tramos, obs, ANIO_IP, cc)
+    reg, pts = pr["reg"], []
+    for (_, m, f), w in zip(pr["pts"], pr["w"]):
+        n = pr["n"] * w
+        c = ip.Contribuyente(m)
+        ci = reg.tarifa.cuota(max(0.0, m - reg.minimo_exento))
+        tl = ci * (1 - f)
+        g_tl = ip._itsgf_tras_limite(c, ANIO_IP, tl)[1] * (1 - min(0.8, P.MU * f))
+        b = min(tl, ip._bonificacion(reg.bonificacion, c, ANIO_IP, tl, g_tl))
+        g_pagar = max(0.0, g_tl - (tl - b))
+        # [n, base, fracción absorbida por el límite, cuota CCAA tras límite, cuota CCAA sin límite, hoy CCAA, hoy Estado]
+        pts.append([round(n, 2), round(m), round(f, 4), round(tl, 1), round(ci, 1), round(tl - b, 1), round(g_pagar, 1)])
+    out.setdefault("bonif", {})[cc] = reg.bonificacion
+    out["pat"][cc] = pts
+
+# ---------- 3. Arquetipos (supuestos ilustrativos; toda la renta es del ahorro)
+ARQ = [("Ahorrador acomodado", 1.5e6, 0.03), ("Patrimonio medio-alto con renta normal", 5e6, 0.03),
+       ("Gran patrimonio con renta normal", 30e6, 0.03), ("Rentista que minimiza la renta declarada", 30e6, 0.003),
+       ("Gran fortuna que minimiza la renta declarada", 150e6, 0.002)]
+out["arq_def"] = [dict(nombre=n, patrimonio=w, rend=r) for n, w, r in ARQ]
+out["arq"] = {}
+for cc in CC:
+    reg, filas = ip.regimen(cc, ANIO_IP), []
+    for _, w, r in ARQ:
+        c = ip.Contribuyente.tipo(w, ANIO_IP, r)
+        l = ip.liquidar(c, cc, ANIO_IP)
+        ci = l.ip_cuota_integra
+        tl = ci - l.ip_reduccion_limite
+        filas.append([round(c.bi_irpf), round(c.cuota_irpf), round(l.ip_a_ingresar), round(l.itsgf_a_ingresar), round(tl), round(ci)])
+    out["arq"][cc] = filas   # [renta, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite]
+out["limite"] = dict(pct=est["limite_conjunto"]["pct_base_irpf"], red_max=est["limite_conjunto"]["reduccion_maxima"])
+
+# ---------- 4. Sucesiones: casos agregados 2023 con la norma vigente y base liquidable estatal
+defu, eff, renta, rec = S.cargar()
+val = {(int(r["anio"]), r["ccaa"]): float(r["factor_escala"]) for r in csv.DictReader(open("datos/validacion_agregada_isd.csv"))}
+e_isd = isd.estado_isd()
+out["isd_estatal"] = dict(tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]])
+out["suc"] = {}
+EDAD = {"I": 18, "II": 45, "III": 40}
+for cc in CC:
+    k = val[(ANIO_ISD, cc)]
+    rel = renta[(ANIO_ISD, cc)] / renta[(ANIO_ISD, "TOT")]
+    acc = defaultdict(lambda: [0.0, 0.0])
+    for g in range(len(S.GRUPOS_EDAD)):
+        med, sig = S.riqueza(eff, ANIO_ISD, g)
+        for estado in ("casado", "otros", "soltero"):
+            n = defu.get((ANIO_ISD, cc, g, estado), 0)
+            if not n:
+                continue
+            grupo = "III" if estado == "soltero" else ("I" if S.GRUPOS_EDAD[g][1] < S.SUPUESTOS["edad_hijos_grupo_i"] else "II")
+            esc = rel * (0.5 if estado == "casado" else 1.0)
+            for q, w in S.CUANTILES:
+                base = esc * med * math.exp(sig * S._N.inv_cdf(q)) / S.SUPUESTOS["n_herederos"]
+                if base < 3000:
+                    continue
+                kk = (grupo, int(math.log(base / 3000) / math.log(1.12)))
+                peso = k * n * w * S.SUPUESTOS["n_herederos"]
+                acc[kk][0] += peso
+                acc[kk][1] += peso * base
+    casos = []
+    for (grupo, _), (peso, pb) in sorted(acc.items()):
+        base = pb / peso
+        viv = S.SUPUESTOS["frac_vivienda"] * base if grupo != "III" else 0.0
+        h = isd.Heredero(base, grupo, EDAD[grupo], 0.0, viv)
+        vig = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True)
+        es = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True, regimen_override={})
+        # [peso, base, base liquidable estatal, coeficiente estatal, cuota vigente]
+        casos.append([round(peso, 3), round(base), round(es.base_liquidable), round(es.coeficiente, 4), round(vig.a_ingresar, 1)])
+    out["suc"][cc] = casos
+
+# ---------- 5. IRPF: base del ahorro por CCAA
+irpf = defaultdict(float)
+for r in csv.DictReader(open("datos/irpf_ccaa_tramos.csv")):
+    if r["tramo"] == "total" and r["tabla"] in ("bi_ahorro_0", "bi_general_0"):
+        irpf[(int(r["anio"]), r["ccaa"], r["tabla"][3:-2])] = float(r["importe_eur"]) / 1e6
+out["irpf_ahorro"] = {cc: round(irpf[(ANIO_IRPF, cc, "ahorro")], 1) for cc in CC}
+
+# ---------- 6. Histórico: recaudación por cada 1.000 € de renta declarada en el IRPF
+hist = {"IP": {}, "ISD": {}}
+for r in csv.DictReader(open("datos/recaudacion_ccaa.csv")):
+    a, cc, imp = int(r["anio_caja"]), r["ccaa"], r["impuesto"]
+    renta_t = irpf[(a, cc, "ahorro")] + irpf[(a, cc, "general")]
+    if imp in hist and cc in CC and renta_t > 0:
+        hist[imp].setdefault(cc, {})[a] = round(float(r["miles_eur"]) / 1e3 / renta_t * 1000, 3)
+out["hist"] = hist
+out["hist_meur"] = {imp: {cc: {int(r["anio_caja"]): round(float(r["miles_eur"]) / 1e3, 1)
+                              for r in csv.DictReader(open("datos/recaudacion_ccaa.csv"))
+                              if r["impuesto"] == imp and r["ccaa"] == cc} for cc in CC} for imp in hist}
+out["gob"] = json.load(open("datos/gobiernos_ccaa.json"))["periodos"]
+json.dump(out, open('laboratorio/datos.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+print(len(json.dumps(out)), 'bytes; MU', out["mu"])
+tot_now = sum(p[0] * (p[5] + p[6]) for cc in CC for p in out["pat"][cc]) / 1e6
+print("IP+ITSGF vigente 2024 simulado (M€):", round(tot_now, 1), '')
+print("ISD vigente 2023 (devengo escalado, M€):", round(sum(c[0] * c[4] for cc in CC for c in out["suc"][cc]) / 1e6), "casos", sum(len(v) for v in out["suc"].values()))
+print("Base del ahorro 2024 (M€):", round(sum(out["irpf_ahorro"].values())))
+print("hist IP MAD", out["hist"]["IP"].get("MAD"), "\nhist ISD CAT", out["hist"]["ISD"]["CAT"])
+print(out['bonif'])

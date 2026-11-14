@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "descripcion": "Normativa estatal supletoria del Impuesto sobre Sucesiones y Donaciones (Ley 29/1987), modalidad sucesiones.",
+    "estado_verificacion": "Transcrito de conocimiento previo; la tarifa se autoverifica por consistencia acumulada. PENDIENTE cotejo literal con el Capítulo IV de Hacienda / BOE.",
+    "vigencia_cuantias": "Cuantías estatales sin cambios en 2011-2025 (no actualizadas desde 2007)."
+  },
+  "tarifa": [
+    [0.00, 0.00, 0.0765],
+    [7993.46, 611.50, 0.0850],
+    [15980.91, 1290.43, 0.0935],
+    [23968.36, 2037.26, 0.1020],
+    [31955.81, 2851.98, 0.1105],
+    [39943.26, 3734.59, 0.1190],
+    [47930.72, 4685.10, 0.1275],
+    [55918.17, 5703.50, 0.1360],
+    [63905.62, 6789.79, 0.1445],
+    [71893.07, 7943.98, 0.1530],
+    [79880.52, 9166.06, 0.1615],
+    [119757.67, 15606.22, 0.1870],
+    [159634.83, 23063.25, 0.2125],
+    [239389.13, 40011.04, 0.2550],
+    [398777.54, 80655.08, 0.2975],
+    [797555.08, 199291.40, 0.3400]
+  ],
+  "reducciones_parentesco": {
+    "I": {"base": 15956.87, "por_anio_menor_21": 3990.72, "maximo": 47858.59},
+    "II": {"base": 15956.87},
+    "III": {"base": 7993.46},
+    "IV": {"base": 0.0}
+  },
+  "coeficientes_multiplicadores": {
+    "tramos_patrimonio_preexistente": [0.0, 402678.11, 2007380.43, 4020770.98],
+    "I_II": [1.0000, 1.0500, 1.1000, 1.2000],
+    "III": [1.5882, 1.6676, 1.7471, 1.9059],
+    "IV": [2.0000, 2.1000, 2.2000, 2.4000]
+  },
+  "otras_reducciones": {
+    "discapacidad_33_65": 47858.59,
+    "discapacidad_65": 150253.03,
+    "seguros_vida_I_II": 9195.49,
+    "vivienda_habitual": {"pct": 0.95, "maximo_por_sujeto": 122606.47},
+    "empresa_familiar": {"pct": 0.95}
+  },
+  "ajuar_domestico_pct": 0.03
+}

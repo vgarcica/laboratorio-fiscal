@@ -1,0 +1,703 @@
+{
+ "ccaa": "AND",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "tarifa": "estatal",
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 1000000000000.0,
+     "base_maxima": 175000,
+     "patrimonio_preexistente_max": 402678.11
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 0.9999,
+    "maximo": 122606.47,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2011 ISD_AND"
+   ],
+   "notas": "Reducción propia I-II: BL = 0 si BI <= 175.000 y patrimonio preexistente <= 402.678,11 (DL 1/2008). Vivienda: mejora al 99,99 % (se mantiene el límite estatal).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2016
+   ],
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     7993.46,
+     611.5,
+     0.085
+    ],
+    [
+     15980.91,
+     1290.43,
+     0.0935
+    ],
+    [
+     23968.36,
+     2037.26,
+     0.102
+    ],
+    [
+     31955.81,
+     2851.98,
+     0.1105
+    ],
+    [
+     39943.26,
+     3734.59,
+     0.119
+    ],
+    [
+     47930.72,
+     4685.1,
+     0.1275
+    ],
+    [
+     55918.17,
+     5703.5,
+     0.136
+    ],
+    [
+     63905.62,
+     6789.79,
+     0.1445
+    ],
+    [
+     71893.07,
+     7943.98,
+     0.153
+    ],
+    [
+     79880.52,
+     9166.06,
+     0.1615
+    ],
+    [
+     119757.67,
+     15606.22,
+     0.187
+    ],
+    [
+     159634.83,
+     23063.25,
+     0.2125
+    ],
+    [
+     239389.13,
+     40011.04,
+     0.255
+    ],
+    [
+     398777.54,
+     80655.08,
+     0.3175
+    ],
+    [
+     797555.08,
+     207266.95,
+     0.365
+    ]
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 1000000000000.0,
+     "base_maxima": 175000,
+     "patrimonio_preexistente_max": 402678.11
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 0.9999,
+    "maximo": 122606.47,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2012-2016 ISD_AND (tarifa DF 8ª Ley 18/2011, vigor 2012)"
+   ],
+   "notas": "Tarifa propia: estatal con tramos 31,75 % y 36,5 % por encima de 398.777,54 (errata del doc: 56.918,17 por 55.918,17).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2017,
+    2017
+   ],
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     7993.46,
+     611.5,
+     0.085
+    ],
+    [
+     15980.91,
+     1290.43,
+     0.0935
+    ],
+    [
+     23968.36,
+     2037.26,
+     0.102
+    ],
+    [
+     31955.81,
+     2851.98,
+     0.1105
+    ],
+    [
+     39943.26,
+     3734.59,
+     0.119
+    ],
+    [
+     47930.72,
+     4685.1,
+     0.1275
+    ],
+    [
+     55918.17,
+     5703.5,
+     0.136
+    ],
+    [
+     63905.62,
+     6789.79,
+     0.1445
+    ],
+    [
+     71893.07,
+     7943.98,
+     0.153
+    ],
+    [
+     79880.52,
+     9166.06,
+     0.1615
+    ],
+    [
+     119757.67,
+     15606.22,
+     0.187
+    ],
+    [
+     159634.83,
+     23063.25,
+     0.2125
+    ],
+    [
+     239389.13,
+     40011.04,
+     0.255
+    ],
+    [
+     398777.54,
+     80655.08,
+     0.3175
+    ],
+    [
+     797555.08,
+     207266.95,
+     0.365
+    ]
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 1000000000000.0,
+     "base_maxima": 250000,
+     "patrimonio_preexistente_max": 402678.11
+    },
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 200000,
+     "base_maxima": 350000,
+     "patrimonio_preexistente_max": 402678.11
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 0.9999,
+    "maximo": 122606.47,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2017 ISD_AND (Ley 10/2016)"
+   ],
+   "notas": "BI <= 250.000: BL 0; 250.000-350.000: reducciones totales hasta 200.000 (se aproxima sumando solo la de parentesco).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2018,
+    2018
+   ],
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     7993.46,
+     611.5,
+     0.085
+    ],
+    [
+     15980.91,
+     1290.43,
+     0.0935
+    ],
+    [
+     23968.36,
+     2037.26,
+     0.102
+    ],
+    [
+     31955.81,
+     2851.98,
+     0.1105
+    ],
+    [
+     39943.26,
+     3734.59,
+     0.119
+    ],
+    [
+     47930.72,
+     4685.1,
+     0.1275
+    ],
+    [
+     55918.17,
+     5703.5,
+     0.136
+    ],
+    [
+     63905.62,
+     6789.79,
+     0.1445
+    ],
+    [
+     71893.07,
+     7943.98,
+     0.153
+    ],
+    [
+     79880.52,
+     9166.06,
+     0.1615
+    ],
+    [
+     119757.67,
+     15606.22,
+     0.187
+    ],
+    [
+     159634.83,
+     23063.25,
+     0.2125
+    ],
+    [
+     239389.13,
+     40011.04,
+     0.255
+    ],
+    [
+     398777.54,
+     80655.08,
+     0.3175
+    ],
+    [
+     797555.08,
+     207266.95,
+     0.365
+    ]
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 1000000,
+     "patrimonio_preexistente_max": 1000000
+    }
+   ],
+   "reduccion_vivienda": {
+    "tramos": [
+     [
+      0,
+      1.0
+     ],
+     [
+      123000.01,
+      0.99
+     ],
+     [
+      152000.01,
+      0.98
+     ],
+     [
+      182000.01,
+      0.97
+     ],
+     [
+      212000.01,
+      0.96
+     ],
+     [
+      242000.01,
+      0.95
+     ]
+    ],
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2018 ISD_AND (Ley 5/2017)"
+   ],
+   "notas": "Reducción propia: total de reducciones hasta 1.000.000 (I-II) o 250.000 (III), con patrimonio preexistente <= 1 M. Vivienda: % por tramos de valor, sin límite. La reducción hasta 250.000 € de los grupos III y IV es solo para personas con discapacidad (no se aplica al contribuyente tipo).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2019,
+    2021
+   ],
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0765
+    ],
+    [
+     7993.46,
+     611.5,
+     0.085
+    ],
+    [
+     15980.91,
+     1290.43,
+     0.0935
+    ],
+    [
+     23968.36,
+     2037.26,
+     0.102
+    ],
+    [
+     31955.81,
+     2851.98,
+     0.1105
+    ],
+    [
+     39943.26,
+     3734.59,
+     0.119
+    ],
+    [
+     47930.72,
+     4685.1,
+     0.1275
+    ],
+    [
+     55918.17,
+     5703.5,
+     0.136
+    ],
+    [
+     63905.62,
+     6789.79,
+     0.1445
+    ],
+    [
+     71893.07,
+     7943.98,
+     0.153
+    ],
+    [
+     79880.52,
+     9166.06,
+     0.1615
+    ],
+    [
+     119757.67,
+     15606.22,
+     0.187
+    ],
+    [
+     159634.83,
+     23063.25,
+     0.2125
+    ],
+    [
+     239389.13,
+     40011.04,
+     0.255
+    ],
+    [
+     398777.54,
+     80655.08,
+     0.3175
+    ],
+    [
+     797555.08,
+     207266.95,
+     0.365
+    ]
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 1000000,
+     "patrimonio_preexistente_max": 1000000
+    }
+   ],
+   "reduccion_vivienda": {
+    "tramos": [
+     [
+      0,
+      1.0
+     ],
+     [
+      123000.01,
+      0.99
+     ],
+     [
+      152000.01,
+      0.98
+     ],
+     [
+      182000.01,
+      0.97
+     ],
+     [
+      212000.01,
+      0.96
+     ],
+     [
+      242000.01,
+      0.95
+     ]
+    ],
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2019-2021 ISD_AND (DL 1/2019, vigor 11-4-2019)"
+   ],
+   "notas": "Bonificación 99 % I-II en sucesiones y donaciones desde 11-4-2019 (REAF 2019, de febrero, no la recoge en donaciones). La reducción hasta 250.000 € de los grupos III y IV es solo para personas con discapacidad (no se aplica al contribuyente tipo).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2022,
+    2026
+   ],
+   "tarifa": [
+    [
+     0,
+     0,
+     0.07
+    ],
+    [
+     8000,
+     560,
+     0.08
+    ],
+    [
+     15000,
+     1120,
+     0.1
+    ],
+    [
+     30000,
+     2620,
+     0.12
+    ],
+    [
+     50000,
+     5020,
+     0.14
+    ],
+    [
+     70000,
+     7820,
+     0.16
+    ],
+    [
+     100000,
+     12620,
+     0.18
+    ],
+    [
+     150000,
+     21620,
+     0.2
+    ],
+    [
+     200000,
+     31620,
+     0.22
+    ],
+    [
+     400000,
+     75620,
+     0.24
+    ],
+    [
+     800000,
+     171620,
+     0.26
+    ]
+   ],
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     402678.11,
+     2007380.43,
+     4020770.98
+    ],
+    "I_II": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "III": [
+     1.5,
+     1.5,
+     1.5,
+     1.5
+    ],
+    "IV": [
+     1.9,
+     1.9,
+     1.9,
+     1.9
+    ]
+   },
+   "reducciones_parentesco": {
+    "I": {
+     "base": 1000000
+    },
+    "II": {
+     "base": 1000000
+    },
+    "III": {
+     "base": 10000
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.99,
+    "maximo": null,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2022-2026 ISD_AND (Ley 5/2021)"
+   ],
+   "notas": "Mejora de la reducción por parentesco: I y II 1.000.000; III 10.000. Vivienda 99 % sin límite. Tarifa 7-26 %. Coeficientes únicos 1,0 / 1,5 / 1,9.",
+   "provisional": true
+  }
+ ]
+}

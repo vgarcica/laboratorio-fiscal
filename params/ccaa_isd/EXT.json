@@ -1,0 +1,349 @@
+{
+ "ccaa": "EXT",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2014
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 18000,
+     "por_anio_menor_21": 6000,
+     "maximo": 70000
+    },
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 175000,
+     "base_maxima": 600000,
+     "patrimonio_preexistente_max": 300000
+    }
+   ],
+   "fuentes": [
+    "Cap. IV 2011-2014 ISD_EXT"
+   ],
+   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2015,
+    2017
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 18000,
+     "por_anio_menor_21": 6000,
+     "maximo": 70000
+    },
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 175000,
+     "base_maxima": 600000,
+     "patrimonio_preexistente_max": 300000
+    }
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "umbral_base",
+     "umbral": 175000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "umbral_base",
+      "umbral": 325000,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base",
+       "umbral": 600000,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "ninguna"
+       }
+      }
+     }
+    },
+    "II": {
+     "tipo": "umbral_base",
+     "umbral": 175000,
+     "debajo": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "encima": {
+      "tipo": "umbral_base",
+      "umbral": 325000,
+      "debajo": {
+       "tipo": "porcentaje",
+       "pct": 0.95
+      },
+      "encima": {
+       "tipo": "umbral_base",
+       "umbral": 600000,
+       "debajo": {
+        "tipo": "porcentaje",
+        "pct": 0.9
+       },
+       "encima": {
+        "tipo": "ninguna"
+       }
+      }
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2015-2017 ISD_EXT (Ley 1/2015, vigor 12-2-2015)"
+   ],
+   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011). Bonificación 99/95/90 % según BI <= 175k/325k/600k (requiere patrimonio preexistente <= 600.000).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2018,
+    2022
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 18000,
+     "por_anio_menor_21": 6000,
+     "maximo": 70000
+    },
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 175000,
+     "base_maxima": 600000,
+     "patrimonio_preexistente_max": 300000
+    }
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2018-2022 ISD_EXT (Ley 1/2018, vigor 25-1-2018)"
+   ],
+   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011).",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2023
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 18000,
+     "por_anio_menor_21": 6000,
+     "maximo": 70000
+    },
+    "II": "estatal",
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 175000,
+     "base_maxima": 600000,
+     "patrimonio_preexistente_max": 300000
+    }
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 600000,
+      "debajo": {
+       "tipo": "media_ponderada",
+       "base": "base_liquidable",
+       "tramos": [
+        [
+         0,
+         0.99
+        ],
+        [
+         300000,
+         0.5
+        ]
+       ]
+      },
+      "encima": {
+       "tipo": "ninguna"
+      }
+     },
+     "II": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 600000,
+      "debajo": {
+       "tipo": "media_ponderada",
+       "base": "base_liquidable",
+       "tramos": [
+        [
+         0,
+         0.99
+        ],
+        [
+         300000,
+         0.5
+        ]
+       ]
+      },
+      "encima": {
+       "tipo": "ninguna"
+      }
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2023-2026 ISD_EXT (donaciones: art. 30 TR DLeg 1/2018)"
+   ],
+   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011). Donaciones I-II desde 2023: 99 % hasta BL 300.000 y 50 % del exceso, si BL <= 600.000.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2024,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 500000
+    },
+    "II": {
+     "base": 500000
+    },
+    "III": "estatal",
+    "IV": "estatal"
+   },
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_hasta",
+     "importe": 175000,
+     "base_maxima": 600000,
+     "patrimonio_preexistente_max": 300000
+    }
+   ],
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.99
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 600000,
+      "debajo": {
+       "tipo": "media_ponderada",
+       "base": "base_liquidable",
+       "tramos": [
+        [
+         0,
+         0.99
+        ],
+        [
+         300000,
+         0.5
+        ]
+       ]
+      },
+      "encima": {
+       "tipo": "ninguna"
+      }
+     },
+     "II": {
+      "tipo": "umbral_base_liquidable",
+      "umbral": 600000,
+      "debajo": {
+       "tipo": "media_ponderada",
+       "base": "base_liquidable",
+       "tramos": [
+        [
+         0,
+         0.99
+        ],
+        [
+         300000,
+         0.5
+        ]
+       ]
+      },
+      "encima": {
+       "tipo": "ninguna"
+      }
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2023-2026 ISD_EXT (donaciones: art. 30 TR DLeg 1/2018)",
+    "Ley 1/2024 DF 1ª.Cinco: reducción por parentesco I-II de 500.000 € (vigor 2024)"
+   ],
+   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011). Donaciones I-II desde 2023: 99 % hasta BL 300.000 y 50 % del exceso, si BL <= 600.000.",
+   "provisional": true
+  }
+ ]
+}

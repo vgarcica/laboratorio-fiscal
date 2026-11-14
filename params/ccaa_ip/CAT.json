@@ -1,0 +1,160 @@
+{
+ "ccaa": "CAT",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_CAT.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2021
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0021
+    ],
+    [
+     167129.45,
+     350.97,
+     0.00315
+    ],
+    [
+     334252.88,
+     877.41,
+     0.00525
+    ],
+    [
+     668499.75,
+     2632.21,
+     0.00945
+    ],
+    [
+     1336999.75,
+     8949.54,
+     0.01365
+    ],
+    [
+     2673999.01,
+     27199.58,
+     0.017849999999999998
+    ],
+    [
+     5347998.03,
+     74930.46,
+     0.02205
+    ],
+    [
+     10695996.06,
+     192853.82,
+     0.0275
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "Hacienda Cap. IV 2012, IP_CAT.txt",
+    "Hacienda Cap. IV 2012, IP_CAT.txt línea 24",
+    "Hacienda Cap. IV 2013, IP_CAT.txt",
+    "Hacienda Cap. IV 2013, IP_CAT.txt línea 22",
+    "Hacienda Cap. IV 2014, IP_CAT.txt",
+    "Hacienda Cap. IV 2014, IP_CAT.txt línea 22",
+    "Hacienda Cap. IV 2015, IP_CAT.txt",
+    "Hacienda Cap. IV 2015, IP_CAT.txt línea 22",
+    "Hacienda Cap. IV 2016, IP_CAT.txt",
+    "Hacienda Cap. IV 2016, IP_CAT.txt línea 23",
+    "Hacienda Cap. IV 2017, IP_CAT.txt",
+    "Hacienda Cap. IV 2017, IP_CAT.txt línea 23",
+    "Hacienda Cap. IV 2018, IP_CAT.txt",
+    "Hacienda Cap. IV 2018, IP_CAT.txt línea 23",
+    "Hacienda Cap. IV 2019, IP_CAT.txt línea 21",
+    "Hacienda Cap. IV 2020, IP_CAT.txt línea 23",
+    "Hacienda Cap. IV 2021, IP_CAT.txt línea 22"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2022,
+    2026
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0021
+    ],
+    [
+     167129.45,
+     350.97,
+     0.00315
+    ],
+    [
+     334252.88,
+     877.41,
+     0.00525
+    ],
+    [
+     668499.75,
+     2632.21,
+     0.00945
+    ],
+    [
+     1336999.75,
+     8949.54,
+     0.01365
+    ],
+    [
+     2673999.01,
+     27199.58,
+     0.01785
+    ],
+    [
+     5347998.03,
+     74930.46,
+     0.02205
+    ],
+    [
+     10695996.06,
+     192853.82,
+     0.0275
+    ],
+    [
+     20000000.0,
+     448713.93,
+     0.0348
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2026, IP_CAT.txt",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2023/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-cataluna.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2024/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-cataluna.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-cataluna.html"
+   ],
+   "provisional": true
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "anio": 2019,
+ "minimo_exento": {
+  "AND": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "ARA": {
+   "valor": 400000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "AST": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "BAL": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "CAN": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "CNT": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "CLM": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "CYL": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "CAT": {
+   "valor": 500000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "EXT": {
+   "valor": 500000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "GAL": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "MAD": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "MUR": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "RIO": {
+   "valor": 700000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  },
+  "VAL": {
+   "valor": 600000,
+   "fuente": "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic"
+  }
+ },
+ "bonificaciones": {
+  "AND": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "ARA": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "AST": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "BAL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CAN": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CNT": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CLM": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CYL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "CAT": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "EXT": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "GAL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "MAD": {
+   "esquema": "porcentaje",
+   "pct": 1.0,
+   "fuente": "AEAT"
+  },
+  "MUR": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  },
+  "RIO": {
+   "esquema": "porcentaje",
+   "pct": 0.75,
+   "fuente": "AEAT"
+  },
+  "VAL": {
+   "esquema": "ninguna",
+   "pct": 0.0,
+   "fuente": "AEAT"
+  }
+ }
+}

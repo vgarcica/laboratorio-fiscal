@@ -1,0 +1,169 @@
+{
+ "ccaa": "MUR",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2012
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_MUR.txt",
+    "Hacienda Cap. IV 2012, IP_MUR.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2013,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.006
+    ],
+    [
+     668499.75,
+     3008.23,
+     0.0108
+    ],
+    [
+     1336999.51,
+     10228.03,
+     0.015600000000000001
+    ],
+    [
+     2673999.01,
+     31085.22,
+     0.0204
+    ],
+    [
+     5347998.03,
+     85634.8,
+     0.0252
+    ],
+    [
+     10695996.06,
+     220404.35,
+     0.03
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2013, IP_MUR.txt",
+    "Hacienda Cap. IV 2013, IP_MUR.txt línea 27",
+    "Hacienda Cap. IV 2014, IP_MUR.txt",
+    "Hacienda Cap. IV 2014, IP_MUR.txt línea 29",
+    "Hacienda Cap. IV 2015, IP_MUR.txt",
+    "Hacienda Cap. IV 2015, IP_MUR.txt línea 28",
+    "Hacienda Cap. IV 2016, IP_MUR.txt",
+    "Hacienda Cap. IV 2016, IP_MUR.txt línea 17",
+    "Hacienda Cap. IV 2017, IP_MUR.txt",
+    "Hacienda Cap. IV 2017, IP_MUR.txt línea 26",
+    "Hacienda Cap. IV 2018, IP_MUR.txt",
+    "Hacienda Cap. IV 2018, IP_MUR.txt línea 25",
+    "Hacienda Cap. IV 2019, IP_MUR.txt línea 25",
+    "Hacienda Cap. IV 2020, IP_MUR.txt línea 24",
+    "Hacienda Cap. IV 2021, IP_MUR.txt línea 24",
+    "Hacienda Cap. IV 2022, IP_MUR.txt línea 15"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2024
+   ],
+   "minimo_exento": 3700000.0,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.006
+    ],
+    [
+     668499.75,
+     3008.23,
+     0.0108
+    ],
+    [
+     1336999.51,
+     10228.03,
+     0.0156
+    ],
+    [
+     2673999.01,
+     31085.22,
+     0.0204
+    ],
+    [
+     5347998.03,
+     85634.8,
+     0.0252
+    ],
+    [
+     10695996.06,
+     220404.35,
+     0.03
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2024/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_7-comunidad-autonoma-murcia.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2023/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-region-murcia.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2025,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "diferencia_itsgf"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2026, IP_MUR.txt"
+   ],
+   "provisional": true
+  }
+ ]
+}

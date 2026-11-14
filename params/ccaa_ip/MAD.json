@@ -1,0 +1,63 @@
+{
+ "ccaa": "MAD",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": 112000.0,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_MAD.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2012, IP_MAD.txt",
+    "Hacienda Cap. IV 2013, IP_MAD.txt",
+    "Hacienda Cap. IV 2014, IP_MAD.txt",
+    "Hacienda Cap. IV 2015, IP_MAD.txt",
+    "Hacienda Cap. IV 2016, IP_MAD.txt",
+    "Hacienda Cap. IV 2017, IP_MAD.txt",
+    "Hacienda Cap. IV 2018, IP_MAD.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "diferencia_itsgf"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2026, IP_MAD.txt"
+   ],
+   "provisional": true
+  }
+ ]
+}

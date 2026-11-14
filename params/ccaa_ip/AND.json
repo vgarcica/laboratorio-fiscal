@@ -1,0 +1,379 @@
+{
+ "ccaa": "AND",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0022
+    ],
+    [
+     167129.45,
+     367.68,
+     0.0033
+    ],
+    [
+     334252.88,
+     919.19,
+     0.0055000000000000005
+    ],
+    [
+     668499.75,
+     2757.55,
+     0.009899999999999999
+    ],
+    [
+     1336999.51,
+     9375.7,
+     0.0143
+    ],
+    [
+     2673999.01,
+     28494.79,
+     0.0187
+    ],
+    [
+     5347998.03,
+     78498.57,
+     0.0231
+    ],
+    [
+     10695996.06,
+     202037.33,
+     0.0275
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_AND.txt",
+    "Hacienda Cap. IV 2011, IP_AND.txt línea 27"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2015
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.75,
+     0.0060999999999999995
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.015700000000000002
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.030299999999999997
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2012, IP_AND.txt",
+    "Hacienda Cap. IV 2012, IP_AND.txt línea 28",
+    "Hacienda Cap. IV 2013, IP_AND.txt",
+    "Hacienda Cap. IV 2013, IP_AND.txt línea 31",
+    "Hacienda Cap. IV 2014, IP_AND.txt",
+    "Hacienda Cap. IV 2014, IP_AND.txt línea 31",
+    "Hacienda Cap. IV 2015, IP_AND.txt",
+    "Hacienda Cap. IV 2015, IP_AND.txt línea 31"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2016,
+    2020
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0024
+    ],
+    [
+     167129.45,
+     401.11,
+     0.0036
+    ],
+    [
+     334252.88,
+     1002.76,
+     0.0060999999999999995
+    ],
+    [
+     668499.75,
+     3041.66,
+     0.0109
+    ],
+    [
+     1336999.51,
+     10328.31,
+     0.015700000000000002
+    ],
+    [
+     2673999.01,
+     31319.2,
+     0.0206
+    ],
+    [
+     5347998.03,
+     86403.58,
+     0.0254
+    ],
+    [
+     10695996.06,
+     222242.73,
+     0.030299999999999997
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "Hacienda Cap. IV 2016, IP_AND.txt",
+    "Hacienda Cap. IV 2016, IP_AND.txt línea 29",
+    "Hacienda Cap. IV 2017, IP_AND.txt",
+    "Hacienda Cap. IV 2017, IP_AND.txt línea 29",
+    "Hacienda Cap. IV 2018, IP_AND.txt",
+    "Hacienda Cap. IV 2018, IP_AND.txt línea 29",
+    "Hacienda Cap. IV 2019, IP_AND.txt línea 29",
+    "Hacienda Cap. IV 2020, IP_AND.txt línea 29"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2021,
+    2021
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.0022
+    ],
+    [
+     167150.0,
+     367.73,
+     0.0033
+    ],
+    [
+     334250.0,
+     919.16,
+     0.0055000000000000005
+    ],
+    [
+     668500.0,
+     2757.54,
+     0.009899999999999999
+    ],
+    [
+     1337000.0,
+     9375.69,
+     0.0143
+    ],
+    [
+     2674000.0,
+     28494.79,
+     0.018799999999999997
+    ],
+    [
+     5348000.0,
+     78765.99,
+     0.0232
+    ],
+    [
+     10696000.0,
+     202839.59,
+     0.0276
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "Hacienda Cap. IV 2021, IP_AND.txt línea 27"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2022,
+    2022
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.002
+    ],
+    [
+     167150.0,
+     334.3,
+     0.003
+    ],
+    [
+     334250.0,
+     835.6,
+     0.005
+    ],
+    [
+     668500.0,
+     2506.85,
+     0.009000000000000001
+    ],
+    [
+     1337000.0,
+     8523.35,
+     0.013000000000000001
+    ],
+    [
+     2674000.0,
+     25904.35,
+     0.017
+    ],
+    [
+     5348000.0,
+     71362.35,
+     0.021
+    ],
+    [
+     10696000.0,
+     183670.35,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2022, IP_AND.txt línea 41"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2023
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.002
+    ],
+    [
+     167150.0,
+     334.3,
+     0.003
+    ],
+    [
+     334250.0,
+     835.6,
+     0.005
+    ],
+    [
+     668500.0,
+     2506.85,
+     0.009
+    ],
+    [
+     1337000.0,
+     8523.35,
+     0.013
+    ],
+    [
+     2674000.0,
+     25904.35,
+     0.017
+    ],
+    [
+     5348000.0,
+     71362.35,
+     0.021
+    ],
+    [
+     10696000.0,
+     183670.35,
+     0.025
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "diferencia_itsgf"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2023/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_1-comunidad-autonoma-andalucia.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2024,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "diferencia_itsgf"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2026, IP_AND.txt"
+   ],
+   "provisional": true
+  }
+ ]
+}

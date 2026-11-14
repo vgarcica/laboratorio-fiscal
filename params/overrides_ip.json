@@ -1,0 +1,88 @@
+{
+ "_meta": "Bonificaciones del IP fijadas a mano por no encajar en los esquemas simples o por hueco de lectura. Cada entrada cita su fuente en _fuentes. Rangos = años de devengo.",
+ "_fuentes": {
+  "MAD": "AEAT Manual práctico 2019 y 2021 (100 %, art. 20 TR DLeg 1/2010); KPMG Tax Alert nov-2023 y preámbulo Ley 12/2023 ('desde el año 2008'); Ley 12/2023 DT 7ª con efectos 1-1-2023: diferencia IP-ITSGF (comunidad.madrid, fiscal-impuestos.com). 2020 y 2022 cubiertos por continuidad del art. 20, sin cambio normativo documentado entre 2008 y 2022.",
+  "AND": "AEAT 2022: 100 % (art. 25 bis Ley 5/2021). 2023: DT 5ª, el contribuyente elige diferencia IP-ITSGF o 100 % (misma carga total; se modela la diferencia = recauda la CCAA). 2024-2025: solo diferencia (AEAT novedades 2024).",
+  "GAL": "AEAT 2023-2025: 50 % de la cuota minorada menos la cuota del ITSGF (art. 13 quater DLeg 1/2011 y DT 3ª). Reproduce REAF 2024 (4 M -> 23.373,18).",
+  "CNT": "AEAT 2024-2025 y Hacienda Cap. II 2024 (Ley 3/2023 y Ley 3/2024): 100 % si patrimonio neto menos 700 k <= 3 M (BI <= 3,7 M); por encima, diferencia IP-ITSGF (Ley 3/2024, efectos 30-12-2024). REAF 2024 es anterior a la Ley 3/2024 y no la recoge.",
+  "EXT": "AEAT 2023-2025: bonificación general del 100 % (fija). REAF 2024: IP 0 e ITSGF íntegro al Estado, coherente.",
+  "RIO": "Cap. IV 2015-2018: 50 % (art. 4 Ley 7/2014, vigor 2015); 75 % desde 2018 (Ley 2/2018). AEAT 2019: 75 %; 2020-2024 sin bonificación; 2025-2026 diferencia IP-ITSGF (Ley 6/2024).",
+  "MUR": "AEAT 2025: diferencia IP-ITSGF (DT 2ª DLeg 1/2010).",
+  "BAL": "Cap. IV 2011-2012: bonificación 100 % (DL 6/2011) solo para el devengo 31-12-2011; suprimida con efectos 31-12-2012 (Ley 15/2012).",
+  "VAL": "Cap. IV 2011-2012: bonificación 100 % en 2011 (DA 10ª Ley 13/1997); suprimida para 2012 (Ley 10/2012).",
+  "_2026": "2026 desde Cap. IV 2026: mismas bonificaciones que 2025."
+ },
+ "MAD": {
+  "2011-2022": {
+   "tipo": "porcentaje",
+   "pct": 1.0
+  },
+  "2023-2026": {
+   "tipo": "diferencia_itsgf"
+  }
+ },
+ "AND": {
+  "2022-2022": {
+   "tipo": "porcentaje",
+   "pct": 1.0
+  },
+  "2023-2026": {
+   "tipo": "diferencia_itsgf"
+  }
+ },
+ "GAL": {
+  "2023-2026": {
+   "tipo": "porcentaje_menos_itsgf",
+   "pct": 0.5
+  }
+ },
+ "CNT": {
+  "2024-2026": {
+   "tipo": "umbral",
+   "umbral": 3700000,
+   "debajo": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "encima": {
+    "tipo": "diferencia_itsgf"
+   }
+  }
+ },
+ "EXT": {
+  "2023-2026": {
+   "tipo": "porcentaje",
+   "pct": 1.0
+  }
+ },
+ "RIO": {
+  "2015-2017": {
+   "tipo": "porcentaje",
+   "pct": 0.5
+  },
+  "2018-2019": {
+   "tipo": "porcentaje",
+   "pct": 0.75
+  },
+  "2025-2026": {
+   "tipo": "diferencia_itsgf"
+  }
+ },
+ "MUR": {
+  "2025-2026": {
+   "tipo": "diferencia_itsgf"
+  }
+ },
+ "BAL": {
+  "2011-2011": {
+   "tipo": "porcentaje",
+   "pct": 1.0
+  }
+ },
+ "VAL": {
+  "2011-2011": {
+   "tipo": "porcentaje",
+   "pct": 1.0
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "ccaa": "EXT",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2011
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2011, IP_EXT.txt"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2012,
+    2015
+   ],
+   "minimo_exento": null,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.003
+    ],
+    [
+     167129.45,
+     501.39,
+     0.0045000000000000005
+    ],
+    [
+     334252.88,
+     1253.44,
+     0.0075
+    ],
+    [
+     668499.75,
+     3760.3,
+     0.013500000000000002
+    ],
+    [
+     1336999.51,
+     12785.04,
+     0.0195
+    ],
+    [
+     2673999.01,
+     38856.53,
+     0.0255
+    ],
+    [
+     5347998.03,
+     107043.51,
+     0.0315
+    ],
+    [
+     10695996.06,
+     275505.45,
+     0.0375
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2012, IP_EXT.txt",
+    "Hacienda Cap. IV 2012, IP_EXT.txt línea 57",
+    "Hacienda Cap. IV 2013, IP_EXT.txt",
+    "Hacienda Cap. IV 2013, IP_EXT.txt línea 46",
+    "Hacienda Cap. IV 2014, IP_EXT.txt",
+    "Hacienda Cap. IV 2014, IP_EXT.txt línea 55",
+    "Hacienda Cap. IV 2015, IP_EXT.txt",
+    "Hacienda Cap. IV 2015, IP_EXT.txt línea 56"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2016,
+    2022
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.003
+    ],
+    [
+     167129.45,
+     501.39,
+     0.0045000000000000005
+    ],
+    [
+     334252.88,
+     1253.44,
+     0.0075
+    ],
+    [
+     668499.75,
+     3760.3,
+     0.013500000000000002
+    ],
+    [
+     1336999.51,
+     12785.04,
+     0.0195
+    ],
+    [
+     2673999.01,
+     38856.53,
+     0.0255
+    ],
+    [
+     5347998.03,
+     107043.51,
+     0.0315
+    ],
+    [
+     10695996.06,
+     275505.45,
+     0.0375
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2016, IP_EXT.txt",
+    "Hacienda Cap. IV 2016, IP_EXT.txt línea 57",
+    "Hacienda Cap. IV 2017, IP_EXT.txt",
+    "Hacienda Cap. IV 2017, IP_EXT.txt línea 46",
+    "Hacienda Cap. IV 2018, IP_EXT.txt",
+    "Hacienda Cap. IV 2018, IP_EXT.txt línea 45",
+    "Hacienda Cap. IV 2019, IP_EXT.txt línea 53",
+    "Hacienda Cap. IV 2020, IP_EXT.txt línea 45",
+    "Hacienda Cap. IV 2021, IP_EXT.txt línea 43",
+    "Hacienda Cap. IV 2022, IP_EXT.txt línea 51"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2025
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0,
+     0,
+     0.003
+    ],
+    [
+     167129.45,
+     501.39,
+     0.0045
+    ],
+    [
+     334252.88,
+     1253.44,
+     0.0075
+    ],
+    [
+     668499.75,
+     3760.3,
+     0.0135
+    ],
+    [
+     1336999.51,
+     12785.04,
+     0.0195
+    ],
+    [
+     2673999.01,
+     38856.53,
+     0.0255
+    ],
+    [
+     5347998.03,
+     107043.51,
+     0.0315
+    ],
+    [
+     10695996.06,
+     275505.45,
+     0.0375
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2023/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_6-comunidad-autonoma-extremadura.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2024/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_5-comunidad-autonoma-extremadura.html",
+    "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-extremadura.html"
+   ],
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2026,
+    2026
+   ],
+   "minimo_exento": 500000.0,
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.003
+    ],
+    [
+     167129.45,
+     501.39,
+     0.0045000000000000005
+    ],
+    [
+     334252.88,
+     1253.44,
+     0.0075
+    ],
+    [
+     668499.75,
+     3760.3,
+     0.013500000000000002
+    ],
+    [
+     1336999.51,
+     12785.04,
+     0.0195
+    ],
+    [
+     2673999.01,
+     38856.53,
+     0.0255
+    ],
+    [
+     5347998.03,
+     107043.51,
+     0.0315
+    ],
+    [
+     10695996.06,
+     275505.45,
+     0.0375
+    ]
+   ],
+   "bonificacion": {
+    "tipo": "porcentaje",
+    "pct": 1.0
+   },
+   "fuentes": [
+    "Hacienda Cap. IV 2026, IP_EXT.txt",
+    "Hacienda Cap. IV 2026, IP_EXT.txt línea 27"
+   ],
+   "provisional": true
+  }
+ ]
+}

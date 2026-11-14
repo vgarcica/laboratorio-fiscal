@@ -1,0 +1,32 @@
+{
+ "ccaa": "CYL",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2026
+   ],
+   "minimo_exento": null,
+   "tarifa": "estatal",
+   "bonificacion": {
+    "tipo": "ninguna"
+   },
+   "fuentes": [
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practic",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
+    "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
+    "Hacienda Cap. IV 2011, IP_CYL.txt",
+    "Hacienda Cap. IV 2012, IP_CYL.txt",
+    "Hacienda Cap. IV 2013, IP_CYL.txt",
+    "Hacienda Cap. IV 2014, IP_CYL.txt",
+    "Hacienda Cap. IV 2015, IP_CYL.txt",
+    "Hacienda Cap. IV 2016, IP_CYL.txt",
+    "Hacienda Cap. IV 2017, IP_CYL.txt",
+    "Hacienda Cap. IV 2018, IP_CYL.txt",
+    "Hacienda Cap. IV 2026, IP_CYL.txt"
+   ],
+   "provisional": true
+  }
+ ]
+}

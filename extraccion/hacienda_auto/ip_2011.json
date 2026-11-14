@@ -1,0 +1,191 @@
+{
+ "anio": 2011,
+ "ccaa": {
+  "AND": {
+   "tarifas": [
+    {
+     "linea": 27,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.0022
+      ],
+      [
+       167129.45,
+       367.68,
+       0.0033
+      ],
+      [
+       334252.88,
+       919.19,
+       0.0055000000000000005
+      ],
+      [
+       668499.75,
+       2757.55,
+       0.009899999999999999
+      ],
+      [
+       1336999.51,
+       9375.7,
+       0.0143
+      ],
+      [
+       2673999.01,
+       28494.79,
+       0.0187
+      ],
+      [
+       5347998.03,
+       78498.57,
+       0.0231
+      ],
+      [
+       10695996.06,
+       202037.33,
+       0.0275
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General: ------ - Contribuyente con discapacidad en grado 700.000€ igual o superior al 33% (art. 16 TR aprobado por D. Leg. 1/2009, redacción actual dada con efectos desde 1 de enero de 2011 por art.primero.Uno Ley 17/2011, regulado por primera vez con distinta cuantía en art. 2 Ley 3/2004, vigor 2005):",
+   "fuente": "Hacienda Cap. IV 2011, IP_AND.txt"
+  },
+  "ARA": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": "",
+   "fuente": "Hacienda Cap. IV 2011, IP_ARA.txt"
+  },
+  "AST": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": "",
+   "fuente": "Hacienda Cap. IV 2011, IP_AST.txt"
+  },
+  "BAL": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": " El art. 9 de la Ley 6/2007, vigor 2008, regulaba las cuantías del mínimo exento del impuesto con carácter general y para contribuyentes discapacitados. Esta regulación se suprime por el Decreto Ley 6/2011, que introduce una bonificación de la cuota del impuesto para los HI devengados el 31/12/2011 y el 31/12/2012.",
+   "fuente": "Hacienda Cap. IV 2011, IP_BAL.txt"
+  },
+  "CAN": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 29 TR aprobado por D.Leg. 1/2009, redacción actual dada con efectos desde 31-12-2011 por art. 3.Cinco Ley 11/2011; se reguló por primera vez con una 700.000€ cuantía de 120.000€ en DA 26ª Ley 12/2006, vigor 2007): - Contribuyente con discapacidad (hasta 2010 ------ se fijaba la cuantía del mínimo exento en 400.000€ en el art. 29 TR aprobado por D.Leg. 1/2009; esta medida se reguló",
+   "fuente": "Hacienda Cap. IV 2011, IP_CAN.txt"
+  },
+  "CNT": {
+   "tarifas": [
+    {
+     "linea": 37,
+     "filas": [
+      [
+       0.0,
+       0.0,
+       0.002
+      ],
+      [
+       167129.45,
+       334.26,
+       0.003
+      ],
+      [
+       334252.88,
+       835.63,
+       0.005
+      ],
+      [
+       668499.75,
+       2506.86,
+       0.009000000000000001
+      ],
+      [
+       1336999.51,
+       8523.36,
+       0.013000000000000001
+      ],
+      [
+       2673999.01,
+       25904.35,
+       0.017
+      ],
+      [
+       5347998.03,
+       71362.33,
+       0.021
+      ],
+      [
+       10695996.06,
+       183670.29,
+       0.025
+      ]
+     ],
+     "validada": true,
+     "cuota_recalculada": false
+    }
+   ],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 3 TR aprobado por D.Leg. 62/2008, redacción actual dada con efectos desde el 31-12-2011 por art. 7.Uno Ley 5/2011, 700.000€ medida regulada por primera vez en art. 11.tres Ley 6/2005, vigor 2006): - Contribuyente con discapacidad física, psíquica o sensorial (hasta 2010 se fijaban las cuantías del mínimo exento en 200.000€ para ---- contribuyentes discapacitados en grado igual o s",
+   "fuente": "Hacienda Cap. IV 2011, IP_CNT.txt"
+  },
+  "CLM": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": "",
+   "fuente": "Hacienda Cap. IV 2011, IP_CLM.txt"
+  },
+  "CYL": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": " No lo regula. Exención patrimonios especialmente protegidos de discapacitados Se declaran exentos los bienes y derechos que formen parte de patrimonios especialmente protegidos de contribuyentes con discapacidad, conforme a lo establecido en la DA 2ª de la Ley 41/2003, de 18 de noviembre, de protección patrimonial de las personas con discapacidad y de modificación del Código Civil, de la Ley de E",
+   "fuente": "Hacienda Cap. IV 2011, IP_CYL.txt"
+  },
+  "CAT": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " General (art. 2 Ley 31/2002, vigor 2003, redacción actual dada, con efectos desde 31- 12-2011, por art. 59 Ley 5/2012; inicialmente la 700.000€ cuantía se fijaba en 108.200€): Contribuyente con discapacidad física, psíquica o sensorial de grado igual o superior al 65% (hasta 2010 se fijaba la cuantía del mínimo ----- exento para contribuyentes con discapacidad física, psíquica o sensorial de grad",
+   "fuente": "Hacienda Cap. IV 2011, IP_CAT.txt"
+  },
+  "EXT": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 8 TR aprobado por D.Leg. 700.000€ 1/2006, medida introducida en la redacción dada por DA séptima Ley 1/2012, vigor 31-12- 2011): - Contribuyentes discapacitados (art. 8 TR aprobado por D.Leg. 1/2006, redacción actual dada con efectos desde 31-12-2011 por DA séptima Ley 1/2012, regulado por primera vez IV - 44 Tributación Autonómica. Medidas 2011 Capítulo IV con cuantías inferiores",
+   "fuente": "Hacienda Cap. IV 2011, IP_EXT.txt"
+  },
+  "GAL": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 700000.0,
+   "minimo_texto": " - General (art. 13 TR aprobado por D.Leg. 1/2011, redacción actual dada, con efectos desde 31-12-2011, por art. 2 Ley 12/2011, 700.000€ regulado por primera vez con una cuantía inferior en art. 2 Ley 14/2004, vigor 2005): - Contribuyente con discapacidad (hasta 2010 se fijaba la cuantía del mínimo exento para contribuyentes con discapacidad en grado igual o superior al 65% en 216.400€ en el art. ",
+   "fuente": "Hacienda Cap. IV 2011, IP_GAL.txt"
+  },
+  "MAD": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": 112000.0,
+   "minimo_texto": " General (art. 19 TR aprobado por D.Leg. 1/2010, medida en vigor desde 2-6-2004, 112.000€ introducida por el art. 2 Ley 2/2004) Contribuyentes con discapacidad en grado igual o superior al 65% (art. 19 TR aprobado por D.Leg. 1/2010, medida en vigor desde 224.000€ 2005, introducida por art. 2 Ley 5/2004).",
+   "fuente": "Hacienda Cap. IV 2011, IP_MAD.txt"
+  },
+  "MUR": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": "",
+   "fuente": "Hacienda Cap. IV 2011, IP_MUR.txt"
+  },
+  "RIO": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": "",
+   "fuente": "Hacienda Cap. IV 2011, IP_RIO.txt"
+  },
+  "VAL": {
+   "tarifas": [],
+   "minimo_exento_primer_importe": null,
+   "minimo_texto": " Hasta el 31-12-2009 esta CA regulaba la tarifa del impuesto. Esta regulación se suprimió por el art. 26 de la Ley 12/2009, de 23 de diciembre, de Medidas Fiscales, de Gestión Administrativa y Financiera y de Organización de la Generalitat que deja sin contenido el Capítulo I del Título II y los artículos Octavo y Noveno de la Ley 13/1997, de 23 de diciembre, de la Generalitat, por la que se regul",
+   "fuente": "Hacienda Cap. IV 2011, IP_VAL.txt"
+  }
+ }
+}

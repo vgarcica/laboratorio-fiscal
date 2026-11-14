@@ -1,0 +1,177 @@
+{
+ "ccaa": "ARA",
+ "regimenes": [
+  {
+   "vigencia": [
+    2011,
+    2015
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 150000,
+     "patrimonio_preexistente_max": 402678.11
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 0.99,
+    "maximo": 122606.47,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "donaciones": {
+    "reducciones_propias": [
+     {
+      "grupos": [
+       "I",
+       "II"
+      ],
+      "tipo": "fija",
+      "importe": 300000,
+      "patrimonio_preexistente_max": 402678.11
+     }
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2011-2015 ISD_ARA (art. 131-5 y 132-2 TR DLeg 1/2005)"
+   ],
+   "provisional": true,
+   "notas": "Reducción propia I-II (cónyuge, ascendientes, descendientes): completa el total de reducciones hasta el límite; menores de edad: 100 % hasta 3 M (no modelado para grupo I tipo de 18 años). Donaciones a hijos: reducción con requisito de patrimonio preexistente; vivienda 2011-2017 al 99 % con límite estatal (supuesto)."
+  },
+  {
+   "vigencia": [
+    2016,
+    2017
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 150000,
+     "patrimonio_preexistente_max": 402678.11
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 0.99,
+    "maximo": 122606.47,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "donaciones": {
+    "reducciones_propias": [
+     {
+      "grupos": [
+       "I",
+       "II"
+      ],
+      "tipo": "fija",
+      "importe": 75000,
+      "patrimonio_preexistente_max": 100000
+     }
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2016-2017"
+   ],
+   "provisional": true,
+   "notas": "Reducción propia I-II (cónyuge, ascendientes, descendientes): completa el total de reducciones hasta el límite; menores de edad: 100 % hasta 3 M (no modelado para grupo I tipo de 18 años). Donaciones a hijos: reducción con requisito de patrimonio preexistente; vivienda 2011-2017 al 99 % con límite estatal (supuesto)."
+  },
+  {
+   "vigencia": [
+    2018,
+    2022
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 500000,
+     "patrimonio_preexistente_max": null
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 200000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "donaciones": {
+    "reducciones_propias": [
+     {
+      "grupos": [
+       "I",
+       "II"
+      ],
+      "tipo": "fija",
+      "importe": 75000,
+      "patrimonio_preexistente_max": 100000
+     }
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2018-2022 (Ley 10/2018, vigor 1-11-2018)"
+   ],
+   "notas": "REAF 2018 (febrero) es anterior a la Ley 10/2018.",
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2023,
+    2026
+   ],
+   "reducciones_propias": [
+    {
+     "grupos": [
+      "I",
+      "II"
+     ],
+     "tipo": "complemento_total_hasta",
+     "importe": 500000,
+     "patrimonio_preexistente_max": null
+    }
+   ],
+   "reduccion_vivienda": {
+    "pct": 1.0,
+    "maximo": 200000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "donaciones": {
+    "reducciones_propias": [
+     {
+      "grupos": [
+       "I",
+       "II"
+      ],
+      "tipo": "fija",
+      "importe": 100000,
+      "patrimonio_preexistente_max": 100000
+     }
+    ]
+   },
+   "fuentes": [
+    "Cap. IV 2023-2026 (Ley 8/2022)"
+   ],
+   "provisional": true,
+   "notas": "Reducción propia I-II (cónyuge, ascendientes, descendientes): completa el total de reducciones hasta el límite; menores de edad: 100 % hasta 3 M (no modelado para grupo I tipo de 18 años). Donaciones a hijos: reducción con requisito de patrimonio preexistente; vivienda 2011-2017 al 99 % con límite estatal (supuesto)."
+  }
+ ]
+}

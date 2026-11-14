@@ -1,0 +1,24 @@
+{
+  "anio": 2020,
+  "fuente": "AEAT, Manual de ayuda a la presentación Patrimonio 2020, apdo. 4.3.3 (variante en_gb, la única accesible). No se pudo leer ninguna subpágina autonómica.",
+  "ccaa": {},
+  "escala_estatal": {
+    "tarifa": [[0, 0, 0.002], [167129.45, 334.26, 0.003], [334252.88, 835.63, 0.005], [668499.75, 2506.86, 0.009], [1336999.51, 8523.36, 0.013], [2673999.01, 25904.35, 0.017], [5347998.03, 71362.33, 0.021], [10695996.06, 183670.29, 0.025]],
+    "validada": true,
+    "url": "https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2020/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra.html",
+    "norma": "Art. 30.2 Ley 19/1991 (último tramo al 2,5 %, antes de la Ley 11/2020)"
+  },
+  "ccaa_escala_estatal": ["ARA", "CAN", "CLM", "CYL", "MAD", "RIO"],
+  "ccaa_escala_estatal_fuente": "https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2020/4-cumplimentacion-declaraciones-patrimonio/4_3-liquidacion/4_3_3-cuota-integra.html (la escala estatal se aplica si la CA no ha aprobado la suya; subapartados 4.3.3.1-4.3.3.9 para Andalucía, Asturias, Illes Balears, Cantabria, Cataluña, Extremadura, Galicia, Murcia y C. Valenciana).",
+  "no_leidas": [
+    {"ccaa": "AND", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.1). La variante en_gb del índice no expone hipervínculos y las URL de las subpáginas no aparecen en WebSearch (no están en la allowlist). La versión es del Manual práctico 2020 dio robots_disallowed y la de presentación error de servidor."},
+    {"ccaa": "AST", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.2). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "BAL", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.3). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "CNT", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.4). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "CAT", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.5). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "EXT", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.6). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "GAL", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.7). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "MUR", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.8). Subpágina no localizable/accesible (mismo motivo que AND)."},
+    {"ccaa": "VAL", "motivo": "Tiene escala propia según el índice 4.3.3 (4.3.3.9). Subpágina no localizable/accesible (mismo motivo que AND)."}
+  ]
+}

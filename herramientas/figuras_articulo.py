@@ -1,0 +1,73 @@
+"""Figuras y cuadro de validación del artículo (docs/figuras)."""
+import csv, sys, statistics as st
+sys.path.insert(0, ".")
+from collections import defaultdict
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.grid": True, "grid.color": "#dddddd", "grid.linewidth": .6, "figure.dpi": 200})
+from motor import ip as _ip
+CC15 = set(_ip.NOMBRES)
+R = lambda f: list(csv.DictReader(open(f"datos/{f}", encoding="utf-8")))
+OUT = "docs/figuras/"
+NOM = dict(MAD="Madrid", CAT="Cataluña", VAL="C. Valenciana", AND="Andalucía", BAL="Baleares", EXT="Extremadura", GAL="Galicia", MUR="Murcia")
+COL = dict(MAD="#17212b", CAT="#0c6b6b", VAL="#b8730a", AND="#5b4b9a", BAL="#c0392b", EXT="#2c6fb7", GAL="#8a8f98", MUR="#3f8f4f")
+
+# Figura 1: tipo simulado con límite (IP + ITSGF) a distribución fija de 2012
+d = defaultdict(dict)
+for r in R("tipo_simulado_ccaa.csv"):
+    d[r["ccaa"]][int(r["anio"])] = float(r["tipo_con_limite"])
+fig, ax = plt.subplots(figsize=(6.3, 3.3))
+for cc in ("MAD", "CAT", "VAL", "AND", "BAL", "EXT"):
+    a = sorted(d[cc]); ax.plot(a, [d[cc][x] for x in a], color=COL[cc], lw=1.6, label=NOM[cc])
+ax.axvline(2022, color="#999999", lw=.8, ls="--"); ax.text(2022.1, ax.get_ylim()[1] * .95, "ITSGF", fontsize=8, color="#666666")
+ax.set_ylabel("Tipo medio simulado (% del patrimonio)"); ax.legend(ncol=3, frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 1.2))
+fig.tight_layout(); fig.savefig(OUT + "fig1_tipo_simulado.png"); plt.close(fig)
+
+# Figura 2: peso de Madrid en IRPF > 601.000 € y en la base imponible del IP
+n = defaultdict(dict)
+for r in R("movilidad_irpf_panel.csv"):
+    n[int(r["anio"])][r["ccaa"]] = float(r["n601"])
+bi = defaultdict(dict)
+for r in R("ip_ccaa.csv"):
+    if r["variable"] == "bi" and r["ccaa"] in CC15:
+        bi[int(r["anio"])][r["ccaa"]] = float(r["importe_meur"])
+fig, ax = plt.subplots(figsize=(6.3, 3.1))
+a1 = sorted(n); ax.plot(a1, [100 * n[a]["MAD"] / sum(n[a].values()) for a in a1], color="#17212b", lw=1.8, label="Declaraciones de IRPF con más de 601.000 €")
+a2 = [a for a in sorted(bi) if "MAD" in bi[a] and a >= 2012]; ax.plot(a2, [100 * bi[a]["MAD"] / sum(bi[a].values()) for a in a2], color="#b8730a", lw=1.8, label="Base imponible declarada del IP")
+ax.set_ylabel("Peso de Madrid en las 15 CCAA (%)"); ax.set_ylim(0, 60); ax.legend(frameon=False, fontsize=8, loc="lower left")
+fig.tight_layout(); fig.savefig(OUT + "fig2_peso_madrid.png"); plt.close(fig)
+print("peso MAD IRPF", {a: round(100 * n[a]["MAD"] / sum(n[a].values()), 1) for a in a1})
+print("peso MAD IP", {a: round(100 * bi[a]["MAD"] / sum(bi[a].values()), 1) for a in a2})
+
+# Figura 3: reformas, efecto mecánico frente a variación observada neta del crecimiento común
+fig, ax = plt.subplots(figsize=(4.6, 4.0)); pts = []
+for r in R("descomposicion_recaudacion_ip.csv"):
+    if r["resto"] not in ("", None) and abs(float(r["delta_mecanico_ip"])) > 0:
+        m = float(r["delta_mecanico_ip"]); o = m + float(r["resto"]); pts.append((m, o, r["ccaa"] + " " + r["anio"][2:]))
+lim = max(abs(v) for p in pts for v in p[:2]) * 1.1
+ax.plot([-lim, lim], [-lim, lim], color="#999999", lw=.8, ls="--")
+ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=18, color="#0c6b6b", zorder=3)
+for m, o, t in pts:
+    if abs(m) > 12: ax.annotate(t, (m, o), textcoords="offset points", xytext=(4, 3), fontsize=7)
+ax.set_xlabel("Efecto mecánico (M€)"); ax.set_ylabel("Variación observada neta del crecimiento común (M€)")
+fig.tight_layout(); fig.savefig(OUT + "fig3_reformas.png"); plt.close(fig); print("reformas en fig 3:", len(pts))
+
+# Figura 4: Sucesiones, recaudación observada y simulada (escalada)
+v = defaultdict(dict)
+for r in R("validacion_agregada_isd.csv"):
+    v[r["ccaa"]][int(r["anio"])] = (float(r["recaudacion_obs_meur"]), float(r["caja_sim_escalada_meur"]))
+fig, axs = plt.subplots(1, 4, figsize=(6.6, 2.1), sharex=True)
+for ax, cc in zip(axs, ("CAT", "AND", "VAL", "GAL")):
+    a = sorted(v[cc]); ax.plot(a, [v[cc][x][0] for x in a], color="#17212b", lw=1.5, label="Observada"); ax.plot(a, [v[cc][x][1] for x in a], color="#b8730a", lw=1.5, ls="--", label="Simulada")
+    ax.set_title(NOM[cc], fontsize=8.5); ax.set_ylim(0); ax.tick_params(labelsize=7); ax.set_xticks([2012, 2017, 2022])
+axs[0].set_ylabel("M€"); axs[0].legend(frameon=False, fontsize=7)
+fig.tight_layout(); fig.savefig(OUT + "fig4_sucesiones.png"); plt.close(fig)
+
+# Cuadro A1: error de la ponderación por año
+va = R("validacion_agregada_ip.csv"); print("| Año | CCAA con dato | Error mediano base liquidable (%) | Error mediano cuota (%) | Error máximo cuota (%) |\n|---|---|---|---|---|")
+for a in sorted({r["anio"] for r in va}):
+    f = [r for r in va if r["anio"] == a]
+    e = lambda k: [abs(float(r[k + "_sim"]) / float(r[k + "_obs"]) - 1) * 100 for r in f if float(r[k + "_obs"]) > 1]
+    print(f"| {a} | {len(f)} | {st.median(e('bl')):.1f} | {st.median(e('cuota')):.1f} | {max(e('cuota')):.1f} |".replace(".", ","))

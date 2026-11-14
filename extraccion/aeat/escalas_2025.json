@@ -1,0 +1,75 @@
+{
+  "anio": 2025,
+  "fuente": "AEAT, Manual práctico de Patrimonio 2025 (cap. 4, escalas autonómicas) y Manual de ayuda a la presentación Patrimonio 2025 (apdo. 4.3.3); páginas HTML de la Sede leídas con WebFetch. Filas [base_desde, cuota_en_base_desde, tipo_en_tanto_por_uno], validadas con motor.validar_tarifa (tolerancia 0,02 EUR).",
+  "ccaa": {
+    "AND": {
+      "tarifa": [[0, 0, 0.002], [167129.45, 334.26, 0.003], [334252.88, 835.63, 0.005], [668499.75, 2506.86, 0.009], [1336999.51, 8523.36, 0.013], [2673999.01, 25904.35, 0.017], [5347998.03, 71362.33, 0.021], [10695996.06, 183670.29, 0.035]],
+      "validada": true,
+      "igual_a_estatal": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-andalucia.html",
+      "norma": "Disposición transitoria quinta Ley 5/2021, de 20 de octubre, de Tributos cedidos de Andalucía; remite al art. 30 Ley 19/1991",
+      "nota": "El Manual práctico la lista como escala autonómica, pero es numéricamente la estatal: la tarifa del art. 30 LIP se aplica mientras se mantenga vigente el ITSGF (prorrogado por RDL 8/2023). El Manual de presentación 2025 (4.3.3) no incluye subapartado para Andalucía."
+    },
+    "AST": {
+      "tarifa": [[0, 0, 0.0022], [167129.45, 367.68, 0.0033], [334252.88, 919.19, 0.0056], [668499.75, 2790.97, 0.0102], [1336999.51, 9609.67, 0.0148], [2673999.01, 29397.26, 0.0197], [5347998.03, 82075.05, 0.0248], [10695996.06, 214705.40, 0.03]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2025/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra/4_3_3_1-comunidad-autonoma-asturias.html",
+      "norma": "",
+      "nota": "La página del manual de presentación no cita norma. La página de Normativa autonómica del Manual práctico 2025 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/normativa/normativa-autonomica-ip/asturias.html) remite al Decreto Legislativo 2/2014, de 22 de octubre, arts. 15 y 16, sin reproducir la escala. La página del Manual práctico con la escala no se pudo leer (URL de 256 caracteres, supera el límite de WebFetch)."
+    },
+    "BAL": {
+      "tarifa": [[0, 0, 0.0028], [170472.04, 477.32, 0.0041], [340937.04, 1176.23, 0.0069], [681869.75, 3528.67, 0.0124], [1336739.51, 11649.06, 0.0179], [2727479.00, 36543.30, 0.0235], [5454958.00, 100639.06, 0.029], [10909915.99, 258832.84, 0.0345]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-illes-balears.html",
+      "norma": "Art. 9 Texto Refundido de las disposiciones legales de las Illes Balears en materia de tributos cedidos, aprobado por Decreto Legislativo 1/2014, de 6 de junio",
+      "nota": "Umbrales propios (no los estatales). Idéntica a 2023 y 2024."
+    },
+    "CNT": {
+      "tarifa": [[0, 0, 0.0024], [167129.45, 401.11, 0.0036], [334252.88, 1002.75, 0.0061], [668499.75, 3041.66, 0.0109], [1336999.51, 10328.31, 0.0157], [2673999.01, 31319.20, 0.0206], [5347998.03, 86403.58, 0.0254], [10695996.06, 222242.73, 0.0303]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-cantabria.html",
+      "norma": "Art. 4 Texto Refundido de la Ley de Medidas Fiscales en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 62/2008, de 19 de junio",
+      "nota": ""
+    },
+    "CAT": {
+      "tarifa": [[0, 0, 0.0021], [167129.45, 350.97, 0.00315], [334252.88, 877.41, 0.00525], [668499.75, 2632.21, 0.00945], [1336999.75, 8949.54, 0.01365], [2673999.01, 27199.58, 0.01785], [5347998.03, 74930.46, 0.02205], [10695996.06, 192853.82, 0.0275], [20000000.00, 448713.93, 0.0348]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-cataluna.html",
+      "norma": "Disposición transitoria primera del Decreto Legislativo 1/2024, de 12 de marzo, por el que se aprueba el libro sexto del Código tributario de Cataluña (TR de tributos cedidos)",
+      "nota": "Escala transitoria aplicable mientras se mantenga vigente el ITSGF (prorrogado por RDL 8/2023). Cuarto umbral 1.336.999,75; noveno tramo desde 20.000.000 EUR al 3,48 %."
+    },
+    "EXT": {
+      "tarifa": [[0, 0, 0.003], [167129.45, 501.39, 0.0045], [334252.88, 1253.44, 0.0075], [668499.75, 3760.30, 0.0135], [1336999.51, 12785.04, 0.0195], [2673999.01, 38856.53, 0.0255], [5347998.03, 107043.51, 0.0315], [10695996.06, 275505.45, 0.0375]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-extremadura.html",
+      "norma": "Art. 15 Texto Refundido de las disposiciones legales de Extremadura en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2018, de 10 de abril",
+      "nota": ""
+    },
+    "GAL": {
+      "tarifa": [[0, 0, 0.002], [167129.45, 334.26, 0.003], [334252.88, 835.63, 0.005], [668499.75, 2506.86, 0.009], [1336999.51, 8523.36, 0.013], [2673999.01, 25904.35, 0.017], [5347998.03, 71362.33, 0.021], [10695996.06, 183670.29, 0.035]],
+      "validada": true,
+      "igual_a_estatal": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-galicia.html",
+      "norma": "Disposición transitoria tercera del Texto refundido de las disposiciones legales de Galicia en materia de tributos cedidos por el Estado, aprobado por Decreto Legislativo 1/2011, de 28 de julio",
+      "nota": "Escala transitoria idéntica a la estatal. El art. 5 Ley 10/2023 suspendió el art. 13 bis con efectos 1-1-2023 mientras se aplique el ITSGF; rige en su lugar la DT 3ª."
+    },
+    "MUR": {
+      "tarifa": [[0, 0, 0.002], [167129.45, 334.26, 0.003], [334252.88, 835.63, 0.005], [668499.75, 2506.86, 0.009], [1336999.51, 8523.36, 0.013], [2673999.01, 25904.35, 0.017], [5347998.03, 71362.33, 0.021], [10695996.06, 183670.29, 0.035]],
+      "validada": true,
+      "igual_a_estatal": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunidad-autonoma-region-murcia.html",
+      "norma": "Art. 13 Texto Refundido de las disposiciones legales vigentes en la Región de Murcia en materia de tributos cedidos, aprobado por Decreto Legislativo 1/2010, de 5 de noviembre, en la redacción del apartado diecisiete del art. 55 de la Ley 3/2025, de 23 de julio, de Presupuestos Generales de la Región de Murcia para 2025 (BORM supl. 24-07-2025)",
+      "nota": "CAMBIO DE ESCALA: con efectos 1-1-2025, la Ley 3/2025 sustituye la escala propia (0,24 %-3,00 %, vigente en 2023 y 2024) por una numéricamente idéntica a la estatal (0,2 %-3,5 %). Lo confirma Principales novedades 2025 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/principales-novedades.html), que también recoge una bonificación transitoria igual a la diferencia entre la cuota IP y la cuota ITSGF tras límite conjunto. No se pudo cotejar con el Manual de presentación 2025 (4.3.3.7: error del servidor)."
+    },
+    "VAL": {
+      "tarifa": [[0, 0, 0.0025], [167129.45, 417.82, 0.0037], [334252.88, 1036.18, 0.0062], [668499.75, 3108.51, 0.0112], [1336999.51, 10595.71, 0.0162], [2673999.01, 32255.10, 0.0212], [5347998.03, 88943.88, 0.0262], [10695996.06, 229061.43, 0.035]],
+      "validada": true,
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/patrimonio-2025/c-4-determinacion-base-liquidable-integra/determinacion-cuota-integra/regla-general/escalas-autonomicas/comunitat-valenciana.html",
+      "norma": "Art. 9 Ley 13/1997, de 23 de diciembre, por la que se regula el tramo autonómico del IRPF y restantes tributos cedidos",
+      "nota": ""
+    }
+  },
+  "ccaa_escala_estatal": ["ARA", "CAN", "CLM", "CYL", "MAD", "RIO"],
+  "ccaa_escala_estatal_fuente": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/patrimonio-2025/4-cumplimentacion/4_3-liquidacion/4_3_3-cuota-integra.html (si la CA no ha aprobado escala se aplica la del art. 30.2 Ley 19/1991; subapartados solo para AST, BAL, CNT, CAT, EXT, GAL, MUR, VAL). El índice del Manual práctico 2025 añade AND, con escala igual a la estatal.",
+  "no_leidas": []
+}
