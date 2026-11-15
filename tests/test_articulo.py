@@ -1,0 +1,107 @@
+"""Pruebas de lo que el artículo toma del motor: cuadro B1 y supresión del límite conjunto."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "herramientas"))
+
+from motor import ip, limite_conjunto as L  # noqa: E402
+import cuadro_b1  # noqa: E402
+
+
+# --------------------------------------------------------------------------- cuadro B1
+def test_cuadro_b1_cubre_15_comunidades_y_cuatro_anios():
+    fs = cuadro_b1.filas()
+    assert len(fs) == 15
+    assert all(set(d) == set(cuadro_b1.ANIOS) for _, _, d in fs)
+
+
+@pytest.mark.parametrize("cc, anio, minimo, tipo_max, bonif", [
+    ("MAD", 2012, 700_000, 0.025, "100 %"),
+    ("MAD", 2024, 700_000, 0.035, "IP − ITSGF"),
+    ("CAT", 2022, 500_000, 0.0348, "—"),
+    ("EXT", 2024, 500_000, 0.0375, "100 %"),
+    ("BAL", 2024, 3_000_000, 0.0345, "—"),
+    ("GAL", 2022, 700_000, 0.025, "25 %"),
+    ("GAL", 2024, 700_000, 0.035, "50 % − ITSGF"),
+    ("AND", 2022, 700_000, 0.025, "100 %"),
+    ("ARA", 2021, 400_000, 0.035, "—"),
+])
+def test_cuadro_b1_valores(cc, anio, minimo, tipo_max, bonif):
+    d = {c: datos for c, _, datos in cuadro_b1.filas()}[cc][anio]
+    assert d[0] == minimo
+    assert d[1] == pytest.approx(tipo_max, abs=1e-6)
+    assert d[3] == bonif
+
+
+def test_cuadro_b1_describe_todas_las_bonificaciones_del_motor():
+    for cc in ip.CCAA_REGIMEN_COMUN:
+        for anio in range(2011, 2027):
+            assert cuadro_b1.bonificacion(ip.regimen(cc, anio).bonificacion)
+
+
+# --------------------------------------------------------------------------- límite conjunto
+@pytest.fixture(scope="module")
+def analisis():
+    return L.analizar(2024)
+
+
+def test_c0_es_la_cuota_estatal_para_tres_millones():
+    # 25.904,35 € hasta 2.673.999,01 € y el 1,7 % sobre el resto hasta 3 M€
+    assert L.cuota_ip_3m(2024) == pytest.approx(25_904.35 + (3_000_000 - 2_673_999.01) * 0.017, abs=0.05)
+
+
+def test_itsgf_integro_es_ip_menos_c0_con_tarifa_estatal():
+    assert L._itsgf_es_ip_menos_c0(ip.regimen("MAD", 2024), 2024)
+    assert L._itsgf_es_ip_menos_c0(ip.regimen("AND", 2024), 2024)
+    assert not L._itsgf_es_ip_menos_c0(ip.regimen("CAT", 2024), 2024)
+
+
+def test_central_reproduce_la_cifra_del_articulo(analisis):
+    filas, s = analisis
+    assert s["delta_central"] == pytest.approx(3400, abs=50)
+    assert {r["ccaa"]: r for r in filas}["MAD"]["delta_central"] == pytest.approx(2100, abs=50)
+    assert s["mu"] == pytest.approx(1.361, abs=0.001)
+
+
+def test_central_coincide_con_los_datos_del_laboratorio(analisis):
+    """El configurador (app.js) calcula la supresión del límite con laboratorio/datos.json: mismos puntos."""
+    filas, _ = analisis
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    for r in filas:
+        cc, reg = r["ccaa"], ip.regimen(r["ccaa"], 2024)
+        hoy = sin = 0.0
+        for n, m, _f, _tl, ci, hoy_ccaa, hoy_estado in d["pat"][cc]:
+            c = ip.Contribuyente(m)
+            g = ip._itsgf_tras_limite(c, 2024, ci)[1]
+            hoy += n * (hoy_ccaa + hoy_estado) / 1e6
+            sin += n * sum(L.pagos(reg, c, 2024, ci, g)) / 1e6
+        assert sin - hoy == pytest.approx(r["delta_central"], abs=0.5), cc
+
+
+def test_simulacion_de_partida_cerca_de_lo_observado(analisis):
+    _, s = analisis
+    assert s["hoy_sim"] == pytest.approx(s["pagado_obs"], rel=0.01)
+
+
+def test_cotas_contienen_la_estimacion_anclada(analisis):
+    filas, s = analisis
+    for r in filas:
+        assert r["cota_inf"] - 0.05 <= r["delta_anclado"] <= r["cota_sup"] + 0.05, r["ccaa"]
+    assert s["cota_inf"] < s["delta_anclado"] < s["cota_sup"]
+
+
+def test_sin_bonificacion_general_el_efecto_es_el_dato_declarado(analisis):
+    filas, _ = analisis
+    for r in filas:
+        if r["regla"] == "sin bonificación general" and r["ccaa"] not in ("MUR", "CAT"):
+            # MUR y CAT tienen ITSGF residual apreciable sin límite (mínimo de 3,7 M€; tipo máximo del 3,48 %)
+            assert r["delta_anclado"] == pytest.approx(r["reduccion_ip_obs"], abs=0.3), r["ccaa"]
+
+
+def test_la_forma_de_la_distribucion_apenas_mueve_el_resultado(analisis):
+    _, s = analisis
+    assert max(s["delta_forma"].values()) - min(s["delta_forma"].values()) < 10
