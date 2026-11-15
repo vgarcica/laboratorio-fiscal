@@ -1,0 +1,130 @@
+"""Pruebas del agregado del ahorro, de la armonización del IP y de que el panel (laboratorio/app.js) da las
+mismas cifras que el motor. El código del panel se ejecuta con Node; sin Node, esas pruebas se omiten."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+from motor import ahorro_agregado as AH, armonizacion as AR, ip, limite_conjunto as L  # noqa: E402
+
+
+# --------------------------------------------------------------------------- armonización del IP
+@pytest.fixture(scope="module")
+def arm():
+    return AR.analizar(2024)
+
+
+def test_armonizacion_sin_suelo_es_el_coste_de_las_bonificaciones(arm):
+    _, s = arm
+    assert s["sin_bonif_ccaa"] == pytest.approx(915, abs=1)          # cuadro 2 del artículo
+
+
+def test_armonizacion_cifras_del_articulo(arm):
+    _, s = arm
+    assert s["arm_ccaa_min"] == pytest.approx(964, abs=1) and s["arm_ccaa_max"] == pytest.approx(973, abs=1)
+    assert s["arm_sin_limite_ccaa"] == pytest.approx(4125, abs=1)
+    assert -3 < s["arm_estado_max"] <= 0 and -3 < s["arm_sin_limite_estado"] <= 0
+    assert s["arm_ccaa_min"] <= s["arm_ccaa_max"] and s["sin_bonif_ccaa"] <= s["arm_ccaa_min"]
+
+
+def test_el_suelo_solo_sube_la_cuota_donde_la_norma_propia_es_mas_baja():
+    for cc in ip.CCAA_REGIMEN_COMUN:
+        reg = ip.regimen(cc, 2024)
+        for m in (8e5, 2e6, 5e6, 2e7, 1e8):
+            propia, a = AR.cuota_armonizada(reg, 2024, m)
+            assert a >= propia
+    # Baleares: mínimo de 3 M€ en 2024; con 2 M€ no paga por su norma y sí por el suelo estatal
+    propia, a = AR.cuota_armonizada(ip.regimen("BAL", 2024), 2024, 2e6)
+    assert propia == 0 and a == pytest.approx(ip.tarifa_ip_estatal(2024).cuota(1.3e6))
+
+
+# --------------------------------------------------------------------------- agregado del ahorro
+@pytest.fixture(scope="module")
+def aho():
+    try:
+        return AH.analizar(2024)
+    except AH.FaltanDatos as e:
+        pytest.skip(str(e))
+
+
+def test_lognormal_discreta_conserva_la_media():
+    for media, sigma in ((1_000, 0.5), (50_000, 2.0), (400_000, 3.5)):
+        pts = AH.puntos_lognormal(media, sigma)
+        assert sum(p for p, _ in pts) == pytest.approx(1.0)
+        assert sum(p * x for p, x in pts) == pytest.approx(media)
+
+
+def test_calibracion_reproduce_la_cuota_declarada(aho):
+    _, res, _ = aho
+    for cc, r in res.items():
+        assert r["cuota_sim"] == pytest.approx(r["cuota_obs"], rel=1e-6), cc
+    assert sum(r["cuota_obs"] for r in res.values()) == pytest.approx(13_226, abs=5)
+
+
+def test_validacion_fuera_de_muestra_con_la_forma_nacional(aho):
+    """Error de calibración anotado en COBERTURA.md: mediana 0,3 % y máximo 1,0 % por comunidad."""
+    _, res, nac = aho
+    assert nac == "TOT"
+    err = sorted(abs(r["cuota_forma_nacional"] / r["cuota_obs"] - 1) for r in res.values())
+    assert err[len(err) // 2] < 0.005 and err[-1] < 0.012
+
+
+def test_escala_vigente_no_cambia_nada_y_un_punto_mas_recauda_menos_que_la_base(aho):
+    _, res, _ = aho
+    T = AH.escala_total(2024)
+    assert sum(AH.efecto(res, 2024, T).values()) == pytest.approx(0, abs=1e-6)
+    mas1 = sum(AH.efecto(res, 2024, [(d, t + 0.01) for d, t in T]).values())
+    base = 0.01 * sum(r["base"] for r in res.values())
+    assert 0.9 * base < mas1 < base                 # el mínimo personal cubre parte de la base en rentas bajas
+
+
+# --------------------------------------------------------------------------- el panel frente al motor
+@pytest.fixture(scope="module")
+def panel():
+    if not shutil.which("node"):
+        pytest.skip("Node no está instalado: no se puede ejecutar laboratorio/app.js")
+    r = subprocess.run(["node", str(RAIZ / "herramientas" / "probar_panel.js")], capture_output=True, text=True,
+                       encoding="utf-8", cwd=RAIZ)
+    assert r.returncode == 0, r.stderr[-800:]
+    return json.loads(r.stdout)
+
+
+def test_panel_norma_vigente_no_cambia_nada(panel):
+    assert panel["defecto"]["pat"] == [0, 0] and panel["defecto"]["ahorro"] == 0
+    assert panel["vuelta"]["pat"] == [0, 0]
+
+
+def test_panel_reproduce_la_supresion_del_limite_y_sus_cotas(panel):
+    filas, s = L.analizar(2024)
+    assert sum(panel["sin_limite"]["pat"]) == pytest.approx(s["delta_central"], abs=0.5)
+    for r in filas:
+        assert sum(panel["sin_limite"]["por_ccaa"][r["ccaa"]]) == pytest.approx(r["delta_central"], abs=0.5), r["ccaa"]
+    assert not panel["sin_limite"]["cotas_oculto"]
+    assert "2.921" in panel["sin_limite"]["cotas"] and "3.633" in panel["sin_limite"]["cotas"]
+
+
+def test_panel_reproduce_la_armonizacion(panel, arm):
+    _, s = arm
+    assert panel["arm_con_limite"]["pat"][0] == pytest.approx(s["arm_ccaa_max"], abs=0.5)
+    assert panel["arm_con_limite"]["pat"][1] == pytest.approx(s["arm_estado_max"], abs=0.5)
+    assert panel["arm_sin_limite"]["pat"][0] == pytest.approx(s["arm_sin_limite_ccaa"], abs=0.5)
+
+
+def test_panel_reproduce_el_agregado_del_ahorro(panel, aho):
+    _, res, _ = aho
+    T = AH.escala_total(2024)
+    motor = AH.efecto(res, 2024, [(d, t + 0.01) for d, t in T])
+    assert panel["ahorro_mas1"]["total"] == pytest.approx(sum(motor.values()), rel=2e-4)
+    for cc, v in motor.items():
+        assert panel["ahorro_mas1"]["por_ccaa"][cc] == pytest.approx(v, rel=1e-3), cc
+    top30 = sum(AH.efecto(res, 2024, [(0, .19), (6000, .21), (50000, .23), (200000, .27), (300000, .30)]).values())
+    assert panel["ahorro_top30"] == pytest.approx(top30, rel=2e-4)
+
+
+def test_panel_sucesiones_al_cien_por_cien(panel):
+    assert panel["sucesiones_100"] == pytest.approx(6879, abs=5)       # sección 7 del artículo

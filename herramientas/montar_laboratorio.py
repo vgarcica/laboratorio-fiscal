@@ -9,16 +9,16 @@ html = f"""<!DOCTYPE html>
 <title>Laboratorio fiscal de la tributación del capital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>{(L / 'estilo.css').read_text()}</style>
+<style>{(L / 'estilo.css').read_text(encoding='utf-8')}</style>
 </head>
 <body>
-{(L / 'cuerpo.html').read_text()}
+{(L / 'cuerpo.html').read_text(encoding='utf-8')}
 <script>
-const D = {(L / 'datos.json').read_text()};
-{(L / 'app.js').read_text()}
+const D = {(L / 'datos.json').read_text(encoding='utf-8')};
+{(L / 'app.js').read_text(encoding='utf-8')}
 </script>
 </body>
 </html>
 """
-(L / 'index.html').write_text(html)
+(L / 'index.html').write_text(html, encoding='utf-8')
 print(len(html), 'bytes')

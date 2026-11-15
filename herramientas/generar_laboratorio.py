@@ -10,6 +10,7 @@ import csv, json, math, sys
 from collections import defaultdict
 sys.path.insert(0, '.')
 from motor import ip, irpf, isd, ponderar as P, sucesiones_agregado as S
+from motor import limite_conjunto as LC, armonizacion as AR, ahorro_agregado as AH
 
 CC = list(ip.NOMBRES)
 ANIOS = list(range(2011, 2027))
@@ -58,8 +59,10 @@ for cc in CC:
         g_tl = ip._itsgf_tras_limite(c, ANIO_IP, tl)[1] * (1 - min(0.8, P.MU * f))
         b = min(tl, ip._bonificacion(reg.bonificacion, c, ANIO_IP, tl, g_tl))
         g_pagar = max(0.0, g_tl - (tl - b))
-        # [n, base, fracción absorbida por el límite, cuota CCAA tras límite, cuota CCAA sin límite, hoy CCAA, hoy Estado]
-        pts.append([round(n, 2), round(m), round(f, 4), round(tl, 1), round(ci, 1), round(tl - b, 1), round(g_pagar, 1)])
+        # [n, base, fracción absorbida por el límite, cuota CCAA tras límite, cuota CCAA sin límite, hoy CCAA, hoy Estado,
+        #  cuota armonizada (la mayor entre la propia y la estatal)]
+        pts.append([round(n, 2), round(m), round(f, 4), round(tl, 1), round(ci, 1), round(tl - b, 1), round(g_pagar, 1),
+                    round(AR.cuota_armonizada(reg, ANIO_IP, m)[1], 1)])
     out.setdefault("bonif", {})[cc] = reg.bonificacion
     out["pat"][cc] = pts
 
@@ -79,10 +82,29 @@ for cc in CC:
         ci = l.ip_cuota_integra
         tl = ci - l.ip_reduccion_limite
         filas.append([round(c.bi_irpf), round(c.cuota_irpf), round(l.ip_a_ingresar), round(l.itsgf_a_ingresar), round(tl), round(ci),
-                      round(r * w)])
-    # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro]
+                      round(r * w), round(AR.cuota_armonizada(reg, ANIO_IP, w)[1])])
+    # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro,
+    #  cuota armonizada]
     out["arq"][cc] = filas
 out["limite"] = dict(pct=est["limite_conjunto"]["pct_base_irpf"], red_max=est["limite_conjunto"]["reduccion_maxima"])
+
+# ---------- 3 bis. Cotas del límite conjunto y armonización completa (motor.limite_conjunto, motor.armonizacion)
+_, _s = LC.analizar(ANIO_IP, tramos, obs)
+out["lim_cotas"] = dict(central=round(_s["delta_central"]), anclado=round(_s["delta_anclado"]),
+                        inf=round(_s["cota_inf"]), sup=round(_s["cota_sup"]))
+_, _a = AR.analizar(ANIO_IP, tramos, obs)
+out["armonizacion"] = {k: round(_a[k], 1) for k in ("sin_bonif_ccaa", "arm_ccaa_min", "arm_ccaa_max", "arm_estado_max",
+                                                    "arm_sin_limite_ccaa", "arm_sin_limite_estado")}
+
+# ---------- 3 ter. IRPF del ahorro: distribución calibrada a la cuota declarada (motor.ahorro_agregado)
+try:
+    _, _res, _nac = AH.analizar(ANIO_IRPF)
+    out["aho"] = {cc: [[round(w, 4), round(x, 1)] for w, x in AH.puntos(_res[cc]["cal"]) if w * x > 0] for cc in CC}
+    out["aho_vig"] = [[d, round(100 * t, 4)] for d, t in AH.escala_total(ANIO_IRPF)]
+    out["aho_obs"] = round(sum(r["cuota_obs"] for r in _res.values()), 1)
+except AH.FaltanDatos as e:
+    out["aho"], out["aho_falta"] = None, str(e)
+    out["aho_vig"] = [[d, round(100 * t, 4)] for d, t in AH.escala_total(ANIO_IRPF)]
 
 # ---------- 4. Sucesiones: casos agregados 2023 con la norma vigente y base liquidable estatal
 defu, eff, renta, rec = S.cargar()
@@ -141,7 +163,7 @@ out["hist_meur"] = {imp: {cc: {int(r["anio_caja"]): round(float(r["miles_eur"]) 
                               for r in csv.DictReader(open("datos/recaudacion_ccaa.csv"))
                               if r["impuesto"] == imp and r["ccaa"] == cc} for cc in CC} for imp in hist}
 out["gob"] = json.load(open("datos/gobiernos_ccaa.json"))["periodos"]
-json.dump(out, open('laboratorio/datos.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+json.dump(out, open('laboratorio/datos.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 print(len(json.dumps(out)), 'bytes; MU', out["mu"])
 tot_now = sum(p[0] * (p[5] + p[6]) for cc in CC for p in out["pat"][cc]) / 1e6
 print("IP+ITSGF vigente 2024 simulado (M€):", round(tot_now, 1), '')

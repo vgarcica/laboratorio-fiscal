@@ -43,6 +43,8 @@
         <button type="button" data-v="suc" aria-pressed="false">Sucesiones<small id="g-r-suc"></small></button>
         <button type="button" data-v="cap" aria-pressed="false">IRPF capital<small id="g-r-cap"></small></button>
         <button type="button" data-v="tra" aria-pressed="false">IRPF trabajo<small id="g-r-tra">sin datos</small></button>
+        <button type="button" disabled title="En preparación">IVA<small>en preparación</small></button>
+        <button type="button" disabled title="En preparación">Sociedades<small>en preparación</small></button>
       </div></div>
 
     <div class="grupo" id="g-pat">
@@ -59,6 +61,8 @@
       <div class="ctl"><div class="cab"><label for="p-k" style="margin:0">Número de tramos</label><output id="p-k-o"></output></div>
         <input type="range" id="p-k" min="1" max="8" step="1" value="3"></div>
       <table class="tramos"><thead><tr><th>Desde (M€)</th><th>Tipo (%)</th></tr></thead><tbody id="p-tabla"></tbody></table>
+      <div><label class="conm"><input type="checkbox" id="p-arm"> Armonización completa del impuesto autonómico</label>
+        <p class="ayuda">La tarifa y el mínimo exento estatales pasan a ser el suelo en las 15 comunidades y desaparecen las bonificaciones generales. Lo sigue recaudando la comunidad. Se combina con el límite conjunto elegido arriba.</p></div>
       <button type="button" class="boton" id="p-vig">Volver a la norma vigente</button>
     </div>
 
@@ -75,19 +79,33 @@
       <div class="ctl"><div class="cab"><label for="k-pts" style="margin:0">Puntos adicionales en todos los tramos del ahorro</label><output id="k-pts-o"></output></div>
         <input type="range" id="k-pts" min="0" max="5" step="0.25" value="0">
         <p class="ayuda">Recargo estatal uniforme sobre la base del ahorro declarada en 2024. Es un cálculo exacto en términos mecánicos.</p></div>
-      <div class="gris"><label class="conm"><input type="checkbox" disabled> Rediseñar tramos y tipos del ahorro</label><p class="falta">Falta: distribución de declarantes por tramos de base del ahorro (la estadística pública los ordena por renta total).</p></div>
+      <div id="a-bloque">
+        <p class="ayuda">Escala del ahorro (estatal más autonómica; la ley estatal fija las dos mitades). El efecto se calcula sobre una distribución calibrada con la cuota del ahorro declarada en 2024 en cada comunidad.</p>
+        <div class="ctl"><div class="cab"><label for="a-ini" style="margin:0">Tipo del primer tramo</label><output id="a-ini-o"></output></div>
+          <input type="range" id="a-ini" min="10" max="30" step="0.5" value="19"></div>
+        <div class="ctl"><div class="cab"><label for="a-top" style="margin:0">Tipo marginal máximo</label><output id="a-top-o"></output></div>
+          <input type="range" id="a-top" min="15" max="50" step="0.5" value="28"></div>
+        <div class="ctl"><div class="cab"><label for="a-k" style="margin:0">Número de tramos</label><output id="a-k-o"></output></div>
+          <input type="range" id="a-k" min="1" max="8" step="1" value="5"></div>
+        <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo (%)</th></tr></thead><tbody id="a-tabla"></tbody></table>
+        <button type="button" class="boton" id="a-vig">Volver a la escala vigente</button>
+        <p class="ayuda">No incorpora comportamiento: las ganancias patrimoniales se adelantan o retrasan según el tipo, así que una subida recauda menos de lo que indica el cálculo.</p>
+      </div>
+      <div class="gris" id="a-gris" hidden><label class="conm"><input type="checkbox" disabled> Rediseñar tramos y tipos del ahorro</label><p class="falta" id="a-falta"></p></div>
       <div class="gris"><label class="conm"><input type="checkbox" disabled> Gravar los traspasos entre fondos de inversión</label><p class="falta">Falta: plusvalías latentes traspasadas cada año (Inverco y CNMV publican volúmenes, no ganancias).</p></div>
       <div class="gris"><label class="conm"><input type="checkbox" disabled> Suprimir el régimen fiscal de las SOCIMI</label><p class="falta">Falta: beneficios y dividendos por SOCIMI y tributación de sus socios. Es Impuesto sobre Sociedades, no IRPF.</p></div>
     </div>
 
     <div class="grupo" id="g-tra" hidden>
-      <div class="gris"><label class="conm"><input type="checkbox" disabled> Configurar tramos y tipos de la base general</label><p class="falta">Falta: un modelo del IRPF del trabajo con mínimos personales, reducciones y deducciones. La estadística por tramos no basta; hace falta la muestra de declarantes del IRPF.</p></div>
+      <div class="gris"><label class="conm"><input type="checkbox" disabled> Configurar tramos y tipos de la base general</label><p class="falta">El motor ya tiene las escalas autonómicas de la base general (15 comunidades, 2011-2026). Falta: calibrar la distribución con la cuota íntegra general por tramos (AEAT; descargada solo para 2024) y modelizar los mínimos familiares, las reducciones y las deducciones autonómicas. Sin eso el error no se puede medir.</p></div>
     </div>
   </div>
 
   <div class="panel">
     <h2>Balance de la reforma</h2>
     <div class="total"><b id="g-total"></b><span id="g-total-n"></span></div>
+    <p class="nota" id="g-split"></p>
+    <p class="nota" id="g-cotas" hidden></p>
     <div class="apila" id="g-apila"></div>
     <div class="leyenda" id="g-ley"></div>
     <h3>Cuánto aporta cada comunidad</h3>
@@ -118,7 +136,9 @@
     <h2>Configurador</h2>
     <p><b>Patrimonio (2024).</b> Parte de la distribución de declarantes por tramos de la Agencia Tributaria, ajustada a cada comunidad. Cada contribuyente paga el mayor de dos importes: el impuesto de su comunidad o el impuesto estatal armonizado. Con el límite conjunto vigente se supone que absorbe en cada tramo la misma proporción de cuota que hoy; al eliminarlo, se paga la cuota completa. 2024 es el último año con estadística oficial de declarantes.</p>
     <p><b>Sucesiones (2023).</b> Modelo agregado con defunciones (INE) y riqueza por edad (Banco de España), dos herederos por fallecido y vivienda del 40 %. Frente a los datos oficiales de Cataluña y de Madrid, infraestima el coste de las bonificaciones: léase como orden de magnitud. 2023 es el último año con recaudación definitiva para ajustar el modelo.</p>
-    <p><b>IRPF capital (2024).</b> Un punto adicional en todos los tramos equivale al 1 % de la base del ahorro declarada. Las demás medidas están desactivadas hasta tener los datos que se indican en cada una.</p>
+    <p><b>IRPF capital (2024).</b> Un punto adicional uniforme equivale al 1 % de la base del ahorro declarada. El rediseño de la escala se calcula sobre una distribución de la base del ahorro por comunidad y tramo de renta, calibrada para reproducir la cuota del ahorro declarada (13.226 M€ en las 15 comunidades). Validada con la forma nacional, el error por comunidad es del 0,3 % en mediana y del 1 % como máximo. No incorpora comportamiento. Las demás medidas están desactivadas hasta tener los datos que se indican en cada una.</p>
+    <p><b>Armonización completa y límite conjunto.</b> La armonización aplica en las 15 comunidades la mayor de dos cuotas, la propia o la estatal, sin bonificaciones generales. Al eliminar el límite conjunto con las normas vigentes se muestran las cotas del efecto, obtenidas con datos declarados y el tope legal del 80 %.</p>
+    <p><b>Contribuyentes tipo.</b> Su IRPF sale del motor de IRPF del proyecto: escala estatal y escala autonómica de la comunidad elegida para el salario, y escala del ahorro para el rendimiento del patrimonio, con el mínimo del contribuyente.</p>
     <p><b>Contribuyentes tipo.</b> Son supuestos ilustrativos, no datos: toda su renta es del ahorro y su patrimonio está sujeto por entero. El mínimo Zucman se aplica sobre ese patrimonio sujeto y descuenta el IRPF y los impuestos patrimoniales ya pagados.</p>
     <h2>Histórico</h2>
     <p>Recaudación líquida por tributos cedidos (Ministerio de Hacienda, 2012–2023) dividida por la base imponible general y del ahorro del IRPF de cada comunidad (Agencia Tributaria). El Impuesto de Grandes Fortunas lo recauda el Estado y no figura. Los gobiernos se clasifican por el partido de la presidencia; es una simplificación y los regionalistas y las coaliciones transversales aparecen en gris.</p>

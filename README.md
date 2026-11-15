@@ -67,6 +67,19 @@ de la recaudación en las reformas y controles sintéticos (Madrid-ITSGF 2022, A
 limitaciones: con datos agregados del IP la obligación de declarar contamina
 la base y el número de declarantes; la descomposición de las reformas da una compensación del 23-31 % en el año.
 
+## IRPF, armonización y panel (15/11/2026)
+
+```
+python3 -m motor.parsear_irpf_hacienda   # escalas autonómicas del capítulo IV -> params/irpf_autonomico.json
+python3 -m motor.irpf --comparar --anio 2024 --general 150000 --ahorro 50000
+python3 herramientas/descargar_aeat_irpf_cuotas.py --anio 2024   # base liquidable y cuota íntegra por tramos (AEAT)
+python3 -m motor.ahorro_agregado         # agregado del ahorro: calibración y validación
+python3 -m motor.armonizacion            # armonización completa del IP
+node herramientas/probar_panel.js        # cifras que calcula el panel, sin navegador
+```
+
+Cobertura, errores de calibración y lo que queda en gris: `COBERTURA.md`, sección IRPF.
+
 ## Estructura
 
 ```

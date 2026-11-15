@@ -86,7 +86,7 @@ def test_central_coincide_con_los_datos_del_laboratorio(analisis):
     for r in filas:
         cc, reg = r["ccaa"], ip.regimen(r["ccaa"], 2024)
         hoy = sin = 0.0
-        for n, m, _f, _tl, ci, hoy_ccaa, hoy_estado in d["pat"][cc]:
+        for n, m, _f, _tl, ci, hoy_ccaa, hoy_estado, *_ in d["pat"][cc]:
             c = ip.Contribuyente(m)
             g = ip._itsgf_tras_limite(c, 2024, ci)[1]
             hoy += n * (hoy_ccaa + hoy_estado) / 1e6
