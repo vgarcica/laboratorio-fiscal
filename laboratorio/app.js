@@ -109,7 +109,7 @@ const capital = cc => $('k-pts').value / 100 * D.irpf_ahorro[cc];
 function arquetipos(cc) {
   const pts = $('k-pts').value / 100, z = $('p-zuc').value / 100;
   return D.arq_def.map((a, i) => {
-    const [bi, irpf0, hoyC, hoyE, tlL, tlNL] = D.arq[cc][i], W = a.patrimonio, irpf = irpf0 + pts * bi, g = tarifa(G.tabla, W);
+    const [bi, irpf0, hoyC, hoyE, tlL, tlNL, ahorro] = D.arq[cc][i], W = a.patrimonio, irpf = irpf0 + pts * ahorro, g = tarifa(G.tabla, W);
     let pat;
     if (G.lim === 'vig') {
       // el IRPF adicional agranda la reducción por límite de la cuota autonómica y de la estatal
@@ -143,7 +143,7 @@ function balance() {
   const arq = arquetipos($('g-res').value);
   $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${dec(r.a.patrimonio / 1e6, 1)} M€</td><td>${eur(r.bi)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
   $('g-chip').innerHTML = '<span class="chip">supuestos ilustrativos</span>';
-  $('g-nota').textContent = 'Paga hoy y pagaría suman IRPF del ahorro, Patrimonio y Grandes Fortunas del año. Las herencias no entran en los contribuyentes tipo. ' +
+  $('g-nota').textContent = 'Paga hoy y pagaría suman el IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Las herencias no entran en los contribuyentes tipo. ' +
     (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : G.lim === 'sin' ? 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada.' : 'Con el mínimo Zucman, quien paga menos de ese porcentaje de su patrimonio entre IRPF e impuestos patrimoniales abona la diferencia.');
 }
 

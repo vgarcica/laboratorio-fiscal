@@ -195,12 +195,23 @@ class Contribuyente:
     frac_no_productiva: float = 0.0
 
     @classmethod
-    def tipo(cls, base_imponible_ip, anio, rendimiento=None, frac_no_productiva=0.0):
-        """Contribuyente tipo: toda la renta es del ahorro, = rendimiento * base imponible IP."""
-        if rendimiento is None:
+    def tipo(cls, base_imponible_ip, anio, rendimiento=None, frac_no_productiva=0.0, ccaa=None, renta_general=0.0):
+        """Contribuyente tipo: renta del ahorro = rendimiento × base imponible IP, más una renta general opcional.
+
+        Sin `ccaa` (uso original): toda la renta es del ahorro y su cuota sale de la escala total del ahorro, que
+        es la misma en todas las comunidades. Con `ccaa`: la cuota íntegra del IRPF la da `motor.irpf` con la
+        escala autonómica de esa comunidad y el mínimo del contribuyente, lo que permite añadir renta general
+        (trabajo, actividades) al límite conjunto."""
+        if rendimiento is None and not renta_general:
             return cls(base_imponible_ip, None, None, frac_no_productiva)
-        bi = rendimiento * base_imponible_ip
-        return cls(base_imponible_ip, bi, cuota_irpf_ahorro(bi, anio), frac_no_productiva)
+        ahorro = (rendimiento or 0.0) * base_imponible_ip
+        if ccaa is None:
+            if renta_general:
+                raise ValueError("La renta general necesita la comunidad (ccaa) para aplicar su escala autonómica")
+            return cls(base_imponible_ip, ahorro, cuota_irpf_ahorro(ahorro, anio), frac_no_productiva)
+        from . import irpf
+        liq = irpf.liquidar(renta_general, ahorro, ccaa, anio)
+        return cls(base_imponible_ip, renta_general + ahorro, liq.cuota_integra, frac_no_productiva)
 
 
 def _reduccion_limite(ci_reducible, ci_total, suma_cuotas, bi_irpf, pct, red_max):

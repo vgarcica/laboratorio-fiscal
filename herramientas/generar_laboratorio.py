@@ -9,7 +9,7 @@ y periodos de gobierno. Todo sale del motor y de datos/, sin cifras escritas a m
 import csv, json, math, sys
 from collections import defaultdict
 sys.path.insert(0, '.')
-from motor import ip, isd, ponderar as P, sucesiones_agregado as S
+from motor import ip, irpf, isd, ponderar as P, sucesiones_agregado as S
 
 CC = list(ip.NOMBRES)
 ANIOS = list(range(2011, 2027))
@@ -63,21 +63,25 @@ for cc in CC:
     out.setdefault("bonif", {})[cc] = reg.bonificacion
     out["pat"][cc] = pts
 
-# ---------- 3. Arquetipos (supuestos ilustrativos; toda la renta es del ahorro)
-ARQ = [("Ahorrador acomodado", 1.5e6, 0.03), ("Patrimonio medio-alto con renta normal", 5e6, 0.03),
-       ("Gran patrimonio con renta normal", 30e6, 0.03), ("Rentista que minimiza la renta declarada", 30e6, 0.003),
-       ("Gran fortuna que minimiza la renta declarada", 150e6, 0.002)]
-out["arq_def"] = [dict(nombre=n, patrimonio=w, rend=r) for n, w, r in ARQ]
+# ---------- 3. Arquetipos (supuestos ilustrativos). El IRPF sale de motor.irpf: escala autonómica de cada
+# comunidad sobre la renta general (salario) y escala del ahorro sobre el rendimiento del patrimonio.
+ARQ = [("Ahorrador acomodado", 1.5e6, 0.03, 0), ("Directivo con patrimonio medio-alto", 5e6, 0.02, 150_000),
+       ("Patrimonio medio-alto con renta normal", 5e6, 0.03, 0), ("Gran patrimonio con renta normal", 30e6, 0.03, 0),
+       ("Rentista que minimiza la renta declarada", 30e6, 0.003, 0),
+       ("Gran fortuna que minimiza la renta declarada", 150e6, 0.002, 0)]
+out["arq_def"] = [dict(nombre=n, patrimonio=w, rend=r, general=g) for n, w, r, g in ARQ]
 out["arq"] = {}
 for cc in CC:
     reg, filas = ip.regimen(cc, ANIO_IP), []
-    for _, w, r in ARQ:
-        c = ip.Contribuyente.tipo(w, ANIO_IP, r)
+    for _, w, r, g in ARQ:
+        c = ip.Contribuyente.tipo(w, ANIO_IP, r, ccaa=cc, renta_general=g)
         l = ip.liquidar(c, cc, ANIO_IP)
         ci = l.ip_cuota_integra
         tl = ci - l.ip_reduccion_limite
-        filas.append([round(c.bi_irpf), round(c.cuota_irpf), round(l.ip_a_ingresar), round(l.itsgf_a_ingresar), round(tl), round(ci)])
-    out["arq"][cc] = filas   # [renta, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite]
+        filas.append([round(c.bi_irpf), round(c.cuota_irpf), round(l.ip_a_ingresar), round(l.itsgf_a_ingresar), round(tl), round(ci),
+                      round(r * w)])
+    # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro]
+    out["arq"][cc] = filas
 out["limite"] = dict(pct=est["limite_conjunto"]["pct_base_irpf"], red_max=est["limite_conjunto"]["reduccion_maxima"])
 
 # ---------- 4. Sucesiones: casos agregados 2023 con la norma vigente y base liquidable estatal

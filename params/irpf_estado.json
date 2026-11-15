@@ -1,0 +1,48 @@
+{
+ "_meta": "Normativa estatal del IRPF que usa motor/irpf.py: escala general estatal (art. 63.1 Ley 35/2006), escalas del ahorro estatal y autonómica (arts. 66.1 y 76; las comunidades no pueden modificarlas) y mínimo del contribuyente (art. 57). Filas [base_desde, cuota, tipo]. Solo figuran los ejercicios cotejados en la fuente; lo no cotejado lleva 'no_disponible' con el dato que falta y el motor se niega a calcularlo.",
+ "general_estatal": [
+  {"vigencia": [2011, 2011],
+   "filas": [[0, 0, 0.12], [17707.20, 2124.86, 0.14], [33007.20, 4266.86, 0.185], [53407.20, 8040.86, 0.215], [120000.20, 22358.36, 0.225], [175000.20, 34733.36, 0.235]],
+   "fuente": "BOE, texto consolidado de la Ley 35/2006, art. 63.1, redacción publicada el 31/12/2011 (act.php?id=BOE-A-2006-20764&tn=1&p=20111231)", "cotejada": "2026-11-15"},
+  {"vigencia": [2012, 2014],
+   "no_disponible": "Falta cotejar el gravamen complementario a la cuota íntegra estatal de 2012-2014 (disposición adicional 35.ª de la Ley 35/2006, introducida por el RDL 20/2011). La escala del art. 63.1 no cambió (cotejada a 26/12/2013), pero sin el complementario la cuota estatal queda incompleta."},
+  {"vigencia": [2015, 2015],
+   "no_disponible": "Falta cotejar la escala transitoria de 2015 (disposición adicional 31.ª de la Ley 35/2006, modificada por el RDL 9/2015). El art. 63.1 vigente en 2015 recoge ya la escala de 2016."},
+  {"vigencia": [2016, 2020],
+   "filas": [[0, 0, 0.095], [12450, 1182.75, 0.12], [20200, 2112.75, 0.15], [35200, 4362.75, 0.185], [60000, 8950.75, 0.225]],
+   "fuente": "BOE, texto consolidado de la Ley 35/2006, art. 63.1, redacción de la Ley 26/2014 leída a 29/12/2018 (p=20181229)", "cotejada": "2026-11-15"},
+  {"vigencia": [2021, 2026],
+   "filas": [[0, 0, 0.095], [12450, 1182.75, 0.12], [20200, 2112.75, 0.15], [35200, 4362.75, 0.185], [60000, 8950.75, 0.225], [300000, 62950.75, 0.245]],
+   "fuente": "BOE, texto consolidado de la Ley 35/2006, art. 63.1, redacción de la Ley 11/2020 leída a 29/12/2021, 28/12/2023 y 24/12/2025", "cotejada": "2026-11-15"}
+ ],
+ "ahorro": [
+  {"vigencia": [2011, 2011],
+   "estatal": [[0, 0, 0.095], [6000, 570, 0.105]],
+   "autonomica": [[0, 0, 0.095], [6000, 570, 0.105]],
+   "fuente": "BOE, Ley 35/2006, arts. 66.1 y 76, redacción a 31/12/2011", "cotejada": "2026-11-15"},
+  {"vigencia": [2012, 2014],
+   "no_disponible": "Falta cotejar el gravamen complementario del ahorro de 2012-2014 (disposición adicional 35.ª). El motor del IP sigue usando para el límite conjunto la escala total de params/estado.json (21, 25 y 27 %), anotada allí como pendiente de cotejo."},
+  {"vigencia": [2015, 2015],
+   "no_disponible": "Falta cotejar la escala del ahorro de 2015 (disposición adicional 31.ª, RDL 9/2015). params/estado.json usa 20, 22 y 24 %, pendiente de cotejo."},
+  {"vigencia": [2016, 2020],
+   "estatal": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115]],
+   "autonomica": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115]],
+   "fuente": "BOE, Ley 35/2006, art. 66.1, leído a 29/12/2018. El art. 76 (autonómico) no se pudo leer en esa redacción: se toma igual al estatal, como en todos los ejercicios en que sí se leyeron los dos (2011 y 2024)", "cotejada": "2026-11-15"},
+  {"vigencia": [2021, 2022],
+   "estatal": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115], [200000, 22440, 0.13]],
+   "autonomica": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115], [200000, 22440, 0.13]],
+   "fuente": "BOE, Ley 35/2006, art. 66.1, leído a 29/12/2021. Art. 76 tomado igual al estatal (ver 2016-2020)", "cotejada": "2026-11-15"},
+  {"vigencia": [2023, 2024],
+   "estatal": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115], [200000, 22440, 0.135], [300000, 35940, 0.14]],
+   "autonomica": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115], [200000, 22440, 0.135], [300000, 35940, 0.14]],
+   "fuente": "AEAT, Manual práctico de Renta 2024, capítulo 15, gravamen de la base liquidable del ahorro: gravamen estatal (art. 66.1) y gravamen autonómico (art. 76), las dos tablas leídas; BOE a 28/12/2023 para los cuatro primeros tramos", "cotejada": "2026-11-15"},
+  {"vigencia": [2025, 2026],
+   "estatal": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115], [200000, 22440, 0.135], [300000, 35940, 0.15]],
+   "autonomica": [[0, 0, 0.095], [6000, 570, 0.105], [50000, 5190, 0.115], [200000, 22440, 0.135], [300000, 35940, 0.15]],
+   "fuente": "AEAT, Manual práctico de Renta 2025, capítulo 15, gravamen estatal de la base liquidable del ahorro (art. 66.1). Art. 76 tomado igual al estatal (ver 2016-2020). 2026: sin cambios conocidos; pendiente de cotejo", "cotejada": "2026-11-15"}
+ ],
+ "minimo_contribuyente": [
+  {"vigencia": [2011, 2014], "valor": 5151, "fuente": "BOE, Ley 35/2006, art. 57.1, redacciones a 31/12/2011 y 26/12/2013"},
+  {"vigencia": [2015, 2026], "valor": 5550, "fuente": "BOE, Ley 35/2006, art. 57.1, redacciones de 2015 a 2025"}
+ ]
+}
