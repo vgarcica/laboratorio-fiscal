@@ -153,8 +153,9 @@ def cuota_ip_3m(anio) -> float:
 
 
 def _itsgf_es_ip_menos_c0(reg, anio) -> bool:
-    """¿La cuota íntegra del ITSGF es max(0, ci − c0)? Solo con tarifa estatal y el mínimo del ITSGF."""
-    if reg.tarifa_propia or reg.minimo_exento != ip.estado()["itsgf"]["minimo_exento"]:
+    """¿La cuota íntegra del ITSGF es max(0, ci − c0)? Solo con una tarifa igual a la estatal (supletoria o
+    propia, como la transitoria de Galicia) y el mínimo del ITSGF. Se comprueba numéricamente."""
+    if reg.minimo_exento != ip.estado()["itsgf"]["minimo_exento"]:
         return False
     c0 = cuota_ip_3m(anio)
     for m in (1e6, 3.7e6, 5e6, 8e6, 2e7, 1e8, 5e8):

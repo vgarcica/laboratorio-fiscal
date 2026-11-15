@@ -222,7 +222,48 @@
     2026
    ],
    "minimo_exento": null,
-   "tarifa": "estatal",
+   "tarifa": [
+    [
+     0.0,
+     0.0,
+     0.002
+    ],
+    [
+     167129.45,
+     334.26,
+     0.003
+    ],
+    [
+     334252.88,
+     835.63,
+     0.005
+    ],
+    [
+     668499.75,
+     2506.86,
+     0.009
+    ],
+    [
+     1336999.51,
+     8523.36,
+     0.013
+    ],
+    [
+     2673999.01,
+     25904.35,
+     0.017
+    ],
+    [
+     5347998.03,
+     71362.33,
+     0.021
+    ],
+    [
+     10695996.06,
+     183670.29,
+     0.035
+    ]
+   ],
    "bonificacion": {
     "tipo": "porcentaje_menos_itsgf",
     "pct": 0.5
@@ -230,9 +271,14 @@
    "fuentes": [
     "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
     "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
-    "Hacienda Cap. IV 2026, IP_GAL.txt"
+    "Hacienda Cap. IV 2026, IP_GAL.txt",
+    "Hacienda Cap. IV 2023, IP_GAL.txt (tabla 26)",
+    "Hacienda Cap. IV 2024, IP_GAL.txt (tabla 289)",
+    "Hacienda Cap. IV 2025, IP_GAL.txt (tabla 28)"
    ],
-   "provisional": true
+   "provisional": true,
+   "tarifa_transitoria_itsgf": true,
+   "notas": "Escala propia transitoria mientras rija el ITSGF (DT tercera.Uno del TR, DLeg 1/2011, introducida por art. 5 Ley 10/2023): suspende la del art. 13 bis (máximo 2,5 %) y coincide con la estatal (máximo 3,5 %). Cotejado el 15/11/2026."
   }
  ]
 }

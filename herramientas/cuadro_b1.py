@@ -48,14 +48,26 @@ def bonificacion(spec: dict) -> str:
     raise ValueError(f"Tipo de bonificación sin descripción: {t}")
 
 
+def nota_tarifa(cc: str, anio: int) -> str:
+    """Letra de la nota del panel B: 'a' estatal supletoria sin escala propia; 'b' escala propia suspendida
+    mientras rija el ITSGF (se aplica la estatal); 'c' escala propia transitoria ligada al ITSGF; '' escala propia."""
+    bruto = next(r for r in ip._fichero_ccaa(cc)["regimenes"] if r["vigencia"][0] <= anio <= r["vigencia"][1])
+    if bruto.get("tarifa_suspendida"):
+        return "b"
+    if bruto.get("tarifa_transitoria_itsgf"):
+        return "c"
+    return "" if ip.regimen(cc, anio).tarifa_propia else "a"
+
+
 def filas():
-    """[(código, nombre, {año: (mínimo €, tipo máximo en tanto por uno, tarifa propia, bonificación)})]."""
+    """[(código, nombre, {año: (mínimo €, tipo máximo en tanto por uno, tarifa propia, bonificación, nota)})]."""
     out = []
     for cc in ip.CCAA_REGIMEN_COMUN:
         d = {}
         for a in ANIOS:
             r = ip.regimen(cc, a)
-            d[a] = (r.minimo_exento, r.tarifa.filas[-1][2], r.tarifa_propia, bonificacion(r.bonificacion))
+            d[a] = (r.minimo_exento, r.tarifa.filas[-1][2], r.tarifa_propia, bonificacion(r.bonificacion),
+                    nota_tarifa(cc, a))
         out.append((cc, ip.NOMBRES[cc], d))
     return sorted(out, key=lambda f: f[1])
 
@@ -71,7 +83,7 @@ def markdown() -> str:
     estatal_min = [_miles(ip.minimo_exento_estatal(a)) for a in ANIOS]
     estatal_max = [f"{100 * ip.tarifa_ip_estatal(a).filas[-1][2]:.2f}" for a in ANIOS]
     a_min = [[n] + [_miles(d[a][0]) for a in ANIOS] for _, n, d in fs] + [["*Norma estatal*"] + estatal_min]
-    a_max = [[n] + [f"{100 * d[a][1]:.2f}" + ("" if d[a][2] else "^a^") for a in ANIOS] for _, n, d in fs]
+    a_max = [[n] + [f"{100 * d[a][1]:.2f}" + (f"^{d[a][4]}^" if d[a][4] else "") for a in ANIOS] for _, n, d in fs]
     a_max.append(["*Norma estatal*"] + estatal_max)
     a_bon = [[n] + [d[a][3] for a in ANIOS] for _, n, d in fs]
     cab_bon = "|---|" + "---|" * len(ANIOS)
@@ -84,10 +96,12 @@ def markdown() -> str:
         _tabla(cab, a_max),
         "*Panel C. Bonificación general de la cuota*",
         t_bon,
-        "^a^ Tarifa estatal supletoria: la comunidad no ha aprobado tarifa propia. «IP − ITSGF»: se bonifica la "
-        "parte de la cuota del IP que excede de la cuota del ITSGF, de modo que el contribuyente paga a la "
-        "comunidad lo que de otro modo pagaría al Estado. No se recogen las bonificaciones específicas "
-        "(discapacidad, patrimonios protegidos, bienes en el extranjero).",
+        "^a^ Tarifa estatal supletoria: la comunidad no ha aprobado tarifa propia. ^b^ La comunidad tiene tarifa "
+        "propia (máximo del 2.50 %), sin efecto mientras rija el ITSGF: se aplica la estatal. ^c^ Tarifa propia "
+        "transitoria mientras rija el ITSGF, idéntica a la estatal; suspende la ordinaria (máximo del 2.50 %). "
+        "«IP − ITSGF»: se bonifica la parte de la cuota del IP que excede de la cuota del ITSGF, de modo que el "
+        "contribuyente paga a la comunidad lo que de otro modo pagaría al Estado. No se recogen las bonificaciones "
+        "específicas (discapacidad, patrimonios protegidos, bienes en el extranjero).",
         "Fuente: elaboración propia a partir de Ministerio de Hacienda, *Tributación Autonómica*, capítulo IV, y "
         "AEAT, *Manual práctico de Patrimonio*. Años de devengo (31 de diciembre).",
     ])

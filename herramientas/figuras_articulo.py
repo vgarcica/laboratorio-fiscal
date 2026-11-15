@@ -42,17 +42,24 @@ print("peso MAD IRPF", {a: round(100 * n[a]["MAD"] / sum(n[a].values()), 1) for 
 print("peso MAD IP", {a: round(100 * bi[a]["MAD"] / sum(bi[a].values()), 1) for a in a2})
 
 # Figura 3: reformas, efecto mecánico frente a variación observada neta del crecimiento común
+# Las mismas exclusiones que en motor/comportamiento.py: se dibujan con marcador hueco y no entran en las sumas.
+EXCLUIDAS = {("AND", 2022), ("GAL", 2022), ("GAL", 2023)}
 fig, ax = plt.subplots(figsize=(4.6, 4.0)); pts = []
 for r in R("descomposicion_recaudacion_ip.csv"):
     if r["resto"] not in ("", None) and abs(float(r["delta_mecanico_ip"])) > 0:
-        m = float(r["delta_mecanico_ip"]); o = m + float(r["resto"]); pts.append((m, o, r["ccaa"] + " " + r["anio"][2:]))
+        m = float(r["delta_mecanico_ip"]); o = m + float(r["resto"])
+        pts.append((m, o, r["ccaa"] + " " + r["anio"][2:], (r["ccaa"], int(r["anio"])) in EXCLUIDAS))
 lim = max(abs(v) for p in pts for v in p[:2]) * 1.1
 ax.plot([-lim, lim], [-lim, lim], color="#999999", lw=.8, ls="--")
-ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=18, color="#0c6b6b", zorder=3)
-for m, o, t in pts:
+ax.scatter([p[0] for p in pts if not p[3]], [p[1] for p in pts if not p[3]], s=18, color="#0c6b6b", zorder=3,
+           label="Incluidas en las sumas")
+ax.scatter([p[0] for p in pts if p[3]], [p[1] for p in pts if p[3]], s=22, facecolors="none", edgecolors="#0c6b6b",
+           linewidths=1.0, zorder=3, label="Excluidas")
+ax.legend(frameon=False, fontsize=7, loc="upper left")
+for m, o, t, _ in pts:
     if abs(m) > 12: ax.annotate(t, (m, o), textcoords="offset points", xytext=(4, 3), fontsize=7)
 ax.set_xlabel("Efecto mecánico (M€)"); ax.set_ylabel("Variación observada neta del crecimiento común (M€)")
-fig.tight_layout(); fig.savefig(OUT + "fig3_reformas.png"); plt.close(fig); print("reformas en fig 3:", len(pts))
+fig.tight_layout(); fig.savefig(OUT + "fig3_reformas.png"); plt.close(fig); print("reformas en fig 3:", len(pts), "de ellas excluidas:", sum(p[3] for p in pts))
 
 # Figura 4: Sucesiones, recaudación observada y simulada (escalada)
 v = defaultdict(dict)

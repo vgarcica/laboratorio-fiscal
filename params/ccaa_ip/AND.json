@@ -371,9 +371,13 @@
    "fuentes": [
     "AEAT https://sede.agenciatributaria.gob.es/Sede/ca_es/ayuda/manuales-videos-folletos/manuales-p",
     "AEAT https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-p",
-    "Hacienda Cap. IV 2026, IP_AND.txt"
+    "Hacienda Cap. IV 2026, IP_AND.txt",
+    "Hacienda Cap. IV 2024, IP_AND.txt (tabla 30)",
+    "Hacienda Cap. IV 2025, IP_AND.txt (tabla 29)"
    ],
-   "provisional": true
+   "provisional": true,
+   "tarifa_suspendida": true,
+   "notas": "La escala propia (art. 25 Ley 5/2021, máximo 2,5 %) queda sin efecto mientras rija el ITSGF (DT quinta Ley 5/2021, introducida por DF quinta.Cuatro Ley 7/2024, vigor 31-12-2024): se aplica la estatal supletoria. Cotejado el 15/11/2026."
   }
  ]
 }

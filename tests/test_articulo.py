@@ -37,6 +37,17 @@ def test_cuadro_b1_valores(cc, anio, minimo, tipo_max, bonif):
     assert d[3] == bonif
 
 
+def test_tarifa_de_galicia_y_andalucia_bajo_el_itsgf():
+    """Capítulo IV de 2024: Galicia tiene una escala propia transitoria idéntica a la estatal; Andalucía tiene
+    la suya sin efecto y aplica la estatal supletoria."""
+    gal, andalucia = ip.regimen("GAL", 2024), ip.regimen("AND", 2024)
+    assert gal.tarifa_propia and gal.tarifa.filas == ip.tarifa_ip_estatal(2024).filas
+    assert not andalucia.tarifa_propia
+    assert cuadro_b1.nota_tarifa("GAL", 2024) == "c" and cuadro_b1.nota_tarifa("AND", 2024) == "b"
+    assert cuadro_b1.nota_tarifa("MAD", 2024) == "a" and cuadro_b1.nota_tarifa("CAT", 2024) == ""
+    assert ip.regimen("AND", 2023).tarifa_propia and ip.regimen("AND", 2023).tarifa.filas[-1][2] == 0.025
+
+
 def test_cuadro_b1_describe_todas_las_bonificaciones_del_motor():
     for cc in ip.CCAA_REGIMEN_COMUN:
         for anio in range(2011, 2027):
@@ -57,6 +68,7 @@ def test_c0_es_la_cuota_estatal_para_tres_millones():
 def test_itsgf_integro_es_ip_menos_c0_con_tarifa_estatal():
     assert L._itsgf_es_ip_menos_c0(ip.regimen("MAD", 2024), 2024)
     assert L._itsgf_es_ip_menos_c0(ip.regimen("AND", 2024), 2024)
+    assert L._itsgf_es_ip_menos_c0(ip.regimen("GAL", 2024), 2024)
     assert not L._itsgf_es_ip_menos_c0(ip.regimen("CAT", 2024), 2024)
 
 
