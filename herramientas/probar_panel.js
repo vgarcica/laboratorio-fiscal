@@ -32,6 +32,12 @@ run('balance()'); out.sin_limite.cotas = el('g-cotas').textContent; out.sin_limi
 run("G.lim = 'vig'; G.arm = true"); out.arm_con_limite = { pat: pat() };
 run("G.lim = 'sin'"); out.arm_sin_limite = { pat: pat() };
 run("G.lim = 'vig'; G.arm = false");
+const banda = () => [pat(), run('D.ccaa.map(cc => patrimonio(cc, true)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])')];
+run('G.au = { tar: 10, min: 0, sinbon: false }'); out.tarifas_mas10 = banda(); out.tarifas_mas10_mad = run("patrimonio('MAD')");
+run('balance()'); out.tarifas_mas10_texto = el('g-split').textContent;
+run('G.au = { tar: 0, min: -100, sinbon: false }'); out.minimo_menos100 = banda();
+run('G.au = { tar: 0, min: 0, sinbon: true }'); out.sin_bonificaciones = pat();
+run('G.au = { tar: 0, min: 0, sinbon: false }');
 if (run('!!D.aho')) {
   run('G.aho = VIGA.map(r => [r[0], r[1] + 1])'); out.ahorro_mas1 = { total: run('D.ccaa.reduce((s, cc) => s + ahorro(cc), 0)'), por_ccaa: porCcaa('ahorro') };
   run('G.aho = [[0, 19], [6000, 21], [50000, 23], [200000, 27], [300000, 30]]'); out.ahorro_top30 = run('D.ccaa.reduce((s, cc) => s + ahorro(cc), 0)');

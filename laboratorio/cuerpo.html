@@ -61,8 +61,15 @@
       <div class="ctl"><div class="cab"><label for="p-k" style="margin:0">Número de tramos</label><output id="p-k-o"></output></div>
         <input type="range" id="p-k" min="1" max="8" step="1" value="3"></div>
       <table class="tramos"><thead><tr><th>Desde (M€)</th><th>Tipo (%)</th></tr></thead><tbody id="p-tabla"></tbody></table>
+      <div><span class="etq">Normas autonómicas, las 15 comunidades a la vez</span>
+        <div class="ctl"><div class="cab"><label for="u-tar" style="margin:0">Tarifas autonómicas</label><output id="u-tar-o"></output></div>
+          <input type="range" id="u-tar" min="-30" max="30" step="1" value="0"></div>
+        <div class="ctl"><div class="cab"><label for="u-min" style="margin:0">Mínimo exento</label><output id="u-min-o"></output></div>
+          <input type="range" id="u-min" min="-300" max="300" step="50" value="0"></div>
+        <label class="conm"><input type="checkbox" id="u-bon"> Suprimir las bonificaciones generales</label>
+        <p class="ayuda">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p></div>
       <div><label class="conm"><input type="checkbox" id="p-arm"> Armonización completa del impuesto autonómico</label>
-        <p class="ayuda">La tarifa y el mínimo exento estatales pasan a ser el suelo en las 15 comunidades y desaparecen las bonificaciones generales. Lo sigue recaudando la comunidad. Se combina con el límite conjunto elegido arriba.</p></div>
+        <p class="ayuda">La tarifa y el mínimo exento estatales pasan a ser el suelo en las 15 comunidades y desaparecen las bonificaciones generales. Lo sigue recaudando la comunidad. Se combina con el límite conjunto elegido arriba y deja sin efecto las tres palancas anteriores.</p></div>
       <button type="button" class="boton" id="p-vig">Volver a la norma vigente</button>
     </div>
 

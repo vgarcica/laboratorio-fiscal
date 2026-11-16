@@ -64,6 +64,8 @@ for cc in CC:
         pts.append([round(n, 2), round(m), round(f, 4), round(tl, 1), round(ci, 1), round(tl - b, 1), round(g_pagar, 1),
                     round(AR.cuota_armonizada(reg, ANIO_IP, m)[1], 1)])
     out.setdefault("bonif", {})[cc] = reg.bonificacion
+    # norma propia de la comunidad, para las palancas autonómicas: mínimo exento y tarifa [[desde €, tipo]]
+    out.setdefault("reg", {})[cc] = dict(min=reg.minimo_exento, filas=[[f[0], f[2]] for f in reg.tarifa.filas])
     out["pat"][cc] = pts
 
 # ---------- 3. Arquetipos (supuestos ilustrativos). El IRPF sale de motor.irpf: escala autonómica de cada

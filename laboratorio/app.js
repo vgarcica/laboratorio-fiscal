@@ -52,7 +52,8 @@ const VIGA = D.aho_vig;                   // escala total del ahorro vigente: [[
 const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
-const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()) };
+const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
+  au: { tar: 0, min: 0, sinbon: false } };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -94,13 +95,31 @@ function pagos(cc, base, tl, g) {          // [comunidad, Estado]: el estatal de
   const c = tl - Math.min(tl, bonif(D.bonif[cc], base, tl, g));
   return [c, Math.max(0, g - c)];
 }
-// con armonización completa no hay bonificación: la comunidad cobra su cuota y el Estado, el exceso de la suya
-const pg = (cc, base, c, g) => G.arm ? [c, Math.max(0, g - c)] : pagos(cc, base, c, g);
-function patrimonio(cc) {                  // [comunidades, Estado] en M€
+// con armonización completa o sin bonificaciones, la comunidad cobra su cuota y el Estado, el exceso de la suya
+const pg = (cc, base, c, g) => G.arm || G.au.sinbon ? [c, Math.max(0, g - c)] : pagos(cc, base, c, g);
+function tarifaE(filas, base) {            // filas: [[desde en €, tipo en tanto por uno]]
+  let q = 0;
+  for (let i = 0; i < filas.length; i++) {
+    const d = filas[i][0], h = i + 1 < filas.length ? filas[i + 1][0] : Infinity;
+    if (base > d) q += (Math.min(base, h) - d) * filas[i][1];
+  }
+  return q;
+}
+// Cuota de la comunidad con las palancas autonómicas: [tras el límite (cota superior), tras el límite (cota inferior),
+// sin límite]. Réplica de motor.ponderar: la cota superior mantiene la fracción absorbida por el límite; la inferior
+// supone que el límite absorbe todo el aumento de quienes ya lo tienen activo.
+function propia(cc, m, f, tlL, tlNL) {
+  const u = G.au;
+  if (!u.tar && !u.min) return [tlL, tlL, tlNL];
+  const r = D.reg[cc], ci = (1 + u.tar / 100) * tarifaE(r.filas, Math.max(0, m - Math.max(0, r.min + u.min * 1000)));
+  const sup = ci * (1 - f);
+  return [sup, ci >= tlNL ? tlL + (ci - tlNL) * (1 - Math.min(1, f / 0.8)) : sup, ci];
+}
+function patrimonio(cc, inferior) {        // [comunidades, Estado] en M€
   let dc = 0, de = 0;
   for (const [n, m, f, tlL, tlNL, , , arm] of D.pat[cc]) {
-    const fg = 1 - Math.min(0.8, D.mu * f), g = tarifa(G.tabla, m), g0 = tarifa(VIG, m) * fg;
-    const cL = G.arm ? arm * (1 - f) : tlL, cNL = G.arm ? arm : tlNL;
+    const fg = 1 - Math.min(0.8, D.mu * f), g = tarifa(G.tabla, m), g0 = tarifa(VIG, m) * fg, pr = propia(cc, m, f, tlL, tlNL);
+    const cL = G.arm ? arm * (1 - f) : pr[inferior ? 1 : 0], cNL = G.arm ? arm : pr[2];
     const hoy = pagos(cc, m, tlL, g0), nuevo = G.lim === 'vig' ? pg(cc, m, cL, g * fg) : pg(cc, m, cNL, g);
     dc += n * (nuevo[0] - hoy[0]); de += n * (nuevo[1] - hoy[1]);
   }
@@ -164,7 +183,7 @@ function arquetipos(cc) {
   const pts = $('k-pts').value / 100, z = $('p-zuc').value / 100;
   return D.arq_def.map((a, i) => {
     const [bi, irpf0, hoyC, hoyE, tlL, tlNL0, rAh, armQ] = D.arq[cc][i], W = a.patrimonio, g = tarifa(G.tabla, W);
-    const tlNL = G.arm ? armQ : tlNL0, irpf = irpf0 + pts * rAh + cuotaAh(G.aho, rAh) - cuotaAh(VIGA, rAh) + dTra(a.general || 0, D.minimo);
+    const tlNL = G.arm ? armQ : propia(cc, W, 0, tlNL0, tlNL0)[2], irpf = irpf0 + pts * rAh + cuotaAh(G.aho, rAh) - cuotaAh(VIGA, rAh) + dTra(a.general || 0, D.minimo);
     let pat;
     if (G.lim === 'vig') {
       // el IRPF adicional agranda la reducción por límite de la cuota autonómica y de la estatal
@@ -189,7 +208,14 @@ function balance() {
   const T = k => filas.reduce((s, r) => s + r[k], 0), t = Object.fromEntries(K.map(k => [k, T(k)])), total = K.reduce((s, k) => s + t[k], 0);
   K.forEach(k => $('g-r-' + k).textContent = hay(k) ? smeur(t[k]) : 'sin datos');
   $('g-total').textContent = smeur(total);
-  $('g-split').textContent = Math.abs(t.pat) < 0.05 ? '' : 'Patrimonio: ' + smeur(T('patC')) + ' para las comunidades y ' + smeur(T('patE')) + ' para el Estado.';
+  $('u-tar-o').textContent = (G.au.tar > 0 ? '+' : G.au.tar < 0 ? '−' : '') + Math.abs(G.au.tar) + ' %';
+  $('u-min-o').textContent = G.au.min ? (G.au.min > 0 ? '+' : '−') + miles(Math.abs(G.au.min) * 1000) + ' €' : 'sin cambio';
+  let banda = '';
+  if (G.lim === 'vig' && !G.arm && (G.au.tar || G.au.min)) {
+    const inf = D.ccaa.reduce((s, cc) => { const p = patrimonio(cc, true); return s + p[0] + p[1]; }, 0);
+    if (Math.abs(inf - t.pat) > 0.05) banda = ' Según cuánta subida absorba el límite conjunto, el efecto está entre ' + smeur(Math.min(inf, t.pat)) + ' y ' + smeur(Math.max(inf, t.pat)) + '.';
+  }
+  $('g-split').textContent = Math.abs(t.pat) < 0.05 ? '' : 'Patrimonio: ' + smeur(T('patC')) + ' para las comunidades y ' + smeur(T('patE')) + ' para el Estado.' + banda;
   const co = D.lim_cotas, soloLim = G.lim === 'sin' && !G.arm && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
   if (soloLim) $('g-cotas').textContent = 'Suprimir el límite conjunto con las normas vigentes aporta ' + miles(co.central) + ' M€ según el modelo. Con los datos declarados y el tope legal del 80 %, el efecto está entre ' + miles(co.inf) + ' y ' + miles(co.sup) + ' M€.';
@@ -255,6 +281,9 @@ seg('p-lim', v => { G.lim = v; balance(); });
 ['p-min', 'p-top', 'p-k'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
 ['p-zuc', 's-niv', 's-inc', 'k-pts', 'g-res'].forEach(id => $(id).addEventListener('input', balance));
 $('p-arm').addEventListener('change', e => { G.arm = e.target.checked; balance(); });
+$('u-tar').addEventListener('input', e => { G.au.tar = +e.target.value; balance(); });
+$('u-min').addEventListener('input', e => { G.au.min = +e.target.value; balance(); });
+$('u-bon').addEventListener('change', e => { G.au.sinbon = e.target.checked; balance(); });
 ['a-ini', 'a-top', 'a-k'].forEach(id => $(id).addEventListener('input', () => { proponerAh(); pintaTablaAh(); balance(); }));
 $('a-vig').addEventListener('click', () => { G.aho = VIGA.map(r => r.slice()); $('a-ini').value = 19; $('a-top').value = 28; $('a-k').value = 5; pintaTablaAh(); balance(); });
 if (!D.aho) { $('a-bloque').hidden = true; $('a-gris').hidden = false; $('a-falta').textContent = 'Falta: ' + D.aho_falta; }
@@ -263,7 +292,7 @@ $('t-vig').addEventListener('click', () => { G.tra = VIGT.map(r => r.slice()); $
 if (!D.tra) { $('t-bloque').hidden = true; $('t-gris').hidden = false; $('t-falta').textContent = 'Falta: ' + D.tra_falta; }
 else $('t-nota').textContent = 'Validación: el modelo, calibrado solo con la cuota estatal, predice la cuota autonómica de cada comunidad con un error del ' + dec(D.tra_err[0], 2) + ' % en mediana y del ' + dec(D.tra_err[1], 2) + ' % como máximo. Los cambios que solo afectan a rentas de más de 150.000 € dependen de un reparto dentro del tramo que no se puede contrastar. No incorpora comportamiento ni cambios en deducciones.';
 $('p-vig').addEventListener('click', () => {
-  G.tabla = VIG.map(r => r.slice()); G.lim = 'vig'; G.arm = false; $('p-arm').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
+  G.tabla = VIG.map(r => r.slice()); G.lim = 'vig'; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
   $('p-lim').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o.dataset.v === 'vig')); pintaTabla(); balance();
 });
 seg('h-imp', v => { H.imp = v; historico(); });

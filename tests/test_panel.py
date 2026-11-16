@@ -174,3 +174,30 @@ def test_panel_reproduce_el_agregado_del_trabajo(panel, tra):
     assert panel["trabajo_top"] == pytest.approx(top, rel=1e-3)
     assert panel["trabajo_vig"] == 0
     assert panel["trabajo_arq"][1] <= 1          # el directivo, con 150.000 € de salario, no llega al último tramo
+
+
+# --------------------------------------------------------------------------- palancas autonómicas (cuadro 2, 2024)
+def _sens(escenario):
+    import csv
+    fs = [r for r in csv.DictReader(open(RAIZ / "datos" / "sensibilidad_mecanica_ip.csv", encoding="utf-8"))
+          if r["anio"] == "2024" and r["escenario"] == escenario and r["ccaa"] in ip.CCAA_REGIMEN_COMUN]
+    return {k: sum(float(r[k]) for r in fs) for k in ("delta_meur", "delta_min_meur", "delta_estado_meur")}
+
+
+def test_panel_reproduce_la_subida_de_tarifas_del_cuadro_2(panel):
+    m = _sens("tipos_+10%")
+    (sup, e_sup), (inf, _) = panel["tarifas_mas10"]
+    assert sup == pytest.approx(m["delta_meur"], abs=0.5) and inf == pytest.approx(m["delta_min_meur"], abs=0.5)
+    assert e_sup == pytest.approx(m["delta_estado_meur"], abs=0.1)
+    assert round(inf) == 114 and round(sup) == 142                      # cifras del artículo
+    assert abs(panel["tarifas_mas10_mad"][0]) < 1e-6                    # en Madrid la bonificación absorbe la subida
+    assert "+114 M€ y +142 M€" in panel["tarifas_mas10_texto"]
+
+
+def test_panel_reproduce_el_minimo_y_las_bonificaciones_del_cuadro_2(panel):
+    m = _sens("minimo_-100k")
+    (sup, _), (inf, _) = panel["minimo_menos100"]
+    assert sup == pytest.approx(m["delta_meur"], abs=0.5) and inf == pytest.approx(m["delta_min_meur"], abs=0.5)
+    b = _sens("sin_bonificacion")
+    assert panel["sin_bonificaciones"][0] == pytest.approx(b["delta_meur"], abs=0.5)
+    assert round(panel["sin_bonificaciones"][0]) == 915
