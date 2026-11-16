@@ -108,6 +108,13 @@ td,th{white-space:nowrap}td:first-child{white-space:normal}
 .ctl .cab output{white-space:nowrap}
 
 .pest button:disabled{opacity:.5;cursor:not-allowed}
+/* Móvil: el configurador también pasa a una columna (la regla con #configurador de arriba anulaba la de 820px) y
+   ninguna columna puede crecer más que la pantalla por el ancho mínimo de sus tablas */
+@media (max-width:820px){
+  .vista.activa,.vista#configurador.activa{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .tabla{overflow-x:auto}
+}
 </style>
 </head>
 <body>
