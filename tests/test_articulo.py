@@ -117,3 +117,25 @@ def test_sin_bonificacion_general_el_efecto_es_el_dato_declarado(analisis):
 def test_la_forma_de_la_distribucion_apenas_mueve_el_resultado(analisis):
     _, s = analisis
     assert max(s["delta_forma"].values()) - min(s["delta_forma"].values()) < 10
+
+
+# --------------------------------------------------------------------------- banda de respuesta conductual
+def test_compensacion_de_las_subidas():
+    from motor import banda_conductual as B
+    c = B.compensacion()
+    assert c["subidas"]["n"] == 10 and c["bajadas"]["n"] == 9
+    assert c["subidas"]["agregada"] == pytest.approx(-0.235, abs=0.002)        # el 23 % del apartado 5.4
+    assert c["bajadas"]["agregada"] == pytest.approx(-0.308, abs=0.002)        # el 31 %
+    assert c["subidas"]["q1"] < c["subidas"]["agregada"] < c["subidas"]["q3"] < 0
+
+
+def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
+    from motor import banda_conductual as B
+    texto = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    cuadro = texto[texto.index("| Escenario | Año |"):texto.index("^a^ Efecto mecánico")]
+    for r in B.aplicar():
+        a, b = r["central_min"], r["central_max"]
+        central = f"+{a:.0f}" if round(a) == round(b) else f"+{a:.0f} a +{b:.0f}"
+        assert f"| {central} (+{r['banda_inf']:.0f} a +{r['banda_sup']:.0f}) |" in cuadro, (r["escenario"], r["anio"])
+    assert cuadro.count("No estimada") == 2
+
