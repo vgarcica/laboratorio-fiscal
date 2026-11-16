@@ -37,6 +37,12 @@ if (run('!!D.aho')) {
   run('G.aho = [[0, 19], [6000, 21], [50000, 23], [200000, 27], [300000, 30]]'); out.ahorro_top30 = run('D.ccaa.reduce((s, cc) => s + ahorro(cc), 0)');
   run('G.aho = VIGA.map(r => r.slice())');
 }
+if (run('!!D.tra')) {
+  run('G.tra = VIGT.map(r => [r[0], r[1] + 1])'); out.trabajo_mas1 = { total: run('D.ccaa.reduce((s, cc) => s + trabajo(cc), 0)'), por_ccaa: porCcaa('trabajo') };
+  run('G.tra = VIGT.map((r, i) => [r[0], r[1] + (i === VIGT.length - 1 ? 1 : 0)])'); out.trabajo_top = run('D.ccaa.reduce((s, cc) => s + trabajo(cc), 0)');
+  run('balance()'); out.trabajo_arq = run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.hoy))");
+  run('G.tra = VIGT.map(r => r.slice())'); out.trabajo_vig = run('D.ccaa.reduce((s, cc) => s + trabajo(cc), 0)');
+}
 el('s-niv').value = 100; out.sucesiones_100 = run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)'); el('s-niv').value = 0;
 run('balance()'); out.arquetipos = run("arquetipos('MAD').map(r => [r.a.nombre, Math.round(r.bi), Math.round(r.hoy), Math.round(r.nuevo)])");
 out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split').textContent };

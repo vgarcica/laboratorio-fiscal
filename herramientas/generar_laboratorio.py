@@ -10,7 +10,7 @@ import csv, json, math, sys
 from collections import defaultdict
 sys.path.insert(0, '.')
 from motor import ip, irpf, isd, ponderar as P, sucesiones_agregado as S
-from motor import limite_conjunto as LC, armonizacion as AR, ahorro_agregado as AH
+from motor import limite_conjunto as LC, armonizacion as AR, ahorro_agregado as AH, trabajo_agregado as TR
 
 CC = list(ip.NOMBRES)
 ANIOS = list(range(2011, 2027))
@@ -105,6 +105,17 @@ try:
 except AH.FaltanDatos as e:
     out["aho"], out["aho_falta"] = None, str(e)
     out["aho_vig"] = [[d, round(100 * t, 4)] for d, t in AH.escala_total(ANIO_IRPF)]
+
+# ---------- 3 quater. IRPF de la base general: distribución y mínimos calibrados (motor.trabajo_agregado)
+out["tra_vig"] = [[f[0], round(100 * f[2], 4)] for f in irpf.escala_general_estatal(ANIO_IRPF).filas]
+out["minimo"] = irpf.minimo_contribuyente(ANIO_IRPF)
+try:
+    _tr = TR.analizar(ANIO_IRPF)
+    out["tra"] = {cc: [[round(w, 4), round(x, 1), round(m, 1)] for w, x, m in TR.puntos(_tr[cc]["cal"]) if w * x > 0]
+                  for cc in CC}
+    out["tra_err"] = [round(100 * e, 2) for e in TR.errores(_tr)]
+except AH.FaltanDatos as e:
+    out["tra"], out["tra_falta"] = None, str(e)
 
 # ---------- 4. Sucesiones: casos agregados 2023 con la norma vigente y base liquidable estatal
 defu, eff, renta, rec = S.cargar()

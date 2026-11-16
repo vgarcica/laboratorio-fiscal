@@ -128,3 +128,49 @@ def test_panel_reproduce_el_agregado_del_ahorro(panel, aho):
 
 def test_panel_sucesiones_al_cien_por_cien(panel):
     assert panel["sucesiones_100"] == pytest.approx(6879, abs=5)       # sección 7 del artículo
+
+
+# --------------------------------------------------------------------------- agregado del trabajo (base general)
+from motor import irpf, trabajo_agregado as TR  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def tra():
+    try:
+        return TR.analizar(2024)
+    except AH.FaltanDatos as e:
+        pytest.skip(str(e))
+
+
+def test_trabajo_reproduce_la_cuota_estatal_declarada(tra):
+    for cc, r in tra.items():
+        assert r["est_sim"] == pytest.approx(r["est_obs"], rel=1e-6), cc
+    assert sum(r["est_obs"] for r in tra.values()) == pytest.approx(62_940, abs=5)
+
+
+def test_trabajo_predice_la_cuota_autonomica_fuera_de_muestra(tra):
+    """Error anotado en COBERTURA.md: 0,27 % en mediana y 1,57 % como máximo (C. Valenciana)."""
+    med, mx = TR.errores(tra)
+    assert med < 0.005 and mx < 0.02
+    # también sin dispersión dentro de los tramos: la validación no depende de ese supuesto
+    med0, mx0 = TR.errores(TR.analizar(2024, 0.0))
+    assert med0 < 0.01 and mx0 < 0.02
+
+
+def test_trabajo_un_punto_mas_equivale_a_la_base_menos_el_minimo(tra):
+    Te = [(f[0], f[2]) for f in irpf.escala_general_estatal(2024).filas]
+    assert sum(TR.efecto(tra, 2024, Te).values()) == pytest.approx(0, abs=1e-6)
+    mas1 = sum(TR.efecto(tra, 2024, [(d, t + 0.01) for d, t in Te]).values())
+    assert mas1 == pytest.approx(0.01 * sum(r["gravada"] for r in tra.values()), rel=0.01)
+
+
+def test_panel_reproduce_el_agregado_del_trabajo(panel, tra):
+    Te = [(f[0], f[2]) for f in irpf.escala_general_estatal(2024).filas]
+    motor = TR.efecto(tra, 2024, [(d, t + 0.01) for d, t in Te])
+    assert panel["trabajo_mas1"]["total"] == pytest.approx(sum(motor.values()), rel=2e-4)
+    for cc, v in motor.items():
+        assert panel["trabajo_mas1"]["por_ccaa"][cc] == pytest.approx(v, rel=1e-3), cc
+    top = sum(TR.efecto(tra, 2024, Te[:-1] + [(Te[-1][0], Te[-1][1] + 0.01)]).values())
+    assert panel["trabajo_top"] == pytest.approx(top, rel=1e-3)
+    assert panel["trabajo_vig"] == 0
+    assert panel["trabajo_arq"][1] <= 1          # el directivo, con 150.000 € de salario, no llega al último tramo

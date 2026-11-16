@@ -97,7 +97,19 @@
     </div>
 
     <div class="grupo" id="g-tra" hidden>
-      <div class="gris"><label class="conm"><input type="checkbox" disabled> Configurar tramos y tipos de la base general</label><p class="falta">El motor ya tiene las escalas autonómicas de la base general (15 comunidades, 2011-2026). Falta: calibrar la distribución con la cuota íntegra general por tramos (AEAT; descargada solo para 2024) y modelizar los mínimos familiares, las reducciones y las deducciones autonómicas. Sin eso el error no se puede medir.</p></div>
+      <div id="t-bloque">
+        <p class="ayuda">Escala general estatal del IRPF (trabajo, actividades y resto de la base general). Las escalas autonómicas no cambian. El efecto se calcula sobre la base general de 2024 de cada comunidad, con los mínimos personales calibrados para reproducir la cuota estatal declarada.</p>
+        <div class="ctl"><div class="cab"><label for="t-ini" style="margin:0">Tipo estatal del primer tramo</label><output id="t-ini-o"></output></div>
+          <input type="range" id="t-ini" min="5" max="15" step="0.25" value="9.5"></div>
+        <div class="ctl"><div class="cab"><label for="t-top" style="margin:0">Tipo estatal máximo</label><output id="t-top-o"></output></div>
+          <input type="range" id="t-top" min="15" max="40" step="0.5" value="24.5"></div>
+        <div class="ctl"><div class="cab"><label for="t-k" style="margin:0">Número de tramos</label><output id="t-k-o"></output></div>
+          <input type="range" id="t-k" min="1" max="8" step="1" value="6"></div>
+        <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo estatal (%)</th></tr></thead><tbody id="t-tabla"></tbody></table>
+        <button type="button" class="boton" id="t-vig">Volver a la escala vigente</button>
+        <p class="ayuda" id="t-nota"></p>
+      </div>
+      <div class="gris" id="t-gris" hidden><label class="conm"><input type="checkbox" disabled> Configurar tramos y tipos de la base general</label><p class="falta" id="t-falta"></p></div>
     </div>
   </div>
 
