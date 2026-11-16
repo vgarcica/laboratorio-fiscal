@@ -10,7 +10,7 @@ sys.path.insert(0, str(RAIZ))
 from motor import ip, irpf  # noqa: E402
 
 ANIOS = range(2011, 2027)
-COTEJADOS = [a for a in ANIOS if a not in (2012, 2013, 2014, 2015)]
+COTEJADOS = list(ANIOS)          # desde el 16/11/2026 están cotejados todos los ejercicios
 
 
 # --------------------------------------------------------------------------- escalas autonómicas
@@ -64,15 +64,37 @@ def test_escalas_estatales_se_autoverifican(anio):
     irpf.escala_general_estatal(anio).validar()
     e, a = irpf.escala_ahorro(anio)
     e.validar(), a.validar()
-    assert e.filas == a.filas
+    if anio not in (2012, 2013, 2014, 2015):
+        assert e.filas == a.filas
+    assert irpf.disponible(anio)
 
 
-@pytest.mark.parametrize("anio", [2012, 2013, 2014, 2015])
-def test_lo_no_cotejado_no_se_calcula(anio):
-    with pytest.raises(irpf.EscalaNoDisponible) as e:
-        irpf.liquidar(50_000, 10_000, "MAD", anio)
-    assert "Falta cotejar" in str(e.value)
-    assert not irpf.disponible(anio)
+def test_gravamen_complementario_2012_2014():
+    """Disposición adicional 35.ª (RDL 20/2011): la cuota estatal es la de la escala más el complemento."""
+    for anio in (2012, 2013, 2014):
+        t = irpf.escala_general_estatal(anio)
+        assert [round(100 * f[2], 2) for f in t.filas] == [12.75, 16.0, 21.5, 25.5, 27.5, 29.5, 30.5]
+        assert t.cuota(175_000.20) == pytest.approx(34_733.36 + 6_464.52, abs=0.02)       # las dos cuotas publicadas
+        assert t.cuota(300_000.20) == pytest.approx(34_733.36 + 125_000 * 0.235 + 13_964.52, abs=0.02)
+        e, a = irpf.escala_ahorro(anio)
+        assert [round(100 * f[2], 2) for f in e.filas] == [11.5, 14.5, 16.5] and [f[0] for f in e.filas] == [0, 6000, 24000]
+        assert [round(100 * f[2], 2) for f in a.filas] == [9.5, 10.5]
+        assert e.cuota(24_000) == pytest.approx(570 + 18_000 * 0.105 + 840, abs=0.02)
+
+
+def test_escalas_transitorias_de_2015():
+    """RDL 9/2015, disposición adicional 31.ª: escala general con umbral en 34.000 € y ahorro al 19,5/21,5/23,5 %."""
+    t = irpf.escala_general_estatal(2015)
+    assert t.cuota(60_000) == pytest.approx(8_992.75, abs=0.02) and t.filas[3][0] == 34_000
+    e, a = irpf.escala_ahorro(2015)
+    assert a.cuota(50_000) == pytest.approx(5_440, abs=0.02) and e.cuota(50_000) == pytest.approx(5_190, abs=0.02)
+    assert irpf.cuota_ahorro(100_000, 2015) == pytest.approx(6_000 * .195 + 44_000 * .215 + 50_000 * .235)
+
+
+def test_falta_de_escala_se_avisa_y_no_se_calcula():
+    with pytest.raises(irpf.EscalaNoDisponible):
+        irpf.liquidar(50_000, 10_000, "MAD", 2010)
+    assert not irpf.disponible(2030)
 
 
 def test_estatal_2024_cuota_publicada():

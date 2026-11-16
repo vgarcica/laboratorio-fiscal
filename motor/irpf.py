@@ -19,8 +19,8 @@ Qué NO modela (y por tanto no sirve todavía para liquidar una declaración rea
   - reducciones de la base, deducciones estatales y autonómicas, tributación conjunta;
   - mínimos por descendientes, ascendientes, edad y discapacidad, y los mínimos propios de algunas comunidades
     (se aplica a todas el mínimo estatal del contribuyente);
-  - 2012-2015 en la parte estatal: falta cotejar el gravamen complementario y la escala transitoria de 2015.
-    El motor lanza `EscalaNoDisponible` con el dato que falta en lugar de dar una cifra.
+  - anualidades por alimentos y rentas exentas con progresividad (casos especiales de aplicación de la escala).
+Si falta una escala cotejada, el motor lanza `EscalaNoDisponible` con el dato que falta en lugar de dar una cifra.
 """
 from __future__ import annotations
 
@@ -58,10 +58,25 @@ def _vigente(lista, anio, que):
     raise EscalaNoDisponible(f"{que} {anio}: fuera del periodo 2011-2026")
 
 
+def _sumar(f1, f2):
+    """Suma de dos escalas [base, cuota, tipo]: umbrales de ambas, tipos sumados y cuotas reintegradas."""
+    Tarifa.desde_filas(f1, "escala"), Tarifa.desde_filas(f2, "gravamen complementario")     # cada una se autoverifica
+    umb = sorted({f[0] for f in f1} | {f[0] for f in f2})
+    tipo = lambda fs, b: next(f[2] for f in reversed(fs) if b >= f[0])      # noqa: E731
+    filas, cuota = [], 0.0
+    for i, u in enumerate(umb):
+        if i:
+            cuota += (u - umb[i - 1]) * (tipo(f1, umb[i - 1]) + tipo(f2, umb[i - 1]))
+        filas.append([u, round(cuota, 2), round(tipo(f1, u) + tipo(f2, u), 6)])
+    return filas
+
+
 @lru_cache(maxsize=None)
 def escala_general_estatal(anio: int) -> Tarifa:
-    return Tarifa.desde_filas(_vigente(_estado()["general_estatal"], anio, "escala general estatal")["filas"],
-                              f"IRPF general estatal {anio}")
+    """Escala general estatal. En 2012-2014 incluye el gravamen complementario (disposición adicional 35.ª)."""
+    r = _vigente(_estado()["general_estatal"], anio, "escala general estatal")
+    filas = _sumar(r["filas"], r["complementario"]) if "complementario" in r else r["filas"]
+    return Tarifa.desde_filas(filas, f"IRPF general estatal {anio}")
 
 
 @lru_cache(maxsize=None)
@@ -74,9 +89,12 @@ def escala_general_autonomica(ccaa: str, anio: int) -> Tarifa:
 
 @lru_cache(maxsize=None)
 def escala_ahorro(anio: int):
-    """(escala estatal, escala autonómica) de la base liquidable del ahorro. Iguales en todas las comunidades."""
+    """(escala estatal, escala autonómica) de la base liquidable del ahorro. La autonómica la fija la ley estatal
+    y es la misma en todas las comunidades. Coincide con la estatal salvo en 2012-2014 (gravamen complementario,
+    solo estatal) y en 2015 (escala transitoria)."""
     r = _vigente(_estado()["ahorro"], anio, "escala del ahorro")
-    return (Tarifa.desde_filas(r["estatal"], f"IRPF ahorro estatal {anio}"),
+    est = _sumar(r["estatal"], r["estatal_complementario"]) if "estatal_complementario" in r else r["estatal"]
+    return (Tarifa.desde_filas(est, f"IRPF ahorro estatal {anio}"),
             Tarifa.desde_filas(r["autonomica"], f"IRPF ahorro autonómica {anio}"))
 
 

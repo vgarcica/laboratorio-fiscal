@@ -149,8 +149,8 @@ def puntos_lognormal(media, sigma):
 def escala_total(anio):
     """Escala total del ahorro (estatal más autonómica) como [(desde, tipo)]."""
     e, a = irpf.escala_ahorro(anio)
-    assert [f[0] for f in e.filas] == [f[0] for f in a.filas]
-    return [(fe[0], fe[2] + fa[2]) for fe, fa in zip(e.filas, a.filas)]
+    umb = sorted({f[0] for f in e.filas} | {f[0] for f in a.filas})        # 2012-2014: la estatal tiene un tramo más
+    return [(u, e.marginal(u) + a.marginal(u)) for u in umb]
 
 
 def cuota(tramos, base):

@@ -179,7 +179,7 @@
     "deduccion": "Se deduce la cuota del IP satisfecha (tras bonificaciones autonómicas); el resultado no puede ser negativo."
   },
   "irpf_ahorro": {
-    "_nota": "Escala del ahorro total (estatal + autonómica, no modificable por las CCAA). Solo se usa para el límite conjunto. Filas [base_desde, tipo_marginal]. PENDIENTE cotejo literal.",
+    "_nota": "Escala del ahorro total (estatal + autonómica, no modificable por las CCAA). Solo se usa para el límite conjunto. Filas [base_desde, tipo_marginal]. Cotejada el 15-16/11/2026 con el BOE y la AEAT (detalle por partes en params/irpf_estado.json); tests/test_irpf.py comprueba que coincide con motor/irpf.py. Corrección del 16/11/2026: 2015 era 20/22/24 % (escala previa al RDL 9/2015) y pasa a 19,5/21,5/23,5 %.",
     "escalas": [
       {
         "vigencia": [
@@ -225,15 +225,15 @@
         "filas": [
           [
             0,
-            0.2
+            0.195
           ],
           [
             6000,
-            0.22
+            0.215
           ],
           [
             50000,
-            0.24
+            0.235
           ]
         ]
       },
