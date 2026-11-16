@@ -98,14 +98,50 @@ def leer_tabla(ruta):
     return out
 
 
-def cargar(anio, tablas=("bl_ahorro", "ci_ahorro_est", "ci_ahorro_aut")):
-    """{territorio: {tabla: {tramo: (n, n_partida, importe)}}}. Lanza FaltanDatos si no están descargadas."""
+ALTOS = ("60", "150", "601")       # tramos que se fusionan si alguno está en secreto estadístico
+
+
+def fusionar(t):
+    """Resuelve el secreto estadístico de un grupo de tablas de un territorio (base y cuotas), en el sitio.
+
+    La AEAT oculta celdas con pocas declaraciones: casi siempre el tramo de más de 601.000 € y, para que no se
+    pueda deducir, otro (el de 0 a 1.500 € o el de 150.000 a 601.000 €). El total del territorio sí se publica.
+    Regla: si alguna tabla del grupo tiene oculto un tramo alto, todos los tramos altos ocultos (en cualquiera de
+    las tablas) se funden en uno, el más alto, cuyo valor es la suma de lo publicado más el resto hasta el total.
+    Así la base y las cuotas del tramo fundido se refieren siempre a los mismos declarantes. Los tramos bajos
+    ocultos quedan a cero: su importe es ínfimo y va con el resto. Cada tabla guarda en `_resto` lo recuperado por
+    diferencia y en `_fusion` los tramos fundidos."""
+    se = set().union(*(x.get("_se", set()) for x in t.values()))
+    altos = [k for k in ALTOS if k in se]
+    for x in t.values():
+        se_x, tot = x.get("_se", set()), x.get("total")
+        x["_resto"], x["_fusion"] = 0.0, altos
+        if not altos or tot is None:
+            continue
+        conocidos = [k for k in TRAMOS + ["neg"] if k in x and k not in se_x]
+        resto_n = max(0, tot[1] - sum(x[k][1] for k in conocidos)) if se_x & set(altos) else 0
+        resto_imp = max(0.0, tot[2] - sum(x[k][2] for k in conocidos)) if se_x & set(altos) else 0.0
+        vistos = [k for k in altos if k in x and k not in se_x]
+        grupo = (sum(x.get(k, (0, 0, 0.0))[0] for k in altos), sum(x[k][1] for k in vistos) + resto_n,
+                 sum(x[k][2] for k in vistos) + resto_imp)
+        for k in altos:
+            x[k] = (x.get(k, (0, 0, 0.0))[0], 0, 0.0)
+        x[altos[-1]] = grupo
+        x["_resto"], x["_se"] = resto_imp, se_x - set(altos)
+    return t
+
+
+def cargar(anio, tablas=("bl_ahorro", "ci_ahorro_est", "ci_ahorro_aut"), bruto=False):
+    """{territorio: {tabla: {tramo: (n, n_partida, importe)}}}. Lanza FaltanDatos si no están descargadas.
+    Salvo con `bruto`, el secreto estadístico se resuelve con `fusionar`."""
     d = RAIZ_HTML / str(anio)
     out = {}
     for sub in sorted(d.glob("*")) if d.exists() else []:
         fs = {t: sub / f"{t}_0.html" for t in tablas}
         if all(f.exists() for f in fs.values()):
             out[sub.name] = {t: leer_tabla(f) for t, f in fs.items()}
+            if not bruto:
+                fusionar(out[sub.name])
     falta = [cc for cc in CCAA_REGIMEN_COMUN if cc not in out]
     if falta:
         raise FaltanDatos(f"IRPF {anio}: faltan las tablas de base liquidable y cuota íntegra del ahorro por tramos de "
@@ -115,7 +151,7 @@ def cargar(anio, tablas=("bl_ahorro", "ci_ahorro_est", "ci_ahorro_aut")):
 
 def exportar(anio):
     """Escribe en datos/irpf_cuotas_tramos.csv todas las tablas descargadas de ese ejercicio."""
-    todo = cargar(anio, TABLAS)
+    todo = cargar(anio, TABLAS, bruto=True)       # tal como se publica: las celdas ocultas quedan vacías
     ruta = DATOS / "irpf_cuotas_tramos.csv"
     previas = []
     if ruta.exists():
@@ -128,7 +164,7 @@ def exportar(anio):
         for cc, ts in sorted(todo.items()):
             for t, filas in ts.items():
                 for k, v in filas.items():
-                    if k == "_se":
+                    if k.startswith("_"):
                         continue
                     oculto = k in filas.get("_se", ())       # secreto estadístico: celda vacía, no cero
                     w.writerow(dict(anio=anio, ccaa=cc, tabla=t, tramo=k, liquidaciones=v[0],
@@ -193,22 +229,10 @@ def _tramo(t, k):
 
 
 def cuotas_observadas(t, T):
-    """{tramo: cuota del ahorro declarada}, y la parte asignada por diferencia.
-
-    La AEAT oculta por secreto estadístico la cuota de algunos tramos (casi siempre el de más de 601.000 € y,
-    para que no se pueda deducir, el de 0 a 1.500 €). El total de la comunidad sí se publica: la cuota de los
-    tramos ocultos es el total menos los tramos conocidos, y se reparte entre ellos en proporción a la cuota que
-    da la escala sobre su base media (el tramo bajo recibe una parte ínfima)."""
-    se = t["ci_ahorro_est"].get("_se", set()) | t["ci_ahorro_aut"].get("_se", set())
-    obs = {k: _tramo(t, k)[2] for k in TRAMOS if k not in se}
-    total = t["ci_ahorro_est"].get("total", (0, 0, 0.0))[2] + t["ci_ahorro_aut"].get("total", (0, 0, 0.0))[2]
-    resto = max(0.0, total - sum(obs.values()))
-    ocultos = {k: _tramo(t, k)[0] * cuota(T, _tramo(t, k)[1] / _tramo(t, k)[0]) for k in TRAMOS
-               if k in se and _tramo(t, k)[0] > 0}
-    den = sum(ocultos.values())
-    for k, v in ocultos.items():
-        obs[k] = resto * v / den if den > 0 else 0.0
-    return obs, (resto if ocultos else 0.0)
+    """{tramo: cuota del ahorro declarada}, y la parte recuperada por diferencia con el total del territorio
+    (secreto estadístico; ver `fusionar`, que ya ha dejado esa parte en el tramo alto fundido)."""
+    obs = {k: _tramo(t, k)[2] for k in TRAMOS}
+    return obs, t["ci_ahorro_est"].get("_resto", 0.0) + t["ci_ahorro_aut"].get("_resto", 0.0)
 
 
 def calibrar(datos, anio, territorio, forma=None):
@@ -262,6 +286,7 @@ def analizar(anio=2024):
             fuera = sum(r["cuota_sim"] for r in calibrar(datos, anio, cc, forma) if r["tramo"] in forma) / 1e6
         resumen[cc] = dict(cuota_obs=obs, cuota_sim=sim, cuota_base_media=base_media, cuota_forma_nacional=fuera,
                            por_diferencia=cuotas_observadas(datos[cc], T)[1] / 1e6,
+                           fusion=len(datos[cc]["bl_ahorro"].get("_fusion", [])),
                            base=sum(r["n"] * r["media"] for r in cal) / 1e6, n=sum(r["n"] for r in cal), cal=cal)
         for r in cal:
             filas.append(dict(anio=anio, ccaa=cc, **{k: r[k] for k in ("tramo", "n", "media", "cuota_obs", "sigma", "kappa", "cuota_sim")}))

@@ -72,22 +72,23 @@ de fondos, valor de referencia) se suponen cumplidos; cada fichero lo indica en 
   son transposiciones de dígitos. **La de Murcia es dudosa**: puede ser errata del capítulo o de la propia ley;
   conviene cotejarla con la Ley de Murcia (afecta en 90,84 € a las cuotas de más de 60.000 €).
   El tipo máximo coincide en los 240 casos con la extracción independiente de `motor/irpf_tipos.py`.
-- **Estatal general** (art. 63.1 Ley 35/2006), cotejada en el BOE consolidado: 2011, 2016-2020 y 2021-2026.
-  **No disponibles 2012-2015**: falta cotejar el gravamen complementario de 2012-2014 (disposición adicional 35.ª)
-  y la escala transitoria de 2015 (disposición adicional 31.ª, RDL 9/2015). `motor/irpf.py` lanza
-  `EscalaNoDisponible` en esos años.
-- **Ahorro** (arts. 66.1 y 76; las comunidades no pueden cambiarla): cotejada en el BOE (2011, 2016-2020, 2021-2022
-  y los cuatro primeros tramos de 2023-2024) y en el manual de Renta de la AEAT (2024 completo, estatal y
-  autonómica; 2025 estatal). El art. 76 solo se pudo leer para 2011 y 2024: en el resto se toma igual al estatal.
-  El cotejo confirma la escala total que `params/estado.json` tenía «pendiente de cotejo» en todos los años
-  comprobados; 2012-2015 siguen pendientes allí.
+- **Estatal general** (art. 63.1 Ley 35/2006), cotejada en el BOE: los 16 ejercicios. 2011, 2016-2020 y 2021-2026, en
+  el texto consolidado por fechas; 2012-2014, con el gravamen complementario de la disposición adicional 35.ª (RDL
+  20/2011, tablas leídas el 16/11/2026), que el motor suma a la escala; 2015, con la escala transitoria de la
+  disposición adicional 31.ª (RDL 9/2015).
+- **Ahorro** (arts. 66.1 y 76; las comunidades no pueden cambiarla): cotejada en el BOE y en el manual de Renta de la
+  AEAT. En 2012-2014 la parte estatal lleva el gravamen complementario (2, 4 y 6 puntos); en 2015 la estatal es 9,5 /
+  10,5 / 11,5 % y la autonómica 10 / 11 / 12 % (la tabla estatal de 2015 no aparece en el HTML del BOE y se obtiene por
+  diferencia con la suma, que sí aparece). El art. 76 solo se pudo leer para 2011, 2015 y 2024: en el resto se toma
+  igual al estatal. **Corrección del 16/11/2026**: `params/estado.json` tenía para 2015 la escala previa al RDL 9/2015
+  (20/22/24 %); es 19,5/21,5/23,5 %. Solo afecta a los contribuyentes tipo con rendimiento en 2015.
 - **No modelado**: reducciones de la base, deducciones, tributación conjunta, mínimos familiares y mínimos propios
   de algunas comunidades (se aplica el mínimo estatal del contribuyente: 5.151 € hasta 2014 y 5.550 € después).
 
 ### Agregado del ahorro (2024)
 - Datos: AEAT, Estadística de los declarantes del IRPF por tramos de renta y comunidad: base liquidable del ahorro y
-  cuota íntegra del ahorro, estatal y autonómica (`herramientas/descargar_aeat_irpf_cuotas.py`; descargado solo
-  2024). Extracción en `datos/irpf_cuotas_tramos.csv`.
+  cuota íntegra del ahorro, estatal y autonómica (`herramientas/descargar_aeat_irpf_cuotas.py`; descargados
+  2011-2024). Extracción de 2024 en `datos/irpf_cuotas_tramos.csv`.
 - Método (`motor/ahorro_agregado.py`): lognormal dentro de cada tramo de renta, con la dispersión calibrada para
   reproducir la cuota declarada; donde la cuota declarada es menor que la de la base media (el mínimo personal cubre
   parte de la base), un factor fijo.
@@ -100,9 +101,33 @@ de fondos, valor de referencia) se suponen cumplidos; cada fichero lo indica en 
   las ganancias patrimoniales es grande. La distribución dentro de cada tramo es un supuesto: los escenarios con
   umbrales muy altos (por encima de 1 M€) dependen de la cola de la lognormal, que no se puede contrastar.
 
-### Agregado del trabajo: en gris
-Hay datos de 2024 (base liquidable general y cuota íntegra general por tramos), pero no se ha calibrado ni validado.
-Falta además modelizar mínimos familiares, reducciones y deducciones autonómicas.
+### Secreto estadístico
+La AEAT oculta celdas con pocas declaraciones («SE»): casi siempre el tramo de más de 601.000 € de las comunidades
+pequeñas y, para que no se pueda deducir, otro tramo. `ahorro_agregado.fusionar` funde los tramos altos ocultos en
+uno y le asigna el resto hasta el total publicado del territorio, de modo que base y cuota se refieren a los mismos
+declarantes. En 2024 afecta a la cuota del ahorro de seis comunidades (543 M€, el 4,1 %).
+
+### Agregado del trabajo (base general, 2024)
+- Datos: base liquidable general y cuota íntegra general, parte estatal y parte autonómica, por tramos de renta y
+  comunidad (misma descarga).
+- Método (`motor/trabajo_agregado.py`): lognormal dentro de cada tramo con la dispersión que da su anchura (la del
+  tramo abierto se calibra) y un mínimo personal y familiar medio por tramo y comunidad, calibrado para reproducir la
+  cuota íntegra **estatal** declarada (63.095 M€ en las 15 comunidades).
+- **Error de calibración.** La cuota **autonómica** no se usa: se predice con la escala propia de cada comunidad y se
+  compara con la declarada. Error absoluto por comunidad en 2024: 0,26 % en mediana y 1,57 % como máximo (Comunitat
+  Valenciana; le siguen Madrid, Andalucía y Galicia, que tienen mínimos autonómicos propios que el modelo no recoge).
+  Sin dispersión en los tramos cerrados: 0,43 % y 1,24 %; con el doble: 0,41 % y 2,74 %.
+- Escenarios: un punto más en todos los tramos estatales da 4.299 M€, igual al 1 % de la base menos los mínimos. **Un
+  punto solo en el último tramo (más de 300.000 €) da 94 M€, entre 90 y 127 según la dispersión supuesta**: los cambios
+  que solo afectan a rentas de más de 150.000 € no se pueden acotar mejor con estos datos.
+- No modelado: deducciones, reducciones, tributación conjunta, comportamiento.
+
+### Validación por ejercicios (2011-2024)
+`python -m motor.irpf_validacion` repite las dos validaciones fuera de muestra en los 14 ejercicios
+(`datos/irpf_validacion_anios.csv`). Error mediano por comunidad: del 0,14 % al 0,74 % en el ahorro (máximo 2,29 %,
+Murcia 2012) y del 0,05 % al 0,26 % en la base general (máximo 1,97 %, Comunitat Valenciana 2022). Como la prueba de
+la base general usa cada año la escala autonómica de cada comunidad, valida de paso las 210 escalas de
+`params/irpf_autonomico.json` de 2011 a 2024 y las estatales de 2012-2015.
 
 ## Armonización completa del IP (15/11/2026)
 `motor/armonizacion.py`: tarifa y mínimo estatales como suelo y sin bonificaciones generales, 2024. Con límite

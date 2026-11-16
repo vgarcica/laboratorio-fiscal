@@ -145,11 +145,11 @@ def tra():
 def test_trabajo_reproduce_la_cuota_estatal_declarada(tra):
     for cc, r in tra.items():
         assert r["est_sim"] == pytest.approx(r["est_obs"], rel=1e-6), cc
-    assert sum(r["est_obs"] for r in tra.values()) == pytest.approx(62_940, abs=5)
+    assert sum(r["est_obs"] for r in tra.values()) == pytest.approx(63_095, abs=5)
 
 
 def test_trabajo_predice_la_cuota_autonomica_fuera_de_muestra(tra):
-    """Error anotado en COBERTURA.md: 0,27 % en mediana y 1,57 % como máximo (C. Valenciana)."""
+    """Error anotado en COBERTURA.md: 0,26 % en mediana y 1,57 % como máximo (C. Valenciana)."""
     med, mx = TR.errores(tra)
     assert med < 0.005 and mx < 0.02
     # también sin dispersión dentro de los tramos: la validación no depende de ese supuesto
@@ -201,3 +201,29 @@ def test_panel_reproduce_el_minimo_y_las_bonificaciones_del_cuadro_2(panel):
     b = _sens("sin_bonificacion")
     assert panel["sin_bonificaciones"][0] == pytest.approx(b["delta_meur"], abs=0.5)
     assert round(panel["sin_bonificaciones"][0]) == 915
+
+
+# --------------------------------------------------------------------------- secreto estadístico y validación por años
+def test_secreto_estadistico_se_resuelve_fundiendo_los_tramos_altos():
+    """Extremadura 2014: la AEAT oculta la base y la cuota del ahorro de los tramos de 150.000 a 601.000 € y de más
+    de 601.000 €. Se funden en uno, cuyo valor es el resto hasta el total publicado."""
+    try:
+        t, b = AH.cargar(2014)["EXT"], AH.cargar(2014, bruto=True)["EXT"]
+    except AH.FaltanDatos as e:
+        pytest.skip(str(e))
+    assert {"150", "601"} <= b["bl_ahorro"]["_se"]
+    assert t["bl_ahorro"]["_fusion"] == ["150", "601"] and t["bl_ahorro"]["150"][1] == 0 and t["bl_ahorro"]["601"][1] > 0
+    for x in ("bl_ahorro", "ci_ahorro_est", "ci_ahorro_aut"):
+        assert sum(t[x][k][2] for k in AH.TRAMOS + ["neg"] if k in t[x]) == pytest.approx(t[x]["total"][2], rel=1e-9)
+
+
+def test_validacion_fuera_de_muestra_en_todos_los_ejercicios():
+    """14 ejercicios (2011-2024): el error por comunidad es bajo todos los años, también en 2012-2015, cuyas escalas
+    estatales (gravamen complementario y transitoria de 2015) se cotejaron aparte."""
+    from motor import irpf_validacion as V
+    filas, faltan = V.validar()
+    if faltan:
+        pytest.skip("faltan tablas del IRPF de " + ", ".join(map(str, faltan)))
+    assert len(filas) == 28
+    for r in filas:
+        assert r["error_mediano_pct"] < 1.0 and r["error_maximo_pct"] < 2.5, (r["anio"], r["base"])
