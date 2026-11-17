@@ -24,7 +24,7 @@ vm.runInThisContext('const D = ' + fs.readFileSync(path.join(L, 'datos.json'), '
 vm.runInThisContext(fs.readFileSync(path.join(L, 'app.js'), 'utf8'));
 const run = c => vm.runInThisContext(c);
 const suma2 = f => `D.ccaa.reduce((s, cc) => { const v = ${f}(cc); return s + v[0] + v[1]; }, 0)`;
-run('G.resp = false; G.zt = 0');   // las pruebas comparan el efecto mecánico sin tope; elusión y tope, aparte
+run('G.resp = false; G.zt = 0');   // las pruebas comparan el efecto mecánico sin tasa Zucman; elusión y tasa, aparte
 const pat = () => run('D.ccaa.map(cc => patrimonio(cc)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])');
 const porCcaa = f => run(`Object.fromEntries(D.ccaa.map(cc => [cc, ${f}(cc)]))`);
 const out = {};
@@ -83,16 +83,25 @@ run('G.tra = VIGT.map(r => r.slice())'); el('k-pts').value = 0;
 run('balance()'); out.arquetipos = run("arquetipos('MAD').map(r => [r.a.nombre, Math.round(r.bi), Math.round(r.hoy), Math.round(r.nuevo), Math.round(r.gen), Math.round(r.rAh)])");
 out.arq_tabla = el('g-arq').innerHTML.slice(0, 700);
 out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split').innerHTML };
-// tope sobre el patrimonio, al eliminar el límite conjunto
-run("G.lim = 'sin'; G.rmax = 0"); out.tope = {};
-for (const z of [0, 0.01, 0.02, 0.03, 0.04]) { run(`G.zt = ${z}`); out.tope[z] = { mec: run(suma2('patrimonio')), por_ccaa: porCcaa('patrimonio'), arq: run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.bi * 0) )") }; }
-out.tope.zrep = {};
-for (const z of [0.01, 0.02, 0.03, 0.04]) { run(`G.zt = ${z}`); out.tope.zrep[z] = ['prop', 'mid', 'cap'].map(m => { run(`G.zrep = '${m}'`); return run(suma2('patrimonio')); }); }
-run("G.zrep = 'mid'; G.zt = 0.02; G.resp = true"); run('balance()');
-out.tope.resp = { central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML, cotas_oculto: el('g-cotas').hidden, ayuda: el('p-zt-n').textContent, visible: !el('p-zt-b').hidden, total_n: el('g-total-n').innerHTML };
-run("G.resp = false"); run('balance()'); out.tope.total_n_mec = el('g-total-n').innerHTML;
-run("G.lim = 'vig'"); run('balance()'); out.tope.vig = { pat: pat(), visible: !el('p-zt-b').hidden };
-run("G.zt = 0");
+// tasa Zucman (impuesto mínimo), con el límite vigente y sin él
+const zucT = () => run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).z, 0)');
+const arqM = () => run("arquetipos('MAD').map(r => Math.round(r.nuevo))");
+out.zuc = { arq0: arqM() };
+for (const lim of ['vig', 'sin']) {
+  run(`G.lim = '${lim}'; G.rmax = 0; G.zt = 0; G.zu = 1e8`); const base = run(suma2('patrimonio')), a0 = arqM();
+  const o = out.zuc[lim] = { base, arq0: a0, z: {}, u: {}, rep: {}, arq: {} };
+  for (const z of [0.01, 0.02, 0.03, 0.04]) { run(`G.zt = ${z}`); o.z[z] = { tot: run(suma2('patrimonio')), zuc: zucT(), por_ccaa: porCcaa('patrimonio') }; o.arq[z] = arqM(); }
+  run('G.zt = 0.02');
+  for (const u of [1e6, 5e6, 1e7, 3e7, 5e7, 1e8]) { run(`G.zu = ${u}`); o.u[u] = { zuc: zucT(), nz: run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).nz, 0)'), arq: arqM() };
+    o.rep[u] = ['prop', 'mid', 'cap'].map(m => { run(`G.zrep = '${m}'`); const v = zucT(); run("G.zrep = 'mid'"); return v; }); }
+  run('G.zu = 1e8');
+}
+run("G.lim = 'sin'; G.zt = 0.02; G.zu = 1e8; G.resp = true"); run('balance()');
+out.zuc.resp = { central: patR(0), a: patR(1), b: patR(2), zuc: zucT(), mec: run(suma2('patrimonio')), nota: el('g-split').innerHTML, cotas_oculto: el('g-cotas').hidden, ayuda: el('p-zt-n').textContent, total_n: el('g-total-n').innerHTML, arq_nota: el('g-nota').textContent };
+run("G.resp = false"); run('balance()'); out.zuc.total_n_mec = el('g-total-n').innerHTML;
+run("G.zu = 3e7"); run('balance()'); out.zuc.nota30 = el('g-split').innerHTML;
+run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e6; G.resp = true"); out.zuc.resp_vig = { central: patR(0), a: patR(1), b: patR(2), zuc: zucT() };
+run("G.resp = false; G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
 // histórico con tipos simulados
 run('historico()'); out.hist = { titulo: el('h-titulo').textContent, nota: el('h-nota').textContent };
 run("H.imp = 'ISD'; historico()"); out.hist.titulo_isd = el('h-titulo').textContent; run("H.imp = 'IP'");

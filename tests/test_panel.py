@@ -293,41 +293,58 @@ def test_panel_respuesta_de_los_contribuyentes(panel):
     assert "principal vía de elusión" in s["nota"]
 
 
-def test_panel_tasa_zucman_en_gris():
+def test_panel_tasa_zucman_controles():
+    """La tasa Zucman es un impuesto mínimo con tipo (No, 1-4 %) y umbral (1 a 100 M€); por defecto, sin tasa y 100 M€."""
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
-    assert 'data-v="zuc" aria-pressed="false" disabled' in html and "Tasa Zucman, en gris" in html
-
-
-def test_panel_tope_sobre_el_patrimonio(panel):
-    """Sin límite conjunto, IRPF + IP + ITSGF ≤ tope × patrimonio sujeto (sin tope por defecto). En los contribuyentes
-    tipo es exacto; en el agregado, una estimación: el IRPF de cada comunidad se reparte entre tramos en proporción al
-    patrimonio ('prop'), por igual ('cap') o con la media de ambos ('mid', central)."""
     app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
-    assert "zt: 0," in app
-    t = panel["tope"]
-    assert t["0"]["mec"] == pytest.approx(panel["sin_limite"]["pat"][0] + panel["sin_limite"]["pat"][1], abs=0.05)
-    assert t["0.01"]["mec"] < t["0.02"]["mec"] < t["0.03"]["mec"] < t["0.04"]["mec"] <= t["0"]["mec"]
-    for z, (prop, mid, cap) in t["zrep"].items():
-        assert prop <= mid <= cap <= t["0"]["mec"] + 1e-6
-    hoy = -t["zrep"]["0.01"][0]                     # con un tope del 1 % y el IRPF en proporción, casi nada queda
-    assert 2000 < hoy < 2200
-    # contribuyentes tipo de Madrid: IRPF + Patrimonio + ITSGF = tope × patrimonio cuando el tope actúa
-    a1, a2 = t["0.01"]["arq"], t["0.02"]["arq"]
-    assert a2[7] == pytest.approx(0.02 * 1e9, abs=2) and a1[7] == pytest.approx(0.01 * 1e9, abs=2)
-    assert a2[6] == pytest.approx(0.02 * 150e6, abs=2)
-    assert a1[2] >= 0.01 * 5e6 and a1[2] < t["0"]["arq"][2]   # el directivo: el tope no rebaja su IRPF
-    assert a1[:2] == t["0"]["arq"][:2]
-    assert t["vig"]["visible"] is False and abs(t["vig"]["pat"][0] + t["vig"]["pat"][1]) < 0.05
-    r = t["resp"]
-    assert r["visible"] is True and r["cotas_oculto"] is True and "Valor estimado" in r["nota"] and "microdatos" in r["ayuda"]
-    assert "Estimación" in r["total_n"]
+    assert 'data-v="zuc"' not in html and "Tasa Zucman, en gris" not in html and 'id="p-zt-b" hidden' not in html
+    assert 'data-v="0" aria-pressed="true">No<' in html and 'data-v="100000000" aria-pressed="true">100 M€<' in html
+    for u in ("1000000", "5000000", "10000000", "30000000", "50000000"):
+        assert f'data-v="{u}" aria-pressed="false"' in html
+    assert "zt: 0, zu: 1e8," in app and "topeZ" not in app
+
+
+def test_panel_tasa_zucman_es_un_minimo(panel):
+    """Quien tiene el umbral o más y paga entre IRPF, IP e ITSGF menos de zt × patrimonio paga la diferencia; quien paga
+    más, nada. Exacta en los contribuyentes tipo; estimada en el agregado, y siempre para el Estado."""
+    z = panel["zuc"]
+    for lim in ("vig", "sin"):
+        o = z[lim]
+        tots = [o["z"][k]["tot"] for k in ("0.01", "0.02", "0.03", "0.04")]
+        assert all(t >= o["base"] - 1e-6 for t in tots) and tots == sorted(tots)        # nunca resta y crece con el tipo
+        for k in ("0.01", "0.02", "0.03", "0.04"):
+            assert o["z"][k]["tot"] - o["base"] == pytest.approx(o["z"][k]["zuc"], abs=1e-6)
+            # contribuyentes tipo: los de 100 M€ o más pagan max(lo de hoy, zt × patrimonio); el resto, igual
+            for i, (a, b) in enumerate(zip(o["arq0"], o["arq"][k])):
+                W = (150e6, 1e9)[i - 6] if i >= 6 else None
+                assert b == (max(a, round(float(k) * W)) if W else a)
+        us = [o["u"][u]["zuc"] for u in ("1000000.0", "5000000.0", "10000000.0", "30000000.0", "50000000.0", "100000000.0")
+              if u in o["u"]] or [o["u"][u]["zuc"] for u in o["u"]]
+        assert us == sorted(us, reverse=True)                                           # más umbral, menos tasa
+        for r in o["rep"].values():
+            assert min(r) <= r[1] <= max(r)
+    assert abs(z["vig"]["base"]) < 0.05 and z["vig"]["z"]["0.02"]["zuc"] > 0
+    # sin límite conjunto, con el 2 % y 100 M€ nadie queda por debajo (la tarifa estatal ya pasa del 2 %)
+    assert z["sin"]["z"]["0.02"]["zuc"] == pytest.approx(0, abs=1e-6)
+    # con 1 M€ entra el directivo de 5 M€ de Madrid si paga menos del 2 %: paga exactamente 100.000 €
+    assert z["vig"]["u"][next(k for k in z["vig"]["u"] if float(k) == 1e6)]["arq"][2] == 100000
+
+
+def test_panel_tasa_zucman_textos(panel):
+    r = panel["zuc"]["resp"]
+    assert "Valor estimado" in r["nota"] and "microdatos" in r["nota"] and "bienes exentos" in r["nota"]
+    assert "Pareto" not in r["nota"] and "Pareto" in panel["zuc"]["nota30"]
+    assert "microdatos" in r["ayuda"] and "Estimación" in r["total_n"] and "tasa Zucman" in r["arq_nota"]
+    # la tasa Zucman no se rebaja por elusión: se suma entera al Patrimonio con elusión
+    v = panel["zuc"]["resp_vig"]                    # límite vigente: el único cambio es la tasa, y la elusión no la toca
+    assert v["zuc"] > 0 and v["central"] == pytest.approx(v["zuc"]) and v["a"] == pytest.approx(v["zuc"]) == v["b"]
 
 
 def test_panel_texto_del_total_igual_en_los_dos_modos(panel):
     """La cifra del balance no se mueve al cambiar de modo: el texto de al lado solo cambia en una palabra."""
-    t = panel["tope"]
-    assert t["resp"]["total_n"].replace("con elusión", "X") == t["total_n_mec"].replace("efecto mecánico", "X", 1)
-    assert t["total_n_mec"].count("Estimación") == 1
+    z = panel["zuc"]
+    assert z["resp"]["total_n"].replace("con elusión", "X") == z["total_n_mec"].replace("efecto mecánico", "X", 1)
+    assert z["total_n_mec"].count("Estimación") == 1
 
 
 def test_historico_tipos_simulados_reproducen_el_motor():

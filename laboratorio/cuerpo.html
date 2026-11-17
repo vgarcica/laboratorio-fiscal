@@ -50,17 +50,16 @@
     <div class="grupo" id="g-pat">
       <p class="ayuda">Impuesto estatal armonizado sobre el patrimonio. <b>Los tramos y tipos de partida son los del Impuesto de Grandes Fortunas vigente</b> (Ley 38/2022): 1,7 % desde 3,7 M€ de patrimonio sujeto, 2,1 % desde 6,0 M€ y 3,5 % desde 11,4 M€, es decir, desde 3, 5,3 y 10,7 M€ tras su mínimo exento de 700.000 €. Es el nivel que hoy rige como mínimo en toda España: se paga la diferencia con lo pagado a la comunidad.</p>
       <div><span class="etq">Límite conjunto con el IRPF</span>
-        <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button><button type="button" data-v="zuc" aria-pressed="false" disabled title="En preparación">Tasa Zucman</button></div>
+        <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button></div>
         <div class="ctl" id="p-rmax-b" style="margin-top:10px"><div class="cab"><label for="p-rmax" style="margin:0">Rebaja máxima de la cuota de Patrimonio</label><output id="p-rmax-o"></output></div>
           <input type="range" id="p-rmax" min="0" max="90" step="5" value="80" disabled>
           <p class="ayuda" id="p-rmax-n"></p></div>
-        <div class="ctl" id="p-zt-b" hidden style="margin-top:10px"><span class="etq">Tope sobre el patrimonio</span>
-          <div class="seg mini" id="p-zt" role="group" aria-label="Tope sobre el patrimonio"><button type="button" data-v="0" aria-pressed="true">Sin tope</button><button type="button" data-v="0.01" aria-pressed="false">1 %</button><button type="button" data-v="0.02" aria-pressed="false">2 %</button><button type="button" data-v="0.03" aria-pressed="false">3 %</button><button type="button" data-v="0.04" aria-pressed="false">4 %</button></div>
+        </div>
+      <div class="ctl" id="p-zt-b" style="margin-top:10px"><span class="etq">Tasa Zucman: impuesto mínimo sobre el patrimonio</span>
+          <div class="seg mini" id="p-zt" role="group" aria-label="Tipo mínimo de la tasa Zucman"><button type="button" data-v="0" aria-pressed="true">No</button><button type="button" data-v="0.01" aria-pressed="false">1 %</button><button type="button" data-v="0.02" aria-pressed="false">2 %</button><button type="button" data-v="0.03" aria-pressed="false">3 %</button><button type="button" data-v="0.04" aria-pressed="false">4 %</button></div>
+          <span class="etq" style="margin-top:8px">A partir de un patrimonio de</span>
+          <div class="seg mini" id="p-zu" role="group" aria-label="Umbral de la tasa Zucman"><button type="button" data-v="1000000" aria-pressed="false">1 M€</button><button type="button" data-v="5000000" aria-pressed="false">5 M€</button><button type="button" data-v="10000000" aria-pressed="false">10 M€</button><button type="button" data-v="30000000" aria-pressed="false">30 M€</button><button type="button" data-v="50000000" aria-pressed="false">50 M€</button><button type="button" data-v="100000000" aria-pressed="true">100 M€</button></div>
           <p class="ayuda" id="p-zt-n"></p></div>
-        <p class="falta" style="margin:6px 0 0">Tasa Zucman, en gris. Falta: el IRPF y el patrimonio de cada contribuyente a la vez; la Agencia Tributaria solo publica totales. Se podrá calcular con la muestra de microdatos solicitada.</p></div>
-      <div class="ctl" id="p-zuc-b" hidden><div class="cab"><label for="p-zuc" style="margin:0">Impuesto mínimo sobre el patrimonio</label><output id="p-zuc-o"></output></div>
-        <input type="range" id="p-zuc" min="0.5" max="3" step="0.1" value="2">
-        <p class="ayuda">Sustituye al límite conjunto. Solo se calcula en los arquetipos: para la recaudación faltan el patrimonio exento y el IRPF de cada contribuyente.</p></div>
       <div class="ctl"><div class="cab"><label for="p-min" style="margin:0">Patrimonio a partir del cual se paga</label><output id="p-min-o"></output></div>
         <input type="range" id="p-min" min="0.1" max="4" step="0.1" value="3.7"></div>
       <div class="ctl"><div class="cab"><label for="p-top" style="margin:0">Tipo marginal máximo</label><output id="p-top-o"></output></div>

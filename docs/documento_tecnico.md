@@ -158,18 +158,21 @@ de quienes superan el nuevo tope. El panel muestra el punto medio. Con una rebaj
 de 1.424 a 1.701 M€. Por encima del 80 %, la rebaja adicional no puede pasar del exceso declarado que hoy el tope no
 deja absorber (278 M€ en 2024).
 
-**Tope sobre el patrimonio.** Al eliminar el límite conjunto se puede fijar otro, inspirado en Zucman pero como
-máximo en lugar de como mínimo: IRPF, IP e ITSGF no pueden sumar más de un porcentaje del patrimonio sujeto (1, 2, 3 o
-4 %; por defecto, sin tope). Se rebajan los impuestos patrimoniales, nunca el IRPF: cada cuota íntegra se topa en
-tope × patrimonio − IRPF, y como el ITSGF descuenta lo pagado a la comunidad, lo pagado entre los dos no pasa de ahí.
-En los contribuyentes tipo el cálculo es exacto. En la recaudación es una **estimación**: la AEAT publica la cuota
-del IRPF de los declarantes del IP de cada comunidad (11.414 M€ en las 15 en 2024), pero no por tramo de patrimonio.
-Se reparte entre los tramos de dos maneras extremas, en proporción al patrimonio (exagera el IRPF de las grandes
-fortunas) o por igual entre declarantes (lo infravalora), y la cifra central usa la media de ambos repartos. Frente a
-los 3.412 M€ de suprimir el límite sin tope, con un tope del 4 % serían +3.217 M€ (+2.312 a +3.371), con el 3 %,
-+2.099 (+380 a +3.062), con el 2 %, −626 (−1.962 a +1.329) y con el 1 %, −2.093: con un IRPF que ronda el 2 % del
-patrimonio declarado, un tope tan bajo deja los impuestos patrimoniales casi en cero. El intervalo es amplio porque
-depende de un dato que no existe en las estadísticas agregadas; se podrá calcular con los microdatos solicitados.
+**Tasa Zucman.** Impuesto mínimo estatal sobre los grandes patrimonios, en la línea de Zucman (2024): quien tenga un
+patrimonio sujeto igual o superior al umbral (1, 5, 10, 30, 50 o 100 M€; por defecto, 100 M€) y pague entre IRPF, IP e
+ITSGF menos de un porcentaje de su patrimonio (1, 2, 3 o 4 %; por defecto, sin tasa) abona la diferencia al Estado.
+Quien ya paga más no paga nada. Se puede combinar con el límite conjunto vigente o con su supresión. En los
+contribuyentes tipo el cálculo es exacto. En la recaudación es una **estimación**, por cuatro razones: (1) la AEAT
+publica la cuota del IRPF de los declarantes del IP de cada comunidad (11.414 M€ en las 15 en 2024), pero no por tramo
+de patrimonio, y se reparte entre los tramos en proporción al patrimonio (exagera el IRPF de las grandes fortunas) o por
+igual entre declarantes (lo infravalora), con la media de ambos repartos como cifra central; (2) se aplica a la media de
+cada tramo, con el tipo que paga esa media; (3) el umbral de 30 M€ cae dentro del tramo de 25 a 50 M€, donde se supone
+una cola de Pareto con la media del tramo; (4) la base es el patrimonio sujeto declarado, sin los bienes exentos (empresa
+familiar, sobre todo), que la harían mayor. Es efecto mecánico: el modo «con elusión» no la rebaja, porque ninguna
+reforma observada permite estimar cómo se eludiría. Con el límite vigente, una tasa del 2 % desde 100 M€ daría 34 M€
+(de 0 a 205 según el reparto del IRPF); desde 1 M€, 318 M€ (de 36 a 1.872). Sin límite conjunto apenas recauda: la
+tarifa estatal ya supera el 2 % en los patrimonios grandes. El intervalo es amplio porque depende de un dato que no
+existe en las estadísticas agregadas; se podrá calcular con los microdatos solicitados.
 
 **Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
 configurador (de partida, la tarifa estatal), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa
@@ -225,7 +228,7 @@ todas las comunidades es una extrapolación.
 
 | Medida | Dato que falta |
 |---|---|
-| Tasa Zucman (mínimo sobre IRPF + impuestos patrimoniales); el tope sobre el patrimonio es una estimación por la misma razón | El IRPF y el patrimonio de cada contribuyente a la vez; la AEAT solo publica totales. Se podrá calcular con la muestra de microdatos solicitada |
+| Tasa Zucman exacta (en el panel, estimada) | El IRPF y el patrimonio de cada contribuyente a la vez, incluidos los bienes exentos; la AEAT solo publica totales. Se podrá calcular con la muestra de microdatos solicitada |
 | Traspasos entre fondos de inversión | Las plusvalías latentes y el volumen traspasado por los grandes patrimonios (hoy solo se conoce que los declarantes de IP tenían 153.000 M€ en fondos en 2024) |
 | SOCIMI | Beneficios, dividendos y tributación de sus socios; es sobre todo Impuesto sobre Sociedades |
 | IVA y Sociedades | En preparación |

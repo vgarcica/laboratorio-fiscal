@@ -65,6 +65,10 @@ for cc in CC:
     # norma propia de la comunidad, para las palancas autonómicas: mínimo exento y tarifa [[desde €, tipo]]
     out.setdefault("reg", {})[cc] = dict(min=reg.minimo_exento, filas=[[f[0], f[2]] for f in reg.tarifa.filas])
     out["pat"][cc] = pts
+# límite inferior de cada tramo de base (€), en el orden de los puntos: para el umbral de la tasa Zucman
+out["pat_lim"] = [round(desde * 1000) for (a, desde), v in sorted(tramos.items())
+                  if a == min(ANIO_IP, 2022) and "bi" in v and v["bi"][0] > 0]
+assert len(out["pat_lim"]) == len(next(iter(out["pat"].values())))
 # tarifa y mínimo estatales del IP: suelo de la armonización completa (la mayor entre la cuota propia y la estatal)
 out["reg_est"] = dict(min=ip.minimo_exento_estatal(ANIO_IP), filas=[[f[0], f[2]] for f in ip.tarifa_ip_estatal(ANIO_IP).filas])
 
