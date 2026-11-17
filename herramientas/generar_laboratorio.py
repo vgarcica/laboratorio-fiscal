@@ -213,7 +213,13 @@ for cc in CC:
             l = isd.liquidar(isd.Heredero(b, "II", 30), cc, a)
             hist_t["ISD"].setdefault(str(int(b)), {}).setdefault(cc, {})[a] = round(100 * l.a_ingresar / b, 4)
 out["hist_t"] = hist_t
-out["gob"] = json.load(open("datos/gobiernos_ccaa.json"))["periodos"]
+out["gob"] = json.load(open("datos/gobiernos_ccaa.json", encoding="utf-8"))["periodos"]
+# Normas que fechan un escalón del Histórico (año con cambio de gobierno): {imp: {cc: {año: [fecha decimal, norma, fecha]}}}
+out["hist_normas"] = {}
+for n in json.load(open("datos/normas_historico.json", encoding="utf-8"))["normas"]:
+    a, m, d = (int(x) for x in n["fecha"].split("-"))
+    out["hist_normas"].setdefault(n["impuesto"], {}).setdefault(n["ccaa"], {})[str(n["anio"])] = [
+        round(a + (m - 1) / 12 + (d - 1) / 365, 3), n["norma"], f"{d}/{m}/{a}"]
 json.dump(out, open('laboratorio/datos.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 print(len(json.dumps(out)), 'bytes; MU', out["mu"])
 tot_now = sum(p[0] * (p[5] + p[6]) for cc in CC for p in out["pat"][cc]) / 1e6

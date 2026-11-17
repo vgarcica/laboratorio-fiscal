@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "descripcion": "Normas que fechan los escalones del Histórico cuando el gobierno de la comunidad cambió en el mismo año en que cambia el tipo simulado. El tipo de un año es el de la norma vigente en el devengo (IP: 31 de diciembre; ISD: norma del año), y por defecto el escalón se dibuja el 1 de enero. En estos casos la norma la aprobó el gobierno entrante a mitad de año, y el escalón se dibuja en la fecha de la norma, para que caiga en la franja del gobierno que la aprobó.",
+    "metodo": "Se listan los cambios del tipo simulado (datos.json hist_t) en un año con cambio de presidencia. La norma sale de Hacienda, Tributación Autonómica, capítulo IV, de ese año (fuentes/txt/<año>/); la fecha es la de la norma (su título), comprobada en el BOE o en el diario oficial autonómico y en notas de despachos que lo citan.",
+    "sin_entrada": "Los cambios con renta del 1 % en CAT 2016, CLM, CNT, EXT y VAL 2015 no responden a una norma autonómica del IP de ese año, sino al IRPF (reforma estatal de 2015 y escalas autonómicas), que interviene a través del límite conjunto: se dejan el 1 de enero.",
+    "cotejado": "17/11/2026"
+  },
+  "normas": [
+    {"impuesto": "IP", "ccaa": "ARA", "anio": 2015, "norma": "Ley 10/2015, de 28 de diciembre, de medidas para el mantenimiento de los servicios públicos", "fecha": "2015-12-28", "medida": "Mínimo exento de 500.000 € con efectos desde 31-12-2015", "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2016-822"},
+    {"impuesto": "IP", "ccaa": "ARA", "anio": 2023, "norma": "Ley 17/2023, de 22 de diciembre, de Presupuestos para 2024", "fecha": "2023-12-22", "medida": "Mínimo exento de 700.000 € con efectos desde 2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOE-A-2024-903"},
+    {"impuesto": "IP", "ccaa": "AST", "anio": 2012, "norma": "Ley 4/2012, de 28 de diciembre, de medidas urgentes en materia de personal, tributaria y presupuestaria", "fecha": "2012-12-28", "medida": "Tarifa propia, vigor 1-1-2012", "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2013-1925"},
+    {"impuesto": "IP", "ccaa": "BAL", "anio": 2015, "norma": "Ley 12/2015, de 29 de diciembre, de Presupuestos para 2016", "fecha": "2015-12-29", "medida": "Tarifa y mínimo exento con efectos desde 31-12-2015", "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2016-824"},
+    {"impuesto": "IP", "ccaa": "EXT", "anio": 2023, "norma": "Decreto-ley 4/2023, de 12 de septiembre, de medidas urgentes para reducir la carga tributaria", "fecha": "2023-09-12", "medida": "Bonificación del 100 % con efectos en 2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; DOE de 15-9-2023"},
+    {"impuesto": "ISD", "ccaa": "AND", "anio": 2019, "norma": "Decreto-ley 1/2019, de 9 de abril", "fecha": "2019-04-09", "medida": "Bonificación del 99 %, vigor 11-4-2019", "fuente": "Hacienda, Tributación Autonómica 2019, cap. IV; BOJA extraordinario n.º 8, de 11-4-2019"},
+    {"impuesto": "ISD", "ccaa": "BAL", "anio": 2023, "norma": "Decreto ley 4/2023, de 18 de julio (después, Ley 11/2023)", "fecha": "2023-07-18", "medida": "Bonificación del 100 % para descendientes, cónyuge y ascendientes, vigor 18-7-2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOIB de 18-7-2023"},
+    {"impuesto": "ISD", "ccaa": "CAN", "anio": 2023, "norma": "Decreto ley 5/2023, de 4 de septiembre", "fecha": "2023-09-04", "medida": "Bonificación del 99,9 % sin tope, efectos desde 6-9-2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOC de 5-9-2023"},
+    {"impuesto": "ISD", "ccaa": "VAL", "anio": 2023, "norma": "Ley 6/2023, de 22 de noviembre", "fecha": "2023-11-22", "medida": "Bonificación del 99 % con efectos retroactivos desde 28-5-2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; DOGV de 23-11-2023"}
+  ]
+}

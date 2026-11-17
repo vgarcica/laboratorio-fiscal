@@ -407,17 +407,22 @@ function historico() {
   const d = serieHist(), an = [...new Set(D.ccaa.flatMap(cc => Object.keys(d[cc] || {}).map(Number)))].sort(), a0 = an[0], a1 = an[an.length - 1];
   const vals = D.ccaa.flatMap(cc => Object.values(d[cc] || {})), ymax = Math.max(0.1, ...vals) * 1.08, ymin = 0;
   const L = 46, R = 150, T = 12, B = 30, W = 1000 - L - R, Hh = 420 - T - B;
-  const x = a => L + (a - a0) / (a1 - a0) * W, y = v => T + Hh - (v - ymin) / (ymax - ymin) * Hh;
+  // eje de calendario: el año a ocupa [a, a + 1); el tipo de cada año se dibuja como un escalón que empieza el 1 de enero
+  // o, si la norma la aprobó a mitad de año un gobierno entrante, en la fecha de la norma (D.hist_normas)
+  const x = a => L + (a - a0) / (a1 + 1 - a0) * W, y = v => T + Hh - (v - ymin) / (ymax - ymin) * Hh;
+  const NH = (D.hist_normas || {})[H.imp] || {}, inicio = (cc, a) => (NH[cc] && NH[cc][a]) ? NH[cc][a][0] : a;
   let s = '';
   if (H.cc) for (const [de, ha, tipo] of D.gob[H.cc]) { const xa = Math.max(L, x(de)), xb = Math.min(L + W, x(ha)); if (xb > xa) s += `<rect x="${xa}" y="${T}" width="${xb - xa}" height="${Hh}" fill="${COL[tipo]}" opacity=".16"/>`; }
+  for (let a = a0; a <= a1 + 1; a++) s += `<line x1="${x(a)}" x2="${x(a)}" y1="${T + Hh}" y2="${T + Hh + 5}" stroke="var(--linea)" stroke-width="1"/>`;
   const paso = [0.1, 0.25, 0.5, 1, 2, 5, 10].find(p => ymax / p <= 7) || 10;
   for (let v = 0; v <= ymax + 1e-9; v += paso) s += `<line x1="${L}" x2="${L + W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linea)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${dec(v, paso < 1 ? (paso < 0.5 ? 2 : 1) : 0)} %</text>`;
-  an.forEach(a => s += `<text x="${x(a)}" y="${T + Hh + 18}" text-anchor="middle">${a}</text>`);
+  an.forEach(a => s += `<text x="${x(a + 0.5)}" y="${T + Hh + 18}" text-anchor="middle">${a}</text>`);
   const orden = D.ccaa.slice().sort((p, q) => (d[q]?.[a1] ?? 0) - (d[p]?.[a1] ?? 0)), rot = H.cc ? [H.cc] : orden.slice(0, 5);
   for (const cc of D.ccaa.filter(c => c !== H.cc).concat(H.cc ? [H.cc] : [])) {
-    const pts = an.filter(a => d[cc] && d[cc][a] !== undefined).map(a => `${x(a).toFixed(1)},${y(d[cc][a]).toFixed(1)}`).join(' ');
+    const ys = an.filter(a => d[cc] && d[cc][a] !== undefined);
+    const pts = ys.map((a, i) => { const xa = x(inicio(cc, a)).toFixed(1), xb = x(i + 1 < ys.length ? inicio(cc, ys[i + 1]) : a + 1).toFixed(1), yy = y(d[cc][a]).toFixed(1); return `${xa},${yy} ${xb},${yy}`; }).join(' ');
     const sel = cc === H.cc;
-    s += `<polyline points="${pts}" fill="none" stroke="${sel ? 'var(--tinta)' : 'var(--ccaa)'}" stroke-width="${sel ? 3 : 1.4}" opacity="${H.cc && !sel ? .25 : sel ? 1 : .75}" stroke-linejoin="round"/>`;
+    s += `<polyline points="${pts}" fill="none" stroke="${sel ? 'var(--tinta)' : 'var(--ccaa)'}" stroke-width="${sel ? 3 : 1.4}" opacity="${H.cc && !sel ? .25 : sel ? 1 : .75}" stroke-linejoin="miter"/>`;
   }
   let ult = -99;
   for (const cc of rot.slice().sort((p, q) => y(d[p][a1]) - y(d[q][a1]))) {
@@ -430,8 +435,11 @@ function historico() {
   $('h-ley').innerHTML = H.cc ? [...new Set(D.gob[H.cc].map(p => p[2]))].map(t => `<span><i style="background:${COL[t]};opacity:.5"></i>${ETQ[t]}: ${[...new Set(D.gob[H.cc].filter(p => p[2] === t).map(p => p[3]))].join(', ')}</span>`).join('') : '<span>Las cinco comunidades con el tipo más alto en el último año llevan etiqueta.</span>';
   const nIP = (H.ren === 'sin' ? 'Con renta alta el límite conjunto con el IRPF no actúa.' : 'Con una renta del 1 % del patrimonio actúa el límite conjunto con el IRPF.') +
     (H.gf ? ' Desde 2022 incluye el Impuesto de Grandes Fortunas, que es estatal: lo que sube entonces en las comunidades que bonifican no es decisión suya.' : ' Solo la cuota autonómica: lo que decide la comunidad.');
+  const fech = H.cc && NH[H.cc] ? Object.entries(NH[H.cc]).filter(([a]) => d[H.cc][a] !== undefined && d[H.cc][a - 1] !== undefined && Math.abs(d[H.cc][a] - d[H.cc][a - 1]) > 0.005) : [];
   $('h-nota').textContent = (H.imp === 'IP' ? nIP : 'Cuota a ingresar sobre la base imponible, con las reducciones y bonificaciones de la norma de cada año; sin reducciones por vivienda ni empresa familiar.') +
-    ' Calculado con el motor de liquidación; 2025 y 2026, con las normas aprobadas hasta hoy. Los periodos de gobierno están pendientes de cotejar con fuente oficial, y coincidir en el tiempo no prueba causa.';
+    ' Calculado con el motor de liquidación; 2025 y 2026, con las normas aprobadas hasta hoy. Cada año es un escalón: el tipo cambia el 1 de enero' + (H.imp === 'IP' ? ' (el Patrimonio se devenga el 31 de diciembre, y vale la norma vigente ese día)' : '') +
+    ', salvo cuando un gobierno entrante aprobó la norma a mitad de año: entonces el escalón está en la fecha de la norma' + (fech.length ? ' (' + fech.map(([a, v]) => v[1] + ', para ' + a).join('; ') + ')' : '') +
+    '. Franjas de gobierno hasta 2025, pendientes de cotejar con fuente oficial; coincidir en el tiempo no prueba causa.';
   $('h-ccaa').innerHTML = `<button type="button" data-v="" aria-pressed="${!H.cc}">Todas</button>` + D.ccaa.map(cc => `<button type="button" data-v="${cc}" aria-pressed="${cc === H.cc}">${D.nombres[cc]}</button>`).join('');
   $('h-ccaa').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { H.cc = b.dataset.v || null; historico(); }));
 }

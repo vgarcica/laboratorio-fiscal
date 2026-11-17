@@ -193,7 +193,11 @@ comunidad y año entre 2011 y 2026, con el mismo motor de liquidación. En Patri
 o 100 M€, con renta alta (el límite conjunto no actúa) o con una renta del 1 % del patrimonio; la cuota autonómica
 sola, que es lo que decide la comunidad, o sumando el ITSGF desde 2022. En Sucesiones, un hijo de 30 años que hereda
 una base imponible de 200.000 € a 2 M€, sin reducciones por vivienda ni empresa familiar. A diferencia de la
-recaudación, el tipo simulado no depende de cuánta riqueza haya ni del ciclo. Los periodos de gobierno que se
+recaudación, el tipo simulado no depende de cuánta riqueza haya ni del ciclo. Cada año se dibuja como un escalón que
+empieza el 1 de enero (en Patrimonio vale la norma vigente el 31 de diciembre). Cuando un gobierno entrante aprobó la
+norma a mitad de año, el escalón empieza en la fecha de la norma, para que caiga en la franja de quien la aprobó: son
+nueve casos, con la norma, la fecha y la fuente en `datos/normas_historico.json` (Hacienda, *Tributación Autonómica*,
+capítulo IV, y el boletín oficial). Las franjas llegan hasta 2025. Los periodos de gobierno que se
 superponen están recopilados a mano y pendientes de cotejar con fuente oficial; coincidir en el tiempo no prueba causa.
 
 # 6. Respuesta de los contribuyentes

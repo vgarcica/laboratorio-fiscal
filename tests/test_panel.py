@@ -395,3 +395,23 @@ def test_panel_elusion_por_defecto_e_historico_visible(panel):
     assert "tipo medio" in panel["hist"]["titulo"] and "hereda" in panel["hist"]["titulo_isd"]
     assert 'href="documento.html"' in html
 
+
+
+def test_historico_escalones_en_la_franja_del_gobierno_que_aprobo_la_norma():
+    """Cada norma que fecha un escalón cae dentro del periodo del gobierno entrante (no del que gobernaba el 1 de enero),
+    y el tipo simulado cambia de verdad ese año. El panel dibuja escalones, no rectas entre años."""
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    gob = lambda cc, t: next(p for p in d["gob"][cc] if p[0] <= t < p[1])      # noqa: E731
+    n = 0
+    for imp, por_cc in d["hist_normas"].items():
+        for cc, anios in por_cc.items():
+            for a, (f, norma, _) in anios.items():
+                a = int(a)
+                assert a <= f < a + 1 and gob(cc, f) is not gob(cc, a) and gob(cc, f)[0] > a, (imp, cc, a)
+                series = d["hist_t"][imp].values()
+                v = lambda s, y: s[cc][str(y)][0] if imp == "IP" else s[cc][str(y)]   # noqa: E731
+                assert any(abs(v(s, a) - v(s, a - 1)) > 0.005 for s in series), (imp, cc, a)
+                n += 1
+    assert n == 9 and all(per[-1][1] == 2026.0 for per in d["gob"].values())
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert "inicio(cc, a)" in app and "x(a + 0.5)" in app
