@@ -46,3 +46,12 @@ def test_anexo_c_se_genera():
     s = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "anexo_c.py")], capture_output=True, check=True,
                        env={"PYTHONIOENCODING": "utf-8", **__import__("os").environ}).stdout.decode("utf-8")
     assert "Cuadro C1" in s and s.count("\n| ") == 12 and "+80 % (p = 0,003)" in s
+
+
+def test_el_borrador_lleva_el_anexo_c_generado():
+    s = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "anexo_c.py")], capture_output=True, check=True,
+                       env={"PYTHONIOENCODING": "utf-8", **__import__("os").environ}).stdout.decode("utf-8")
+    texto = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    assert s.strip().replace("\r", "") in texto.replace("\r", "")
+    for frase in ("+73 % con la distribución en euros reales", "con el 2 % entran cuatro", "no puede bajar de 0,125"):
+        assert frase in texto
