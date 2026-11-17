@@ -1,7 +1,7 @@
 ---
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
-date: "Versión de 18 de noviembre de 2026"
+date: "Versión de 17 de noviembre de 2026"
 lang: es
 ---
 
