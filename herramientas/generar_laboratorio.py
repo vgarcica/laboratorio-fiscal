@@ -80,7 +80,7 @@ except AH.FaltanDatos:
     print("AVISO: sin tablas de la base general; el trabajador de clase media queda sin salario")
 out["salario_medio"] = SALARIO_MEDIO
 # Nombres sistemáticos: tamaño del patrimonio · perfil de renta (asalariado, directivo, renta normal, renta minimizada)
-ARQ = [("Clase media · asalariado", 1e5, 0.01, SALARIO_MEDIO), ("Patrimonio alto · renta normal", 1.5e6, 0.03, 0),
+ARQ = [("Clase media · asalariado", 1e5, 0.01, SALARIO_MEDIO), ("Patrimonio alto · renta normal", 1.5e6, 0.03, 40_000),
        ("Patrimonio muy alto · directivo", 5e6, 0.02, 150_000), ("Patrimonio muy alto · renta normal", 5e6, 0.03, 0),
        ("Gran patrimonio · renta normal", 30e6, 0.03, 0), ("Gran patrimonio · renta minimizada", 30e6, 0.003, 0),
        ("Gran fortuna · renta minimizada", 150e6, 0.002, 0), ("Milmillonario · renta minimizada", 1e9, 0.001, 0)]
@@ -98,6 +98,11 @@ for cc in CC:
     # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro]
     out["arq"][cc] = filas
 out["limite"] = dict(pct=est["limite_conjunto"]["pct_base_irpf"], red_max=est["limite_conjunto"]["reduccion_maxima"])
+# Exceso sobre el límite que el tope del 80 % no deja absorber (AEAT 2024: exceso declarado − reducción efectiva), M€.
+# Acota cuánto más se reduciría la cuota si la reducción máxima subiera por encima del 80 %.
+out["exceso_libre"] = {cc: round(max(0.0, obs[(ANIO_IP, cc)]["exceso_limite"][1] - (obs[(ANIO_IP, cc)]["ci"][1]
+                                                                                 - obs[(ANIO_IP, cc)]["ci_ajustada"][1])), 2)
+                       for cc in CC}
 
 # ---------- 3 bis'. Respuesta de los contribuyentes en el Patrimonio (motor.banda_conductual)
 from motor import banda_conductual as BC

@@ -297,3 +297,35 @@ def test_panel_minimo_zucman_en_gris():
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
     assert 'data-v="zuc" aria-pressed="false" disabled' in html and "Mínimo Zucman, en gris" in html
 
+
+def test_panel_rebaja_maxima_del_limite_conjunto(panel):
+    """Rebaja máxima intermedia: entre las dos cotas, monótona y coherente con los extremos (0 % = sin límite)."""
+    filas, lim = L.analizar(2024)
+    r40 = panel["rmax40"]
+    assert panel["rmax0"] == pytest.approx(lim["delta_central"], abs=0.5)
+    assert abs(panel["rmax80"]) < 0.05                                      # 80 % es la norma vigente
+    assert 0 < r40["inf"] < r40["central"] < r40["sup"] < panel["rmax0"]
+    assert r40["central"] == pytest.approx((r40["inf"] + r40["sup"]) / 2)
+    assert r40["sup"] == pytest.approx(0.5 * panel["rmax0"], rel=0.05)      # en proporción: la mitad de la rebaja
+    assert "entre" in r40["nota"] and r40["salida"] == "40 %" and r40["desactivado"] is False
+    assert panel["rmax_vig"]["desactivado"] is True and panel["rmax_vig"]["salida"] == "80 % (vigente)"
+    # por encima del 80 %: se pierde recaudación, como mucho el exceso declarado que hoy no se absorbe (278 M€)
+    assert panel["rmax90"]["sup"] == pytest.approx(0, abs=0.05) and -280 < panel["rmax90"]["inf"] < 0
+
+
+def test_panel_elusion_con_limite_parcial(panel):
+    """Con un tope del 40 % se cierra la mitad de la vía del límite: compensación × (1 − 0,926 × 0,5)."""
+    from motor import banda_conductual as B
+    c = B.compensacion()["subidas"]["agregada"]
+    r = panel["resp_rmax40"]
+    assert r["central"] == pytest.approx(r["mec"] * (1 + c * (1 - B.VIA_LIMITE * 0.5)), rel=1e-3)
+    assert r["b"] == pytest.approx(r["mec"] * (1 + c), rel=1e-3)
+
+
+def test_panel_elusion_por_defecto_e_historico_oculto():
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    assert "resp: true" in app and 'data-v="resp" aria-pressed="true">Con elusión' in html
+    assert 'href="#historico"' not in html and "'historico'" not in app.split("function ruta")[1][:300]
+    assert 'href="documento.html"' in html
+

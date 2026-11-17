@@ -24,6 +24,7 @@ vm.runInThisContext('const D = ' + fs.readFileSync(path.join(L, 'datos.json'), '
 vm.runInThisContext(fs.readFileSync(path.join(L, 'app.js'), 'utf8'));
 const run = c => vm.runInThisContext(c);
 const suma2 = f => `D.ccaa.reduce((s, cc) => { const v = ${f}(cc); return s + v[0] + v[1]; }, 0)`;
+run('G.resp = false');      // las pruebas comparan el efecto mecánico; la elusión se prueba aparte
 const pat = () => run('D.ccaa.map(cc => patrimonio(cc)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])');
 const porCcaa = f => run(`Object.fromEntries(D.ccaa.map(cc => [cc, ${f}(cc)]))`);
 const out = {};
@@ -33,7 +34,7 @@ run('balance()'); out.sin_limite.cotas = el('g-cotas').textContent; out.sin_limi
 run("G.lim = 'vig'; G.arm = true"); out.arm_con_limite = { pat: pat() };
 run("G.lim = 'sin'"); out.arm_sin_limite = { pat: pat() };
 run("G.lim = 'vig'; G.arm = false");
-const banda = () => [pat(), run('D.ccaa.map(cc => patrimonio(cc, true)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])')];
+const banda = () => [pat(), run("D.ccaa.map(cc => patrimonio(cc, 'inf')).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])")];
 run('G.au = { tar: 10, min: 0, sinbon: false }'); out.tarifas_mas10 = banda(); out.tarifas_mas10_mad = run("patrimonio('MAD')");
 run('balance()'); out.tarifas_mas10_texto = el('g-split').innerHTML;
 run('G.au = { tar: 0, min: -100, sinbon: false }'); out.minimo_menos100 = banda();
@@ -53,19 +54,28 @@ if (run('!!D.tra')) {
   run('balance()'); out.suelo_vigente.desglose = el('g-split').innerHTML; out.suelo_vigente.arq = run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.hoy))");
   run('G.suelo = false');
 }
+// rebaja máxima del límite conjunto
+const cota = c => run(`D.ccaa.reduce((s, cc) => { const p = patrimonio(cc, ${c}); return s + p[0] + p[1]; }, 0)`);
+run("G.lim = 'sin'; G.rmax = 0.4"); run('balance()');
+out.rmax40 = { central: cota('undefined'), inf: cota("'inf'"), sup: cota("'sup'"), nota: el('g-split').innerHTML, salida: el('p-rmax-o').textContent, desactivado: el('p-rmax').disabled };
+run("G.rmax = 0.8"); out.rmax80 = cota('undefined');
+run("G.rmax = 0.9"); out.rmax90 = { inf: cota("'inf'"), sup: cota("'sup'") };
+run("G.rmax = 0"); out.rmax0 = cota('undefined');
+run("G.lim = 'vig'; G.rmax = 0"); run('balance()'); out.rmax_vig = { salida: el('p-rmax-o').textContent, desactivado: el('p-rmax').disabled };
 // respuesta de los contribuyentes en el Patrimonio
 const patR = i => run(`D.ccaa.reduce((s, cc) => { const p = conResp(patrimonio(cc), ${i}); return s + p[0] + p[1]; }, 0)`);
 run("G.resp = true; G.au = { tar: 10, min: 0, sinbon: false }"); run('balance()');
 out.resp_tarifas = { mec: run(suma2('patrimonio')), central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML, total: el('g-total').textContent };
 run("G.au = { tar: 0, min: 0, sinbon: false }; G.lim = 'sin'"); run('balance()');
 out.resp_sinlim = { mec: run(suma2('patrimonio')), central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML };
-run("G.resp = false; G.lim = 'vig'"); run('balance()');
+run("G.lim = 'sin'; G.rmax = 0.4"); out.resp_rmax40 = { mec: run(suma2('patrimonio')), central: patR(0), b: patR(2) };
+run("G.resp = false; G.lim = 'vig'; G.rmax = 0"); run('balance()');
 el('s-niv').value = 100; out.sucesiones_100 = run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)');
 el('s-inc').value = 30; run('balance()'); out.isd_tabla_reparto = el('s-tabla').innerHTML; el('s-inc').value = 0;
 el('s-ini').value = 10; el('s-top').value = 30; el('s-k').value = 4; run('proponerIsd()'); out.isd_4tramos = { tabla: run('G.isd'), total: run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)') };
 run('G.isd = VIGS.map(r => r.slice())'); el('s-niv').value = 0;
 // armonización combinada con las palancas, y barras con signo
-run("G.arm = true; G.au = { tar: -20, min: 0, sinbon: false }"); out.arm_palancas = { pat: pat(), inf: run('D.ccaa.map(cc => patrimonio(cc, true)).reduce((s, p) => s + p[0] + p[1], 0)') };
+run("G.arm = true; G.au = { tar: -20, min: 0, sinbon: false }"); out.arm_palancas = { pat: pat(), inf: run("D.ccaa.map(cc => patrimonio(cc, 'inf')).reduce((s, p) => s + p[0] + p[1], 0)") };
 run("G.arm = false"); out.tarifas_menos20 = pat(); run('balance()'); out.barras_neg = { apila: el('g-apila').className, ccaa: el('g-ccaa').innerHTML.slice(0, 400) };
 run("G.au = { tar: 0, min: 0, sinbon: false }; G.tra = VIGT.map(r => [r[0], r[1] - 1])"); el('k-pts').value = 1; run('balance()');
 out.barras_mix = { apila: el('g-apila').className, ccaa: el('g-ccaa').innerHTML.slice(0, 600), desglose: el('g-split').innerHTML };

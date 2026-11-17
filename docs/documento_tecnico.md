@@ -1,0 +1,240 @@
+---
+title: "Laboratorio fiscal de la tributación del capital"
+subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
+author: "Víctor García Carrasco (Universitat Politècnica de Catalunya)"
+date: "Versión de 17 de noviembre de 2026"
+lang: es
+---
+
+# 1. Qué es y para qué sirve
+
+El laboratorio calcula cuánto cambiaría la recaudación de los impuestos sobre el capital si cambiaran sus normas: el
+Impuesto sobre el Patrimonio (IP), el Impuesto Temporal de Solidaridad de las Grandes Fortunas (ITSGF), el Impuesto
+sobre Sucesiones (ISD) y el IRPF. Cubre las 15 comunidades autónomas de régimen común y los ejercicios de 2011 a
+2026. País Vasco y Navarra quedan fuera: tienen sus propias normas y su propia estadística, y desde 2023 también
+exigen el ITSGF a sus residentes (Leyes 8/2023 y 9/2023).
+
+Tiene tres piezas:
+
+- una **calculadora**, que liquida el impuesto de un patrimonio o de una herencia en las 15 comunidades;
+- un **configurador**, que estima el efecto de una reforma sobre la recaudación de cada comunidad y del Estado;
+- unos **contribuyentes tipo**, que muestran a quién afecta cada reforma.
+
+Este documento explica de dónde salen las cifras. Regla de trabajo: ninguna cifra se inventa. Lo que no se puede
+medir con los datos disponibles aparece desactivado («en gris») con el dato que falta.
+
+# 2. Fuentes
+
+| Fuente | Contenido | Periodo |
+|---|---|---|
+| Ministerio de Hacienda, *Tributación Autonómica. Medidas*, capítulo IV | Normativa autonómica del IP, del ISD y del IRPF | 2011–2026 |
+| Ley 19/1991 (IP), Ley 38/2022 (ITSGF), Ley 29/1987 (ISD), Ley 35/2006 (IRPF), en el BOE | Normativa estatal | 2011–2026 |
+| Dirección General de Tributos, *El Impuesto sobre el Patrimonio* | Declarantes, bases y cuotas por comunidad y por 20 tramos | 2011–2022 |
+| Agencia Tributaria (AEAT), Estadística de los declarantes del IP | Lo mismo, con el ITSGF y la composición del patrimonio | 2023–2024 |
+| AEAT, Estadística de los declarantes del IRPF | Bases y cuotas por tramos de renta y comunidad | 2011–2024 |
+| Ministerio de Hacienda, recaudación de tributos cedidos | Caja del IP y del ISD por comunidad | 2012–2023 |
+| INE, defunciones; Banco de España, Encuesta Financiera de las Familias | Fallecidos por edad y estado civil; riqueza por edad | 2009–2024 |
+| REAF, *Panorama de la Fiscalidad Autonómica y Foral* | Casos tipo para validar el motor | 2018–2026 |
+
+Contrastes externos: datos abiertos de la Agència Tributària de Catalunya (herencias devengadas en 2023) y Memoria de
+Beneficios Fiscales de la Comunidad de Madrid para 2025.
+
+# 3. El motor de liquidación
+
+## 3.1. Patrimonio y Grandes Fortunas
+
+Cada comunidad y año se describe con un fichero de parámetros: mínimo exento, tarifa y bonificaciones (240
+regímenes). El motor sigue el orden legal:
+
+1. base liquidable = patrimonio sujeto − mínimo exento;
+2. cuota íntegra = tarifa de la comunidad (o la estatal, si no tiene propia);
+3. **límite conjunto con el IRPF** (art. 31 de la Ley 19/1991): la cuota íntegra del IRPF más la del IP no pueden
+   superar el 60 % de la base imponible del IRPF (sin las ganancias de elementos con más de un año). Si la superan, se
+   rebaja la cuota del IP, pero nunca más del 80 %: siempre se paga al menos el 20 %;
+4. bonificaciones autonómicas (porcentaje fijo, por umbral o ligadas al ITSGF);
+5. **ITSGF**: tarifa estatal sobre el patrimonio que supera 3 M€ de base liquidable (con 700.000 € de mínimo exento),
+   con su propio límite conjunto (IRPF + IP + ITSGF ≤ 60 % de la base del IRPF, rebaja máxima del 80 %; la cuota del IP
+   que entra es la íntegra tras su propio límite y antes de bonificaciones, según las consultas de la DGT V0420-23 y
+   V0424-23). Se descuenta lo pagado por IP. Lo recauda el Estado.
+
+**Validación.** El motor reproduce al céntimo 305 de los 315 casos tipo del REAF. Las diez diferencias son normas
+aprobadas después del cierre de cada edición del REAF, porque el motor aplica la norma vigente a 31 de diciembre.
+
+## 3.2. Sucesiones
+
+Mismo esquema: reducciones estatales y autonómicas, tarifa, coeficiente por patrimonio preexistente y bonificaciones.
+Reproduce 147 de los 150 casos tipo del REAF (herencia y donación a un hijo). **Limitación**: los casos tipo solo
+cubren a los hijos; las reglas de hermanos y sobrinos no están contrastadas en todas las comunidades.
+
+## 3.3. IRPF
+
+- **Escalas autonómicas** de la base general: extraídas del capítulo IV para las 15 comunidades y los 16 años (240 de
+  240). Cada escala se autoverifica: la integración de los tipos debe dar la cuota publicada en cada umbral (±0,02 €).
+  En tres casos una cifra del texto no cuadraba y se corrigió por integración (Castilla-La Mancha y Cantabria en 2014,
+  Región de Murcia en 2022).
+- **Escalas estatales** (general y del ahorro) y mínimo del contribuyente: cotejados en el BOE y en el manual de Renta
+  de la AEAT para todos los años, incluidos el gravamen complementario de 2012–2014 y las escalas transitorias de 2015.
+- **No modela**: deducciones, reducciones, tributación conjunta ni mínimos familiares. Sirve para calcular la cuota
+  íntegra de una base dada, no para liquidar una declaración real.
+
+# 4. De los contribuyentes tipo a la recaudación
+
+El motor liquida a un contribuyente. Para pasar a millones de euros hace falta saber cuántos contribuyentes hay de
+cada tamaño en cada comunidad. Las estadísticas solo dan totales por comunidad y, como mucho, distribuciones
+nacionales por tramos. Este paso es el que más supuestos lleva.
+
+## 4.1. Patrimonio (2011–2024)
+
+La distribución nacional por 20 tramos de base se adapta a cada comunidad y año con dos parámetros:
+
+$$w_k \propto n_k \exp(\theta_1 x_k + \theta_2 x_k^2)$$
+
+donde $n_k$ es el número de declarantes del tramo $k$ y $x_k$ el logaritmo de su base media. Los dos parámetros se
+eligen para reproducir la base media y la cuota íntegra declaradas de la comunidad. Después:
+
+- la parte de la cuota que absorbe el límite conjunto en cada tramo es la nacional, escalada por comunidad para
+  reproducir la cuota tras el límite declarada;
+- para el ITSGF, esa fracción es min(0,8; MU × la del IP), con MU = 1,361 calibrado con la recaudación de Madrid en 2022
+  (555 M€).
+
+**Validación fuera de muestra.** La base liquidable no se usa para calibrar: el error mediano es del 0,7 % en
+2011–2022. **Limitación**: en 2023–2024 la AEAT no publica los 20 tramos y se usa la forma de 2022; el ajuste es malo en
+Andalucía, Galicia y Cantabria, cuyas bonificaciones dependen del ITSGF o de un umbral.
+
+## 4.2. Sucesiones (2012–2023)
+
+No hay estadística estatal de herencias. Se combinan los fallecidos por comunidad, edad y estado civil (INE) con una
+distribución lognormal de la riqueza por edad (Encuesta Financiera de las Familias), escalada por la renta media de la
+comunidad. Supuestos: dos herederos por fallecido y vivienda habitual igual al 40 % del caudal. Un factor por comunidad
+(entre 0,23 y 0,97) ajusta el nivel a la recaudación observada.
+
+**Validación**: sin ajuste, el modelo simula 2,5 veces lo recaudado, pero sigue bien la evolución (correlación
+mediana de 0,66; más de 0,5 en 10 de 15 comunidades). **Limitación**: infraestima el coste de las bonificaciones,
+porque no tiene cónyuges herederos ni una cola de grandes herencias. En Cataluña (2023) las bonificaciones fueron de 552
+M€ y el modelo da 318 M€; en Madrid la Memoria de Beneficios Fiscales da 3.645 M€ y el modelo, unos 2.000 M€. Las cifras
+de Sucesiones son órdenes de magnitud.
+
+## 4.3. IRPF del ahorro (2024)
+
+La AEAT publica, por comunidad y tramo de renta, el número de declarantes con base del ahorro, la base total y la
+cuota del ahorro. No dice cómo se reparte la base dentro de cada tramo. Se supone una lognormal con la media observada
+y se calibra su dispersión para que la escala vigente reproduzca la cuota declarada (13.226 M€ en las 15 comunidades).
+
+**Validación fuera de muestra**: con la dispersión calibrada solo con el total nacional, el error por comunidad es del
+0,27 % en mediana y del 1,04 % como máximo en 2024; de 2011 a 2024, el error mediano va del 0,14 % al 0,74 %.
+
+**Secreto estadístico**: en las comunidades pequeñas la AEAT oculta el tramo de más de 601.000 €. Se recupera por
+diferencia con el total publicado de la comunidad (543 M€, el 4,1 % de la cuota de 2024).
+
+## 4.4. IRPF del trabajo (2024)
+
+Igual que el ahorro, pero con la base general. Se calibra un mínimo personal medio por tramo y comunidad para
+reproducir la cuota íntegra **estatal** (63.095 M€). La cuota **autonómica** no se usa: se predice con la escala de cada
+comunidad. Error por comunidad: 0,26 % en mediana y 1,57 % como máximo; de 2011 a 2024, el error mediano no pasa del
+0,26 %. **Limitación**: los cambios que solo afectan a rentas de más de 150.000 € dependen del reparto supuesto dentro
+del tramo (un punto más en el tramo de más de 300.000 € da 94 M€, entre 90 y 127 según la dispersión).
+
+# 5. Qué calcula cada palanca del configurador
+
+Todos los escenarios usan los datos de 2024 (Sucesiones, de 2023) y comparan con la norma vigente.
+
+**Impuesto estatal armonizado sobre el patrimonio.** Funciona como el ITSGF: cada contribuyente paga la mayor de dos
+cuotas, la de su comunidad o la estatal, y el Estado cobra la diferencia. De partida, tramos y tipos son los del ITSGF.
+
+**Normas autonómicas.** Tarifas, mínimo exento y bonificaciones de cada comunidad. Con el límite conjunto vigente se
+da un intervalo: el valor alto supone que el límite absorbe la misma fracción de la cuota que hoy; el bajo, que absorbe
+toda la subida de quienes ya lo tienen activo. Ejemplo: subir un 10 % todas las tarifas aporta entre 114 y 142 M€.
+
+**Armonización completa.** Suprime las bonificaciones y pone como suelo la tarifa y el mínimo estatales del IP. Con
+el límite vigente aporta entre 964 y 973 M€ a las comunidades, de los que 915 vienen de las bonificaciones.
+
+**Límite conjunto.** Suprimirlo aporta 3.412 M€ según el modelo. Sin pasar por el modelo, con la cuota íntegra, el
+número de declarantes, la recaudación de cada comunidad y el tope legal del 80 %, el efecto queda entre 2.921 y 3.633
+M€: en las diez comunidades sin bonificación general es un dato (981 M€), y en las cinco que ligan la bonificación al
+ITSGF se acota por arriba y por abajo.
+
+**Límite parcial.** La barra fija la rebaja máxima (hoy, el 80 %). Como no se sabe cuántos contribuyentes de cada tramo
+están en el tope, se dan dos cotas: la alta supone que la rebaja de todos baja en proporción; la baja, que solo baja la
+de quienes superan el nuevo tope. El panel muestra el punto medio. Con una rebaja máxima del 40 %, el efecto mecánico va
+de 1.424 a 1.701 M€. Por encima del 80 %, la rebaja adicional no puede pasar del exceso declarado que hoy el tope no
+deja absorber (278 M€ en 2024).
+
+**Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
+configurador (de partida, la tarifa estatal), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa
+estatal, los beneficios autonómicos cuestan unos 6.900 M€.
+
+**IRPF del capital.** Puntos uniformes sobre la base del ahorro, o una escala nueva sobre la distribución calibrada. La
+escala del ahorro la fija la ley estatal en dos mitades iguales; un cambio de la escala se reparte por mitad entre el
+Estado y las comunidades.
+
+**IRPF del trabajo.** Una escala general estatal nueva y, opcionalmente, esa misma escala como suelo de la autonómica
+(con la escala estatal vigente, las comunidades ganarían 2.346 M€, sobre todo Madrid).
+
+**Contribuyentes tipo.** Supuestos ilustrativos: patrimonio sujeto por entero y renta declarada en dos partes, del
+trabajo y del capital. La carga sobre el patrimonio es la suma de IRPF, IP e ITSGF dividida por el patrimonio.
+
+# 6. Respuesta de los contribuyentes
+
+Por defecto el panel muestra el efecto **«Con elusión»** en el Patrimonio; el resto de impuestos es mecánico.
+
+**Lo que se incorpora.**
+
+- *Compensación observada.* En las diez subidas autonómicas del IP de 2013 a 2024, la recaudación del primer año quedó
+  un 23,5 % por debajo del efecto mecánico, una vez descontado el crecimiento común de las comunidades sin reforma
+  (rango intercuartílico entre reformas: del 3,4 % al 43 %). En las nueve bajadas, la caída fue un 30,8 % menor. Se
+  excluyen Andalucía 2022 y Galicia 2022–2023, cuya bonificación ligada al ITSGF la ponderación reproduce mal.
+- *Límite conjunto.* Según Mas-Montserrat, Durán-Cabré y Esteller-Moré (2025), con las declaraciones de Cataluña, el
+  92,6 % del efecto recaudatorio de la elusión llega por cambios en la composición de activos y rentas para aprovechar
+  el límite. Si se suprime, la compensación se reduce en esa proporción; con un tope intermedio, en parte (con un tope
+  del 40 %, a la mitad). El rango llega hasta la compensación completa, por si la elusión se desplaza a otras vías.
+
+**Lo que no se incorpora.**
+
+- *Empresa familiar y otros activos exentos.* En 2024 los declarantes tenían 398.000 M€ en acciones exentas, el 40 %
+  de su patrimonio. Es la otra gran vía de elusión, pero falta su reparto por tramos y comunidades.
+- *Movilidad entre comunidades.* Está dentro de la compensación observada. En una reforma común a todas (como la
+  armonización) sería menor, así que en esos casos la respuesta está sobrestimada.
+- *Salida al extranjero.* Limitada, porque los bienes situados en España siguen tributando y existe la tributación de
+  salida; no hay una estimación española fiable.
+- *Sucesiones e IRPF.* Sin estimación española verificada con estos datos.
+
+La compensación es la del primer año de reformas pequeñas y autonómicas. Aplicarla a reformas grandes o comunes a
+todas las comunidades es una extrapolación.
+
+# 7. Lo que está en gris y por qué
+
+| Medida | Dato que falta |
+|---|---|
+| Mínimo Zucman | El IRPF y el patrimonio de cada contribuyente a la vez; la AEAT solo publica totales. Se podrá calcular con la muestra de microdatos solicitada |
+| Traspasos entre fondos de inversión | Las plusvalías latentes y el volumen traspasado por los grandes patrimonios (hoy solo se conoce que los declarantes de IP tenían 153.000 M€ en fondos en 2024) |
+| SOCIMI | Beneficios, dividendos y tributación de sus socios; es sobre todo Impuesto sobre Sociedades |
+| IVA y Sociedades | En preparación |
+
+# 8. Reproducibilidad
+
+Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
+datos derivados y 636 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
+cifras que el motor. El repositorio público y su DOI se añadirán aquí cuando estén disponibles.
+
+# Referencias
+
+Agrawal, D. R., Foremny, D. y Martínez-Toledano, C. (2025), “Wealth Tax Mobility and Tax Coordination”, *American
+Economic Journal: Applied Economics*, 17(1): 402-430.
+
+Brülhart, M., Gruber, J., Krapf, M. y Schmidheiny, K. (2022), “Behavioral Responses to Wealth Taxes: Evidence from
+Switzerland”, *American Economic Journal: Economic Policy*, 14(4): 111-150.
+
+Durán-Cabré, J. M., Esteller-Moré, A. y Mas-Montserrat, M. (2019), “Behavioural responses to the (re)introduction of
+wealth taxes. Evidence from Spain”, IEB Working Paper 2019/04.
+
+Jakobsen, K., Jakobsen, K., Kleven, H. y Zucman, G. (2020), “Wealth Taxation and Wealth Accumulation: Theory and
+Evidence from Denmark”, *The Quarterly Journal of Economics*, 135(1): 329-388.
+
+Mas-Montserrat, M., Durán-Cabré, J. M. y Esteller-Moré, A. (2025), “Avoidance Responses to the Wealth Tax”, *Journal of
+Public Economics*, 246: 105351.
+
+Zucman, G. (2024), “A blueprint for a coordinated minimum effective taxation standard for ultra-high-net-worth
+individuals”, informe para la presidencia brasileña del G20, EU Tax Observatory.
+
+Normativa: Ley 19/1991 (IP); Ley 29/1987 (ISD); Ley 35/2006 (IRPF); Ley 38/2022 (ITSGF); Real Decreto-ley 20/2011 y
+Real Decreto-ley 9/2015 (escalas del IRPF); Leyes 8/2023 y 9/2023 (Convenio con Navarra y Concierto con el País Vasco).
