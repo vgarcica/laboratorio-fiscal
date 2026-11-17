@@ -86,7 +86,9 @@ out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split'
 // tope sobre el patrimonio, al eliminar el límite conjunto
 run("G.lim = 'sin'; G.rmax = 0"); out.tope = {};
 for (const z of [0, 0.01, 0.02, 0.03, 0.04]) { run(`G.zt = ${z}`); out.tope[z] = { mec: run(suma2('patrimonio')), por_ccaa: porCcaa('patrimonio'), arq: run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.bi * 0) )") }; }
-run("G.zt = 0.02; G.resp = true"); run('balance()');
+out.tope.zrep = {};
+for (const z of [0.01, 0.02, 0.03, 0.04]) { run(`G.zt = ${z}`); out.tope.zrep[z] = ['prop', 'mid', 'cap'].map(m => { run(`G.zrep = '${m}'`); return run(suma2('patrimonio')); }); }
+run("G.zrep = 'mid'; G.zt = 0.02; G.resp = true"); run('balance()');
 out.tope.resp = { central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML, cotas_oculto: el('g-cotas').hidden, ayuda: el('p-zt-n').textContent, visible: !el('p-zt-b').hidden, total_n: el('g-total-n').innerHTML };
 run("G.resp = false"); run('balance()'); out.tope.total_n_mec = el('g-total-n').innerHTML;
 run("G.lim = 'vig'"); run('balance()'); out.tope.vig = { pat: pat(), visible: !el('p-zt-b').hidden };

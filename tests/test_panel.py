@@ -299,30 +299,35 @@ def test_panel_tasa_zucman_en_gris():
 
 
 def test_panel_tope_sobre_el_patrimonio(panel):
-    """Sin límite conjunto, Patrimonio + ITSGF ≤ tope × patrimonio sujeto. Sin tope es la supresión del límite; con el
-    4 % no actúa (ningún tramo llega a ese tipo medio); cuanto más bajo el tope, menos recaudación."""
+    """Sin límite conjunto, IRPF + IP + ITSGF ≤ tope × patrimonio sujeto (sin tope por defecto). En los contribuyentes
+    tipo es exacto; en el agregado, una estimación: el IRPF de cada comunidad se reparte entre tramos en proporción al
+    patrimonio ('prop'), por igual ('cap') o con la media de ambos ('mid', central)."""
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert "zt: 0," in app
     t = panel["tope"]
     assert t["0"]["mec"] == pytest.approx(panel["sin_limite"]["pat"][0] + panel["sin_limite"]["pat"][1], abs=0.05)
-    assert t["0.04"]["mec"] == pytest.approx(t["0"]["mec"], abs=0.05)
-    assert 0 < t["0.01"]["mec"] < t["0.02"]["mec"] < t["0.03"]["mec"] <= t["0.04"]["mec"]
-    for cc, v in t["0.02"]["por_ccaa"].items():
-        assert v[0] + v[1] <= sum(t["0"]["por_ccaa"][cc]) + 1e-6
-    # arquetipos de Madrid: con el tope activo, lo pagado por Patrimonio + ITSGF es exactamente tope × patrimonio
+    assert t["0.01"]["mec"] < t["0.02"]["mec"] < t["0.03"]["mec"] < t["0.04"]["mec"] <= t["0"]["mec"]
+    for z, (prop, mid, cap) in t["zrep"].items():
+        assert prop <= mid <= cap <= t["0"]["mec"] + 1e-6
+    hoy = -t["zrep"]["0.01"][0]                     # con un tope del 1 % y el IRPF en proporción, casi nada queda
+    assert 2000 < hoy < 2200
+    # contribuyentes tipo de Madrid: IRPF + Patrimonio + ITSGF = tope × patrimonio cuando el tope actúa
     a1, a2 = t["0.01"]["arq"], t["0.02"]["arq"]
-    assert a2[7] - a1[7] == pytest.approx(0.01 * 1e9, abs=2) and a2[6] - a1[6] == pytest.approx(0.01 * 150e6, abs=2)
-    assert a1[:4] == t["0"]["arq"][:4]                    # los patrimonios pequeños no llegan al tope
+    assert a2[7] == pytest.approx(0.02 * 1e9, abs=2) and a1[7] == pytest.approx(0.01 * 1e9, abs=2)
+    assert a2[6] == pytest.approx(0.02 * 150e6, abs=2)
+    assert a1[2] >= 0.01 * 5e6 and a1[2] < t["0"]["arq"][2]   # el directivo: el tope no rebaja su IRPF
+    assert a1[:2] == t["0"]["arq"][:2]
     assert t["vig"]["visible"] is False and abs(t["vig"]["pat"][0] + t["vig"]["pat"][1]) < 0.05
     r = t["resp"]
-    assert r["visible"] is True and r["cotas_oculto"] is True and "Tope del 2 %" in r["nota"]
-    from motor import banda_conductual as B
-    c = B.compensacion()["subidas"]["agregada"]
-    assert r["central"] == pytest.approx(t["0.02"]["mec"] * (1 + c * (1 - B.VIA_LIMITE)), rel=1e-3)
+    assert r["visible"] is True and r["cotas_oculto"] is True and "Valor estimado" in r["nota"] and "microdatos" in r["ayuda"]
+    assert "Estimación" in r["total_n"]
 
 
 def test_panel_texto_del_total_igual_en_los_dos_modos(panel):
     """La cifra del balance no se mueve al cambiar de modo: el texto de al lado solo cambia en una palabra."""
     t = panel["tope"]
     assert t["resp"]["total_n"].replace("con elusión", "X") == t["total_n_mec"].replace("efecto mecánico", "X", 1)
+    assert t["total_n_mec"].count("Estimación") == 1
 
 
 def test_historico_tipos_simulados_reproducen_el_motor():

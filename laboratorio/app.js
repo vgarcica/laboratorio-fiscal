@@ -76,7 +76,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0.02, isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zrep: 'mid', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -167,10 +167,19 @@ function propia(cc, m, f, tlL, tlNL) {
 // 'inf', solo la de quienes superan el nuevo tope, min(r, R). Por encima del 80 %, 'sup' es la norma vigente e 'inf'
 // añade la rebaja que hoy impide el tope, sin pasar del exceso declarado que no se absorbe (D.exceso_libre).
 const RV = 0.8, rebajaMax = () => G.lim === 'vig' ? RV : G.rmax;
-// Tope sobre el patrimonio (solo al eliminar el límite conjunto): Patrimonio y Grandes Fortunas no pasan juntos de
-// G.zt × patrimonio sujeto. Basta con topar cada cuota íntegra: el estatal descuenta lo pagado a la comunidad, así que
-// lo pagado entre los dos es el mayor de ambos. Se aplica a la media de cada tramo (ver la nota del balance).
+// Tope sobre el patrimonio (solo al eliminar el límite conjunto): IRPF, Patrimonio y Grandes Fortunas no pasan juntos de
+// G.zt × patrimonio sujeto. Cada cuota íntegra de los impuestos patrimoniales se topa en G.zt × patrimonio − IRPF (el
+// estatal descuenta lo pagado a la comunidad: lo pagado entre los dos es el mayor de ambos). En los contribuyentes tipo
+// el IRPF es conocido. En el agregado es una ESTIMACIÓN: la AEAT publica la cuota del IRPF de los declarantes del IP de
+// cada comunidad (D.irpf_ip), pero no por tramo de patrimonio. Se reparte entre los tramos de dos maneras extremas:
+// 'prop', en proporción al patrimonio (exagera el IRPF de las grandes fortunas), y 'cap', por igual entre declarantes
+// (lo infravalora); 'mid' (central) es la media de los dos repartos. Además, se aplica a la media de cada tramo.
 const topeZ = () => G.lim === 'sin' ? G.zt : 0;
+function irpfTramo(cc, m, modo) {           // IRPF estimado de un declarante del IP con patrimonio sujeto m (€)
+  const pts = D.pat[cc], I = D.irpf_ip[cc] * 1e6;
+  const prop = I * m / pts.reduce((s, p) => s + p[0] * p[1], 0), cap = I / pts.reduce((s, p) => s + p[0], 0);
+  return modo === 'prop' ? prop : modo === 'cap' ? cap : (prop + cap) / 2;
+}
 const fracLim = (r, R, cota) => cota === 'inf' ? Math.min(r, R) : r * R / RV;
 function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota: undefined (central), 'inf' o 'sup'
   const R = rebajaMax();
@@ -192,7 +201,7 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     else if (R === 0) { c = pr[2]; gg = g; }
     else if (R < RV) { c = pr[2] * (1 - fracLim(f, R, cota)); gg = g * (1 - fracLim(fgv, R, cota)); }
     else { c = pr[2] * (1 - f) - (cota === 'inf' ? extra * pr[2] * f * (R - RV) / RV : 0); gg = g * (1 - fgv); }
-    const T = topeZ(); if (T) { c = Math.min(c, T * m); gg = Math.min(gg, T * m); }
+    const T = topeZ(); if (T) { const lib = Math.max(0, T * m - irpfTramo(cc, m, G.zrep)); c = Math.min(c, lib); gg = Math.min(gg, lib); }
     const hoy = pagos(cc, m, tlL, g0), nuevo = pg(cc, m, c, gg);
     dc += n * (nuevo[0] - hoy[0]); de += n * (nuevo[1] - hoy[1]);
   }
@@ -280,7 +289,7 @@ function arquetipos(cc) {
       const Rm = rebajaMax();
       const redC = Math.min(Math.max(0, irpf + tlNL - D.limite.pct * bi), Rm * tlNL), T = topeZ();
       let tl = tlNL - redC, gl = g - Math.min(Math.max(0, irpf + tl + g - D.limite.pct * bi), Rm * g);
-      if (T) { tl = Math.min(tl, T * W); gl = Math.min(gl, T * W); }
+      if (T) { const lib = Math.max(0, T * W - irpf); tl = Math.min(tl, lib); gl = Math.min(gl, lib); }
       const p = pg(cc, W, tl, gl); pat = p[0] + p[1];
     } else { const p = pg(cc, W, tlNL, g); pat = p[0] + p[1]; if (G.lim === 'zuc') pat += Math.max(0, z * W - irpf - pat); }
     return { a, bi, rAh, gen, hoy: irpf0 + hoyC + hoyE, nuevo: irpf + pat };
@@ -299,7 +308,8 @@ function balance() {
   const T = topeZ();
   $('p-zt-b').hidden = G.lim !== 'sin';
   $('p-zt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zt));
-  $('p-zt-n').textContent = !G.zt ? 'Sin tope: la cuota no depende de la renta ni del patrimonio total.' : 'Patrimonio y Grandes Fortunas no pueden sumar más del ' + dec(100 * G.zt, 0) + ' % del patrimonio sujeto. Sustituye al límite con el IRPF: no depende de la renta declarada.';
+  $('p-zt-n').textContent = !G.zt ? 'Sin tope: se paga la cuota entera. Con tope, IRPF, Patrimonio y Grandes Fortunas no pueden sumar más de ese porcentaje del patrimonio (la idea de Zucman, como máximo en lugar de como mínimo).'
+    : 'IRPF, Patrimonio y Grandes Fortunas no pueden sumar más del ' + dec(100 * G.zt, 0) + ' % del patrimonio sujeto: se rebajan los dos impuestos patrimoniales. Exacto en los contribuyentes tipo; en la recaudación es una estimación, porque falta el IRPF de cada contribuyente (microdatos).';
   $('p-rmax-n').textContent = G.lim === 'vig' ? 'Hoy la cuota de Patrimonio se rebaja hasta que, sumada a la del IRPF, no pase del 60 % de la base del IRPF, pero nunca más del 80 %. Pulsa «Eliminar» para cambiar el tope.'
     : Rm === 0 ? 'Sin límite: se paga la cuota entera. Mueve la barra para un límite parcial.' : 'Límite parcial: la rebaja no puede pasar del ' + pcR + ' % de la cuota. El 60 % de la base del IRPF no cambia.';
   ['a-ini', 'a-top', 't-top', 's-top'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 1) + ' %');
@@ -342,12 +352,17 @@ function balance() {
     const S = c => D.ccaa.reduce((s, cc) => { const p = patrimonio(cc, c); return s + p[0] + p[1]; }, 0), a = S('inf'), b = S('sup');
     $('g-split').innerHTML += `<p class="nota">Límite con una rebaja máxima del ${pcR} %: según cuántos contribuyentes de cada tramo estén en el tope, el efecto mecánico está entre ${smeur(Math.min(a, b))} y ${smeur(Math.max(a, b))}; se muestra el punto medio.</p>`;
   }
-  if (T && Math.abs(neto('pat')) >= 0.05) $('g-split').innerHTML += `<p class="nota">Tope del ${dec(100 * T, 0)} % del patrimonio: se aplica al patrimonio medio de cada tramo de declarantes. Como el tipo medio crece con el patrimonio, dentro de cada tramo hay contribuyentes por encima del tope que la media no recoge: la rebaja que supone el tope puede estar infravalorada.</p>`;
+  if (T) {
+    const zr = G.zrep, S = m => { G.zrep = m; const v = D.ccaa.reduce((s, cc) => { const p = patrimonio(cc); return s + p[0] + p[1]; }, 0); G.zrep = zr; return v; };
+    const a = S('prop'), b = S('cap');
+    $('g-split').innerHTML += `<p class="nota"><b>Valor estimado.</b> Tope del ${dec(100 * T, 0)} % del patrimonio sobre IRPF, Patrimonio y Grandes Fortunas: falta el IRPF de cada contribuyente (se podrá calcular con los microdatos solicitados). La Agencia Tributaria publica la cuota del IRPF de los declarantes del Patrimonio de cada comunidad (${miles(D.ccaa.reduce((s, cc) => s + D.irpf_ip[cc], 0))} M€ en 2024), pero no por tramo de patrimonio. Repartida en proporción al patrimonio, el efecto mecánico de Patrimonio sería ${smeur(Math.min(a, b))}; por igual entre declarantes, ${smeur(Math.max(a, b))}. Se muestra el reparto intermedio. El tope se aplica, además, al patrimonio medio de cada tramo.</p>`;
+  }
   const co = D.lim_cotas, soloLim = G.lim === 'sin' && G.rmax === 0 && !T && !G.arm && !G.au.tar && !G.au.min && !G.au.sinbon && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
   if (soloLim) $('g-cotas').textContent = 'Suprimir el límite conjunto con las normas vigentes aporta ' + miles(co.central) + ' M€ según el modelo. Con los datos declarados y el tope legal del 80 %, el efecto está entre ' + miles(co.inf) + ' y ' + miles(co.sup) + ' M€.';
   // mismo texto en los dos modos (solo cambia una palabra), para que la cifra no se mueva al cambiar de modo
   $('g-total-n').innerHTML = 'al año para el conjunto de las 15 comunidades y el Estado. Patrimonio (datos de 2024): ' + (G.resp ? 'con elusión' : 'efecto mecánico') + '. Sucesiones (2023) e IRPF (2024): efecto mecánico.' +
+    (topeZ() ? ' <span class="chip">Estimación: falta el IRPF por contribuyente</span>' : '') +
     (G.lim === 'zuc' ? ' <span class="chip">No incluye el mínimo Zucman</span>' : '');
   // barra del total y barras por comunidad, con signo
   const totP = K.map(k => ['t-' + k, neto(k)]), mT = modoSigno(totP.map(x => x[1]));
@@ -364,7 +379,7 @@ function balance() {
   $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)}<br>${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
   $('g-chip').innerHTML = '<span class="chip">supuestos ilustrativos</span>';
   $('g-nota').textContent = 'Nombre: tamaño del patrimonio · perfil de renta (renta normal: 3 % del patrimonio, y en el de patrimonio alto también 40.000 € de salario; directivo: 150.000 € de salario y 2 %; renta minimizada: 0,1 % a 0,3 %). Renta anual: la declarada en el IRPF, arriba la del trabajo (base general) y abajo la del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
-    (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : G.lim === 'sin' ? 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada' + (topeZ() ? ', pero Patrimonio y Grandes Fortunas no pasan juntos del ' + dec(100 * topeZ(), 0) + ' % del patrimonio.' : '.') : 'Con el mínimo Zucman, quien paga menos de ese porcentaje de su patrimonio entre IRPF e impuestos patrimoniales abona la diferencia.');
+    (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : G.lim === 'sin' ? 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada' + (topeZ() ? ', pero IRPF, Patrimonio y Grandes Fortunas no pasan juntos del ' + dec(100 * topeZ(), 0) + ' % del patrimonio (cálculo exacto en los contribuyentes tipo).' : '.') : 'Con el mínimo Zucman, quien paga menos de ese porcentaje de su patrimonio entre IRPF e impuestos patrimoniales abona la diferencia.');
 }
 
 /* ================= Histórico ================= */
@@ -443,7 +458,7 @@ $('t-vig').addEventListener('click', () => { G.tra = VIGT.map(r => r.slice()); $
 if (!D.tra) { $('t-bloque').hidden = true; $('t-gris').hidden = false; $('t-falta').textContent = 'Falta: ' + D.tra_falta; }
 else $('t-nota').textContent = 'Validación: el modelo, calibrado solo con la cuota estatal, predice la cuota autonómica de cada comunidad con un error del ' + dec(D.tra_err[0], 2) + ' % en mediana y del ' + dec(D.tra_err[1], 2) + ' % como máximo. Los cambios que solo afectan a rentas de más de 150.000 € dependen de un reparto dentro del tramo que no se puede contrastar. No incorpora comportamiento ni cambios en deducciones.';
 $('p-vig').addEventListener('click', () => {
-  G.tabla = VIG.map(r => r.slice()); G.lim = 'vig'; G.zt = 0.02; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
+  G.tabla = VIG.map(r => r.slice()); G.lim = 'vig'; G.zt = 0; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
   $('p-lim').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o.dataset.v === 'vig')); pintaTabla(); balance();
 });
 seg('h-imp', v => { H.imp = v; historico(); });

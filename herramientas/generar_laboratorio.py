@@ -104,6 +104,11 @@ out["exceso_libre"] = {cc: round(max(0.0, obs[(ANIO_IP, cc)]["exceso_limite"][1]
                                                                                  - obs[(ANIO_IP, cc)]["ci_ajustada"][1])), 2)
                        for cc in CC}
 
+# Cuota íntegra del IRPF que declaran los contribuyentes del IP de cada comunidad (AEAT 2024, casilla 034 del límite
+# conjunto), M€. Para estimar el tope sobre el patrimonio que cuenta el IRPF: no se publica por tramo de patrimonio.
+out["irpf_ip"] = {r["ccaa"]: round(float(r["importe_meur"]), 2) for r in csv.DictReader(open("datos/ip_ccaa.csv", encoding="utf-8"))
+                  if r["anio"] == str(ANIO_IP) and r["variable"] == "cuota_irpf" and r["ccaa"] in CC}
+
 # ---------- 3 bis'. Respuesta de los contribuyentes en el Patrimonio (motor.banda_conductual)
 from motor import banda_conductual as BC
 _c = BC.compensacion()
