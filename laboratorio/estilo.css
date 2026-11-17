@@ -124,3 +124,6 @@ td,th{white-space:nowrap}td:first-child{white-space:normal}
 #g-split .nota{margin:2px 0 8px}
 th small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
 td small{display:block;color:var(--tenue);font-size:11.5px}
+
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.prosa ul{margin:6px 0 10px 18px;padding:0}.prosa li{margin:4px 0}

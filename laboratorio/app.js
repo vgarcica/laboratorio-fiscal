@@ -15,21 +15,22 @@ function redondo(x) { const m = x < 1e6 ? 1e4 : x < 1e7 ? 5e4 : 5e5; return Math
 function seg(id, fn) { $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { $(id).querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); fn(b.dataset.v); })); }
 // Barra con signo. modo: 'pos' (todo suma: desde la izquierda), 'neg' (todo resta: desde la derecha) o 'mix' (eje en
 // el centro, las restas hacia la izquierda y las sumas hacia la derecha). escala: el mayor recorrido de una barra.
+const EPS = 0.05;                         // M€: por debajo, el panel muestra «0 M€»
 function modoSigno(valores) {
-  const p = valores.some(v => v > 1e-9), n = valores.some(v => v < -1e-9);
+  const p = valores.some(v => v >= EPS), n = valores.some(v => v <= -EPS);
   return p && n ? 'mix' : n ? 'neg' : 'pos';
 }
 function trazos(partes, escala, modo) {
   const ancho = modo === 'mix' ? 50 : 100, e = escala > 0 ? ancho / escala : 0;
   let der = modo === 'mix' ? 50 : 0, izq = modo === 'mix' ? 50 : 100, h = '';
   for (const [cl, v] of partes) {
-    if (v > 1e-9) { const w = v * e; h += `<i class="${cl}" style="left:${der}%;width:${w}%"></i>`; der += w; }
-    else if (v < -1e-9) { const w = -v * e; izq -= w; h += `<i class="${cl} neg" style="left:${izq}%;width:${w}%"></i>`; }
+    if (v >= EPS && modo !== 'neg') { const w = v * e; h += `<i class="${cl}" style="left:${der}%;width:${w}%"></i>`; der += w; }
+    else if (v <= -EPS && modo !== 'pos') { const w = -v * e; izq -= w; h += `<i class="${cl} neg" style="left:${izq}%;width:${w}%"></i>`; }
   }
   return h;
 }
 function recorrido(partes, modo) {
-  const p = partes.reduce((s, x) => s + Math.max(0, x[1]), 0), n = partes.reduce((s, x) => s + Math.max(0, -x[1]), 0);
+  const p = partes.reduce((s, x) => s + (x[1] >= EPS ? x[1] : 0), 0), n = partes.reduce((s, x) => s + (x[1] <= -EPS ? -x[1] : 0), 0);
   return modo === 'pos' ? p : modo === 'neg' ? n : Math.max(p, n);
 }
 function filaS(nom, partes, escala, modo, val) {
@@ -75,7 +76,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false }, suelo: false, isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: false, isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -170,6 +171,16 @@ function patrimonio(cc, inferior) {        // [comunidades, Estado] en M€
   }
   return [dc / 1e6, de / 1e6];
 }
+// Respuesta de los contribuyentes en el Patrimonio: factor sobre el efecto mecánico de una comunidad según su signo.
+// Devuelve [central, el de menor respuesta, el de mayor respuesta]. Sin límite conjunto, la vía de elusión del
+// límite desaparece: la compensación se reduce en D.resp.via_limite y el rango llega a la compensación completa.
+function factoresResp(v) {
+  if (!G.resp || Math.abs(v) < 1e-9) return [1, 1, 1];
+  const r = v > 0 ? D.resp.subidas : D.resp.bajadas;
+  if (G.lim === 'sin') { const c = r.agregada * (1 - D.resp.via_limite); return [1 + c, 1 + c, 1 + r.agregada]; }
+  return [1 + r.agregada, 1 + r.q3, 1 + r.q1];
+}
+const conResp = (p, i = 0) => { const f = factoresResp(p[0] + p[1])[i]; return [p[0] * f, p[1] * f]; };
 function cuotaAh(tabla, b) {               // tabla: [[desde en €, tipo en %]]
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -259,11 +270,18 @@ function balance() {
   const K = ['pat', 'suc', 'cap', 'tra'], hay = k => k !== 'tra' || !!D.tra;
   const nom = { pat: 'Patrimonio', suc: 'Sucesiones', cap: 'IRPF capital', tra: 'IRPF trabajo' };
   // por comunidad y por impuesto: [lo que ganan las comunidades, lo que gana el Estado]
-  const filas = D.ccaa.map(cc => ({ cc, pat: patrimonio(cc), suc: [sucesiones(cc), 0], cap: capital(cc), tra: trabajo(cc) }));
+  const filas = D.ccaa.map(cc => { const p = patrimonio(cc); return { cc, patMec: p, pat: conResp(p), patA: conResp(p, 1), patB: conResp(p, 2), suc: [sucesiones(cc), 0], cap: capital(cc), tra: trabajo(cc) }; });
   const tot = k => [0, 1].map(a => filas.reduce((s, r) => s + r[k][a], 0)), t = Object.fromEntries(K.map(k => [k, tot(k)]));
   const neto = k => t[k][0] + t[k][1], total = K.reduce((s, k) => s + neto(k), 0);
   K.forEach(k => $('g-r-' + k).textContent = hay(k) ? smeur(neto(k)) : 'sin datos');
   $('g-total').textContent = smeur(total);
+  let nResp = '';
+  if (G.resp) {
+    const S = k => filas.reduce((s, r) => s + r[k][0] + r[k][1], 0), a = S('patA'), b = S('patB');
+    nResp = Math.abs(S('patMec')) < 0.05 ? 'Con respuesta: sin cambios en el Patrimonio, el resto sigue siendo mecánico.' :
+      'Patrimonio con respuesta de los contribuyentes: ' + smeur(neto('pat')) + ' (entre ' + smeur(Math.min(a, b)) + ' y ' + smeur(Math.max(a, b)) +
+      '), frente a ' + smeur(S('patMec')) + ' de efecto mecánico' + (G.lim === 'sin' ? '. Sin límite conjunto se cierra la principal vía de elusión: la compensación se reduce un 92,6 %; el otro extremo del rango supone que la elusión se desplaza a otras vías.' : '. Compensación observada en el primer año de las reformas autonómicas.') + ' Sucesiones e IRPF siguen siendo mecánicos.';
+  }
   $('u-tar-o').textContent = (G.au.tar > 0 ? '+' : G.au.tar < 0 ? '−' : '') + Math.abs(G.au.tar) + ' %';
   $('u-min-o').textContent = G.au.min ? (G.au.min > 0 ? '+' : '−') + miles(Math.abs(G.au.min) * 1000) + ' €' : 'sin cambio';
   // desglose: una fila por impuesto modificado, con su reparto entre comunidades y Estado
@@ -273,17 +291,18 @@ function balance() {
     h = '<table class="desglose"><thead><tr><th>Impuesto</th><th>Comunidades</th><th>Estado</th><th>Total</th></tr></thead><tbody>' +
       usados.map(k => `<tr><td><i class="t-${k}"></i>${nom[k]}</td><td>${smeur(t[k][0])}</td><td>${smeur(t[k][1])}</td><td>${smeur(neto(k))}</td></tr>`).join('') + '</tbody>' +
       (usados.length > 1 ? `<tfoot><tr><td>Total</td><td>${smeur(usados.reduce((s, k) => s + t[k][0], 0))}</td><td>${smeur(usados.reduce((s, k) => s + t[k][1], 0))}</td><td>${smeur(total)}</td></tr></tfoot>` : '') + '</table>';
-    if (G.lim === 'vig' && (G.au.tar || G.au.min || G.arm)) {
+    if (G.lim === 'vig' && (G.au.tar || G.au.min || G.arm) && !G.resp) {
       const inf = D.ccaa.reduce((s, cc) => { const p = patrimonio(cc, true); return s + p[0] + p[1]; }, 0);
       if (Math.abs(inf - neto('pat')) > 0.05) h += `<p class="nota">Patrimonio: según cuánta subida absorba el límite conjunto, el efecto está entre ${smeur(Math.min(inf, neto('pat')))} y ${smeur(Math.max(inf, neto('pat')))}.</p>`;
     }
     if (usados.includes('cap') && ahorro('MAD') !== 0) h += '<p class="nota">IRPF capital: el cambio de la escala del ahorro se reparte por mitad entre el Estado y las comunidades, como sus dos mitades vigentes.</p>';
   }
+  if (nResp) h += `<p class="nota">${nResp}</p>`;
   $('g-split').innerHTML = h;
   const co = D.lim_cotas, soloLim = G.lim === 'sin' && !G.arm && !G.au.tar && !G.au.min && !G.au.sinbon && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
   if (soloLim) $('g-cotas').textContent = 'Suprimir el límite conjunto con las normas vigentes aporta ' + miles(co.central) + ' M€ según el modelo. Con los datos declarados y el tope legal del 80 %, el efecto está entre ' + miles(co.inf) + ' y ' + miles(co.sup) + ' M€.';
-  $('g-total-n').innerHTML = 'al año para el conjunto de las 15 comunidades y el Estado. Efecto mecánico: Patrimonio con datos de 2024, Sucesiones de 2023 e IRPF de 2024.' +
+  $('g-total-n').innerHTML = 'al año para el conjunto de las 15 comunidades y el Estado. ' + (G.resp ? 'Patrimonio con respuesta de los contribuyentes; el resto, efecto mecánico.' : 'Efecto mecánico.') + ' Patrimonio con datos de 2024, Sucesiones de 2023 e IRPF de 2024.' +
     (G.lim === 'zuc' ? ' <span class="chip">No incluye el mínimo Zucman</span>' : '');
   // barra del total y barras por comunidad, con signo
   const totP = K.map(k => ['t-' + k, neto(k)]), mT = modoSigno(totP.map(x => x[1]));
@@ -297,9 +316,9 @@ function balance() {
   $('g-ccaa').innerHTML = filas.map(r => filaS(D.nombres[r.cc], partes(r), esc, modo, smeur(suma(r)))).join('');
   // contribuyentes tipo
   const arq = arquetipos($('g-res').value), pat = w => w >= 1e8 ? miles(w / 1e6) + ' M€' : dec(w / 1e6, 1) + ' M€';
-  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)} / ${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
+  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)}<br>${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
   $('g-chip').innerHTML = '<span class="chip">supuestos ilustrativos</span>';
-  $('g-nota').textContent = 'Renta anual: la declarada en el IRPF, del trabajo (base general) y del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
+  $('g-nota').textContent = 'Nombre: tamaño del patrimonio · perfil de renta (renta normal: 3 % del patrimonio; directivo: 150.000 € de salario y 2 %; renta minimizada: 0,1 % a 0,3 %). Renta anual: la declarada en el IRPF, arriba la del trabajo (base general) y abajo la del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
     (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : G.lim === 'sin' ? 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada.' : 'Con el mínimo Zucman, quien paga menos de ese porcentaje de su patrimonio entre IRPF e impuestos patrimoniales abona la diferencia.');
 }
 
@@ -345,6 +364,7 @@ seg('c-imp', v => { C.imp = v; ponImporte(v === 'ip' ? 5e6 : 8e5); calc(); });
 ['c-rango', 'c-anio', 'c-rend', 'c-gr'].forEach(id => $(id).addEventListener('input', calc));
 seg('g-pest', v => { G.pest = v; ['pat', 'suc', 'cap', 'tra'].forEach(k => $('g-' + k).hidden = k !== v); });
 seg('p-lim', v => { G.lim = v; balance(); });
+seg('g-resp', v => { G.resp = v === 'resp'; balance(); });
 ['p-min', 'p-top', 'p-k'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
 ['p-zuc', 's-niv', 's-inc', 'k-pts', 'g-res'].forEach(id => $(id).addEventListener('input', balance));
 $('p-arm').addEventListener('change', e => { G.arm = e.target.checked; balance(); });

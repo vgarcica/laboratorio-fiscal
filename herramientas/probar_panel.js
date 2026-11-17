@@ -53,6 +53,13 @@ if (run('!!D.tra')) {
   run('balance()'); out.suelo_vigente.desglose = el('g-split').innerHTML; out.suelo_vigente.arq = run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.hoy))");
   run('G.suelo = false');
 }
+// respuesta de los contribuyentes en el Patrimonio
+const patR = i => run(`D.ccaa.reduce((s, cc) => { const p = conResp(patrimonio(cc), ${i}); return s + p[0] + p[1]; }, 0)`);
+run("G.resp = true; G.au = { tar: 10, min: 0, sinbon: false }"); run('balance()');
+out.resp_tarifas = { mec: run(suma2('patrimonio')), central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML, total: el('g-total').textContent };
+run("G.au = { tar: 0, min: 0, sinbon: false }; G.lim = 'sin'"); run('balance()');
+out.resp_sinlim = { mec: run(suma2('patrimonio')), central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML };
+run("G.resp = false; G.lim = 'vig'"); run('balance()');
 el('s-niv').value = 100; out.sucesiones_100 = run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)');
 el('s-inc').value = 30; run('balance()'); out.isd_tabla_reparto = el('s-tabla').innerHTML; el('s-inc').value = 0;
 el('s-ini').value = 10; el('s-top').value = 30; el('s-k').value = 4; run('proponerIsd()'); out.isd_4tramos = { tabla: run('G.isd'), total: run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)') };

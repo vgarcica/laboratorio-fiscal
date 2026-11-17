@@ -29,6 +29,11 @@ from .extraer_estadisticas import DATOS
 from .ip import CCAA_REGIMEN_COMUN
 
 EXCLUIDAS = {("AND", 2022), ("GAL", 2022), ("GAL", 2023)}      # las mismas que en motor.comportamiento
+# Parte del impacto recaudatorio de la elusión del IP que se produce a través del límite conjunto (cambios en la
+# composición de activos y rentas para aprovecharlo): Mas-Montserrat, Durán-Cabré y Esteller-Moré (2025), Journal of
+# Public Economics 246, resumen. Declaraciones de Cataluña, 2011-2015. Lo usa el panel: sin límite conjunto, esa vía
+# de elusión desaparece y la compensación se reduce en esta proporción.
+VIA_LIMITE = 0.926
 
 
 def compensacion():

@@ -271,9 +271,29 @@ def test_panel_escala_de_sucesiones(panel):
 
 def test_panel_contribuyentes_tipo(panel):
     a = {r[0]: r for r in panel["arquetipos"]}
-    assert len(a) == 8 and "Milmillonario que minimiza la renta declarada" in a
-    t = a["Trabajador de clase media"]
+    assert len(a) == 8 and "Milmillonario · renta minimizada" in a
+    t = a["Clase media · asalariado"]
     assert t[4] == pytest.approx(25_600, abs=100) and t[5] == 1_000            # salario medio de 2024 y 1 % de 100.000 €
-    assert a["Directivo con patrimonio medio-alto"][4:6] == [150_000, 100_000]
-    assert "25.600 € / 1.000 €" in panel["arq_tabla"] and " → " in panel["arq_tabla"]
+    assert a["Patrimonio muy alto · directivo"][4:6] == [150_000, 100_000]
+    assert "25.600 €<br>1.000 €" in panel["arq_tabla"] and " → " in panel["arq_tabla"]
+
+
+def test_panel_respuesta_de_los_contribuyentes(panel):
+    """Con respuesta: el Patrimonio aplica la compensación observada en las subidas (−23,5 %; cuartiles −3,4 % y −43 %).
+    Sin límite conjunto, la compensación se reduce un 92,6 % (vía del límite, Mas-Montserrat et al., 2025)."""
+    from motor import banda_conductual as B
+    c = B.compensacion()["subidas"]
+    r = panel["resp_tarifas"]
+    assert r["central"] == pytest.approx(r["mec"] * (1 + c["agregada"]), rel=1e-3)
+    assert r["a"] == pytest.approx(r["mec"] * (1 + c["q3"]), rel=1e-3) and r["b"] == pytest.approx(r["mec"] * (1 + c["q1"]), rel=1e-3)
+    assert "frente a +142 M€ de efecto mecánico" in r["nota"]
+    s = panel["resp_sinlim"]
+    assert s["central"] == pytest.approx(s["mec"] * (1 + c["agregada"] * (1 - B.VIA_LIMITE)), rel=1e-3)
+    assert s["b"] == pytest.approx(s["mec"] * (1 + c["agregada"]), rel=1e-3)
+    assert "principal vía de elusión" in s["nota"]
+
+
+def test_panel_minimo_zucman_en_gris():
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    assert 'data-v="zuc" aria-pressed="false" disabled' in html and "Mínimo Zucman, en gris" in html
 

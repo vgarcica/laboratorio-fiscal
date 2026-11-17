@@ -79,12 +79,11 @@ except AH.FaltanDatos:
     SALARIO_MEDIO = 0
     print("AVISO: sin tablas de la base general; el trabajador de clase media queda sin salario")
 out["salario_medio"] = SALARIO_MEDIO
-ARQ = [("Trabajador de clase media", 1e5, 0.01, SALARIO_MEDIO), ("Ahorrador acomodado", 1.5e6, 0.03, 0),
-       ("Directivo con patrimonio medio-alto", 5e6, 0.02, 150_000),
-       ("Patrimonio medio-alto con renta normal", 5e6, 0.03, 0), ("Gran patrimonio con renta normal", 30e6, 0.03, 0),
-       ("Rentista que minimiza la renta declarada", 30e6, 0.003, 0),
-       ("Gran fortuna que minimiza la renta declarada", 150e6, 0.002, 0),
-       ("Milmillonario que minimiza la renta declarada", 1e9, 0.001, 0)]
+# Nombres sistemáticos: tamaño del patrimonio · perfil de renta (asalariado, directivo, renta normal, renta minimizada)
+ARQ = [("Clase media · asalariado", 1e5, 0.01, SALARIO_MEDIO), ("Patrimonio alto · renta normal", 1.5e6, 0.03, 0),
+       ("Patrimonio muy alto · directivo", 5e6, 0.02, 150_000), ("Patrimonio muy alto · renta normal", 5e6, 0.03, 0),
+       ("Gran patrimonio · renta normal", 30e6, 0.03, 0), ("Gran patrimonio · renta minimizada", 30e6, 0.003, 0),
+       ("Gran fortuna · renta minimizada", 150e6, 0.002, 0), ("Milmillonario · renta minimizada", 1e9, 0.001, 0)]
 out["arq_def"] = [dict(nombre=n, patrimonio=w, rend=r, general=g) for n, w, r, g in ARQ]
 out["arq"] = {}
 for cc in CC:
@@ -99,6 +98,12 @@ for cc in CC:
     # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro]
     out["arq"][cc] = filas
 out["limite"] = dict(pct=est["limite_conjunto"]["pct_base_irpf"], red_max=est["limite_conjunto"]["reduccion_maxima"])
+
+# ---------- 3 bis'. Respuesta de los contribuyentes en el Patrimonio (motor.banda_conductual)
+from motor import banda_conductual as BC
+_c = BC.compensacion()
+out["resp"] = {k: {x: round(v[x], 4) for x in ("agregada", "q1", "q3")} | {"n": v["n"]} for k, v in _c.items()}
+out["resp"]["via_limite"] = BC.VIA_LIMITE
 
 # ---------- 3 bis. Cotas del límite conjunto y armonización completa (motor.limite_conjunto, motor.armonizacion)
 _, _s = LC.analizar(ANIO_IP, tramos, obs)

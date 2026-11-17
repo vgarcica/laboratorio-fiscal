@@ -2,7 +2,7 @@
 <header>
   <div>
     <h1>Laboratorio fiscal de la tributación del capital</h1>
-    <p class="sub">Patrimonio, Grandes Fortunas, Sucesiones e IRPF del ahorro en las 15 comunidades de régimen común. Prototipo: efectos mecánicos, sin reacciones de los contribuyentes.</p>
+    <p class="sub">Patrimonio, Grandes Fortunas, Sucesiones e IRPF en las 15 comunidades de régimen común. Prototipo. Por defecto muestra el efecto mecánico, sin reacción de los contribuyentes; en el configurador se puede añadir una estimación de su respuesta en el Patrimonio para ver una cifra más realista.</p>
   </div>
   <nav aria-label="Secciones">
     <a href="#calculadora">Calculadora</a>
@@ -50,7 +50,8 @@
     <div class="grupo" id="g-pat">
       <p class="ayuda">Impuesto estatal armonizado sobre el patrimonio. <b>Los tramos y tipos de partida son los del Impuesto de Grandes Fortunas vigente</b> (Ley 38/2022): 1,7 % desde 3,7 M€ de patrimonio sujeto, 2,1 % desde 6,0 M€ y 3,5 % desde 11,4 M€, es decir, desde 3, 5,3 y 10,7 M€ tras su mínimo exento de 700.000 €. Es el nivel que hoy rige como mínimo en toda España: se paga la diferencia con lo pagado a la comunidad.</p>
       <div><span class="etq">Límite conjunto con el IRPF</span>
-        <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button><button type="button" data-v="zuc" aria-pressed="false">Mínimo Zucman</button></div></div>
+        <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button><button type="button" data-v="zuc" aria-pressed="false" disabled title="En preparación">Mínimo Zucman</button></div>
+        <p class="falta" style="margin:6px 0 0">Mínimo Zucman, en gris. Falta: el IRPF y el patrimonio de cada contribuyente a la vez; la Agencia Tributaria solo publica totales. Se podrá calcular con la muestra de microdatos solicitada.</p></div>
       <div class="ctl" id="p-zuc-b" hidden><div class="cab"><label for="p-zuc" style="margin:0">Impuesto mínimo sobre el patrimonio</label><output id="p-zuc-o"></output></div>
         <input type="range" id="p-zuc" min="0.5" max="3" step="0.1" value="2">
         <p class="ayuda">Sustituye al límite conjunto. Solo se calcula en los arquetipos: para la recaudación faltan el patrimonio exento y el IRPF de cada contribuyente.</p></div>
@@ -132,6 +133,7 @@
 
   <div class="panel">
     <h2>Balance de la reforma</h2>
+    <div class="seg" id="g-resp" style="max-width:520px;margin-bottom:10px"><button type="button" data-v="mec" aria-pressed="true">Efecto mecánico</button><button type="button" data-v="resp" aria-pressed="false">Con respuesta de los contribuyentes</button></div>
     <div class="total"><b id="g-total"></b><span id="g-total-n"></span></div>
     <div id="g-split"></div>
     <p class="nota" id="g-cotas" hidden></p>
@@ -141,7 +143,7 @@
     <div class="cols" id="g-ccaa"></div>
     <h3>Quién lo paga: contribuyentes tipo <span id="g-chip"></span></h3>
     <div class="ctl" style="max-width:260px;margin-bottom:8px"><label for="g-res">Comunidad de residencia</label><select id="g-res"></select></div>
-    <div class="tabla"><table><thead><tr><th>Contribuyente</th><th>Patrimonio</th><th>Renta anual<small>trabajo / capital</small></th><th>Paga hoy</th><th>Pagaría</th><th>Cambio</th><th>Carga sobre el patrimonio<small>hoy → pagaría</small></th></tr></thead><tbody id="g-arq"></tbody></table></div>
+    <div class="tabla"><table><thead><tr><th>Contribuyente</th><th>Patrimonio</th><th>Renta anual<small>trabajo<br>capital</small></th><th>Paga hoy</th><th>Pagaría</th><th>Cambio</th><th>Carga sobre el patrimonio<small>hoy → pagaría</small></th></tr></thead><tbody id="g-arq"></tbody></table></div>
     <p class="nota" id="g-nota"></p>
   </div>
 </section>
@@ -169,13 +171,21 @@
     <p><b>Armonización completa y límite conjunto.</b> La armonización aplica en las 15 comunidades la mayor de dos cuotas, la propia o la estatal, sin bonificaciones generales. Al eliminar el límite conjunto con las normas vigentes se muestran las cotas del efecto, obtenidas con datos declarados y el tope legal del 80 %.</p>
     <p><b>IRPF trabajo (2024).</b> El rediseño de la escala general estatal se calcula sobre la base general de cada comunidad por tramos de renta, con el mínimo personal y familiar calibrado para reproducir la cuota estatal declarada (63.095 M€). El modelo no usa la cuota autonómica y la predice, con la escala propia de cada comunidad, con un error del 0,26 % en mediana y del 1,57 % como máximo; de 2011 a 2024 el error mediano no pasa del 0,26 %. No incluye deducciones ni comportamiento.</p>
     <p><b>Normas autonómicas del Patrimonio.</b> Las tres palancas (tarifas, mínimo exento y bonificaciones) se aplican a la norma de 2024 de cada comunidad. Con el límite conjunto vigente se da un intervalo: el valor alto mantiene la parte de cuota que hoy absorbe el límite y el bajo supone que el límite absorbe toda la subida de quienes ya lo tienen activo.</p>
-    <p><b>Contribuyentes tipo.</b> Su IRPF sale del motor de IRPF del proyecto: escala estatal y escala autonómica de la comunidad elegida para el salario, y escala del ahorro para el rendimiento del patrimonio, con el mínimo del contribuyente.</p>
-    <p><b>Contribuyentes tipo.</b> Son supuestos ilustrativos, no datos: toda su renta es del ahorro y su patrimonio está sujeto por entero. El mínimo Zucman se aplica sobre ese patrimonio sujeto y descuenta el IRPF y los impuestos patrimoniales ya pagados.</p>
+    <p><b>Contribuyentes tipo.</b> Supuestos ilustrativos, no datos: patrimonio sujeto por entero y renta declarada en dos partes, trabajo (base general) y capital (base del ahorro). Nombre: tamaño del patrimonio · perfil de renta. Renta normal: el 3 % del patrimonio; directivo: 150.000 € de salario y el 2 %; renta minimizada: entre el 0,1 % y el 0,3 %; asalariado de clase media: la base general media de 2024. El IRPF sale del motor de IRPF del proyecto, con la escala autonómica de la comunidad elegida y el mínimo del contribuyente. «Carga sobre el patrimonio»: impuestos del año (IRPF, Patrimonio y Grandes Fortunas) divididos por el patrimonio.</p>
     <h2>Histórico</h2>
     <p>Recaudación líquida por tributos cedidos (Ministerio de Hacienda, 2012–2023) dividida por la base imponible general y del ahorro del IRPF de cada comunidad (Agencia Tributaria). El Impuesto de Grandes Fortunas lo recauda el Estado y no figura. Los gobiernos se clasifican por el partido de la presidencia; es una simplificación y los regionalistas y las coaliciones transversales aparecen en gris.</p>
-    <h2>Qué no hace</h2>
-    <p>Todo es mecánico: nadie cambia de residencia, ni reorganiza su patrimonio, ni dona antes. Si la reforma es estatal desaparece el incentivo a mudarse entre comunidades, pero siguen la salida al extranjero y, sobre todo, la elusión. En las reformas autonómicas observadas entre 2012 y 2024, la recaudación del primer año se desvió entre un 23 % y un 31 % del efecto mecánico.</p>
-    <p>No incluye País Vasco ni Navarra. No sustituye a una liquidación real: faltan exenciones como la empresa familiar.</p>
+    <h2>Respuesta de los contribuyentes</h2>
+    <p>Por defecto, todo es mecánico: nadie cambia de residencia, ni reorganiza su patrimonio, ni dona antes. Con «Con respuesta de los contribuyentes» el Patrimonio incorpora lo siguiente:</p>
+    <ul>
+      <li><b>Incorporado: compensación observada.</b> En las diez subidas autonómicas de 2013 a 2024 la recaudación del primer año quedó un 23 % por debajo del efecto mecánico (entre el 3 % y el 43 % según la reforma); en las nueve bajadas, la caída fue un 31 % menor. Recoge elusión y cambios de comunidad. Es la respuesta del primer año, no la de largo plazo.</li>
+      <li><b>Incorporado: límite conjunto.</b> Es la principal vía de elusión del impuesto: según Mas-Montserrat, Durán-Cabré y Esteller-Moré (2025), el 92,6 % del efecto recaudatorio de la elusión en Cataluña llegó por cambios en la composición de activos y rentas para aprovechar el límite. Si se elimina, el panel reduce la compensación en esa proporción y da como rango la compensación completa, por si la elusión se desplaza a otras vías.</li>
+      <li><b>No incorporado: empresa familiar y activos exentos.</b> En 2024 los declarantes tenían 398.000 M€ en acciones exentas, el 40 % del patrimonio declarado. Es la otra gran vía, pero falta su distribución por tramos y comunidades.</li>
+      <li><b>No corregido: movilidad entre comunidades.</b> Está dentro de la compensación observada. Una reforma común a todas, como la armonización, la reduciría, así que en esos casos la respuesta está sobrestimada.</li>
+      <li><b>No incorporado: salida al extranjero.</b> Limitada porque los bienes situados en España siguen tributando y existe la tributación de salida; no hay una estimación española fiable.</li>
+      <li><b>No incorporado: Sucesiones e IRPF.</b> Sin una estimación española verificada con estos datos.</li>
+    </ul>
+    <p>No incluye País Vasco ni Navarra.</p>
+    <p>No sustituye a una liquidación real: faltan exenciones como la empresa familiar.</p>
     <p class="aviso">Prototipo de trabajo, noviembre de 2026. Las reglas de herencias entre hermanos y sobrinos y la clasificación de gobiernos están pendientes de revisión.</p>
   </div>
 </section>
