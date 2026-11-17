@@ -23,10 +23,11 @@ global.addEventListener = () => {};
 vm.runInThisContext('const D = ' + fs.readFileSync(path.join(L, 'datos.json'), 'utf8') + ';');
 vm.runInThisContext(fs.readFileSync(path.join(L, 'app.js'), 'utf8'));
 const run = c => vm.runInThisContext(c);
+const suma2 = f => `D.ccaa.reduce((s, cc) => { const v = ${f}(cc); return s + v[0] + v[1]; }, 0)`;
 const pat = () => run('D.ccaa.map(cc => patrimonio(cc)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])');
 const porCcaa = f => run(`Object.fromEntries(D.ccaa.map(cc => [cc, ${f}(cc)]))`);
 const out = {};
-out.defecto = { pat: pat(), ahorro: run('D.ccaa.reduce((s, cc) => s + capital(cc), 0)'), total: el('g-total').textContent };
+out.defecto = { pat: pat(), ahorro: run(suma2('capital')), total: el('g-total').textContent };
 run("G.lim = 'sin'"); out.sin_limite = { pat: pat(), por_ccaa: porCcaa('patrimonio') };
 run('balance()'); out.sin_limite.cotas = el('g-cotas').textContent; out.sin_limite.cotas_oculto = el('g-cotas').hidden;
 run("G.lim = 'vig'; G.arm = true"); out.arm_con_limite = { pat: pat() };
@@ -34,7 +35,7 @@ run("G.lim = 'sin'"); out.arm_sin_limite = { pat: pat() };
 run("G.lim = 'vig'; G.arm = false");
 const banda = () => [pat(), run('D.ccaa.map(cc => patrimonio(cc, true)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])')];
 run('G.au = { tar: 10, min: 0, sinbon: false }'); out.tarifas_mas10 = banda(); out.tarifas_mas10_mad = run("patrimonio('MAD')");
-run('balance()'); out.tarifas_mas10_texto = el('g-split').textContent;
+run('balance()'); out.tarifas_mas10_texto = el('g-split').innerHTML;
 run('G.au = { tar: 0, min: -100, sinbon: false }'); out.minimo_menos100 = banda();
 run('G.au = { tar: 0, min: 0, sinbon: true }'); out.sin_bonificaciones = pat();
 run('G.au = { tar: 0, min: 0, sinbon: false }');
@@ -44,12 +45,25 @@ if (run('!!D.aho')) {
   run('G.aho = VIGA.map(r => r.slice())');
 }
 if (run('!!D.tra')) {
-  run('G.tra = VIGT.map(r => [r[0], r[1] + 1])'); out.trabajo_mas1 = { total: run('D.ccaa.reduce((s, cc) => s + trabajo(cc), 0)'), por_ccaa: porCcaa('trabajo') };
-  run('G.tra = VIGT.map((r, i) => [r[0], r[1] + (i === VIGT.length - 1 ? 1 : 0)])'); out.trabajo_top = run('D.ccaa.reduce((s, cc) => s + trabajo(cc), 0)');
+  run('G.tra = VIGT.map(r => [r[0], r[1] + 1])'); out.trabajo_mas1 = { total: run(suma2('trabajo')), por_ccaa: run('Object.fromEntries(D.ccaa.map(cc => [cc, trabajo(cc)[1]]))') };
+  run('G.tra = VIGT.map((r, i) => [r[0], r[1] + (i === VIGT.length - 1 ? 1 : 0)])'); out.trabajo_top = run(suma2('trabajo'));
   run('balance()'); out.trabajo_arq = run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.hoy))");
-  run('G.tra = VIGT.map(r => r.slice())'); out.trabajo_vig = run('D.ccaa.reduce((s, cc) => s + trabajo(cc), 0)');
+  run('G.tra = VIGT.map(r => r.slice())'); out.trabajo_vig = run(suma2('trabajo'));
+  run('G.suelo = true'); out.suelo_vigente = { ccaa: run('Object.fromEntries(D.ccaa.map(cc => [cc, trabajo(cc)]))') };
+  run('balance()'); out.suelo_vigente.desglose = el('g-split').innerHTML; out.suelo_vigente.arq = run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.hoy))");
+  run('G.suelo = false');
 }
-el('s-niv').value = 100; out.sucesiones_100 = run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)'); el('s-niv').value = 0;
-run('balance()'); out.arquetipos = run("arquetipos('MAD').map(r => [r.a.nombre, Math.round(r.bi), Math.round(r.hoy), Math.round(r.nuevo)])");
-out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split').textContent };
+el('s-niv').value = 100; out.sucesiones_100 = run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)');
+el('s-inc').value = 30; run('balance()'); out.isd_tabla_reparto = el('s-tabla').innerHTML; el('s-inc').value = 0;
+el('s-ini').value = 10; el('s-top').value = 30; el('s-k').value = 4; run('proponerIsd()'); out.isd_4tramos = { tabla: run('G.isd'), total: run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)') };
+run('G.isd = VIGS.map(r => r.slice())'); el('s-niv').value = 0;
+// armonización combinada con las palancas, y barras con signo
+run("G.arm = true; G.au = { tar: -20, min: 0, sinbon: false }"); out.arm_palancas = { pat: pat(), inf: run('D.ccaa.map(cc => patrimonio(cc, true)).reduce((s, p) => s + p[0] + p[1], 0)') };
+run("G.arm = false"); out.tarifas_menos20 = pat(); run('balance()'); out.barras_neg = { apila: el('g-apila').className, ccaa: el('g-ccaa').innerHTML.slice(0, 400) };
+run("G.au = { tar: 0, min: 0, sinbon: false }; G.tra = VIGT.map(r => [r[0], r[1] - 1])"); el('k-pts').value = 1; run('balance()');
+out.barras_mix = { apila: el('g-apila').className, ccaa: el('g-ccaa').innerHTML.slice(0, 600), desglose: el('g-split').innerHTML };
+run('G.tra = VIGT.map(r => r.slice())'); el('k-pts').value = 0;
+run('balance()'); out.arquetipos = run("arquetipos('MAD').map(r => [r.a.nombre, Math.round(r.bi), Math.round(r.hoy), Math.round(r.nuevo), Math.round(r.gen), Math.round(r.rAh)])");
+out.arq_tabla = el('g-arq').innerHTML.slice(0, 700);
+out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split').innerHTML };
 console.log(JSON.stringify(out));

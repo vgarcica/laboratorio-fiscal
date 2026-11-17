@@ -173,7 +173,7 @@ def test_panel_reproduce_el_agregado_del_trabajo(panel, tra):
     top = sum(TR.efecto(tra, 2024, Te[:-1] + [(Te[-1][0], Te[-1][1] + 0.01)]).values())
     assert panel["trabajo_top"] == pytest.approx(top, rel=1e-3)
     assert panel["trabajo_vig"] == 0
-    assert panel["trabajo_arq"][1] <= 1          # el directivo, con 150.000 € de salario, no llega al último tramo
+    assert panel["trabajo_arq"][2] <= 1          # el directivo, con 150.000 € de salario, no llega al último tramo
 
 
 # --------------------------------------------------------------------------- palancas autonómicas (cuadro 2, 2024)
@@ -227,3 +227,53 @@ def test_validacion_fuera_de_muestra_en_todos_los_ejercicios():
     assert len(filas) == 28
     for r in filas:
         assert r["error_mediano_pct"] < 1.0 and r["error_maximo_pct"] < 2.5, (r["anio"], r["base"])
+
+
+# --------------------------------------------------------------------------- ronda del 17/11/2026
+def test_panel_suelo_autonomico_del_trabajo(panel, tra):
+    """Con la escala estatal vigente como suelo de la autonómica: Σ w·max(0, cuota estatal − cuota autonómica), por
+    comunidad, igual que en el motor. Solo ganan las comunidades; Cataluña, con una escala más alta, no gana nada."""
+    Te = [(f[0], f[2]) for f in irpf.escala_general_estatal(2024).filas]
+    total = 0.0
+    for cc, r in tra.items():
+        Ta = [(f[0], f[2]) for f in irpf.escala_general_autonomica(cc, 2024).filas]
+        q = lambda T, b, m: AH.cuota(T, b) - AH.cuota(T, min(m, b))      # noqa: E731
+        v = sum(w * max(0.0, q(Te, b, m) - q(Ta, b, m)) for w, b, m in TR.puntos(r["cal"])) / 1e6
+        c, e = panel["suelo_vigente"]["ccaa"][cc]
+        assert c == pytest.approx(v, rel=1e-3, abs=0.05) and e == 0, cc
+        total += v
+    assert panel["suelo_vigente"]["ccaa"]["CAT"][0] == 0
+    assert panel["suelo_vigente"]["ccaa"]["MAD"][0] > 0.6 * total            # la mayor parte, en Madrid
+    assert "IRPF trabajo" in panel["suelo_vigente"]["desglose"]
+
+
+def test_panel_armonizacion_combina_con_las_palancas(panel, arm):
+    _, s = arm
+    assert panel["arm_con_limite"]["pat"][0] == pytest.approx(s["arm_ccaa_max"], abs=0.5)
+    # con las tarifas autonómicas un 20 % más bajas el suelo estatal compensa casi todo: se recauda más que sin armonizar
+    assert panel["tarifas_menos20"][0] < 0 < panel["arm_palancas"]["inf"] <= panel["arm_palancas"]["pat"][0] < s["arm_ccaa_max"]
+
+
+def test_panel_barras_con_signo(panel):
+    assert panel["barras_neg"]["apila"] == "apila s neg"
+    assert panel["barras_mix"]["apila"] == "apila s mix" and 'class="pista s mix"' in panel["barras_mix"]["ccaa"]
+    assert ' neg" style="left:' in panel["barras_mix"]["ccaa"]
+    for x in ("IRPF capital", "IRPF trabajo", "<tfoot>"):
+        assert x in panel["barras_mix"]["desglose"]
+
+
+def test_panel_escala_de_sucesiones(panel):
+    t = panel["isd_4tramos"]["tabla"]
+    assert [r[0] for r in t] == [0, 39943.26, 79880.52, 797555.08]          # umbrales de la tarifa estatal
+    assert [r[1] for r in t] == [10, 16.67, 23.33, 30]
+    assert "<td>5,35</td>" in panel["isd_tabla_reparto"]                     # 7,65 % × (1 − 0,3) con reparto +30 %
+
+
+def test_panel_contribuyentes_tipo(panel):
+    a = {r[0]: r for r in panel["arquetipos"]}
+    assert len(a) == 8 and "Milmillonario que minimiza la renta declarada" in a
+    t = a["Trabajador de clase media"]
+    assert t[4] == pytest.approx(25_600, abs=100) and t[5] == 1_000            # salario medio de 2024 y 1 % de 100.000 €
+    assert a["Directivo con patrimonio medio-alto"][4:6] == [150_000, 100_000]
+    assert "25.600 € / 1.000 €" in panel["arq_tabla"] and " → " in panel["arq_tabla"]
+

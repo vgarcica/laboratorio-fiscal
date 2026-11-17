@@ -13,6 +13,28 @@ function interp(xs, ys, x) {
 }
 function redondo(x) { const m = x < 1e6 ? 1e4 : x < 1e7 ? 5e4 : 5e5; return Math.round(x / m) * m; }
 function seg(id, fn) { $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { $(id).querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); fn(b.dataset.v); })); }
+// Barra con signo. modo: 'pos' (todo suma: desde la izquierda), 'neg' (todo resta: desde la derecha) o 'mix' (eje en
+// el centro, las restas hacia la izquierda y las sumas hacia la derecha). escala: el mayor recorrido de una barra.
+function modoSigno(valores) {
+  const p = valores.some(v => v > 1e-9), n = valores.some(v => v < -1e-9);
+  return p && n ? 'mix' : n ? 'neg' : 'pos';
+}
+function trazos(partes, escala, modo) {
+  const ancho = modo === 'mix' ? 50 : 100, e = escala > 0 ? ancho / escala : 0;
+  let der = modo === 'mix' ? 50 : 0, izq = modo === 'mix' ? 50 : 100, h = '';
+  for (const [cl, v] of partes) {
+    if (v > 1e-9) { const w = v * e; h += `<i class="${cl}" style="left:${der}%;width:${w}%"></i>`; der += w; }
+    else if (v < -1e-9) { const w = -v * e; izq -= w; h += `<i class="${cl} neg" style="left:${izq}%;width:${w}%"></i>`; }
+  }
+  return h;
+}
+function recorrido(partes, modo) {
+  const p = partes.reduce((s, x) => s + Math.max(0, x[1]), 0), n = partes.reduce((s, x) => s + Math.max(0, -x[1]), 0);
+  return modo === 'pos' ? p : modo === 'neg' ? n : Math.max(p, n);
+}
+function filaS(nom, partes, escala, modo, val) {
+  return `<div class="fila"><span class="nom" title="${nom}">${nom}</span><span class="pista s ${modo}">${trazos(partes, escala, modo)}</span><span class="val">${val}</span></div>`;
+}
 function fila(nom, partes, max, val, sub) {
   const anch = partes.map(p => `<i class="${p[0]}" style="width:${max > 0 ? Math.max(0, 100 * p[1] / max) : 0}%"></i>`).join('');
   return `<div class="fila"><span class="nom" title="${nom}">${nom}</span><span class="pista">${anch}</span><span class="val">${val}${sub ? `<small>${sub}</small>` : ''}</span></div>`;
@@ -53,7 +75,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false } };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -74,14 +96,34 @@ function pintaTabla() {
     G.tabla.sort((a, b) => a[0] - b[0]); pintaTabla(); balance();
   })));
 }
+// Escala del mínimo de Sucesiones: G.isd = [[desde €, tipo %]] (de partida, la tarifa estatal). El tipo aplicado a cada
+// tramo es tipo × nivel × (1 + reparto × posición del tramo respecto al centro, entre −1 y 1).
+const VIGS = D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]);
+const factorIsd = (i, n, niv, inc) => niv * Math.max(0, 1 + (n > 1 ? inc * (i - (n - 1) / 2) / ((n - 1) / 2) : 0));
 function tarifaISD(bl, niv, inc) {
-  const t = D.isd_estatal.tarifa; let q = 0;
-  for (let i = 0; i < t.length; i++) {
-    const d = t[i][0], h = i + 1 < t.length ? t[i + 1][0] : Infinity;
-    if (bl > d) q += (Math.min(bl, h) - d) * t[i][1] * niv * Math.max(0, 1 + inc * (i - 7.5) / 7.5);
+  const t = G.isd, n = t.length; let q = 0;
+  for (let i = 0; i < n; i++) {
+    const d = t[i][0], h = i + 1 < n ? t[i + 1][0] : Infinity;
+    if (bl > d) q += (Math.min(bl, h) - d) * t[i][1] / 100 * factorIsd(i, n, niv, inc);
   }
   return q;
 }
+function proponerIsd() {                   // umbrales tomados de la tarifa estatal; tipos lineales
+  const t0 = +$('s-ini').value, top = +$('s-top').value, k = +$('s-k').value, N = VIGS.length;
+  G.isd = Array.from({ length: k }, (_, i) => [VIGS[k === 1 ? 0 : Math.round(i * (N - 1) / (k - 1))][0],
+    Math.round((k === 1 ? top : t0 + (top - t0) * i / (k - 1)) * 100) / 100]);
+}
+function pintaTablaIsd() {
+  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100, n = G.isd.length;
+  $('s-tabla').innerHTML = G.isd.map((r, i) => `<tr><td><input id="s-d${i}" inputmode="decimal" value="${miles(r[0])}" aria-label="Tramo ${i + 1}: desde"${i ? '' : ' disabled'}></td><td><input id="s-t${i}" inputmode="decimal" value="${dec(r[1], 2)}" aria-label="Tramo ${i + 1}: tipo"></td><td>${niv ? dec(r[1] * factorIsd(i, n, niv, inc), 2) : '—'}</td></tr>`).join('');
+  G.isd.forEach((_, i) => ['d', 't'].forEach((c, j) => $(`s-${c}${i}`).addEventListener('change', e => {
+    const v = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.'));
+    if (isFinite(v) && v >= 0 && (j || i)) G.isd[i][j] = v;
+    G.isd.sort((a, b) => a[0] - b[0]); activaIsd(); pintaTablaIsd(); balance();
+  })));
+}
+// tocar la escala sin nivel no haría nada: se activa el mínimo al 100 %
+function activaIsd() { if (!+$('s-niv').value) $('s-niv').value = 100; }
 function bonif(spec, base, tl, g) {       // réplica de motor.ip._bonificacion con el impuesto estatal vigente
   const t = spec.tipo || 'ninguna';
   if (t === 'ninguna') return 0;
@@ -108,18 +150,21 @@ function tarifaE(filas, base) {            // filas: [[desde en €, tipo en tan
 // Cuota de la comunidad con las palancas autonómicas: [tras el límite (cota superior), tras el límite (cota inferior),
 // sin límite]. Réplica de motor.ponderar: la cota superior mantiene la fracción absorbida por el límite; la inferior
 // supone que el límite absorbe todo el aumento de quienes ya lo tienen activo.
+// Con armonización completa, la cuota es la mayor entre la propia (con las palancas) y la estatal (motor.armonizacion).
 function propia(cc, m, f, tlL, tlNL) {
   const u = G.au;
-  if (!u.tar && !u.min) return [tlL, tlL, tlNL];
-  const r = D.reg[cc], ci = (1 + u.tar / 100) * tarifaE(r.filas, Math.max(0, m - Math.max(0, r.min + u.min * 1000)));
+  if (!u.tar && !u.min && !G.arm) return [tlL, tlL, tlNL];
+  const r = D.reg[cc];
+  let ci = u.tar || u.min ? (1 + u.tar / 100) * tarifaE(r.filas, Math.max(0, m - Math.max(0, r.min + u.min * 1000))) : tlNL;
+  if (G.arm) ci = Math.max(ci, tarifaE(D.reg_est.filas, Math.max(0, m - D.reg_est.min)));
   const sup = ci * (1 - f);
   return [sup, ci >= tlNL ? tlL + (ci - tlNL) * (1 - Math.min(1, f / 0.8)) : sup, ci];
 }
 function patrimonio(cc, inferior) {        // [comunidades, Estado] en M€
   let dc = 0, de = 0;
-  for (const [n, m, f, tlL, tlNL, , , arm] of D.pat[cc]) {
+  for (const [n, m, f, tlL, tlNL] of D.pat[cc]) {
     const fg = 1 - Math.min(0.8, D.mu * f), g = tarifa(G.tabla, m), g0 = tarifa(VIG, m) * fg, pr = propia(cc, m, f, tlL, tlNL);
-    const cL = G.arm ? arm * (1 - f) : pr[inferior ? 1 : 0], cNL = G.arm ? arm : pr[2];
+    const cL = pr[inferior ? 1 : 0], cNL = pr[2];
     const hoy = pagos(cc, m, tlL, g0), nuevo = G.lim === 'vig' ? pg(cc, m, cL, g * fg) : pg(cc, m, cNL, g);
     dc += n * (nuevo[0] - hoy[0]); de += n * (nuevo[1] - hoy[1]);
   }
@@ -157,15 +202,19 @@ function sucesiones(cc) {
   for (const [w, , bl, coef, vig] of D.suc[cc]) d += w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig);
   return d / 1e6;
 }
-const capital = cc => $('k-pts').value / 100 * D.irpf_ahorro[cc] + ahorro(cc);
+// IRPF capital: [comunidades, Estado]. Los puntos adicionales son un recargo estatal. La escala del ahorro la fija la ley
+// estatal en dos mitades iguales (la autonómica se cede a la comunidad): un cambio de la escala total se reparte por mitad.
+const capital = cc => { const a = ahorro(cc); return [a / 2, $('k-pts').value / 100 * D.irpf_ahorro[cc] + a / 2]; };
 // cuota íntegra general estatal de una base con su mínimo personal: escala(base) − escala(mínimo)
 const cuotaGen = (tabla, b, m) => cuotaAh(tabla, b) - cuotaAh(tabla, Math.min(m, b));
 const dTra = (b, m) => cuotaGen(G.tra, b, m) - cuotaGen(VIGT, b, m);
-function trabajo(cc) {                     // rediseño de la escala general estatal; lo recauda el Estado
-  if (!D.tra) return 0;
-  let d = 0;
-  for (const [w, b, m] of D.tra[cc]) d += w * dTra(b, m);
-  return d / 1e6;
+// suelo autonómico: la cuota autonómica de cada contribuyente es al menos la de la escala de los controles
+const dSuelo = (cc, b, m) => G.suelo ? Math.max(0, cuotaGen(G.tra, b, m) - cuotaGen(D.tra_aut[cc], b, m)) : 0;
+function trabajo(cc) {                     // [comunidades, Estado] en M€
+  if (!D.tra) return [0, 0];
+  let de = 0, dc = 0;
+  for (const [w, b, m] of D.tra[cc]) { de += w * dTra(b, m); dc += w * dSuelo(cc, b, m); }
+  return [dc / 1e6, de / 1e6];
 }
 function proponerTra() {
   const t0 = +$('t-ini').value, top = +$('t-top').value, k = +$('t-k').value;
@@ -182,8 +231,10 @@ function pintaTablaTra() {
 function arquetipos(cc) {
   const pts = $('k-pts').value / 100, z = $('p-zuc').value / 100;
   return D.arq_def.map((a, i) => {
-    const [bi, irpf0, hoyC, hoyE, tlL, tlNL0, rAh, armQ] = D.arq[cc][i], W = a.patrimonio, g = tarifa(G.tabla, W);
-    const tlNL = G.arm ? armQ : propia(cc, W, 0, tlNL0, tlNL0)[2], irpf = irpf0 + pts * rAh + cuotaAh(G.aho, rAh) - cuotaAh(VIGA, rAh) + dTra(a.general || 0, D.minimo);
+    const [bi, irpf0, hoyC, hoyE, tlL, tlNL0, rAh] = D.arq[cc][i], W = a.patrimonio, g = tarifa(G.tabla, W), gen = a.general || 0;
+    const mGen = Math.min(D.minimo, gen), mAh = D.minimo - mGen;     // el mínimo se aplica primero a la base general
+    const tlNL = propia(cc, W, 0, tlNL0, tlNL0)[2];
+    const irpf = irpf0 + pts * rAh + cuotaGen(G.aho, rAh, mAh) - cuotaGen(VIGA, rAh, mAh) + dTra(gen, mGen) + dSuelo(cc, gen, mGen);
     let pat;
     if (G.lim === 'vig') {
       // el IRPF adicional agranda la reducción por límite de la cuota autonómica y de la estatal
@@ -191,48 +242,64 @@ function arquetipos(cc) {
       const gl = g - Math.min(Math.max(0, irpf + tl + g - D.limite.pct * bi), D.limite.red_max * g);
       const p = pg(cc, W, tl, gl); pat = p[0] + p[1];
     } else { const p = pg(cc, W, tlNL, g); pat = p[0] + p[1]; if (G.lim === 'zuc') pat += Math.max(0, z * W - irpf - pat); }
-    return { a, bi, hoy: irpf0 + hoyC + hoyE, nuevo: irpf + pat };
+    return { a, bi, rAh, gen, hoy: irpf0 + hoyC + hoyE, nuevo: irpf + pat };
   });
 }
 function balance() {
   ['p-min', 'p-top', 'p-k', 'p-zuc', 's-niv', 's-inc', 'k-pts'].forEach(id => {
     const v = +$(id).value, o = $(id + '-o');
-    o.textContent = id === 'p-min' ? dec(v, 1) + ' M€' : id === 'p-k' ? v : id === 's-niv' ? (v ? v + ' % de la norma estatal' : 'sin mínimo') :
-      id === 's-inc' ? (v > 0 ? 'más carga arriba (+' + v + ' %)' : v < 0 ? 'más carga abajo (' + v + ' %)' : 'como la tarifa estatal') : dec(v, id === 'k-pts' ? 2 : 1) + (id === 'k-pts' ? ' puntos' : ' %');
+    o.textContent = id === 'p-min' ? dec(v, 1) + ' M€' : id === 'p-k' ? v : id === 's-niv' ? (v ? v + ' % de la escala' : 'sin mínimo') :
+      id === 's-inc' ? (v > 0 ? 'más carga arriba (+' + v + ' %)' : v < 0 ? 'más carga abajo (' + v + ' %)' : 'como la escala') : dec(v, id === 'k-pts' ? 2 : 1) + (id === 'k-pts' ? ' puntos' : ' %');
   });
   $('p-zuc-b').hidden = G.lim !== 'zuc';
-  ['a-ini', 'a-top', 't-top'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 1) + ' %');
-  $('t-ini-o').textContent = dec(+$('t-ini').value, 2) + ' %'; $('a-k-o').textContent = $('a-k').value; $('t-k-o').textContent = $('t-k').value;
+  ['a-ini', 'a-top', 't-top', 's-top'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 1) + ' %');
+  ['t-ini', 's-ini'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 2) + ' %');
+  ['a-k', 't-k', 's-k'].forEach(id => $(id + '-o').textContent = $(id).value);
+  pintaTablaIsd();
   const K = ['pat', 'suc', 'cap', 'tra'], hay = k => k !== 'tra' || !!D.tra;
-  const filas = D.ccaa.map(cc => { const p = patrimonio(cc); return { cc, pat: p[0] + p[1], patC: p[0], patE: p[1], suc: sucesiones(cc), cap: capital(cc), tra: trabajo(cc) }; });
-  const T = k => filas.reduce((s, r) => s + r[k], 0), t = Object.fromEntries(K.map(k => [k, T(k)])), total = K.reduce((s, k) => s + t[k], 0);
-  K.forEach(k => $('g-r-' + k).textContent = hay(k) ? smeur(t[k]) : 'sin datos');
+  const nom = { pat: 'Patrimonio', suc: 'Sucesiones', cap: 'IRPF capital', tra: 'IRPF trabajo' };
+  // por comunidad y por impuesto: [lo que ganan las comunidades, lo que gana el Estado]
+  const filas = D.ccaa.map(cc => ({ cc, pat: patrimonio(cc), suc: [sucesiones(cc), 0], cap: capital(cc), tra: trabajo(cc) }));
+  const tot = k => [0, 1].map(a => filas.reduce((s, r) => s + r[k][a], 0)), t = Object.fromEntries(K.map(k => [k, tot(k)]));
+  const neto = k => t[k][0] + t[k][1], total = K.reduce((s, k) => s + neto(k), 0);
+  K.forEach(k => $('g-r-' + k).textContent = hay(k) ? smeur(neto(k)) : 'sin datos');
   $('g-total').textContent = smeur(total);
   $('u-tar-o').textContent = (G.au.tar > 0 ? '+' : G.au.tar < 0 ? '−' : '') + Math.abs(G.au.tar) + ' %';
   $('u-min-o').textContent = G.au.min ? (G.au.min > 0 ? '+' : '−') + miles(Math.abs(G.au.min) * 1000) + ' €' : 'sin cambio';
-  let banda = '';
-  if (G.lim === 'vig' && !G.arm && (G.au.tar || G.au.min)) {
-    const inf = D.ccaa.reduce((s, cc) => { const p = patrimonio(cc, true); return s + p[0] + p[1]; }, 0);
-    if (Math.abs(inf - t.pat) > 0.05) banda = ' Según cuánta subida absorba el límite conjunto, el efecto está entre ' + smeur(Math.min(inf, t.pat)) + ' y ' + smeur(Math.max(inf, t.pat)) + '.';
+  // desglose: una fila por impuesto modificado, con su reparto entre comunidades y Estado
+  const usados = K.filter(k => Math.abs(t[k][0]) >= 0.05 || Math.abs(t[k][1]) >= 0.05);
+  let h = '';
+  if (usados.length) {
+    h = '<table class="desglose"><thead><tr><th>Impuesto</th><th>Comunidades</th><th>Estado</th><th>Total</th></tr></thead><tbody>' +
+      usados.map(k => `<tr><td><i class="t-${k}"></i>${nom[k]}</td><td>${smeur(t[k][0])}</td><td>${smeur(t[k][1])}</td><td>${smeur(neto(k))}</td></tr>`).join('') + '</tbody>' +
+      (usados.length > 1 ? `<tfoot><tr><td>Total</td><td>${smeur(usados.reduce((s, k) => s + t[k][0], 0))}</td><td>${smeur(usados.reduce((s, k) => s + t[k][1], 0))}</td><td>${smeur(total)}</td></tr></tfoot>` : '') + '</table>';
+    if (G.lim === 'vig' && (G.au.tar || G.au.min || G.arm)) {
+      const inf = D.ccaa.reduce((s, cc) => { const p = patrimonio(cc, true); return s + p[0] + p[1]; }, 0);
+      if (Math.abs(inf - neto('pat')) > 0.05) h += `<p class="nota">Patrimonio: según cuánta subida absorba el límite conjunto, el efecto está entre ${smeur(Math.min(inf, neto('pat')))} y ${smeur(Math.max(inf, neto('pat')))}.</p>`;
+    }
+    if (usados.includes('cap') && ahorro('MAD') !== 0) h += '<p class="nota">IRPF capital: el cambio de la escala del ahorro se reparte por mitad entre el Estado y las comunidades, como sus dos mitades vigentes.</p>';
   }
-  $('g-split').textContent = Math.abs(t.pat) < 0.05 ? '' : 'Patrimonio: ' + smeur(T('patC')) + ' para las comunidades y ' + smeur(T('patE')) + ' para el Estado.' + banda;
-  const co = D.lim_cotas, soloLim = G.lim === 'sin' && !G.arm && JSON.stringify(G.tabla) === JSON.stringify(VIG);
+  $('g-split').innerHTML = h;
+  const co = D.lim_cotas, soloLim = G.lim === 'sin' && !G.arm && !G.au.tar && !G.au.min && !G.au.sinbon && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
   if (soloLim) $('g-cotas').textContent = 'Suprimir el límite conjunto con las normas vigentes aporta ' + miles(co.central) + ' M€ según el modelo. Con los datos declarados y el tope legal del 80 %, el efecto está entre ' + miles(co.inf) + ' y ' + miles(co.sup) + ' M€.';
   $('g-total-n').innerHTML = 'al año para el conjunto de las 15 comunidades y el Estado. Efecto mecánico: Patrimonio con datos de 2024, Sucesiones de 2023 e IRPF de 2024.' +
     (G.lim === 'zuc' ? ' <span class="chip">No incluye el mínimo Zucman</span>' : '');
-  const pos = K.map(k => [k, Math.max(0, t[k])]), sp = pos.reduce((s, r) => s + r[1], 0);
-  $('g-apila').innerHTML = pos.map(([k, v]) => `<i class="t-${k}" style="width:${sp > 0 ? 100 * v / sp : 0}%"></i>`).join('');
-  const nom = { pat: 'Patrimonio', suc: 'Sucesiones', cap: 'IRPF capital', tra: 'IRPF trabajo' };
-  $('g-ley').innerHTML = K.map(k => `<span><i class="t-${k}"></i>${nom[k]}: ${hay(k) ? smeur(t[k]) : 'sin datos'}</span>`).join('');
-  const suma = r => K.reduce((s, k) => s + r[k], 0);
+  // barra del total y barras por comunidad, con signo
+  const totP = K.map(k => ['t-' + k, neto(k)]), mT = modoSigno(totP.map(x => x[1]));
+  $('g-apila').className = 'apila s ' + mT;
+  $('g-apila').innerHTML = trazos(totP, recorrido(totP, mT), mT);
+  $('g-ley').innerHTML = K.map(k => `<span><i class="t-${k}"></i>${nom[k]}: ${hay(k) ? smeur(neto(k)) : 'sin datos'}</span>`).join('');
+  const partes = r => K.map(k => ['t-' + k, r[k][0] + r[k][1]]), suma = r => partes(r).reduce((s, x) => s + x[1], 0);
   filas.sort((a, b) => suma(b) - suma(a));
-  const max = Math.max(...filas.map(r => K.reduce((s, k) => s + Math.max(0, r[k]), 0)), 1);
-  $('g-ccaa').innerHTML = filas.map(r => fila(D.nombres[r.cc], K.map(k => ['t-' + k, r[k]]), max, smeur(suma(r)))).join('');
-  const arq = arquetipos($('g-res').value);
-  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${dec(r.a.patrimonio / 1e6, 1)} M€</td><td>${eur(r.bi)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
+  const modo = modoSigno(filas.flatMap(r => partes(r).map(x => x[1])));
+  const esc = Math.max(...filas.map(r => recorrido(partes(r), modo)), 1e-9);
+  $('g-ccaa').innerHTML = filas.map(r => filaS(D.nombres[r.cc], partes(r), esc, modo, smeur(suma(r)))).join('');
+  // contribuyentes tipo
+  const arq = arquetipos($('g-res').value), pat = w => w >= 1e8 ? miles(w / 1e6) + ' M€' : dec(w / 1e6, 1) + ' M€';
+  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)} / ${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
   $('g-chip').innerHTML = '<span class="chip">supuestos ilustrativos</span>';
-  $('g-nota').textContent = 'Paga hoy y pagaría suman el IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Las herencias no entran en los contribuyentes tipo. ' +
+  $('g-nota').textContent = 'Renta anual: la declarada en el IRPF, del trabajo (base general) y del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
     (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : G.lim === 'sin' ? 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada.' : 'Con el mínimo Zucman, quien paga menos de ese porcentaje de su patrimonio entre IRPF e impuestos patrimoniales abona la diferencia.');
 }
 
@@ -281,6 +348,9 @@ seg('p-lim', v => { G.lim = v; balance(); });
 ['p-min', 'p-top', 'p-k'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
 ['p-zuc', 's-niv', 's-inc', 'k-pts', 'g-res'].forEach(id => $(id).addEventListener('input', balance));
 $('p-arm').addEventListener('change', e => { G.arm = e.target.checked; balance(); });
+$('t-suelo').addEventListener('change', e => { G.suelo = e.target.checked; balance(); });
+['s-ini', 's-top', 's-k'].forEach(id => $(id).addEventListener('input', () => { proponerIsd(); activaIsd(); balance(); }));
+$('s-vig').addEventListener('click', () => { G.isd = VIGS.map(r => r.slice()); $('s-ini').value = 7.65; $('s-top').value = 34; $('s-k').value = 16; $('s-inc').value = 0; balance(); });
 $('u-tar').addEventListener('input', e => { G.au.tar = +e.target.value; balance(); });
 $('u-min').addEventListener('input', e => { G.au.min = +e.target.value; balance(); });
 $('u-bon').addEventListener('change', e => { G.au.sinbon = e.target.checked; balance(); });
@@ -288,7 +358,7 @@ $('u-bon').addEventListener('change', e => { G.au.sinbon = e.target.checked; bal
 $('a-vig').addEventListener('click', () => { G.aho = VIGA.map(r => r.slice()); $('a-ini').value = 19; $('a-top').value = 28; $('a-k').value = 5; pintaTablaAh(); balance(); });
 if (!D.aho) { $('a-bloque').hidden = true; $('a-gris').hidden = false; $('a-falta').textContent = 'Falta: ' + D.aho_falta; }
 ['t-ini', 't-top', 't-k'].forEach(id => $(id).addEventListener('input', () => { proponerTra(); pintaTablaTra(); balance(); }));
-$('t-vig').addEventListener('click', () => { G.tra = VIGT.map(r => r.slice()); $('t-ini').value = 9.5; $('t-top').value = 24.5; $('t-k').value = 6; pintaTablaTra(); balance(); });
+$('t-vig').addEventListener('click', () => { G.tra = VIGT.map(r => r.slice()); $('t-ini').value = 9.5; $('t-top').value = 24.5; $('t-k').value = 6; G.suelo = false; $('t-suelo').checked = false; pintaTablaTra(); balance(); });
 if (!D.tra) { $('t-bloque').hidden = true; $('t-gris').hidden = false; $('t-falta').textContent = 'Falta: ' + D.tra_falta; }
 else $('t-nota').textContent = 'Validación: el modelo, calibrado solo con la cuota estatal, predice la cuota autonómica de cada comunidad con un error del ' + dec(D.tra_err[0], 2) + ' % en mediana y del ' + dec(D.tra_err[1], 2) + ' % como máximo. Los cambios que solo afectan a rentas de más de 150.000 € dependen de un reparto dentro del tramo que no se puede contrastar. No incorpora comportamiento ni cambios en deducciones.';
 $('p-vig').addEventListener('click', () => {

@@ -15,7 +15,7 @@
 <section class="vista" id="calculadora">
   <div class="panel controles">
     <div><span class="etq">Impuesto</span>
-      <div class="seg" id="c-imp"><button type="button" data-v="ip" aria-pressed="true">Patrimonio</button><button type="button" data-v="isd" aria-pressed="false">Herencia</button></div></div>
+      <div class="seg" id="c-imp"><button type="button" data-v="ip" aria-pressed="true">Patrimonio</button><button type="button" data-v="isd" aria-pressed="false">Sucesiones</button></div></div>
     <div><label for="c-rango" id="c-etq-imp">Patrimonio neto sujeto</label>
       <div class="importe" id="c-importe"></div>
       <input type="range" id="c-rango" min="0" max="1000" value="500"></div>
@@ -48,7 +48,7 @@
       </div></div>
 
     <div class="grupo" id="g-pat">
-      <p class="ayuda">Impuesto estatal armonizado sobre el patrimonio: funciona como el de Grandes Fortunas, que actúa de mínimo en toda España y descuenta lo pagado a la comunidad.</p>
+      <p class="ayuda">Impuesto estatal armonizado sobre el patrimonio. <b>Los tramos y tipos de partida son los del Impuesto de Grandes Fortunas vigente</b> (Ley 38/2022): 1,7 % desde 3,7 M€ de patrimonio sujeto, 2,1 % desde 6,0 M€ y 3,5 % desde 11,4 M€, es decir, desde 3, 5,3 y 10,7 M€ tras su mínimo exento de 700.000 €. Es el nivel que hoy rige como mínimo en toda España: se paga la diferencia con lo pagado a la comunidad.</p>
       <div><span class="etq">Límite conjunto con el IRPF</span>
         <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button><button type="button" data-v="zuc" aria-pressed="false">Mínimo Zucman</button></div></div>
       <div class="ctl" id="p-zuc-b" hidden><div class="cab"><label for="p-zuc" style="margin:0">Impuesto mínimo sobre el patrimonio</label><output id="p-zuc-o"></output></div>
@@ -67,19 +67,27 @@
         <div class="ctl"><div class="cab"><label for="u-min" style="margin:0">Mínimo exento</label><output id="u-min-o"></output></div>
           <input type="range" id="u-min" min="-300" max="300" step="50" value="0"></div>
         <label class="conm"><input type="checkbox" id="u-bon"> Suprimir las bonificaciones generales</label>
-        <p class="ayuda">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p></div>
+        <p class="ayuda">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Suprimir las bonificaciones deja a cada comunidad su propia tarifa y su mínimo: Madrid, por ejemplo, cobraría su tarifa entera. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p></div>
       <div><label class="conm"><input type="checkbox" id="p-arm"> Armonización completa del impuesto autonómico</label>
-        <p class="ayuda">La tarifa y el mínimo exento estatales pasan a ser el suelo en las 15 comunidades y desaparecen las bonificaciones generales. Lo sigue recaudando la comunidad. Se combina con el límite conjunto elegido arriba y deja sin efecto las tres palancas anteriores.</p></div>
+        <p class="ayuda">Además de suprimir las bonificaciones, pone como suelo la tarifa y el mínimo exento estatales del Impuesto sobre el Patrimonio: cada contribuyente paga la mayor de dos cuotas, la de su comunidad (con las palancas de arriba) o la estatal. Afecta a quien tiene una norma propia más baja que la estatal en algún tramo, como Illes Balears y Región de Murcia (mínimo exento de 3 y 3,7 M€). Lo sigue recaudando la comunidad.</p></div>
       <button type="button" class="boton" id="p-vig">Volver a la norma vigente</button>
     </div>
 
     <div class="grupo" id="g-suc" hidden>
-      <p class="ayuda">Mínimo estatal en herencias: cada heredero paga al menos una parte de lo que resultaría de la norma estatal, con sus reducciones y coeficientes.</p>
+      <p class="ayuda">Mínimo estatal en herencias: cada heredero paga al menos lo que resultaría de la escala de abajo, con las reducciones y los coeficientes estatales. De partida, la escala es la tarifa estatal vigente (art. 21 de la Ley 29/1987).</p>
       <div class="ctl"><div class="cab"><label for="s-niv" style="margin:0">Nivel del mínimo</label><output id="s-niv-o"></output></div>
         <input type="range" id="s-niv" min="0" max="150" step="5" value="0"></div>
       <div class="ctl"><div class="cab"><label for="s-inc" style="margin:0">Reparto entre tramos</label><output id="s-inc-o"></output></div>
         <input type="range" id="s-inc" min="-50" max="50" step="5" value="0"></div>
-      <p class="ayuda">El reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. Los 16 tramos de la tarifa estatal no cambian. Solo herencias, año 2023. Orden de magnitud.</p>
+      <div class="ctl"><div class="cab"><label for="s-ini" style="margin:0">Tipo del primer tramo</label><output id="s-ini-o"></output></div>
+        <input type="range" id="s-ini" min="0" max="20" step="0.05" value="7.65"></div>
+      <div class="ctl"><div class="cab"><label for="s-top" style="margin:0">Tipo marginal máximo</label><output id="s-top-o"></output></div>
+        <input type="range" id="s-top" min="5" max="50" step="0.5" value="34"></div>
+      <div class="ctl"><div class="cab"><label for="s-k" style="margin:0">Número de tramos</label><output id="s-k-o"></output></div>
+        <input type="range" id="s-k" min="1" max="16" step="1" value="16"></div>
+      <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo (%)</th><th>Aplicado (%)</th></tr></thead><tbody id="s-tabla"></tbody></table>
+      <button type="button" class="boton" id="s-vig">Volver a la tarifa estatal</button>
+      <p class="ayuda">«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. Con menos tramos, los umbrales se toman de la tarifa estatal. Solo herencias, año 2023. Orden de magnitud.</p>
     </div>
 
     <div class="grupo" id="g-cap" hidden>
@@ -113,6 +121,8 @@
         <div class="ctl"><div class="cab"><label for="t-k" style="margin:0">Número de tramos</label><output id="t-k-o"></output></div>
           <input type="range" id="t-k" min="1" max="8" step="1" value="6"></div>
         <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo estatal (%)</th></tr></thead><tbody id="t-tabla"></tbody></table>
+        <label class="conm"><input type="checkbox" id="t-suelo"> Usar esta escala también como suelo de la escala autonómica</label>
+        <p class="ayuda">Con la casilla, cada contribuyente paga a su comunidad al menos lo que le correspondería con la escala de arriba; las comunidades con una escala más alta la mantienen. Lo ganan las comunidades. Hoy afectaría sobre todo a Madrid, cuya escala autonómica va del 8,5 % al 20,5 %, frente al 9,5 % y el 24,5 % de la estatal.</p>
         <button type="button" class="boton" id="t-vig">Volver a la escala vigente</button>
         <p class="ayuda" id="t-nota"></p>
       </div>
@@ -123,15 +133,15 @@
   <div class="panel">
     <h2>Balance de la reforma</h2>
     <div class="total"><b id="g-total"></b><span id="g-total-n"></span></div>
-    <p class="nota" id="g-split"></p>
+    <div id="g-split"></div>
     <p class="nota" id="g-cotas" hidden></p>
     <div class="apila" id="g-apila"></div>
     <div class="leyenda" id="g-ley"></div>
     <h3>Cuánto aporta cada comunidad</h3>
     <div class="cols" id="g-ccaa"></div>
-    <h3>Quién lo paga: seis contribuyentes tipo <span id="g-chip"></span></h3>
+    <h3>Quién lo paga: contribuyentes tipo <span id="g-chip"></span></h3>
     <div class="ctl" style="max-width:260px;margin-bottom:8px"><label for="g-res">Comunidad de residencia</label><select id="g-res"></select></div>
-    <div class="tabla"><table><thead><tr><th>Contribuyente</th><th>Patrimonio</th><th>Renta anual</th><th>Paga hoy</th><th>Pagaría</th><th>Cambio</th><th>% del patrimonio</th></tr></thead><tbody id="g-arq"></tbody></table></div>
+    <div class="tabla"><table><thead><tr><th>Contribuyente</th><th>Patrimonio</th><th>Renta anual<small>trabajo / capital</small></th><th>Paga hoy</th><th>Pagaría</th><th>Cambio</th><th>Carga sobre el patrimonio<small>hoy → pagaría</small></th></tr></thead><tbody id="g-arq"></tbody></table></div>
     <p class="nota" id="g-nota"></p>
   </div>
 </section>

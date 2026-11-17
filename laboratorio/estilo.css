@@ -109,3 +109,18 @@ td,th{white-space:nowrap}td:first-child{white-space:normal}
   .cols{grid-template-columns:minmax(0,1fr)}
   .tabla{overflow-x:auto}
 }
+
+/* Barras con signo: positivas desde la izquierda, negativas desde la derecha y, si hay de los dos signos, desde el centro */
+.fila .pista.s,.apila.s{display:block;position:relative}
+.fila .pista.s i,.apila.s i{position:absolute;top:0;bottom:0}
+.fila .pista.s.mix::after,.apila.s.mix::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px solid var(--tinta);opacity:.55}
+.fila .pista.s i.neg,.apila.s i.neg{opacity:.55;background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(0,0,0,.18) 3px 5px)}
+/* Desglose del balance por impuesto y administración */
+.desglose{width:100%;font-size:13.5px;margin:4px 0 10px;border-collapse:collapse}
+.desglose th,.desglose td{padding:4px 6px;border-bottom:1px solid var(--linea);text-align:right;font-variant-numeric:tabular-nums}
+.desglose th:first-child,.desglose td:first-child{text-align:left}
+.desglose tfoot td{font-weight:600;border-bottom:0}
+.desglose i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#g-split .nota{margin:2px 0 8px}
+th small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
+td small{display:block;color:var(--tenue);font-size:11.5px}

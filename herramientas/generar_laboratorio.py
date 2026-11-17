@@ -59,21 +59,32 @@ for cc in CC:
         g_tl = ip._itsgf_tras_limite(c, ANIO_IP, tl)[1] * (1 - min(0.8, P.MU * f))
         b = min(tl, ip._bonificacion(reg.bonificacion, c, ANIO_IP, tl, g_tl))
         g_pagar = max(0.0, g_tl - (tl - b))
-        # [n, base, fracción absorbida por el límite, cuota CCAA tras límite, cuota CCAA sin límite, hoy CCAA, hoy Estado,
-        #  cuota armonizada (la mayor entre la propia y la estatal)]
-        pts.append([round(n, 2), round(m), round(f, 4), round(tl, 1), round(ci, 1), round(tl - b, 1), round(g_pagar, 1),
-                    round(AR.cuota_armonizada(reg, ANIO_IP, m)[1], 1)])
+        # [n, base, fracción absorbida por el límite, cuota CCAA tras límite, cuota CCAA sin límite, hoy CCAA, hoy Estado]
+        pts.append([round(n, 2), round(m), round(f, 4), round(tl, 1), round(ci, 1), round(tl - b, 1), round(g_pagar, 1)])
     out.setdefault("bonif", {})[cc] = reg.bonificacion
     # norma propia de la comunidad, para las palancas autonómicas: mínimo exento y tarifa [[desde €, tipo]]
     out.setdefault("reg", {})[cc] = dict(min=reg.minimo_exento, filas=[[f[0], f[2]] for f in reg.tarifa.filas])
     out["pat"][cc] = pts
+# tarifa y mínimo estatales del IP: suelo de la armonización completa (la mayor entre la cuota propia y la estatal)
+out["reg_est"] = dict(min=ip.minimo_exento_estatal(ANIO_IP), filas=[[f[0], f[2]] for f in ip.tarifa_ip_estatal(ANIO_IP).filas])
 
 # ---------- 3. Arquetipos (supuestos ilustrativos). El IRPF sale de motor.irpf: escala autonómica de cada
 # comunidad sobre la renta general (salario) y escala del ahorro sobre el rendimiento del patrimonio.
-ARQ = [("Ahorrador acomodado", 1.5e6, 0.03, 0), ("Directivo con patrimonio medio-alto", 5e6, 0.02, 150_000),
+# Salario del trabajador de clase media: base liquidable general media de los declarantes de 2024 (AEAT, total
+# nacional); si no están descargadas las tablas, 0 y se avisa.
+try:
+    _bl = AH.cargar(ANIO_IRPF, ("bl_general",))["TOT"]["bl_general"]["total"]
+    SALARIO_MEDIO = round(_bl[2] / _bl[1], -2)
+except AH.FaltanDatos:
+    SALARIO_MEDIO = 0
+    print("AVISO: sin tablas de la base general; el trabajador de clase media queda sin salario")
+out["salario_medio"] = SALARIO_MEDIO
+ARQ = [("Trabajador de clase media", 1e5, 0.01, SALARIO_MEDIO), ("Ahorrador acomodado", 1.5e6, 0.03, 0),
+       ("Directivo con patrimonio medio-alto", 5e6, 0.02, 150_000),
        ("Patrimonio medio-alto con renta normal", 5e6, 0.03, 0), ("Gran patrimonio con renta normal", 30e6, 0.03, 0),
        ("Rentista que minimiza la renta declarada", 30e6, 0.003, 0),
-       ("Gran fortuna que minimiza la renta declarada", 150e6, 0.002, 0)]
+       ("Gran fortuna que minimiza la renta declarada", 150e6, 0.002, 0),
+       ("Milmillonario que minimiza la renta declarada", 1e9, 0.001, 0)]
 out["arq_def"] = [dict(nombre=n, patrimonio=w, rend=r, general=g) for n, w, r, g in ARQ]
 out["arq"] = {}
 for cc in CC:
@@ -84,9 +95,8 @@ for cc in CC:
         ci = l.ip_cuota_integra
         tl = ci - l.ip_reduccion_limite
         filas.append([round(c.bi_irpf), round(c.cuota_irpf), round(l.ip_a_ingresar), round(l.itsgf_a_ingresar), round(tl), round(ci),
-                      round(r * w), round(AR.cuota_armonizada(reg, ANIO_IP, w)[1])])
-    # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro,
-    #  cuota armonizada]
+                      round(r * w)])
+    # [renta total, IRPF, hoy CCAA, hoy Estado, cuota CCAA tras límite, cuota CCAA sin límite, renta del ahorro]
     out["arq"][cc] = filas
 out["limite"] = dict(pct=est["limite_conjunto"]["pct_base_irpf"], red_max=est["limite_conjunto"]["reduccion_maxima"])
 
@@ -111,6 +121,8 @@ except AH.FaltanDatos as e:
 # ---------- 3 quater. IRPF de la base general: distribución y mínimos calibrados (motor.trabajo_agregado)
 out["tra_vig"] = [[f[0], round(100 * f[2], 4)] for f in irpf.escala_general_estatal(ANIO_IRPF).filas]
 out["minimo"] = irpf.minimo_contribuyente(ANIO_IRPF)
+# escalas autonómicas de la base general (suelo autonómico del configurador del trabajo)
+out["tra_aut"] = {cc: [[f[0], round(100 * f[2], 4)] for f in irpf.escala_general_autonomica(cc, ANIO_IRPF).filas] for cc in CC}
 try:
     _tr = TR.analizar(ANIO_IRPF)
     out["tra"] = {cc: [[round(w, 4), round(x, 1), round(m, 1)] for w, x, m in TR.puntos(_tr[cc]["cal"]) if w * x > 0]
