@@ -186,17 +186,24 @@ for r in csv.DictReader(open("datos/irpf_ccaa_tramos.csv")):
         irpf[(int(r["anio"]), r["ccaa"], r["tabla"][3:-2])] = float(r["importe_eur"]) / 1e6
 out["irpf_ahorro"] = {cc: round(irpf[(ANIO_IRPF, cc, "ahorro")], 1) for cc in CC}
 
-# ---------- 6. Histórico: recaudación por cada 1.000 € de renta declarada en el IRPF
-hist = {"IP": {}, "ISD": {}}
-for r in csv.DictReader(open("datos/recaudacion_ccaa.csv")):
-    a, cc, imp = int(r["anio_caja"]), r["ccaa"], r["impuesto"]
-    renta_t = irpf[(a, cc, "ahorro")] + irpf[(a, cc, "general")]
-    if imp in hist and cc in CC and renta_t > 0:
-        hist[imp].setdefault(cc, {})[a] = round(float(r["miles_eur"]) / 1e3 / renta_t * 1000, 3)
-out["hist"] = hist
-out["hist_meur"] = {imp: {cc: {int(r["anio_caja"]): round(float(r["miles_eur"]) / 1e3, 1)
-                              for r in csv.DictReader(open("datos/recaudacion_ccaa.csv"))
-                              if r["impuesto"] == imp and r["ccaa"] == cc} for cc in CC} for imp in hist}
+# ---------- 6. Histórico: tipo medio simulado del mismo contribuyente con la norma de cada comunidad y año (motor.ip
+# y motor.isd, como salidas/panel_*.csv). No depende de cuánta riqueza haya ni del ciclo: solo de la norma.
+# IP: patrimonio sujeto (base imponible) y renta del ahorro (None = renta alta: el límite conjunto no actúa);
+# valores [Patrimonio a ingresar, Patrimonio + Grandes Fortunas] en % del patrimonio. ISD: hijo de 30 años (grupo II),
+# sin reducciones por vivienda ni empresa familiar; cuota a ingresar en % de la base imponible.
+HIST_IP, HIST_REND, HIST_ISD, HIST_ANIOS = [1e6, 3e6, 10e6, 100e6], [None, 0.01], [2e5, 5e5, 1e6, 2e6], range(2011, 2027)
+hist_t = {"IP": {}, "ISD": {}}
+for cc in CC:
+    for a in HIST_ANIOS:
+        for b in HIST_IP:
+            for rend in HIST_REND:
+                l = ip.liquidar(ip.Contribuyente.tipo(b, a, rend), cc, a)
+                hist_t["IP"].setdefault(f"{'sin' if rend is None else rend}|{int(b)}", {}).setdefault(cc, {})[a] = [
+                    round(100 * l.ip_a_ingresar / b, 4), round(100 * (l.ip_a_ingresar + l.itsgf_a_ingresar) / b, 4)]
+        for b in HIST_ISD:
+            l = isd.liquidar(isd.Heredero(b, "II", 30), cc, a)
+            hist_t["ISD"].setdefault(str(int(b)), {}).setdefault(cc, {})[a] = round(100 * l.a_ingresar / b, 4)
+out["hist_t"] = hist_t
 out["gob"] = json.load(open("datos/gobiernos_ccaa.json"))["periodos"]
 json.dump(out, open('laboratorio/datos.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 print(len(json.dumps(out)), 'bytes; MU', out["mu"])
@@ -204,5 +211,5 @@ tot_now = sum(p[0] * (p[5] + p[6]) for cc in CC for p in out["pat"][cc]) / 1e6
 print("IP+ITSGF vigente 2024 simulado (M€):", round(tot_now, 1), '')
 print("ISD vigente 2023 (devengo escalado, M€):", round(sum(c[0] * c[4] for cc in CC for c in out["suc"][cc]) / 1e6), "casos", sum(len(v) for v in out["suc"].values()))
 print("Base del ahorro 2024 (M€):", round(sum(out["irpf_ahorro"].values())))
-print("hist IP MAD", out["hist"]["IP"].get("MAD"), "\nhist ISD CAT", out["hist"]["ISD"]["CAT"])
+print("hist IP 10 M€ sin límite, MAD", out["hist_t"]["IP"]["sin|10000000"]["MAD"])
 print(out['bonif'])

@@ -78,7 +78,7 @@ td{font-family:var(--f-num);font-size:13px}td:first-child{font-family:var(--f-te
 .tramos{width:100%;font-size:13px}.tramos td,.tramos th{padding:3px 4px;border:0;text-align:left}
 .tramos input{width:100%;font-family:var(--f-num);font-size:13px;padding:4px 6px;border:1px solid var(--linea);border-radius:3px;background:var(--fondo);color:var(--tinta)}
 .boton{font:inherit;font-size:13px;font-weight:500;padding:6px 10px;border:1px solid var(--linea);border-radius:4px;background:var(--fondo);color:var(--tinta);cursor:pointer}
-.total{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px;margin:6px 0 10px}
+.total{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 24px;margin:6px 0 10px}
 .total b{font-family:var(--f-titulo);font-stretch:80%;font-weight:800;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
 .total span{color:var(--tenue);font-size:13.5px;max-width:44ch}
 .apila{display:flex;height:22px;border-radius:3px;overflow:hidden;background:var(--pista)}

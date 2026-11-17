@@ -293,9 +293,52 @@ def test_panel_respuesta_de_los_contribuyentes(panel):
     assert "principal vía de elusión" in s["nota"]
 
 
-def test_panel_minimo_zucman_en_gris():
+def test_panel_tasa_zucman_en_gris():
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
-    assert 'data-v="zuc" aria-pressed="false" disabled' in html and "Mínimo Zucman, en gris" in html
+    assert 'data-v="zuc" aria-pressed="false" disabled' in html and "Tasa Zucman, en gris" in html
+
+
+def test_panel_tope_sobre_el_patrimonio(panel):
+    """Sin límite conjunto, Patrimonio + ITSGF ≤ tope × patrimonio sujeto. Sin tope es la supresión del límite; con el
+    4 % no actúa (ningún tramo llega a ese tipo medio); cuanto más bajo el tope, menos recaudación."""
+    t = panel["tope"]
+    assert t["0"]["mec"] == pytest.approx(panel["sin_limite"]["pat"][0] + panel["sin_limite"]["pat"][1], abs=0.05)
+    assert t["0.04"]["mec"] == pytest.approx(t["0"]["mec"], abs=0.05)
+    assert 0 < t["0.01"]["mec"] < t["0.02"]["mec"] < t["0.03"]["mec"] <= t["0.04"]["mec"]
+    for cc, v in t["0.02"]["por_ccaa"].items():
+        assert v[0] + v[1] <= sum(t["0"]["por_ccaa"][cc]) + 1e-6
+    # arquetipos de Madrid: con el tope activo, lo pagado por Patrimonio + ITSGF es exactamente tope × patrimonio
+    a1, a2 = t["0.01"]["arq"], t["0.02"]["arq"]
+    assert a2[7] - a1[7] == pytest.approx(0.01 * 1e9, abs=2) and a2[6] - a1[6] == pytest.approx(0.01 * 150e6, abs=2)
+    assert a1[:4] == t["0"]["arq"][:4]                    # los patrimonios pequeños no llegan al tope
+    assert t["vig"]["visible"] is False and abs(t["vig"]["pat"][0] + t["vig"]["pat"][1]) < 0.05
+    r = t["resp"]
+    assert r["visible"] is True and r["cotas_oculto"] is True and "Tope del 2 %" in r["nota"]
+    from motor import banda_conductual as B
+    c = B.compensacion()["subidas"]["agregada"]
+    assert r["central"] == pytest.approx(t["0.02"]["mec"] * (1 + c * (1 - B.VIA_LIMITE)), rel=1e-3)
+
+
+def test_panel_texto_del_total_igual_en_los_dos_modos(panel):
+    """La cifra del balance no se mueve al cambiar de modo: el texto de al lado solo cambia en una palabra."""
+    t = panel["tope"]
+    assert t["resp"]["total_n"].replace("con elusión", "X") == t["total_n_mec"].replace("efecto mecánico", "X", 1)
+
+
+def test_historico_tipos_simulados_reproducen_el_motor():
+    """El Histórico muestra el tipo medio simulado de un contribuyente fijo con la norma de cada comunidad y año."""
+    from motor import isd
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))["hist_t"]
+    for cc, a, b, rend in (("CAT", 2024, 3e6, None), ("VAL", 2016, 10e6, 0.01), ("MAD", 2023, 100e6, None)):
+        l = ip.liquidar(ip.Contribuyente.tipo(b, a, rend), cc, a)
+        v = d["IP"][f"{'sin' if rend is None else rend}|{int(b)}"][cc][str(a)]
+        assert v[0] == pytest.approx(100 * l.ip_a_ingresar / b, abs=1e-4)
+        assert v[1] == pytest.approx(100 * (l.ip_a_ingresar + l.itsgf_a_ingresar) / b, abs=1e-4)
+    mad = d["IP"]["sin|10000000"]["MAD"]
+    assert all(mad[str(a)] == [0, 0] for a in range(2011, 2022)) and mad["2022"][0] == 0 < mad["2022"][1]
+    l = isd.liquidar(isd.Heredero(1e6, "II", 30), "AND", 2011)
+    assert d["ISD"]["1000000"]["AND"]["2011"] == pytest.approx(100 * l.a_ingresar / 1e6, abs=1e-4)
+    assert d["ISD"]["1000000"]["AND"]["2024"] == 0
 
 
 def test_panel_rebaja_maxima_del_limite_conjunto(panel):
@@ -322,10 +365,11 @@ def test_panel_elusion_con_limite_parcial(panel):
     assert r["b"] == pytest.approx(r["mec"] * (1 + c), rel=1e-3)
 
 
-def test_panel_elusion_por_defecto_e_historico_oculto():
+def test_panel_elusion_por_defecto_e_historico_visible(panel):
     app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
     assert "resp: true" in app and 'data-v="resp" aria-pressed="true">Con elusión' in html
-    assert 'href="#historico"' not in html and "'historico'" not in app.split("function ruta")[1][:300]
+    assert 'href="#historico"' in html and "'historico'" in app.split("function ruta")[1][:300]
+    assert "tipo medio" in panel["hist"]["titulo"] and "hereda" in panel["hist"]["titulo_isd"]
     assert 'href="documento.html"' in html
 

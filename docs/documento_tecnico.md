@@ -1,8 +1,7 @@
 ---
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
-author: "Víctor García Carrasco (Universitat Politècnica de Catalunya)"
-date: "Versión de 17 de noviembre de 2026"
+date: "Versión de 18 de noviembre de 2026"
 lang: es
 ---
 
@@ -159,6 +158,16 @@ de quienes superan el nuevo tope. El panel muestra el punto medio. Con una rebaj
 de 1.424 a 1.701 M€. Por encima del 80 %, la rebaja adicional no puede pasar del exceso declarado que hoy el tope no
 deja absorber (278 M€ en 2024).
 
+**Tope sobre el patrimonio.** Al eliminar el límite conjunto se puede fijar otro: Patrimonio e ITSGF no pueden sumar
+más de un porcentaje del patrimonio sujeto (1, 2, 3 o 4 %, o sin tope). Basta con topar cada cuota íntegra, porque el
+ITSGF descuenta lo pagado a la comunidad y lo pagado entre los dos es el mayor de ambos. A diferencia del límite
+vigente, no depende de la renta declarada, de modo que se puede medir con los datos agregados: se aplica al patrimonio
+medio de cada uno de los 20 tramos. Suprimir el límite aporta 3.412 M€ sin tope, 3.305 M€ con un tope del 3 %, 2.581 M€
+con el 2 % y 978 M€ con el 1 %; con el 4 % no actúa, porque ningún tramo llega a ese tipo medio. Aplicarlo a la media
+del tramo infravalora lo que se deja de recaudar: el tipo medio crece con el patrimonio y, dentro de cada tramo, hay
+contribuyentes por encima del tope que la media no recoge. No es la tasa de Zucman (un mínimo que cuenta también el
+IRPF), que sigue en gris.
+
 **Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
 configurador (de partida, la tarifa estatal), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa
 estatal, los beneficios autonómicos cuestan unos 6.900 M€.
@@ -172,6 +181,14 @@ Estado y las comunidades.
 
 **Contribuyentes tipo.** Supuestos ilustrativos: patrimonio sujeto por entero y renta declarada en dos partes, del
 trabajo y del capital. La carga sobre el patrimonio es la suma de IRPF, IP e ITSGF dividida por el patrimonio.
+
+**Histórico.** No es una palanca: muestra, para un contribuyente fijo, el tipo medio que resulta de la norma de cada
+comunidad y año entre 2011 y 2026, con el mismo motor de liquidación. En Patrimonio, un patrimonio sujeto de 1, 3, 10
+o 100 M€, con renta alta (el límite conjunto no actúa) o con una renta del 1 % del patrimonio; la cuota autonómica
+sola, que es lo que decide la comunidad, o sumando el ITSGF desde 2022. En Sucesiones, un hijo de 30 años que hereda
+una base imponible de 200.000 € a 2 M€, sin reducciones por vivienda ni empresa familiar. A diferencia de la
+recaudación, el tipo simulado no depende de cuánta riqueza haya ni del ciclo. Los periodos de gobierno que se
+superponen están recopilados a mano y pendientes de cotejar con fuente oficial; coincidir en el tiempo no prueba causa.
 
 # 6. Respuesta de los contribuyentes
 
@@ -205,7 +222,7 @@ todas las comunidades es una extrapolación.
 
 | Medida | Dato que falta |
 |---|---|
-| Mínimo Zucman | El IRPF y el patrimonio de cada contribuyente a la vez; la AEAT solo publica totales. Se podrá calcular con la muestra de microdatos solicitada |
+| Tasa Zucman (mínimo sobre IRPF + impuestos patrimoniales) | El IRPF y el patrimonio de cada contribuyente a la vez; la AEAT solo publica totales. Se podrá calcular con la muestra de microdatos solicitada |
 | Traspasos entre fondos de inversión | Las plusvalías latentes y el volumen traspasado por los grandes patrimonios (hoy solo se conoce que los declarantes de IP tenían 153.000 M€ en fondos en 2024) |
 | SOCIMI | Beneficios, dividendos y tributación de sus socios; es sobre todo Impuesto sobre Sociedades |
 | IVA y Sociedades | En preparación |

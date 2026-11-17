@@ -24,7 +24,7 @@ vm.runInThisContext('const D = ' + fs.readFileSync(path.join(L, 'datos.json'), '
 vm.runInThisContext(fs.readFileSync(path.join(L, 'app.js'), 'utf8'));
 const run = c => vm.runInThisContext(c);
 const suma2 = f => `D.ccaa.reduce((s, cc) => { const v = ${f}(cc); return s + v[0] + v[1]; }, 0)`;
-run('G.resp = false');      // las pruebas comparan el efecto mecánico; la elusión se prueba aparte
+run('G.resp = false; G.zt = 0');   // las pruebas comparan el efecto mecánico sin tope; elusión y tope, aparte
 const pat = () => run('D.ccaa.map(cc => patrimonio(cc)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])');
 const porCcaa = f => run(`Object.fromEntries(D.ccaa.map(cc => [cc, ${f}(cc)]))`);
 const out = {};
@@ -83,4 +83,15 @@ run('G.tra = VIGT.map(r => r.slice())'); el('k-pts').value = 0;
 run('balance()'); out.arquetipos = run("arquetipos('MAD').map(r => [r.a.nombre, Math.round(r.bi), Math.round(r.hoy), Math.round(r.nuevo), Math.round(r.gen), Math.round(r.rAh)])");
 out.arq_tabla = el('g-arq').innerHTML.slice(0, 700);
 out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split').innerHTML };
+// tope sobre el patrimonio, al eliminar el límite conjunto
+run("G.lim = 'sin'; G.rmax = 0"); out.tope = {};
+for (const z of [0, 0.01, 0.02, 0.03, 0.04]) { run(`G.zt = ${z}`); out.tope[z] = { mec: run(suma2('patrimonio')), por_ccaa: porCcaa('patrimonio'), arq: run("arquetipos('MAD').map(r => Math.round(r.nuevo - r.bi * 0) )") }; }
+run("G.zt = 0.02; G.resp = true"); run('balance()');
+out.tope.resp = { central: patR(0), a: patR(1), b: patR(2), nota: el('g-split').innerHTML, cotas_oculto: el('g-cotas').hidden, ayuda: el('p-zt-n').textContent, visible: !el('p-zt-b').hidden, total_n: el('g-total-n').innerHTML };
+run("G.resp = false"); run('balance()'); out.tope.total_n_mec = el('g-total-n').innerHTML;
+run("G.lim = 'vig'"); run('balance()'); out.tope.vig = { pat: pat(), visible: !el('p-zt-b').hidden };
+run("G.zt = 0");
+// histórico con tipos simulados
+run('historico()'); out.hist = { titulo: el('h-titulo').textContent, nota: el('h-nota').textContent };
+run("H.imp = 'ISD'; historico()"); out.hist.titulo_isd = el('h-titulo').textContent; run("H.imp = 'IP'");
 console.log(JSON.stringify(out));
