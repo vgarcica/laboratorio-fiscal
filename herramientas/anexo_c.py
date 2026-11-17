@@ -1,0 +1,82 @@
+"""Anexo C del borrador (robustez de los resultados de comportamiento), en Markdown, desde datos/robustez_comportamiento.csv.
+
+  python herramientas/anexo_c.py > anexo_c.md
+
+Las cifras salen de `python -m motor.robustez_comportamiento`; este script solo las da formato.
+"""
+import csv
+import pathlib
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+V = {(r["prueba"], r["variante"], r["indicador"]): float(r["valor"])
+     for r in csv.DictReader(open(RAIZ / "datos" / "robustez_comportamiento.csv", encoding="utf-8"))}
+
+
+def n(x, d=0, signo=True):
+    s = f"{x:+.{d}f}" if signo else f"{x:.{d}f}"
+    return s.replace("-", "−").replace(".", ",")
+
+
+def p(x, placebo=False):
+    s = f"{x:.3f}" if placebo or x < 0.01 else f"{x:.2f}"
+    return "p = " + s.replace(".", ",")
+
+
+def comp(u):
+    g = lambda k: 100 * V[("umbral", u, k)]      # noqa: E731
+    return f"{n(g('subidas_agregada'))} % ({n(g('subidas_q3'))} a {n(g('subidas_q1'))})"
+
+
+def reg(var, ind):
+    return f"{n(V[('distribucion', var, ind + '_beta')])} % ({p(V[('distribucion', var, ind + '_p')])})"
+
+
+def cs55(var):
+    k = lambda i: V[("donantes_5.5", var, i)]    # noqa: E731
+    g = " / ".join(n(k(f"AND_{y}_2022_pct")) for y in ("ln", "lbi", "lmedia")) + " %"
+    ps = sorted({round(k(f"AND_{y}_p"), 3) for y in ("ln", "lbi", "lmedia")})
+    return f"{g} ({p(ps[0], True)})" if len(ps) == 1 else f"{g} (p = " + " / ".join(p(k(f'AND_{y}_p'), True)[4:] for y in ("ln", "lbi", "lmedia")) + ")"
+
+
+def cs6(var, trat, y):
+    return f"{n(V[('donantes_6', var, f'{trat}_{y}_pct')])} % ({p(V[('donantes_6', var, f'{trat}_{y}_p')], True)})"
+
+
+C6, A6 = "sin cambios (central)", "todas salvo MAD y AND"
+k55, k6 = int(V[("donantes_5.5", "todas salvo MAD", "k")]), int(V[("donantes_6", A6, "k")])
+u = lambda c, i: V[("umbral", c, i)]             # noqa: E731
+filas = [
+    ("Subidas: número (5.4)", f"{u('5%', 'subidas_n'):.0f}", "—", f"{u('2%', 'subidas_n'):.0f}", f"{u('10%', 'subidas_n'):.0f}", "—"),
+    ("Compensación de las subidas (5.4)", comp("5%"), "—", comp("2%"), comp("10%"), "—"),
+    ("Bajadas: número y compensación (5.4)", *[f"{u(c, 'bajadas_n'):.0f}; {n(100 * u(c, 'bajadas_agregada'))} %" if c else "—"
+                                              for c in ("5%", None, "2%", "10%", None)]),
+    ("Semielasticidad en el año de la reforma (5.4)", *[f"{n(100 * u(c, 'semielasticidad'))} %" if c else "—"
+                                                        for c in ("5%", None, "2%", "10%", None)]),
+    ("Base del IP sobre el tipo simulado (5.5)", reg("nominal", "base_ip_lbi"), reg("real", "base_ip_lbi"), "—", "—", "—"),
+    ("Andalucía 2022: declarantes / base / base media (5.5)", cs55("sin reforma (5 %)"), "—", cs55("sin reforma (2 %)"),
+     cs55("sin reforma (10 %)"), cs55("todas salvo MAD")),
+    ("Declaraciones de más de 601.000 € (6)", reg("nominal", "movilidad_n601"), reg("real", "movilidad_n601"), "—", "—", "—"),
+    ("Declaraciones de 150.000 a 601.000 € (6)", reg("nominal", "movilidad_n150"), reg("real", "movilidad_n150"), "—", "—", "—"),
+    ("Madrid 2022–2024: declarantes de renta alta (6)", cs6(C6, "MAD", "n601"), "—", "—", "—", cs6(A6, "MAD", "n601")),
+    ("Madrid 2022–2024: base del ahorro (6)", cs6(C6, "MAD", "bi_ahorro601"), "—", "—", "—", cs6(A6, "MAD", "bi_ahorro601")),
+    ("Andalucía 2022–2024: declarantes de renta alta (6)", cs6(C6, "AND", "n601"), "—", "—", "—", cs6(A6, "AND", "n601")),
+]
+print("# Anexo C. Robustez de los resultados de comportamiento\n")
+print("El cuadro C1 repite los resultados de comportamiento de los apartados 5.4, 5.5 y 6 cambiando, uno cada vez, tres "
+      "supuestos de diseño. Ninguno afecta a los efectos mecánicos.\n")
+print("**Cuadro C1. Resultados de comportamiento con otros supuestos**\n")
+print("| Resultado (apartado) | Central | Euros reales | Umbral del 2 % | Umbral del 10 % | Más donantes |")
+print("|---|---|---|---|---|---|")
+for f in filas:
+    print("| " + " | ".join(f) + " |")
+print(f"\nCentral: distribución fija de 2012 en euros nominales, umbral del 5 % y donantes sin reformas en 2022–2024 (siete). "
+      f"Euros reales: la distribución de 2012 se actualiza cada año con el IPC de diciembre (INE); los tipos de 2024 suben "
+      f"hasta {n(V[('distribucion', 'real-nominal', 'max_dif_tipo_pp')], 2, False)} puntos. Umbral: efecto mecánico mínimo, "
+      f"en porcentaje de la cuota del año anterior, para considerar que hay reforma; define también los donantes del "
+      f"apartado 5.5. Más donantes: todas las comunidades salvo Madrid y Andalucía ({k55} en el apartado 5.5 y {k6} en el 6, "
+      f"donde se excluye también Extremadura, sin declaraciones de más de 601.000 € algún año). Incluyen comunidades que "
+      f"reformaron el IP o el IRPF en 2022–2024, cuyas propias brechas cuentan como placebos. Compensación: entre paréntesis, "
+      f"el rango intercuartílico reforma a reforma. Regresiones: % por punto de tipo simulado, con el p-valor del *wild "
+      f"bootstrap*. Controles sintéticos: brecha en porcentaje y p-valor por placebos, que con k donantes no puede bajar de "
+      f"1/(k + 1). —: el supuesto no interviene en ese resultado.\n")
+print("Fuente: elaboración propia.")
