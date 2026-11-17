@@ -133,9 +133,19 @@ def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
     from motor import banda_conductual as B
     texto = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     cuadro = texto[texto.index("| Escenario | Año |"):texto.index("^a^ Efecto mecánico")]
-    for r in B.aplicar():
+    filas = B.aplicar()
+    for r in filas:
+        if not r["aplica"]:
+            continue
         a, b = r["central_min"], r["central_max"]
         central = f"+{a:.0f}" if round(a) == round(b) else f"+{a:.0f} a +{b:.0f}"
         assert f"| {central} (+{r['banda_inf']:.0f} a +{r['banda_sup']:.0f}) |" in cuadro, (r["escenario"], r["anio"])
-    assert cuadro.count("No estimada") == 2
+    # Opción (ii): tarifas y mínimo, sí; bonificaciones (3 filas) y armonización, no; tampoco las dos del límite conjunto.
+    assert [r["aplica"] for r in filas] == [True] * 3 + [False] * 4
+    assert cuadro.count("No estimada") == 6
+    no = [r["veces"] for r in filas if not r["aplica"]]
+    mayor = B.compensacion()["subidas"]["max_mec"]
+    assert f"de {min(no):.0f} a {max(no):.0f} veces" in texto and f"({mayor:.0f} M€)" in texto
+    si = [r for r in filas if r["aplica"]]
+    assert f"(de {min(r['mec_min'] for r in si):.0f} a {max(r['mec_max'] for r in si):.0f} M€)" in texto
 

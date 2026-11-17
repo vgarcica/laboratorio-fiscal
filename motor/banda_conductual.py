@@ -14,8 +14,13 @@ Qué se hace. Los escenarios del cuadro 2 son todos subidas. A su efecto mecáni
 
 Qué NO es. No es una elasticidad estimada ni un intervalo de confianza: es la dispersión observada en diez reformas
 autonómicas, pequeñas (hasta 41 M€ de efecto mecánico) y del primer año. Incluye el desplazamiento de bases entre
-comunidades, que una reforma común a todas no provocaría. No se aplica a la supresión del límite conjunto: ninguna
-reforma observada lo tocó y la literatura lo señala como la vía principal de elusión.
+comunidades, que una reforma común a todas no provocaría.
+
+Dónde se aplica (opción ii, aceptada por Víctor el 17/11/2026). Solo a los escenarios cuyo efecto mecánico es del mismo
+orden de magnitud que el de las reformas observadas (menos de ORDEN veces la mayor subida observada, 41 M€; la mayor bajada, 65 M€): tarifas y mínimo exento.
+La supresión de bonificaciones y la armonización completa (de 18 a 34 veces la mayor subida, concentradas en Madrid)
+quedan sin estimar; también la supresión del límite conjunto: ninguna reforma observada lo tocó y la literatura lo
+señala como la vía principal de elusión.
 
 Salida: `datos/banda_conductual.csv`.
 """
@@ -34,6 +39,7 @@ EXCLUIDAS = {("AND", 2022), ("GAL", 2022), ("GAL", 2023)}      # las mismas que 
 # Public Economics 246, resumen. Declaraciones de Cataluña, 2011-2015. Lo usa el panel: sin límite conjunto, esa vía
 # de elusión desaparece y la compensación se reduce en esta proporción.
 VIA_LIMITE = 0.926
+ORDEN = 10          # la banda se aplica si el efecto mecánico es menor que ORDEN × la mayor subida observada
 
 
 def compensacion():
@@ -47,7 +53,7 @@ def compensacion():
         xs = [(float(r["delta_mecanico_ip"]), float(r["resto"])) for r in filas if signo * float(r["delta_mecanico_ip"]) > 0]
         rat = sorted(b / a for a, b in xs)
         q = st.quantiles(rat, n=4)
-        out[nombre] = dict(n=len(xs), mecanico=sum(a for a, _ in xs), resto=sum(b for _, b in xs),
+        out[nombre] = dict(n=len(xs), mecanico=sum(a for a, _ in xs), resto=sum(b for _, b in xs), max_mec=max(abs(a) for a, _ in xs),
                            agregada=sum(b for _, b in xs) / sum(a for a, _ in xs), mediana=st.median(rat), q1=q[0], q3=q[2])
     return out
 
@@ -71,11 +77,13 @@ def escenarios():
 
 
 def aplicar():
-    """[dict(escenario, anio, mec_min, mec_max, central_min, central_max, banda_inf, banda_sup)] en M€."""
-    c = compensacion()["subidas"]
+    """[dict(escenario, anio, mec_min, mec_max, veces, aplica, central_min, ...)] en M€. `veces`: efecto mecánico máximo
+    / mayor subida observada; `aplica`: veces < ORDEN (si no, el cuadro dice «No estimada»)."""
+    cc = compensacion(); c = cc["subidas"]
+    mayor = c["max_mec"]                                    # la mayor subida observada (41 M€)
     out = []
     for nombre, anio, lo, hi in escenarios():
-        out.append(dict(escenario=nombre, anio=anio, mec_min=lo, mec_max=hi,
+        out.append(dict(escenario=nombre, anio=anio, mec_min=lo, mec_max=hi, veces=hi / mayor, aplica=hi / mayor < ORDEN,
                         central_min=lo * (1 + c["agregada"]), central_max=hi * (1 + c["agregada"]),
                         banda_inf=lo * (1 + c["q1"]), banda_sup=hi * (1 + c["q3"])))
     return out
@@ -86,7 +94,7 @@ def main():
     for k, v in c.items():
         print(f"{k}: {v['n']} reformas; efecto mecánico {v['mecanico']:+.1f} M€; resto {v['resto']:+.1f} M€; compensación "
               f"agregada {100 * v['agregada']:+.1f} %; mediana {100 * v['mediana']:+.1f} %; cuartiles {100 * v['q1']:+.1f} % y "
-              f"{100 * v['q3']:+.1f} %")
+              f"{100 * v['q3']:+.1f} %; mayor {v['max_mec']:.1f} M€")
     filas = aplicar()
     with open(DATOS / "banda_conductual.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]), lineterminator="\n")
@@ -97,7 +105,8 @@ def main():
     for r in filas:
         rg = lambda a, b: f"{a:.0f}" if round(a) == round(b) else f"{a:.0f} a {b:.0f}"      # noqa: E731
         print(f"  {r['escenario']:<30}{r['anio']:>5}{rg(r['mec_min'], r['mec_max']):>16}"
-              f"{rg(r['central_min'], r['central_max']):>24}{rg(r['banda_inf'], r['banda_sup']):>24}")
+              f"{rg(r['central_min'], r['central_max']):>24}{rg(r['banda_inf'], r['banda_sup']):>24}"
+              f"   {r['veces']:.1f} veces la mayor subida" + ("" if r["aplica"] else ": no estimada"))
     print("\nDetalle: datos/banda_conductual.csv")
 
 
