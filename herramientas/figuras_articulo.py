@@ -100,6 +100,31 @@ b2.set_xticks(an); b2.set_ylim(0, 800); b2.tick_params(labelsize=7); b2.set_titl
 fig.legend(*b1.get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, fontsize=7)
 fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(OUT + "fig_itsgf_agregado.png"); plt.close(fig)
 
+# Figura del margen recaudatorio (2024): IP + ITSGF de las 15 comunidades con la norma vigente y lo que añadirían la
+# supresión de las bonificaciones, la armonización completa, la supresión del límite conjunto y ambas (cuadro 2)
+A = R("armonizacion_ip.csv"); L = [r for r in R("limite_conjunto_cotas.csv") if r["anio"] == "2024"]
+sm = lambda k: sum(float(r[k]) for r in A)                     # noqa: E731
+hoy = sm("hoy_ccaa") + sm("hoy_estado")
+lim = sum(float(r["delta_central"]) for r in L); lim_i = sum(float(r["cota_inf"]) for r in L); lim_s = sum(float(r["cota_sup"]) for r in L)
+barras = [("Norma vigente", 0, None),
+          ("Sin bonificaciones", sm("sinbon_ccaa") + sm("sinbon_estado") - hoy, None),
+          ("Armonización completa\n(tarifa y mínimo estatales\ncomo suelo, sin bonificaciones)", sm("arm_ccaa") + sm("arm_estado") - hoy, None),
+          ("Sin límite conjunto", lim, (lim - lim_i, lim_s - lim)),
+          ("Armonización completa\ny sin límite conjunto", sm("arm_sin_ccaa") + sm("arm_sin_estado") - hoy, None)]
+fig, ax = plt.subplots(figsize=(6.6, 3.3))
+y = list(range(len(barras)))[::-1]
+ax.barh(y, [hoy] * len(barras), color="#0c6b6b", height=.6, label="Recaudación con la norma vigente (modelo)")
+ax.barh(y, [b[1] for b in barras], left=hoy, color="#b8730a", height=.6, label="Recaudación adicional (efecto mecánico)")
+for yy, (t, d, e) in zip(y, barras):
+    if e: ax.errorbar(hoy + d, yy, xerr=[[e[0]], [e[1]]], color="#17212b", lw=.9, capsize=3)
+    tot = hoy + d + (e[1] if e else 0)
+    ax.text(tot + 80, yy, (f"+{d:,.0f}".replace(",", ".") if d else f"{hoy:,.0f}".replace(",", ".")) + " M€", va="center", fontsize=7.5)
+ax.set_yticks(y); ax.set_yticklabels([b[0] for b in barras], fontsize=7.5); ax.tick_params(axis="x", labelsize=7)
+ax.set_xlim(0, 7600); ax.set_xlabel("M€ (2024)", fontsize=8); ax.set_axisbelow(True)
+fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2, frameon=False, fontsize=7)
+fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(OUT + "fig_margen.png"); plt.close(fig)
+print("margen 2024:", round(hoy), [round(b[1]) for b in barras], "cotas límite", round(lim_i), round(lim_s))
+
 # Figura 4: Sucesiones, recaudación observada y simulada (escalada)
 v = defaultdict(dict)
 for r in R("validacion_agregada_isd.csv"):

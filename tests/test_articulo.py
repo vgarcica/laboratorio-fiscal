@@ -127,6 +127,7 @@ def test_compensacion_de_las_subidas():
     assert c["subidas"]["agregada"] == pytest.approx(-0.235, abs=0.002)        # el 23 % del apartado 5.4
     assert c["bajadas"]["agregada"] == pytest.approx(-0.308, abs=0.002)        # el 31 %
     assert c["subidas"]["q1"] < c["subidas"]["agregada"] < c["subidas"]["q3"] < 0
+    assert c["subidas"]["b_lo"] < c["subidas"]["agregada"] < c["subidas"]["b_hi"] < 0
 
 
 def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
@@ -149,3 +150,15 @@ def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
     si = [r for r in filas if r["aplica"]]
     assert f"(de {min(r['mec_min'] for r in si):.0f} a {max(r['mec_max'] for r in si):.0f} M€)" in texto
 
+
+
+def test_cierre_figuras_y_banda_por_remuestreo():
+    """19/11/2026: figuras del ITSGF, del margen y de las reformas a todo el ancho; banda con el intervalo del 90 %."""
+    s = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    for f in ("figuras/fig_itsgf_agregado.png", "figuras/fig_margen.png", "figuras/fig3_reformas_v2.png"):
+        assert f in s and (RAIZ / "docs" / f).exists()
+    for k in range(1, 6):
+        assert s.count(f"![Figura {k}.") == 1
+    assert "+72 a +91 (+65 a +103)" in s and "+88 a +109 (+79 a +123)" in s and "+84 a +87 (+76 a +99)" in s
+    assert "rango intercuartílico" not in s.split("# Anexo C")[0] and "13 % al 31 %" in s and "17 % a cuatro años" in s
+    assert "2.096 M€" in s and "6.220 M€" in s and "# 7. Discusión y conclusiones" in s and "# 8." not in s
