@@ -75,7 +75,7 @@ const VIGA = D.aho_vig;                   // escala total del ahorro vigente: [[
 const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
-const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
+const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), nucleo: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
   au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
@@ -88,13 +88,31 @@ function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]]
 function proponer() {                      // valores propuestos: umbrales que se duplican, tipos lineales
   const m = +$('p-min').value, top = +$('p-top').value, k = +$('p-k').value;
   G.tabla = Array.from({ length: k }, (_, i) => [Math.round((m + (Math.pow(2, i) - 1)) * 100) / 100, Math.round(top * (i + 1) / k * 100) / 100]);
+  fijaNucleo();
+}
+// Número de tramos: los tramos de arriba (G.nucleo; de partida, los tres del ITSGF vigente) no se tocan. Los que se
+// añaden van por debajo, con umbrales entre 1 M€ y el primero del núcleo (progresión geométrica) y tipos por debajo
+// del primero (lineales). Con menos de tres tramos se quitan los de abajo.
+function fijaNucleo() {
+  const n = G.tabla.length;
+  G.nucleo = n >= 3 ? G.tabla.slice(n - 3).map(r => r.slice()) : G.nucleo.slice(0, 3 - n).concat(G.tabla.map(r => r.slice()));
+}
+function tramosK() {
+  const k = +$('p-k').value, N = G.nucleo;
+  if (k <= N.length) G.tabla = N.slice(N.length - k).map(r => r.slice());
+  else {
+    const e = k - N.length, [d0, t0] = N[0], F = Math.min(1, d0 / 2);
+    G.tabla = Array.from({ length: e }, (_, j) => [Math.round(F * Math.pow(d0 / F, j / e) * 100) / 100,
+      Math.round(t0 * (j + 1) / (e + 1) * 100) / 100]).concat(N.map(r => r.slice()));
+  }
+  $('p-min').value = G.tabla[0][0];
 }
 function pintaTabla() {
   $('p-tabla').innerHTML = G.tabla.map((r, i) => `<tr><td><input id="p-d${i}" inputmode="decimal" value="${dec(r[0], 2)}" aria-label="Tramo ${i + 1}: desde"></td><td><input id="p-t${i}" inputmode="decimal" value="${dec(r[1], 2)}" aria-label="Tramo ${i + 1}: tipo"></td></tr>`).join('');
   G.tabla.forEach((_, i) => ['d', 't'].forEach((c, j) => $(`p-${c}${i}`).addEventListener('change', e => {
     const v = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.'));
     if (isFinite(v) && v >= 0) G.tabla[i][j] = v;
-    G.tabla.sort((a, b) => a[0] - b[0]); pintaTabla(); balance();
+    G.tabla.sort((a, b) => a[0] - b[0]); fijaNucleo(); pintaTabla(); balance();
   })));
 }
 // Escala del mínimo de Sucesiones: G.isd = [[desde €, tipo %]] (de partida, la tarifa estatal). El tipo aplicado a cada
@@ -314,9 +332,9 @@ function balance() {
   const T = G.zt, umb = miles(G.zu / 1e6) + ' M€';
   $('p-zt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zt));
   $('p-zu').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zu));
-  $('p-zt-n').textContent = !T ? 'Sin tasa. Con ella (Zucman, 2024), quien tenga un patrimonio de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos de ese porcentaje de su patrimonio abona la diferencia al Estado; quien ya paga más no paga nada.'
-    : 'Quien tenga un patrimonio sujeto de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de su patrimonio abona la diferencia al Estado. Exacta en los contribuyentes tipo; en la recaudación es una estimación, porque falta el IRPF de cada contribuyente (microdatos).';
-  $('p-rmax-n').textContent = G.lim === 'vig' ? 'Hoy la cuota de Patrimonio se rebaja hasta que, sumada a la del IRPF, no pase del 60 % de la base del IRPF, pero nunca más del 80 %. Pulsa «Eliminar» para cambiar el tope.'
+  $('p-zt-n').textContent = !T ? 'Sin tasa. La propuesta de Zucman (2024) es un impuesto mínimo: quien tenga un patrimonio de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos de un porcentaje de su patrimonio abona la diferencia al Estado. A quien ya paga ese porcentaje o más, la tasa no le afecta.'
+    : 'Quien tenga un patrimonio sujeto de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de su patrimonio abona la diferencia al Estado; a quien ya paga ese porcentaje o más, la tasa no le afecta. Exacta en los contribuyentes tipo; en la recaudación es una estimación, porque falta el IRPF de cada contribuyente (microdatos).';
+  $('p-rmax-n').textContent = G.lim === 'vig' ? 'Hoy la cuota de Patrimonio se rebaja hasta que, sumada a la del IRPF, no pase del 60 % de la base del IRPF, pero nunca más del 80 %. Pulsa «Eliminar» para quitar o cambiar el tope.'
     : Rm === 0 ? 'Sin límite: se paga la cuota entera. Mueve la barra para un límite parcial.' : 'Límite parcial: la rebaja no puede pasar del ' + pcR + ' % de la cuota. El 60 % de la base del IRPF no cambia.';
   ['a-ini', 'a-top', 't-top', 's-top'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 1) + ' %');
   ['t-ini', 's-ini'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 2) + ' %');
@@ -382,9 +400,9 @@ function balance() {
   $('g-ccaa').innerHTML = filas.map(r => filaS(D.nombres[r.cc], partes(r), esc, modo, smeur(suma(r)))).join('');
   // contribuyentes tipo
   const arq = arquetipos($('g-res').value), pat = w => w >= 1e8 ? miles(w / 1e6) + ' M€' : dec(w / 1e6, 1) + ' M€';
-  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)}<br>${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
+  $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)}<br>${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1.5 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
   $('g-chip').innerHTML = '<span class="chip">supuestos ilustrativos</span>';
-  $('g-nota').textContent = 'Nombre: tamaño del patrimonio · perfil de renta (renta normal: 3 % del patrimonio, y en el de patrimonio alto también 40.000 € de salario; directivo: 150.000 € de salario y 2 %; renta minimizada: 0,1 % a 0,3 %). Renta anual: la declarada en el IRPF, arriba la del trabajo (base general) y abajo la del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
+  $('g-nota').textContent = 'Nombre: tamaño del patrimonio · perfil de renta (renta normal: 3 % del patrimonio, y además 40.000 € de salario en el de patrimonio alto y 100.000 € en el gran patrimonio; directivo: 150.000 € de salario y 2 %; renta minimizada: 0,1 % a 0,3 %). Renta anual: la declarada en el IRPF, arriba la del trabajo (base general) y abajo la del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
     (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada.') +
     (T ? ' Con la tasa Zucman, quien tiene ' + umb + ' o más y paga entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de su patrimonio abona la diferencia (cálculo exacto en los contribuyentes tipo).' : '');
 }
@@ -417,6 +435,8 @@ function historico() {
   const paso = [0.1, 0.25, 0.5, 1, 2, 5, 10].find(p => ymax / p <= 7) || 10;
   for (let v = 0; v <= ymax + 1e-9; v += paso) s += `<line x1="${L}" x2="${L + W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linea)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${dec(v, paso < 1 ? (paso < 0.5 ? 2 : 1) : 0)} %</text>`;
   an.forEach(a => s += `<text x="${x(a + 0.5)}" y="${T + Hh + 18}" text-anchor="middle">${a}</text>`);
+  // Impuesto de Grandes Fortunas (Ley 38/2022): primer devengo, 31-12-2022; como el resto de normas, desde el escalón de 2022
+  if (H.imp === 'IP') { const xg = x(2022); s += `<line class="itsgf" x1="${xg}" x2="${xg}" y1="${T}" y2="${T + Hh}" stroke="var(--estado)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${xg - 5}" y="${T + 12}" text-anchor="end" style="fill:var(--estado)">Grandes Fortunas</text>`; }
   const orden = D.ccaa.slice().sort((p, q) => (d[q]?.[a1] ?? 0) - (d[p]?.[a1] ?? 0)), rot = H.cc ? [H.cc] : orden.slice(0, 5);
   for (const cc of D.ccaa.filter(c => c !== H.cc).concat(H.cc ? [H.cc] : [])) {
     const ys = an.filter(a => d[cc] && d[cc][a] !== undefined);
@@ -457,7 +477,8 @@ seg('p-zt', v => { G.zt = +v; balance(); });
 seg('p-zu', v => { G.zu = +v; balance(); });
 $('p-rmax').addEventListener('input', e => { if (G.lim !== 'vig') { G.rmax = +e.target.value / 100; balance(); } });
 seg('g-resp', v => { G.resp = v === 'resp'; balance(); });
-['p-min', 'p-top', 'p-k'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
+['p-min', 'p-top'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
+$('p-k').addEventListener('input', () => { tramosK(); pintaTabla(); balance(); });
 ['s-niv', 's-inc', 'k-pts', 'g-res'].forEach(id => $(id).addEventListener('input', balance));
 $('p-arm').addEventListener('change', e => { G.arm = e.target.checked; balance(); });
 $('t-suelo').addEventListener('change', e => { G.suelo = e.target.checked; balance(); });
@@ -474,7 +495,7 @@ $('t-vig').addEventListener('click', () => { G.tra = VIGT.map(r => r.slice()); $
 if (!D.tra) { $('t-bloque').hidden = true; $('t-gris').hidden = false; $('t-falta').textContent = 'Falta: ' + D.tra_falta; }
 else $('t-nota').textContent = 'Validación: el modelo, calibrado solo con la cuota estatal, predice la cuota autonómica de cada comunidad con un error del ' + dec(D.tra_err[0], 2) + ' % en mediana y del ' + dec(D.tra_err[1], 2) + ' % como máximo. Los cambios que solo afectan a rentas de más de 150.000 € dependen de un reparto dentro del tramo que no se puede contrastar. No incorpora comportamiento ni cambios en deducciones.';
 $('p-vig').addEventListener('click', () => {
-  G.tabla = VIG.map(r => r.slice()); G.lim = 'vig'; G.zt = 0; G.zu = 1e8; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
+  G.tabla = VIG.map(r => r.slice()); G.nucleo = VIG.map(r => r.slice()); G.lim = 'vig'; G.zt = 0; G.zu = 1e8; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
   $('p-lim').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o.dataset.v === 'vig')); pintaTabla(); balance();
 });
 seg('h-imp', v => { H.imp = v; historico(); });
@@ -485,4 +506,14 @@ function ruta() {
   document.querySelectorAll('.vista').forEach(v => v.classList.toggle('activa', v.id === h));
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
+// Textos de ayuda de las opciones: plegados tras un botón «i» que va en la etiqueta indicada por data-ancla
+document.querySelectorAll('p.plegable').forEach((p, i) => {
+  const a = document.querySelector(p.dataset.ancla); if (!a) return;
+  p.id = p.id || 'ayuda-' + i; p.hidden = true;
+  const b = document.createElement('button');
+  Object.assign(b, { type: 'button', className: 'info', title: 'Más información', innerHTML: '<span aria-hidden="true">i</span>' });
+  b.setAttribute('aria-label', 'Más información'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', p.id);
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); });
+  a.appendChild(b);
+});
 addEventListener('hashchange', ruta); ruta(); calc(); pintaTabla(); pintaTablaAh(); pintaTablaTra(); balance(); historico();

@@ -102,6 +102,10 @@ run("G.resp = false"); run('balance()'); out.zuc.total_n_mec = el('g-total-n').i
 run("G.zu = 3e7"); run('balance()'); out.zuc.nota30 = el('g-split').innerHTML;
 run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e6; G.resp = true"); out.zuc.resp_vig = { central: patR(0), a: patR(1), b: patR(2), zuc: zucT() };
 run("G.resp = false; G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
+// número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo
+out.tramos = {};
+for (const k of [5, 2, 3, 8]) { el('p-k').value = k; run('tramosK()'); out.tramos[k] = run('G.tabla.map(r => r.slice())'); }
+el('p-k').value = 3; run('tramosK()');
 // histórico con tipos simulados
 run('historico()'); out.hist = { titulo: el('h-titulo').textContent, nota: el('h-nota').textContent };
 run("H.imp = 'ISD'; historico()"); out.hist.titulo_isd = el('h-titulo').textContent; run("H.imp = 'IP'");

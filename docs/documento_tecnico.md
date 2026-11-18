@@ -139,6 +139,8 @@ Todos los escenarios usan los datos de 2024 (Sucesiones, de 2023) y comparan con
 
 **Impuesto estatal armonizado sobre el patrimonio.** Funciona como el ITSGF: cada contribuyente paga la mayor de dos
 cuotas, la de su comunidad o la estatal, y el Estado cobra la diferencia. De partida, tramos y tipos son los del ITSGF.
+Al aumentar el número de tramos, los tres vigentes no cambian y los nuevos se añaden por debajo, con umbrales desde
+1 M€ y tipos menores que el primero; al reducirlo, se quitan los de abajo. Los tramos se pueden editar uno a uno.
 
 **Normas autonómicas.** Tarifas, mínimo exento y bonificaciones de cada comunidad. Con el límite conjunto vigente se
 da un intervalo: el valor alto supone que el límite absorbe la misma fracción de la cuota que hoy; el bajo, que absorbe
@@ -161,7 +163,7 @@ deja absorber (278 M€ en 2024).
 **Tasa Zucman.** Impuesto mínimo estatal sobre los grandes patrimonios, en la línea de Zucman (2024): quien tenga un
 patrimonio sujeto igual o superior al umbral (1, 5, 10, 30, 50 o 100 M€; por defecto, 100 M€) y pague entre IRPF, IP e
 ITSGF menos de un porcentaje de su patrimonio (1, 2, 3 o 4 %; por defecto, sin tasa) abona la diferencia al Estado.
-Quien ya paga más no paga nada. Se puede combinar con el límite conjunto vigente o con su supresión. En los
+A quien ya paga ese porcentaje o más, la tasa no le afecta. Se puede combinar con el límite conjunto vigente o con su supresión. En los
 contribuyentes tipo el cálculo es exacto. En la recaudación es una **estimación**, por cuatro razones: (1) la AEAT
 publica la cuota del IRPF de los declarantes del IP de cada comunidad (11.414 M€ en las 15 en 2024), pero no por tramo
 de patrimonio, y se reparte entre los tramos en proporción al patrimonio (exagera el IRPF de las grandes fortunas) o por
@@ -186,12 +188,14 @@ Estado y las comunidades.
 (con la escala estatal vigente, las comunidades ganarían 2.346 M€, sobre todo Madrid).
 
 **Contribuyentes tipo.** Supuestos ilustrativos: patrimonio sujeto por entero y renta declarada en dos partes, del
-trabajo y del capital. La carga sobre el patrimonio es la suma de IRPF, IP e ITSGF dividida por el patrimonio.
+trabajo y del capital. La renta normal es el 3 % del patrimonio; el patrimonio alto añade 40.000 € de salario, y el gran
+patrimonio (30 M€), 100.000 €. La carga sobre el patrimonio es la suma de IRPF, IP e ITSGF dividida por el patrimonio.
 
 **Histórico.** No es una palanca: muestra, para un contribuyente fijo, el tipo medio que resulta de la norma de cada
 comunidad y año entre 2011 y 2026, con el mismo motor de liquidación. En Patrimonio, un patrimonio sujeto de 1, 3, 10
 o 100 M€, con renta alta (el límite conjunto no actúa) o con una renta del 1 % del patrimonio; la cuota autonómica
-sola, que es lo que decide la comunidad, o sumando el ITSGF desde 2022. En Sucesiones, un hijo de 30 años que hereda
+sola, que es lo que decide la comunidad, o sumando el ITSGF desde 2022; una línea vertical marca el primer año del
+ITSGF (devengo de 2022). En Sucesiones, un hijo de 30 años que hereda
 una base imponible de 200.000 € a 2 M€, sin reducciones por vivienda ni empresa familiar. A diferencia de la
 recaudación, el tipo simulado no depende de cuánta riqueza haya ni del ciclo. Cada año se dibuja como un escalón que
 empieza el 1 de enero (en Patrimonio vale la norma vigente el 31 de diciembre). Cuando un gobierno entrante aprobó la

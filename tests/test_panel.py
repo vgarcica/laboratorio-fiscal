@@ -415,3 +415,25 @@ def test_historico_escalones_en_la_franja_del_gobierno_que_aprobo_la_norma():
     assert n == 9 and all(per[-1][1] == 2026.0 for per in d["gob"].values())
     app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
     assert "inicio(cc, a)" in app and "x(a + 0.5)" in app
+
+
+def test_panel_tramos_nuevos_por_debajo(panel):
+    """Al subir el número de tramos, los tres del ITSGF vigente se mantienen y los nuevos van por debajo, con umbrales y
+    tipos menores; al bajarlo, se quitan los de abajo."""
+    vig = [[3.7, 1.7], [6.04799803, 2.1], [11.39599606, 3.5]]
+    t = panel["tramos"]
+    assert t["3"] == vig and t["2"] == vig[1:]
+    for k in ("5", "8"):
+        assert len(t[k]) == int(k) and t[k][-3:] == vig
+        bajo = t[k][:-3]
+        assert bajo[0][0] == 1 and all(a[0] < b[0] and a[1] < b[1] for a, b in zip(t[k], t[k][1:]))
+        assert all(r[1] < 1.7 and r[0] < 3.7 for r in bajo)
+
+
+def test_panel_ayudas_plegables_e_itsgf_en_historico():
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert html.count('class="ayuda plegable"') == 7 and html.count("data-ancla=") == 7
+    assert "p.plegable" in app and "'Más información'" in app and "aria-expanded" in app
+    assert "H.imp === 'IP'" in app and 'class="itsgf"' in app and "Grandes Fortunas</text>" in app
+    assert "para quitar o cambiar el tope" in app and "quien ya paga más no paga nada" not in app

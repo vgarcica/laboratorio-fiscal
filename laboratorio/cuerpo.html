@@ -53,13 +53,13 @@
         <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button></div>
         <div class="ctl" id="p-rmax-b" style="margin-top:10px"><div class="cab"><label for="p-rmax" style="margin:0">Rebaja máxima de la cuota de Patrimonio</label><output id="p-rmax-o"></output></div>
           <input type="range" id="p-rmax" min="0" max="90" step="5" value="80" disabled>
-          <p class="ayuda" id="p-rmax-n"></p></div>
+          <p class="ayuda plegable" data-ancla='label[for="p-rmax"]' id="p-rmax-n"></p></div>
         </div>
       <div class="ctl" id="p-zt-b" style="margin-top:10px"><span class="etq">Tasa Zucman: impuesto mínimo sobre el patrimonio</span>
           <div class="seg mini" id="p-zt" role="group" aria-label="Tipo mínimo de la tasa Zucman"><button type="button" data-v="0" aria-pressed="true">No</button><button type="button" data-v="0.01" aria-pressed="false">1 %</button><button type="button" data-v="0.02" aria-pressed="false">2 %</button><button type="button" data-v="0.03" aria-pressed="false">3 %</button><button type="button" data-v="0.04" aria-pressed="false">4 %</button></div>
           <span class="etq" style="margin-top:8px">A partir de un patrimonio de</span>
           <div class="seg mini" id="p-zu" role="group" aria-label="Umbral de la tasa Zucman"><button type="button" data-v="1000000" aria-pressed="false">1 M€</button><button type="button" data-v="5000000" aria-pressed="false">5 M€</button><button type="button" data-v="10000000" aria-pressed="false">10 M€</button><button type="button" data-v="30000000" aria-pressed="false">30 M€</button><button type="button" data-v="50000000" aria-pressed="false">50 M€</button><button type="button" data-v="100000000" aria-pressed="true">100 M€</button></div>
-          <p class="ayuda" id="p-zt-n"></p></div>
+          <p class="ayuda plegable" data-ancla="#p-zt-b > .etq" id="p-zt-n"></p></div>
       <div class="ctl"><div class="cab"><label for="p-min" style="margin:0">Patrimonio a partir del cual se paga</label><output id="p-min-o"></output></div>
         <input type="range" id="p-min" min="0.1" max="4" step="0.1" value="3.7"></div>
       <div class="ctl"><div class="cab"><label for="p-top" style="margin:0">Tipo marginal máximo</label><output id="p-top-o"></output></div>
@@ -67,15 +67,15 @@
       <div class="ctl"><div class="cab"><label for="p-k" style="margin:0">Número de tramos</label><output id="p-k-o"></output></div>
         <input type="range" id="p-k" min="1" max="8" step="1" value="3"></div>
       <table class="tramos"><thead><tr><th>Desde (M€)</th><th>Tipo (%)</th></tr></thead><tbody id="p-tabla"></tbody></table>
-      <div><span class="etq">Normas autonómicas, las 15 comunidades a la vez</span>
+      <div><span class="etq" id="u-etq">Normas autonómicas, las 15 comunidades a la vez</span>
         <div class="ctl"><div class="cab"><label for="u-tar" style="margin:0">Tarifas autonómicas</label><output id="u-tar-o"></output></div>
           <input type="range" id="u-tar" min="-30" max="30" step="1" value="0"></div>
         <div class="ctl"><div class="cab"><label for="u-min" style="margin:0">Mínimo exento</label><output id="u-min-o"></output></div>
           <input type="range" id="u-min" min="-300" max="300" step="50" value="0"></div>
         <label class="conm"><input type="checkbox" id="u-bon"> Suprimir las bonificaciones generales</label>
-        <p class="ayuda">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Suprimir las bonificaciones deja a cada comunidad su propia tarifa y su mínimo: Madrid, por ejemplo, cobraría su tarifa entera. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p></div>
-      <div><label class="conm"><input type="checkbox" id="p-arm"> Armonización completa del impuesto autonómico</label>
-        <p class="ayuda">Además de suprimir las bonificaciones, pone como suelo la tarifa y el mínimo exento estatales del Impuesto sobre el Patrimonio: cada contribuyente paga la mayor de dos cuotas, la de su comunidad (con las palancas de arriba) o la estatal. Afecta a quien tiene una norma propia más baja que la estatal en algún tramo, como Illes Balears y Región de Murcia (mínimo exento de 3 y 3,7 M€). Lo sigue recaudando la comunidad.</p></div>
+        <p class="ayuda plegable" data-ancla="#u-etq">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Suprimir las bonificaciones deja a cada comunidad su propia tarifa y su mínimo: Madrid, por ejemplo, cobraría su tarifa entera. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p></div>
+      <div><label class="conm" id="p-arm-l"><input type="checkbox" id="p-arm"> Armonización completa del impuesto autonómico</label>
+        <p class="ayuda plegable" data-ancla="#p-arm-l">Además de suprimir las bonificaciones, pone como suelo la tarifa y el mínimo exento estatales del Impuesto sobre el Patrimonio: cada contribuyente paga la mayor de dos cuotas, la de su comunidad (con las palancas de arriba) o la estatal. Afecta a quien tiene una norma propia más baja que la estatal en algún tramo, como Illes Balears y Región de Murcia (mínimo exento de 3 y 3,7 M€). Lo sigue recaudando la comunidad.</p></div>
       <button type="button" class="boton" id="p-vig">Volver a la norma vigente</button>
     </div>
 
@@ -93,13 +93,13 @@
         <input type="range" id="s-k" min="1" max="16" step="1" value="16"></div>
       <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo (%)</th><th>Aplicado (%)</th></tr></thead><tbody id="s-tabla"></tbody></table>
       <button type="button" class="boton" id="s-vig">Volver a la tarifa estatal</button>
-      <p class="ayuda">«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. Con menos tramos, los umbrales se toman de la tarifa estatal. Solo herencias, año 2023. Orden de magnitud.</p>
+      <p class="ayuda plegable" data-ancla='label[for="s-inc"]'>«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. Con menos tramos, los umbrales se toman de la tarifa estatal. Solo herencias, año 2023. Orden de magnitud.</p>
     </div>
 
     <div class="grupo" id="g-cap" hidden>
       <div class="ctl"><div class="cab"><label for="k-pts" style="margin:0">Puntos adicionales en todos los tramos del ahorro</label><output id="k-pts-o"></output></div>
         <input type="range" id="k-pts" min="0" max="5" step="0.25" value="0">
-        <p class="ayuda">Recargo estatal uniforme sobre la base del ahorro declarada en 2024. Es un cálculo exacto en términos mecánicos.</p></div>
+        <p class="ayuda plegable" data-ancla='label[for="k-pts"]'>Recargo estatal uniforme sobre la base del ahorro declarada en 2024. Es un cálculo exacto en términos mecánicos.</p></div>
       <div id="a-bloque">
         <p class="ayuda">Escala del ahorro (estatal más autonómica; la ley estatal fija las dos mitades). El efecto se calcula sobre una distribución calibrada con la cuota del ahorro declarada en 2024 en cada comunidad.</p>
         <div class="ctl"><div class="cab"><label for="a-ini" style="margin:0">Tipo del primer tramo</label><output id="a-ini-o"></output></div>
@@ -127,8 +127,8 @@
         <div class="ctl"><div class="cab"><label for="t-k" style="margin:0">Número de tramos</label><output id="t-k-o"></output></div>
           <input type="range" id="t-k" min="1" max="8" step="1" value="6"></div>
         <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo estatal (%)</th></tr></thead><tbody id="t-tabla"></tbody></table>
-        <label class="conm"><input type="checkbox" id="t-suelo"> Usar esta escala también como suelo de la escala autonómica</label>
-        <p class="ayuda">Con la casilla, cada contribuyente paga a su comunidad al menos lo que le correspondería con la escala de arriba; las comunidades con una escala más alta la mantienen. Lo ganan las comunidades. Hoy afectaría sobre todo a Madrid, cuya escala autonómica va del 8,5 % al 20,5 %, frente al 9,5 % y el 24,5 % de la estatal.</p>
+        <label class="conm" id="t-suelo-l"><input type="checkbox" id="t-suelo"> Usar esta escala también como suelo de la escala autonómica</label>
+        <p class="ayuda plegable" data-ancla="#t-suelo-l">Con la casilla, cada contribuyente paga a su comunidad al menos lo que le correspondería con la escala de arriba; las comunidades con una escala más alta la mantienen. Lo ganan las comunidades. Hoy afectaría sobre todo a Madrid, cuya escala autonómica va del 8,5 % al 20,5 %, frente al 9,5 % y el 24,5 % de la estatal.</p>
         <button type="button" class="boton" id="t-vig">Volver a la escala vigente</button>
         <p class="ayuda" id="t-nota"></p>
       </div>

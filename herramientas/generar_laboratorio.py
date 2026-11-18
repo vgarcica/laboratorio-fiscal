@@ -86,7 +86,7 @@ out["salario_medio"] = SALARIO_MEDIO
 # Nombres sistemáticos: tamaño del patrimonio · perfil de renta (asalariado, directivo, renta normal, renta minimizada)
 ARQ = [("Clase media · asalariado", 1e5, 0.01, SALARIO_MEDIO), ("Patrimonio alto · renta normal", 1.5e6, 0.03, 40_000),
        ("Patrimonio muy alto · directivo", 5e6, 0.02, 150_000), ("Patrimonio muy alto · renta normal", 5e6, 0.03, 0),
-       ("Gran patrimonio · renta normal", 30e6, 0.03, 0), ("Gran patrimonio · renta minimizada", 30e6, 0.003, 0),
+       ("Gran patrimonio · renta normal", 30e6, 0.03, 100_000), ("Gran patrimonio · renta minimizada", 30e6, 0.003, 0),
        ("Gran fortuna · renta minimizada", 150e6, 0.002, 0), ("Milmillonario · renta minimizada", 1e9, 0.001, 0)]
 out["arq_def"] = [dict(nombre=n, patrimonio=w, rend=r, general=g) for n, w, r, g in ARQ]
 out["arq"] = {}
@@ -109,7 +109,7 @@ out["exceso_libre"] = {cc: round(max(0.0, obs[(ANIO_IP, cc)]["exceso_limite"][1]
                        for cc in CC}
 
 # Cuota íntegra del IRPF que declaran los contribuyentes del IP de cada comunidad (AEAT 2024, casilla 034 del límite
-# conjunto), M€. Para estimar el tope sobre el patrimonio que cuenta el IRPF: no se publica por tramo de patrimonio.
+# conjunto), M€. Para estimar la tasa Zucman, que cuenta el IRPF: no se publica por tramo de patrimonio.
 out["irpf_ip"] = {r["ccaa"]: round(float(r["importe_meur"]), 2) for r in csv.DictReader(open("datos/ip_ccaa.csv", encoding="utf-8"))
                   if r["anio"] == str(ANIO_IP) and r["variable"] == "cuota_irpf" and r["ccaa"] in CC}
 
