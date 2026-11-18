@@ -61,6 +61,45 @@ for m, o, t, _ in pts:
 ax.set_xlabel("Efecto mecánico (M€)"); ax.set_ylabel("Variación observada neta del crecimiento común (M€)")
 fig.tight_layout(); fig.savefig(OUT + "fig3_reformas.png"); plt.close(fig); print("reformas en fig 3:", len(pts), "de ellas excluidas:", sum(p[3] for p in pts))
 
+# Figura 3, versión ancha: a) todas las reformas; b) ampliación sin las dos mayores, con todas las etiquetas
+DESPL = {"AND 21": (3, 5), "GAL 19": (-32, 4), "GAL 22": (5, -2), "ARA 23": (5, 3), "MUR 23": (-12, -10),
+         "CNT 24": (5, -4), "GAL 13": (-16, 9), "RIO 20": (4, 4), "ARA 15": (-30, 0), "VAL 21": (4, -9),
+         "BAL 15": (5, 2), "GAL 23": (5, -3), "VAL 16": (-14, 6), "RIO 15": (5, -9), "ARA 16": (4, -9)}
+ETQ = {"RIO 15": "RIO 15 · EXT 23", "EXT 23": None}
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.6, 3.4), gridspec_kw=dict(width_ratios=[1, 1.25]))
+for ax, (lo, hi) in ((a1, (-lim, lim)), (a2, (-30, 45))):
+    ax.plot([lo, hi], [lo, hi], color="#999999", lw=.8, ls="--")
+    for exc, kw in ((False, dict(s=16, color="#0c6b6b")), (True, dict(s=20, facecolors="none", edgecolors="#0c6b6b", linewidths=1.0))):
+        q = [p for p in pts if p[3] == exc and lo <= p[0] <= hi and lo <= p[1] <= hi]
+        ax.scatter([p[0] for p in q], [p[1] for p in q], zorder=3, label="Excluidas" if exc else "Incluidas en las sumas", **kw)
+    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi); ax.tick_params(labelsize=7); ax.set_xlabel("Efecto mecánico (M€)", fontsize=8)
+for m, o, t, _ in pts:
+    if abs(m) > 40: a1.annotate(t, (m, o), textcoords="offset points", xytext=(4, 3), fontsize=6.5)
+    if -30 <= m <= 45 and -30 <= o <= 45 and abs(m) > 5 and ETQ.get(t, t): a2.annotate(ETQ.get(t, t), (m, o), textcoords="offset points", xytext=DESPL.get(t, (4, 3)), fontsize=6.5)
+a2.add_patch(plt.Rectangle((-30, -30), 75, 75, fill=False, lw=0)); a1.add_patch(plt.Rectangle((-30, -30), 75, 75, fill=False, lw=.7, ls=":", color="#777777"))
+a1.set_ylabel("Variación observada neta del\ncrecimiento común (M€)", fontsize=8); a1.legend(frameon=False, fontsize=6.5, loc="upper left")
+a1.set_title("a) Todas las reformas", fontsize=8.5); a2.set_title("b) Ampliación (recuadro de a)", fontsize=8.5)
+fig.tight_layout(); fig.savefig(OUT + "fig3_reformas_v2.png"); plt.close(fig)
+
+# Figura propuesta para 5.2: IP + ITSGF en las 15 comunidades frente a lo esperado, y el traspaso de Madrid
+import sys as _s; _s.path.insert(0, "."); from motor import itsgf_agregado as IA
+obs = IA.observado(); _, filas_it, _ = IA.analizar()
+esp = {f["anio"]: f["total_prev"] + f["delta_esperado"] for f in filas_it}
+an = list(IA.ANIOS)
+ipv = [sum(v[0] for v in obs[a].values()) for a in an]; itv = [sum(v[1] for v in obs[a].values()) for a in an]
+fig, (b1, b2) = plt.subplots(1, 2, figsize=(6.6, 3.0), gridspec_kw=dict(width_ratios=[1.3, 1]))
+b1.bar(an, ipv, color="#0c6b6b", width=.6, label="Patrimonio (comunidades)")
+b1.bar(an, itv, bottom=ipv, color="#b8730a", width=.6, label="Grandes Fortunas (Estado)")
+b1.scatter(list(esp), list(esp.values()), marker="D", s=22, color="#17212b", zorder=3, label="Esperado (efecto mecánico\ny crecimiento común)")
+for a, i, t in zip(an, ipv, itv): b1.text(a, max(i + t, esp.get(a, 0)) + 50, f"{i + t:,.0f}".replace(",", "."), ha="center", fontsize=7)
+b1.set_ylim(0, 2400); b1.set_axisbelow(True); b2.set_axisbelow(True); b1.set_xticks(an); b1.set_ylabel("M€", fontsize=8); b1.tick_params(labelsize=7)
+b1.set_title("a) Las 15 comunidades", fontsize=8.5)
+mi = [obs[a]["MAD"][0] for a in an]; mt = [obs[a]["MAD"][1] for a in an]
+b2.bar(an, mi, color="#0c6b6b", width=.6); b2.bar(an, mt, bottom=mi, color="#b8730a", width=.6)
+b2.set_xticks(an); b2.set_ylim(0, 800); b2.tick_params(labelsize=7); b2.set_title("b) Madrid", fontsize=8.5)
+fig.legend(*b1.get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False, fontsize=7)
+fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(OUT + "fig_itsgf_agregado.png"); plt.close(fig)
+
 # Figura 4: Sucesiones, recaudación observada y simulada (escalada)
 v = defaultdict(dict)
 for r in R("validacion_agregada_isd.csv"):
