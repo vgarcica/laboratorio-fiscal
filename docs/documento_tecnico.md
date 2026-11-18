@@ -252,7 +252,8 @@ Por defecto el panel muestra el efecto **«Con elusión»** en el Patrimonio; el
 
 - *Compensación observada.* En las diez subidas autonómicas del IP de 2013 a 2024, la recaudación del primer año quedó
   un 23,5 % por debajo del efecto mecánico, una vez descontado el crecimiento común de las comunidades sin reforma
-  (rango intercuartílico entre reformas: del 3,4 % al 43 %). En las nueve bajadas, la caída fue un 30,8 % menor. Se
+  (intervalo del 90 % remuestreando las reformas: del 13 % al 31 %). En las nueve bajadas, la caída fue un 30,8 % menor
+  (del 11 % al 57 %). El panel usa ese intervalo como rango del modo «con elusión». Se
   excluyen Andalucía 2022 y Galicia 2022–2023, cuya bonificación ligada al ITSGF la ponderación reproduce mal.
 - *Límite conjunto.* Según Mas-Montserrat, Durán-Cabré y Esteller-Moré (2025), con las declaraciones de Cataluña, el
   92,6 % del efecto recaudatorio de la elusión llega por cambios en la composición de activos y rentas para aprovechar

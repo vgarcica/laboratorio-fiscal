@@ -54,6 +54,8 @@ umbral,2%,subidas_n,14.0
 umbral,2%,subidas_agregada,-0.2715
 umbral,2%,subidas_q1,-0.4634
 umbral,2%,subidas_q3,-0.1322
+umbral,2%,subidas_b_lo,-0.3487
+umbral,2%,subidas_b_hi,-0.1892
 umbral,2%,subidas_max_mec,40.75
 umbral,2%,bajadas_n,9.0
 umbral,2%,bajadas_agregada,-0.3077
@@ -63,6 +65,8 @@ umbral,5%,subidas_n,10.0
 umbral,5%,subidas_agregada,-0.2348
 umbral,5%,subidas_q1,-0.4304
 umbral,5%,subidas_q3,-0.0338
+umbral,5%,subidas_b_lo,-0.3102
+umbral,5%,subidas_b_hi,-0.1326
 umbral,5%,subidas_max_mec,40.75
 umbral,5%,bajadas_n,9.0
 umbral,5%,bajadas_agregada,-0.3077
@@ -72,6 +76,8 @@ umbral,10%,subidas_n,10.0
 umbral,10%,subidas_agregada,-0.2348
 umbral,10%,subidas_q1,-0.4304
 umbral,10%,subidas_q3,-0.0338
+umbral,10%,subidas_b_lo,-0.3102
+umbral,10%,subidas_b_hi,-0.1326
 umbral,10%,subidas_max_mec,40.75
 umbral,10%,bajadas_n,8.0
 umbral,10%,bajadas_agregada,-0.2478

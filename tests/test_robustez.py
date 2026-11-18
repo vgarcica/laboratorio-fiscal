@@ -45,7 +45,9 @@ def test_central_del_csv_coincide_con_los_resultados_publicados():
 def test_anexo_c_se_genera():
     s = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "anexo_c.py")], capture_output=True, check=True,
                        env={"PYTHONIOENCODING": "utf-8", **__import__("os").environ}).stdout.decode("utf-8")
-    assert "Cuadro C1" in s and s.count("\n| ") == 12 and "+80 % (p = 0,003)" in s
+    assert "Cuadro C1" in s and s.count("\n| ") == 24 and "+80 % (p = 0,003)" in s
+    # cuadro C2: validación de la banda (motor.banda_conductual.validacion)
+    assert "Cuadro C2" in s and "| −23 % (−13 a −31) |" in s and "8 de 10 (p = 0,055)" in s and "| −17 % |" in s
 
 
 def test_el_borrador_lleva_el_anexo_c_generado():

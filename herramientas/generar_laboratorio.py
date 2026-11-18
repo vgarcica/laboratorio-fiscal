@@ -131,7 +131,7 @@ out["irpf_ip"] = {r["ccaa"]: round(float(r["importe_meur"]), 2) for r in csv.Dic
 # ---------- 3 bis'. Respuesta de los contribuyentes en el Patrimonio (motor.banda_conductual)
 from motor import banda_conductual as BC
 _c = BC.compensacion()
-out["resp"] = {k: {x: round(v[x], 4) for x in ("agregada", "q1", "q3")} | {"n": v["n"]} for k, v in _c.items()}
+out["resp"] = {k: {x: round(v[x], 4) for x in ("agregada", "b_lo", "b_hi")} | {"n": v["n"]} for k, v in _c.items()}
 out["resp"]["via_limite"] = BC.VIA_LIMITE
 
 # ---------- 3 bis. Cotas del límite conjunto y armonización completa (motor.limite_conjunto, motor.armonizacion)

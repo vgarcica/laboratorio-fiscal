@@ -138,8 +138,10 @@ def compensacion(u, T, desc=None):
         xs = [(d["mec"], d["resto"]) for d in ev if signo * d["mec"] > 0]
         rat = sorted(b / a for a, b in xs)
         q = st.quantiles(rat, n=4)
+        from .banda_conductual import bootstrap
+        b_lo, b_hi = bootstrap(xs)
         out[nombre] = dict(n=len(xs), mecanico=sum(a for a, _ in xs), agregada=sum(b for _, b in xs) / sum(a for a, _ in xs),
-                           q1=q[0], q3=q[2], max_mec=max(abs(a) for a, _ in xs))
+                           q1=q[0], q3=q[2], b_lo=b_lo, b_hi=b_hi, max_mec=max(abs(a) for a, _ in xs))
     dx, dy = [], []
     for d in ev:
         dt = T[(d["anio"], d["ccaa"])] - T[(d["anio"] - 1, d["ccaa"])]
@@ -236,7 +238,7 @@ def main():
               f"tarifas +10 % 2024: +{tar[0]:.0f} a +{tar[1]:.0f} (+{tar[2]:.0f} a +{tar[3]:.0f}); "
               f"comunidades con reforma en 2022-24: {len(con_reforma(u, desc))}")
         v = f"{100 * u:.0f}%"
-        for k in ("n", "agregada", "q1", "q3", "max_mec"):
+        for k in ("n", "agregada", "q1", "q3", "b_lo", "b_hi", "max_mec"):
             anota("umbral", v, f"subidas_{k}", s[k])
         for k in ("n", "agregada"):
             anota("umbral", v, f"bajadas_{k}", b[k])

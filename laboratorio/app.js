@@ -244,7 +244,7 @@ function factoresResp(v) {
   const r = v > 0 ? D.resp.subidas : D.resp.bajadas;
   const k = Math.max(0, 1 - rebajaMax() / RV);   // parte de la vía del límite que se cierra (1 = sin límite)
   if (k > 0) { const c = r.agregada * (1 - D.resp.via_limite * k); return [1 + c, 1 + c, 1 + r.agregada]; }
-  return [1 + r.agregada, 1 + r.q3, 1 + r.q1];
+  return [1 + r.agregada, 1 + r.b_hi, 1 + r.b_lo];   // intervalo del 90 % por remuestreo de las reformas
 }
 // la tasa Zucman (p.z) queda fuera: no hay reformas observadas con que estimar su elusión, y se suma como efecto mecánico
 const conResp = (p, i = 0) => { const z = p.z || 0, f = factoresResp(p[0] + p[1] - z)[i]; return [p[0] * f, (p[1] - z) * f + z]; };

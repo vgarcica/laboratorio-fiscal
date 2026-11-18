@@ -283,13 +283,13 @@ def test_panel_contribuyentes_tipo(panel):
 
 
 def test_panel_respuesta_de_los_contribuyentes(panel):
-    """Con respuesta: el Patrimonio aplica la compensación observada en las subidas (−23,5 %; cuartiles −3,4 % y −43 %).
+    """Con respuesta: el Patrimonio aplica la compensación observada en las subidas (−23,5 %; intervalo del 90 % por remuestreo, −31 % a −13 %).
     Sin límite conjunto, la compensación se reduce un 92,6 % (vía del límite, Mas-Montserrat et al., 2025)."""
     from motor import banda_conductual as B
     c = B.compensacion()["subidas"]
     r = panel["resp_tarifas"]
     assert r["central"] == pytest.approx(r["mec"] * (1 + c["agregada"]), rel=1e-3)
-    assert r["a"] == pytest.approx(r["mec"] * (1 + c["q3"]), rel=1e-3) and r["b"] == pytest.approx(r["mec"] * (1 + c["q1"]), rel=1e-3)
+    assert r["a"] == pytest.approx(r["mec"] * (1 + c["b_hi"]), rel=1e-3) and r["b"] == pytest.approx(r["mec"] * (1 + c["b_lo"]), rel=1e-3)
     assert "frente a +142 M€ de efecto mecánico" in r["nota"]
     s = panel["resp_sinlim"]
     assert s["central"] == pytest.approx(s["mec"] * (1 + c["agregada"] * (1 - B.VIA_LIMITE)), rel=1e-3)
