@@ -72,6 +72,17 @@ for ax, cc in zip(axs, ("CAT", "AND", "VAL", "GAL")):
 axs[0].set_ylabel("M€"); axs[0].legend(frameon=False, fontsize=7)
 fig.tight_layout(); fig.savefig(OUT + "fig4_sucesiones.png"); plt.close(fig)
 
+# Figura 4, modelo v2 (motor.sucesiones_plantilla): recaudación observada y caja simulada de las herencias, sin ajuste
+v = defaultdict(dict)
+for r in R("serie_isd_v2.csv"):
+    v[r["ccaa"]][int(r["anio"])] = (float(r["recaudacion_obs_meur"]), float(r["caja_sim_meur"]))
+fig, axs = plt.subplots(1, 4, figsize=(6.6, 2.1), sharex=True)
+for ax, cc in zip(axs, ("CAT", "MAD", "AND", "VAL")):
+    a = sorted(v[cc]); ax.plot(a, [v[cc][x][0] for x in a], color="#17212b", lw=1.5, label="Observada"); ax.plot(a, [v[cc][x][1] for x in a], color="#b8730a", lw=1.5, ls="--", label="Simulada")
+    ax.set_title(NOM[cc], fontsize=8.5); ax.set_ylim(0); ax.tick_params(labelsize=7); ax.set_xticks([2012, 2017, 2022])
+axs[0].set_ylabel("M€"); axs[0].legend(frameon=False, fontsize=7)
+fig.tight_layout(); fig.savefig(OUT + "fig4_sucesiones_v2.png"); plt.close(fig)
+
 # Cuadro A1: error de la ponderación por año
 va = R("validacion_agregada_ip.csv"); print("| Año | CCAA con dato | Error mediano base liquidable (%) | Error mediano cuota (%) | Error máximo cuota (%) |\n|---|---|---|---|---|")
 for a in sorted({r["anio"] for r in va}):
