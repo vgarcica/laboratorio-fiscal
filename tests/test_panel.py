@@ -441,3 +441,22 @@ def test_panel_ayudas_plegables_e_itsgf_en_historico():
     assert "p.plegable" in app and "'Más información'" in app and "aria-expanded" in app
     assert "H.imp === 'IP'" in app and 'class="itsgf"' in app and "Grandes Fortunas</text>" in app
     assert "para quitar o cambiar el tope" in app and "quien ya paga más no paga nada" not in app
+
+
+def test_panel_tasa_zucman_con_bienes_exentos(panel):
+    """Por defecto la base de la tasa Zucman es el patrimonio total (base imponible + exentos, AEAT 2024): con el límite
+    vigente, el 2 % desde 100 M€ recauda del orden de mil millones, frente a 34 M€ solo con la base sujeta."""
+    z, s = panel["zuc_total"], panel["zuc"]
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    assert 'id="p-zb"' in html and 'data-v="total" aria-pressed="true"' in html
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    assert d["exentos"][-1] == [30050000, pytest.approx(88723729891 / 74907611262, abs=1e-4)]
+    v = z["vig|0.02|100000000.0"] if "vig|0.02|100000000.0" in z else z["vig|0.02|100000000"]
+    sujeto = s["vig"]["z"]["0.02"]["zuc"]
+    assert v["zuc"] == pytest.approx(1183, abs=5) and v["zuc"] > 20 * sujeto
+    assert min(v["rep"]) <= v["zuc"] <= max(v["rep"])
+    for k, w in z.items():
+        if isinstance(w, dict) and k.startswith("vig|"):
+            sin = z[k.replace("vig|", "sin|")]
+            assert sin["zuc"] <= w["zuc"] + 1e-6                     # sin límite, la cuota del IP ya cubre más
+    assert "bienes exentos" in z["nota"] and "cota baja" in z["nota"] and "total, con los bienes exentos" in z["ayuda"]

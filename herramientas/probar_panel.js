@@ -86,7 +86,7 @@ out.vuelta = { pat: pat(), total: el('g-total').textContent, split: el('g-split'
 // tasa Zucman (impuesto mínimo), con el límite vigente y sin él
 const zucT = () => run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).z, 0)');
 const arqM = () => run("arquetipos('MAD').map(r => Math.round(r.nuevo))");
-out.zuc = { arq0: arqM() };
+run("G.zb = 'sujeto'"); out.zuc = { arq0: arqM() };
 for (const lim of ['vig', 'sin']) {
   run(`G.lim = '${lim}'; G.rmax = 0; G.zt = 0; G.zu = 1e8`); const base = run(suma2('patrimonio')), a0 = arqM();
   const o = out.zuc[lim] = { base, arq0: a0, z: {}, u: {}, rep: {}, arq: {} };
@@ -102,6 +102,15 @@ run("G.resp = false"); run('balance()'); out.zuc.total_n_mec = el('g-total-n').i
 run("G.zu = 3e7"); run('balance()'); out.zuc.nota30 = el('g-split').innerHTML;
 run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e6; G.resp = true"); out.zuc.resp_vig = { central: patR(0), a: patR(1), b: patR(2), zuc: zucT() };
 run("G.resp = false; G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
+// base total (con los bienes exentos), la de la propuesta de Zucman
+run("G.zb = 'total'"); out.zuc_total = {};
+for (const lim of ['vig', 'sin']) for (const z of [0.02, 0.03]) for (const u of [1e8, 5e7, 3e7]) {
+  run(`G.lim = '${lim}'; G.rmax = 0; G.zt = ${z}; G.zu = ${u}`);
+  out.zuc_total[`${lim}|${z}|${u}`] = { zuc: zucT(), nz: run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).nz, 0)'),
+    rep: ['prop', 'cap'].map(m => { run(`G.zrep = '${m}'`); const v = zucT(); run("G.zrep = 'mid'"); return v; }) };
+}
+run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e8"); run('balance()'); out.zuc_total.nota = el('g-split').innerHTML; out.zuc_total.ayuda = el('p-zt-n').textContent;
+run("G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
 // número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo
 out.tramos = {};
 for (const k of [5, 2, 3, 8]) { el('p-k').value = k; run('tramosK()'); out.tramos[k] = run('G.tabla.map(r => r.slice())'); }

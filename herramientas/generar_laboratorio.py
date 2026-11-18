@@ -69,6 +69,21 @@ for cc in CC:
 out["pat_lim"] = [round(desde * 1000) for (a, desde), v in sorted(tramos.items())
                   if a == min(ANIO_IP, 2022) and "bi" in v and v["bi"][0] > 0]
 assert len(out["pat_lim"]) == len(next(iter(out["pat"].values())))
+# Bienes exentos por tramo de base imponible (AEAT, Estadística por partidas 2024, partida D12 «Total bienes y derechos
+# exentos», y partida 025 «Base imponible»; todo el territorio de la AEAT). La tasa Zucman grava el patrimonio total, con
+# los exentos (sobre todo, participaciones en la empresa familiar): [[desde (€ de base), exentos / base imponible]].
+def _tramos_aeat(fichero):
+    import html as _h, re as _re
+    t = _h.unescape(_re.sub(r"<[^>]+>", "|", open(fichero, encoding="utf-8", errors="ignore").read()))
+    t = _re.sub(r"\s+", " ", _re.sub(r"\|\s*\|+", "|", t))
+    filas = _re.findall(r"\|(Hasta 36|[\d.]+-[\d.]+|M\S+s 30\.050)\|([\d.]+)\|[\d,]+\|([\d.]+)\|[\d,]+\|(-?[\d.]+)\|", t)
+    assert len(filas) == 10, fichero
+    desde = lambda e: 0 if e.startswith("Hasta") else float(e.split("-")[0].replace(".", "")) * 1000 if "-" in e else 30_050_000
+    return [(desde(e), float(imp.replace(".", ""))) for e, _, _, imp in filas]
+_bi = _tramos_aeat("fuentes/estadisticas/aeat_html/AEAT_2024_tramos_bi.html")
+_ex = _tramos_aeat("fuentes/estadisticas/aeat_html/AEAT_2024_exentos_tramos_bi.html")
+out["exentos"] = [[round(d), round(e / b, 4)] for (d, b), (_, e) in zip(_bi, _ex) if d >= 300_000]
+print("bienes exentos / base imponible por tramo (AEAT 2024):", out["exentos"])
 # tarifa y mínimo estatales del IP: suelo de la armonización completa (la mayor entre la cuota propia y la estatal)
 out["reg_est"] = dict(min=ip.minimo_exento_estatal(ANIO_IP), filas=[[f[0], f[2]] for f in ip.tarifa_ip_estatal(ANIO_IP).filas])
 
