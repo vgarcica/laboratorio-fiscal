@@ -77,10 +77,12 @@ def test_cifras_del_articulo():
     assert sum(float(r["sin_bonificacion_delta_meur"]) for r in e) == pytest.approx(4922, abs=10)
 
 
-def test_seccion_7_del_articulo_usa_el_modelo_v2():
-    s = (DATOS.parent / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
-    sec = s[s.index("# 7. Extensión"):s.index("# 8. Discusión")]
+def test_borrador_de_sucesiones_usa_el_modelo_v2():
+    """Sucesiones salió del artículo de Patrimonio (19/11/2026) y pasó a su propio borrador, con las cifras del modelo v2."""
+    raiz = DATOS.parent
+    s = (raiz / "docs" / "sucesiones" / "borrador_articulo_ISD.md").read_text(encoding="utf-8")
     for cifra in ("115.369", "−8 % y el +5 %", "0,82", "1,13 veces", "11.300 M€", "9.000 M€", "4.900 M€", "1.741 M€",
-                  "2.793 M€", "fig4_sucesiones_v2.png"):
-        assert cifra in sec, cifra
-    assert "PENDIENTE" not in s and "6.900 M€" not in sec and "2,5 veces" not in sec
+                  "2.793 M€", "fig4_sucesiones_v2.png", "| **Total** | **2.386** | **11.341** | **8.954** | **4.922** |"):
+        assert cifra in s, cifra
+    pat = (raiz / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    assert "Extensión: el Impuesto sobre Sucesiones" not in pat and "Micó-Millán" not in pat and "9.000 M€" not in pat
