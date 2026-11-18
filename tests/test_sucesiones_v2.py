@@ -75,3 +75,12 @@ def test_cifras_del_articulo():
     assert sum(float(r["norma_estatal_meur"]) for r in e) == pytest.approx(11341, abs=10)
     assert sum(float(r["coste_beneficios_meur"]) for r in e) == pytest.approx(8954, abs=10)
     assert sum(float(r["sin_bonificacion_delta_meur"]) for r in e) == pytest.approx(4922, abs=10)
+
+
+def test_seccion_7_del_articulo_usa_el_modelo_v2():
+    s = (DATOS.parent / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    sec = s[s.index("# 7. Extensión"):s.index("# 8. Discusión")]
+    for cifra in ("115.369", "−8 % y el +5 %", "0,82", "1,13 veces", "11.300 M€", "9.000 M€", "4.900 M€", "1.741 M€",
+                  "2.793 M€", "fig4_sucesiones_v2.png"):
+        assert cifra in sec, cifra
+    assert "PENDIENTE" not in s and "6.900 M€" not in sec and "2,5 veces" not in sec
