@@ -1,0 +1,77 @@
+"""Sucesiones, modelo agregado v2 (motor.sucesiones_plantilla) y reglas del cónyuge en el motor."""
+import csv
+from pathlib import Path
+
+import pytest
+
+from motor import isd, sucesiones_plantilla as SP
+
+DATOS = Path(__file__).resolve().parent.parent / "datos"
+
+
+@pytest.fixture(scope="module")
+def modelo():
+    return SP.Modelo()
+
+
+# ------------------------------------------------------------------ motor: cónyuge, edad mínima, otras reducciones
+def test_conyuge_cataluna_bonificacion_99():
+    hijo = isd.liquidar(isd.Heredero(800_000, "II", 50), "CAT", 2023)
+    con = isd.liquidar(isd.Heredero(800_000, "II", 50, conyuge=True), "CAT", 2023)
+    assert con.cuota_tributaria == pytest.approx(hijo.cuota_tributaria)
+    assert con.a_ingresar == pytest.approx(0.01 * con.cuota_tributaria)
+    assert hijo.a_ingresar > 10 * con.a_ingresar
+
+
+def test_conyuge_cataluna_2011_reduccion_500000():
+    assert isd.liquidar(isd.Heredero(800_000, "II", 50, conyuge=True), "CAT", 2012).reduccion_parentesco == 500_000
+    assert isd.liquidar(isd.Heredero(800_000, "II", 50), "CAT", 2012).reduccion_parentesco == 275_000
+
+
+def test_conyuge_canarias_y_sin_reglas_propias():
+    assert isd.liquidar(isd.Heredero(300_000, "II", 70, conyuge=True), "CAN", 2023).reduccion_parentesco == 40_400
+    a = isd.liquidar(isd.Heredero(300_000, "II", 70, conyuge=True), "MAD", 2023)
+    b = isd.liquidar(isd.Heredero(300_000, "II", 70), "MAD", 2023)
+    assert a.a_ingresar == pytest.approx(b.a_ingresar)
+
+
+def test_reduccion_75_anios_cataluna():
+    joven = isd.liquidar(isd.Heredero(800_000, "II", 74), "CAT", 2023)
+    mayor = isd.liquidar(isd.Heredero(800_000, "II", 75), "CAT", 2023)
+    assert mayor.reducciones_propias - joven.reducciones_propias == 275_000
+    # desde 2014, solo grupo II; en 2011-2013, todos los grupos
+    assert isd.liquidar(isd.Heredero(800_000, "III", 80), "CAT", 2023).reducciones_propias == 0
+    assert isd.liquidar(isd.Heredero(800_000, "III", 80), "CAT", 2012).reducciones_propias == 275_000
+
+
+def test_otras_reducciones():
+    a = isd.liquidar(isd.Heredero(500_000, "II", 50), "AST", 2023)
+    b = isd.liquidar(isd.Heredero(500_000, "II", 50, otras_reducciones=100_000), "AST", 2023)
+    assert a.base_liquidable - b.base_liquidable == pytest.approx(100_000)
+
+
+# ------------------------------------------------------------------ plantilla y validación
+def test_plantilla_reproduce_cataluna_2023(modelo):
+    assert sum(c[1] for c in modelo.celdas) == pytest.approx(115_369, abs=1)
+    assert modelo.base("CAT", 2023) == pytest.approx(18_059, rel=1e-3)
+    obs = {r["grupo"]: float(r["cuota_final_meur"]) for r in csv.DictReader(open(DATOS / "isd_cat_2023_grupos.csv", encoding="utf-8"))}
+    assert modelo.liquidar("CAT", 2023) == pytest.approx(sum(obs.values()), rel=0.01)
+    g = modelo.liquidar("CAT", 2023, por_grupo=True)
+    assert g["II"] == pytest.approx(obs["G2_conyuge"] + obs["G2_sin_conyuge"], rel=0.01)
+    assert g["III"] == pytest.approx(obs["G3"], rel=0.01) and g["IV"] == pytest.approx(obs["G4"], rel=0.01)
+
+
+@pytest.mark.parametrize("anio", [2013, 2014, 2015, 2016])
+def test_cataluna_fuera_de_muestra(modelo, anio):
+    assert modelo.liquidar("CAT", anio) == pytest.approx(SP.CAT_OBS[anio][1], rel=0.10)
+
+
+def test_cifras_del_articulo():
+    v = {(r["contraste"], r["clave"]): float(r["simulado"]) for r in csv.DictReader(open(DATOS / "validacion_isd_v2.csv", encoding="utf-8"))}
+    assert v[("CAT beneficios autonómicos (liquidación 2023)", "2023")] == pytest.approx(1741, abs=5)
+    assert v[("MAD coste de los beneficios propios", "2023")] == pytest.approx(2793, abs=5)
+    e = list(csv.DictReader(open(DATOS / "sensibilidad_mecanica_isd_v2.csv", encoding="utf-8")))
+    assert sum(float(r["vigente_meur"]) for r in e) == pytest.approx(2386, abs=5)
+    assert sum(float(r["norma_estatal_meur"]) for r in e) == pytest.approx(11341, abs=10)
+    assert sum(float(r["coste_beneficios_meur"]) for r in e) == pytest.approx(8954, abs=10)
+    assert sum(float(r["sin_bonificacion_delta_meur"]) for r in e) == pytest.approx(4922, abs=10)

@@ -171,10 +171,14 @@ norma vigente a 31 de diciembre.</p>
 <h2 id="sucesiones">3.2. Sucesiones</h2>
 <p>Mismo esquema: reducciones estatales y autonómicas, tarifa,
 coeficiente por patrimonio preexistente y bonificaciones. Reproduce 147
-de los 150 casos tipo del REAF (herencia y donación a un hijo).
-<strong>Limitación</strong>: los casos tipo solo cubren a los hijos; las
-reglas de hermanos y sobrinos no están contrastadas en todas las
-comunidades.</p>
+de los 150 casos tipo del REAF (herencia y donación a un hijo). El
+cónyuge tributa como un hijo salvo en las normas que le dan reglas
+propias (Cataluña: bonificación del 99 % desde 2014 y reducción de
+500.000 € en 2011–2013; Canarias: reducción de 40.400 €); también se
+aplica la reducción catalana de 275.000 € para herederos de 75 o más
+años. <strong>Limitación</strong>: los casos tipo solo cubren a los
+hijos; las reglas de hermanos y sobrinos no están contrastadas en todas
+las comunidades.</p>
 <h2 id="irpf">3.3. IRPF</h2>
 <ul>
 <li><strong>Escalas autonómicas</strong> de la base general: extraídas
@@ -225,21 +229,60 @@ tramos y se usa la forma de 2022; el ajuste es malo en Andalucía,
 Galicia y Cantabria, cuyas bonificaciones dependen del ITSGF o de un
 umbral.</p>
 <h2 id="sucesiones-20122023">4.2. Sucesiones (2012–2023)</h2>
-<p>No hay estadística estatal de herencias. Se combinan los fallecidos
-por comunidad, edad y estado civil (INE) con una distribución lognormal
-de la riqueza por edad (Encuesta Financiera de las Familias), escalada
-por la renta media de la comunidad. Supuestos: dos herederos por
-fallecido y vivienda habitual igual al 40 % del caudal. Un factor por
-comunidad (entre 0,23 y 0,97) ajusta el nivel a la recaudación
-observada.</p>
-<p><strong>Validación</strong>: sin ajuste, el modelo simula 2,5 veces
-lo recaudado, pero sigue bien la evolución (correlación mediana de 0,66;
-más de 0,5 en 10 de 15 comunidades). <strong>Limitación</strong>:
-infraestima el coste de las bonificaciones, porque no tiene cónyuges
-herederos ni una cola de grandes herencias. En Cataluña (2023) las
-bonificaciones fueron de 552 M€ y el modelo da 318 M€; en Madrid la
-Memoria de Beneficios Fiscales da 3.645 M€ y el modelo, unos 2.000 M€.
-Las cifras de Sucesiones son órdenes de magnitud.</p>
+<p>No hay estadística estatal de herencias. La única comunidad que
+publica sus autoliquidaciones con detalle es Cataluña, y sus herederos
+de 2023 sirven de plantilla
+(<code>motor/sucesiones_plantilla.py</code>): 115.369 herederos de
+52.178 herencias, por grupo de parentesco (descendientes menores de 21
+años, cónyuges, resto del grupo II, grupos III y IV) y tramo de base
+imponible.</p>
+<ul>
+<li><strong>Dentro de cada celda</strong>, dos herederos con la
+dispersión que reproduce la cuota íntegra publicada de la celda; en el
+tramo de más de 2 M€, una cola de Pareto con el índice que da la media
+del tramo.</li>
+<li><strong>Otras reducciones</strong> (vivienda, empresa familiar,
+seguros, discapacidad): la parte de la base que reducen se deduce de
+cada celda, restando de la base imponible la liquidable y la reducción
+por parentesco, y se mantiene igual en todas las comunidades y en la
+norma estatal.</li>
+<li><strong>Cónyuges</strong>: el 59 % tiene 75 o más años (memoria
+catalana de 2016).</li>
+<li><strong>Patrimonio preexistente</strong>: una fracción de los
+herederos de los grupos I y II tiene 1 M€; la fracción reproduce el
+cociente entre cuota tributaria y cuota íntegra de Cataluña.</li>
+<li><strong>Otras comunidades y años</strong>: el número de herederos
+sigue a los fallecidos de la clase que corresponde a cada grupo (casados
+para los cónyuges, solteros para los grupos III y IV; INE). La base
+sigue a la renta media relativa de la comunidad por la riqueza media de
+los hogares de 65 o más años (EFF). En las herencias de más de 1 M€, la
+base total sigue al patrimonio de más de 2 M€ declarado en el Impuesto
+sobre el Patrimonio (distribución de la sección 4.1).</li>
+</ul>
+<p>No hay factor de escala. El modelo anterior (dos hijos por fallecido,
+vivienda del 40 %, lognormal de la EFF) se conserva en
+<code>motor/sucesiones_agregado.py</code> para comparar.</p>
+<p><strong>Validación.</strong></p>
+<ul>
+<li><strong>Cataluña, fuera de muestra</strong> (memorias de 2013 a
+2016): la cuota se desvía entre el −8 % y el +5 %. Esto incluye 2013,
+con la bonificación del 99 %, y 2014, el primer año de la Ley 2/2014. La
+base imponible queda entre un 8 % y un 19 % por encima.</li>
+<li><strong>Las 15 comunidades, 2012–2023</strong>: la recaudación del
+impuesto (con donaciones) es 1,13 veces la caja simulada de las
+herencias; el modelo anterior simulaba 2,5 veces lo recaudado. La
+correlación temporal mediana es de 0,82 (más de 0,5 en 11 de 15
+comunidades).</li>
+<li><strong>Coste de los beneficios autonómicos de 2023</strong> frente
+a las cifras oficiales: 1.741 M€ en Cataluña, frente a los 1.572 de la
+liquidación de beneficios fiscales (+11 %); 2.793 M€ en Madrid, frente a
+los 3.645 de la Memoria de 2025 (−23 %).</li>
+</ul>
+<p><strong>Limitaciones.</strong> La plantilla supone que las demás
+comunidades tienen la composición de herederos y el peso de la vivienda
+y de la empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la
+simulada) y Canarias (0,6 veces) son las que peor ajustan. Las cifras de
+Sucesiones son órdenes de magnitud.</p>
 <h2 id="irpf-del-ahorro-2024">4.3. IRPF del ahorro (2024)</h2>
 <p>La AEAT publica, por comunidad y tramo de renta, el número de
 declarantes con base del ahorro, la base total y la cuota del ahorro. No
@@ -331,7 +374,7 @@ microdatos de la AEAT.</p>
 menos lo que le correspondería con la escala del configurador (de
 partida, la tarifa estatal), con las reducciones y los coeficientes
 estatales. Al 100 % de la tarifa estatal, los beneficios autonómicos
-cuestan unos 6.900 M€.</p>
+cuestan unos 9.000 M€.</p>
 <p><strong>IRPF del capital.</strong> Puntos uniformes sobre la base del
 ahorro, o una escala nueva sobre la distribución calibrada. La escala
 del ahorro la fija la ley estatal en dos mitades iguales; un cambio de

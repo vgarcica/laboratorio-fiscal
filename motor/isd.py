@@ -38,12 +38,17 @@ class Heredero:
     """Adquirente. base_imponible ya incluye el ajuar si se quiere computar (ver con_ajuar).
 
     valor_vivienda: parte de la adquisición que es la vivienda habitual del causante (reducción art. 20.2.c).
+    conyuge: el adquirente del grupo II es el cónyuge (se aplica el bloque "conyuge" del régimen, si lo hay).
+    otras_reducciones: importe de otras reducciones de la base (vivienda, empresa familiar, seguros...) dado
+        desde fuera, sin regla propia; lo usa el modelo agregado (motor.sucesiones_plantilla).
     """
     base_imponible: float
     grupo: str = "II"
     edad: int = 30
     patrimonio_preexistente: float = 0.0
     valor_vivienda: float = 0.0
+    conyuge: bool = False
+    otras_reducciones: float = 0.0
 
     def __post_init__(self):
         if self.grupo not in GRUPOS:
@@ -114,6 +119,8 @@ def _reducciones_propias(reg, h, bi):
         if h.grupo not in r["grupos"]:
             continue
         if r.get("edad_max") is not None and h.edad > r["edad_max"]:
+            continue
+        if r.get("edad_min") is not None and h.edad < r["edad_min"]:
             continue
         if r.get("base_maxima") is not None and bi > r["base_maxima"]:
             continue
@@ -244,6 +251,18 @@ def _reduccion_vivienda(reg, h):
     return min(pct * h.valor_vivienda, spec.get("maximo") or float("inf"))
 
 
+def _con_conyuge(reg):
+    """Régimen para el cónyuge: el bloque "conyuge" sustituye, grupo a grupo, las reducciones por parentesco y las
+    bonificaciones, y por entero cualquier otra clave (p. ej. "reducciones_propias")."""
+    r = dict(reg)
+    for k, v in reg["conyuge"].items():
+        if k in ("reducciones_parentesco", "bonificacion") and isinstance(v, dict):
+            r[k] = {**reg.get(k, {}), **v}
+        elif not k.startswith("_"):
+            r[k] = v
+    return r
+
+
 def _subregimen_donacion(reg):
     """Las donaciones heredan tarifa y coeficientes salvo que el régimen los redefina; sin reducción
     por parentesco estatal (art. 20.2.a solo aplica a adquisiciones mortis causa)."""
@@ -258,13 +277,16 @@ def liquidar(h: Heredero, ccaa: str, anio: int, permitir_supletorio=False, modal
              regimen_override=None) -> LiquidacionISD:
     """`regimen_override`: dict de régimen alternativo (escenarios contrafactuales, ver motor.escenario)."""
     reg = regimen_override if regimen_override is not None else _regimen_dict(ccaa, anio, permitir_supletorio)
+    if h.conyuge and h.grupo == "II" and reg.get("conyuge") and modalidad == "sucesion":
+        reg = _con_conyuge(reg)
     if modalidad == "donacion":
         reg = _subregimen_donacion(reg)
     elif modalidad != "sucesion":
         raise ValueError(modalidad)
     bi = h.base_imponible
     rp = _reduccion_parentesco(reg, h)
-    rprop = _reducciones_propias(reg, h, bi) + (_reduccion_vivienda(reg, h) if modalidad == "sucesion" else 0.0)
+    rprop = _reducciones_propias(reg, h, bi) + (_reduccion_vivienda(reg, h) + h.otras_reducciones
+                                                if modalidad == "sucesion" else 0.0)
     # Reducción adicional sobre el exceso tras las demás reducciones (Cataluña 2011-2013, art. 30 Ley 19/2010)
     for r in reg.get("reducciones_propias", []):
         if r.get("tipo") == "pct_exceso_base_con_maximo" and h.grupo in r["grupos"] and modalidad == "sucesion":

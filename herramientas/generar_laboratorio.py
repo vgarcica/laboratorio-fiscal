@@ -9,7 +9,7 @@ y periodos de gobierno. Todo sale del motor y de datos/, sin cifras escritas a m
 import csv, json, math, sys
 from collections import defaultdict
 sys.path.insert(0, '.')
-from motor import ip, irpf, isd, ponderar as P, sucesiones_agregado as S
+from motor import ip, irpf, isd, ponderar as P, sucesiones_plantilla as SP
 from motor import limite_conjunto as LC, armonizacion as AR, ahorro_agregado as AH, trabajo_agregado as TR
 
 CC = list(ip.NOMBRES)
@@ -150,43 +150,24 @@ try:
 except AH.FaltanDatos as e:
     out["tra"], out["tra_falta"] = None, str(e)
 
-# ---------- 4. Sucesiones: casos agregados 2023 con la norma vigente y base liquidable estatal
-defu, eff, renta, rec = S.cargar()
-val = {(int(r["anio"]), r["ccaa"]): float(r["factor_escala"]) for r in csv.DictReader(open("datos/validacion_agregada_isd.csv"))}
+# ---------- 4. Sucesiones: herederos de 2023 del modelo v2 (motor.sucesiones_plantilla: plantilla de Cataluña 2023,
+# cónyuges y cola de Pareto, sin factor de escala), con la norma vigente y la base liquidable estatal. Se agrupan los
+# herederos con el mismo grupo, el mismo coeficiente estatal y una base parecida (escalones del 12 %).
+MS = SP.Modelo()
 e_isd = isd.estado_isd()
 out["isd_estatal"] = dict(tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]])
 out["suc"] = {}
-EDAD = {"I": 18, "II": 45, "III": 40}
 for cc in CC:
-    k = val[(ANIO_ISD, cc)]
-    rel = renta[(ANIO_ISD, cc)] / renta[(ANIO_ISD, "TOT")]
-    acc = defaultdict(lambda: [0.0, 0.0])
-    for g in range(len(S.GRUPOS_EDAD)):
-        med, sig = S.riqueza(eff, ANIO_ISD, g)
-        for estado in ("casado", "otros", "soltero"):
-            n = defu.get((ANIO_ISD, cc, g, estado), 0)
-            if not n:
-                continue
-            grupo = "III" if estado == "soltero" else ("I" if S.GRUPOS_EDAD[g][1] < S.SUPUESTOS["edad_hijos_grupo_i"] else "II")
-            esc = rel * (0.5 if estado == "casado" else 1.0)
-            for q, w in S.CUANTILES:
-                base = esc * med * math.exp(sig * S._N.inv_cdf(q)) / S.SUPUESTOS["n_herederos"]
-                if base < 3000:
-                    continue
-                kk = (grupo, int(math.log(base / 3000) / math.log(1.12)))
-                peso = k * n * w * S.SUPUESTOS["n_herederos"]
-                acc[kk][0] += peso
-                acc[kk][1] += peso * base
-    casos = []
-    for (grupo, _), (peso, pb) in sorted(acc.items()):
-        base = pb / peso
-        viv = S.SUPUESTOS["frac_vivienda"] * base if grupo != "III" else 0.0
-        h = isd.Heredero(base, grupo, EDAD[grupo], 0.0, viv)
+    acc = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
+    for w, h in MS.herederos(cc, ANIO_ISD):
         vig = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True)
         es = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True, regimen_override={})
-        # [peso, base, base liquidable estatal, coeficiente estatal, cuota vigente]
-        casos.append([round(peso, 3), round(base), round(es.base_liquidable), round(es.coeficiente, 4), round(vig.a_ingresar, 1)])
-    out["suc"][cc] = casos
+        kk = (h.grupo, round(es.coeficiente, 4), int(math.log(max(h.base_imponible, 3000) / 3000) / math.log(1.12)))
+        a = acc[kk]
+        a[0] += w; a[1] += w * h.base_imponible; a[2] += w * es.base_liquidable; a[3] += w * vig.a_ingresar
+    # [peso, base, base liquidable estatal, coeficiente estatal, cuota vigente]
+    out["suc"][cc] = [[round(p, 3), round(b / p), round(bl / p), coef, round(q / p, 1)]
+                      for (grupo, coef, _), (p, b, bl, q) in sorted(acc.items()) if p > 0]
 
 # ---------- 5. IRPF: base del ahorro por CCAA
 irpf = defaultdict(float)
@@ -224,7 +205,7 @@ json.dump(out, open('laboratorio/datos.json', 'w', encoding='utf-8'), separators
 print(len(json.dumps(out)), 'bytes; MU', out["mu"])
 tot_now = sum(p[0] * (p[5] + p[6]) for cc in CC for p in out["pat"][cc]) / 1e6
 print("IP+ITSGF vigente 2024 simulado (M€):", round(tot_now, 1), '')
-print("ISD vigente 2023 (devengo escalado, M€):", round(sum(c[0] * c[4] for cc in CC for c in out["suc"][cc]) / 1e6), "casos", sum(len(v) for v in out["suc"].values()))
+print("ISD vigente 2023 (cuota devengada, modelo v2, M€):", round(sum(c[0] * c[4] for cc in CC for c in out["suc"][cc]) / 1e6), "casos", sum(len(v) for v in out["suc"].values()))
 print("Base del ahorro 2024 (M€):", round(sum(out["irpf_ahorro"].values())))
 print("hist IP 10 M€ sin límite, MAD", out["hist_t"]["IP"]["sin|10000000"]["MAD"])
 print(out['bonif'])

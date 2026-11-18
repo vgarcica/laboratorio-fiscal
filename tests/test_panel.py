@@ -127,7 +127,11 @@ def test_panel_reproduce_el_agregado_del_ahorro(panel, aho):
 
 
 def test_panel_sucesiones_al_cien_por_cien(panel):
-    assert panel["sucesiones_100"] == pytest.approx(6879, abs=5)       # sección 7 del artículo
+    # coste de los beneficios autonómicos de 2023 del modelo v2 (motor.sucesiones_plantilla); el panel agrupa herederos
+    import csv
+    filas = list(csv.DictReader(open(RAIZ / "datos" / "sensibilidad_mecanica_isd_v2.csv", encoding="utf-8")))
+    motor = sum(float(r["coste_beneficios_meur"]) for r in filas)
+    assert panel["sucesiones_100"] == pytest.approx(motor, rel=2e-3)
 
 
 # --------------------------------------------------------------------------- agregado del trabajo (base general)

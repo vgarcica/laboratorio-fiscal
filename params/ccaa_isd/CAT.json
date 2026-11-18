@@ -34,6 +34,18 @@
      ],
      "pct": 0.5,
      "maximo": 125000
+    },
+    {
+     "tipo": "fija",
+     "importe": 275000,
+     "grupos": [
+      "I",
+      "II",
+      "III",
+      "IV"
+     ],
+     "edad_min": 75,
+     "_fuente": "Cap. IV 2011, ISD_CAT.txt líneas 64-67: personas de 75 años o más, 275.000 € (incompatible con la de discapacidad)"
     }
    ],
    "reduccion_vivienda": {
@@ -167,8 +179,16 @@
     "Cap. IV 2011, ISD_CAT.txt líneas 473-480 (bonificación 99 % grupos I-II, Ley 3/2011, desde 1-1-2011)",
     "Cap. IV 2012 y 2013, ISD_CAT.txt: sin cambios en estos parámetros (diff normalizado)"
    ],
-   "notas": "Grupo II: cónyuge 500.000, hijo 275.000, resto de descendientes 150.000, ascendientes 100.000 (se modela hijo). Grupo III (hermanos y sobrinos, sin distinción de grado): 50.000. Grupo IV: no regulado (estatal, 0). Importes de parentesco y reducción adicional a la mitad si se opta por ciertas reducciones (art. 31 Ley 19/2010; no aplica al caso tipo). Vivienda habitual: 95 % con límite de 500.000 € por el valor conjunto de la vivienda, prorrateado entre sujetos pasivos según participación, con límite individual no inferior a 180.000 €; maximo=500.000 es el de un heredero único; también colaterales >65 años con 2 años de convivencia (no caso tipo). Reducción propia de 275.000 € para herederos de 75 años o más (cualquier grupo en 2011-2013; incompatible con discapacidad): no afecta a los herederos tipo. PENDIENTE: reducción adicional del art. 30 (ver campo formula); hasta que se implemente, el motor no liquida grupos I-II en 2011-2013. Bonificación 99 % de la cuota para grupos I y II (art. 58 bis, Ley 3/2011). Donaciones: tarifa propia 5/7/9 % para grupos I-II si se formaliza en escritura pública (en 1 mes desde la entrega), sin reducción por parentesco ni bonificación. Excluidos (solo nota): discapacidad (275.000/650.000), seguros de vida (100 % límite 25.000), empresa familiar y participaciones (95 %/97 %), fincas forestales, explotación agraria, patrimonio cultural y natural, reiteración de transmisiones; donaciones con destino: primera empresa de descendientes (95 %, máx. 125.000, edad ≤40), primera vivienda de descendiente (95 %, máx. 60.000, edad ≤36, BI IRPF ≤36.000), patrimonio protegido (90 %).",
-   "provisional": true
+   "notas": "Grupo II: cónyuge 500.000, hijo 275.000, resto de descendientes 150.000, ascendientes 100.000 (se modela hijo). Grupo III (hermanos y sobrinos, sin distinción de grado): 50.000. Grupo IV: no regulado (estatal, 0). Importes de parentesco y reducción adicional a la mitad si se opta por ciertas reducciones (art. 31 Ley 19/2010; no aplica al caso tipo). Vivienda habitual: 95 % con límite de 500.000 € por el valor conjunto de la vivienda, prorrateado entre sujetos pasivos según participación, con límite individual no inferior a 180.000 €; maximo=500.000 es el de un heredero único; también colaterales >65 años con 2 años de convivencia (no caso tipo). Reducción propia de 275.000 € para herederos de 75 años o más (cualquier grupo en 2011-2013; incompatible con discapacidad): no afecta a los herederos tipo. PENDIENTE: reducción adicional del art. 30 (ver campo formula); hasta que se implemente, el motor no liquida grupos I-II en 2011-2013. Bonificación 99 % de la cuota para grupos I y II (art. 58 bis, Ley 3/2011). Donaciones: tarifa propia 5/7/9 % para grupos I-II si se formaliza en escritura pública (en 1 mes desde la entrega), sin reducción por parentesco ni bonificación. Excluidos (solo nota): discapacidad (275.000/650.000), seguros de vida (100 % límite 25.000), empresa familiar y participaciones (95 %/97 %), fincas forestales, explotación agraria, patrimonio cultural y natural, reiteración de transmisiones; donaciones con destino: primera empresa de descendientes (95 %, máx. 125.000, edad ≤40), primera vivienda de descendiente (95 %, máx. 60.000, edad ≤36, BI IRPF ≤36.000), patrimonio protegido (90 %). Desde el 18/11/2026: bloque «conyuge» (Heredero.conyuge) y reducción de 75 años o más (edad_min); los herederos tipo (hijo de 30 años) no cambian.",
+   "provisional": true,
+   "conyuge": {
+    "reducciones_parentesco": {
+     "II": {
+      "base": 500000
+     }
+    },
+    "_fuente": "Cap. IV 2011, ISD_CAT.txt líneas 22-58: cónyuge 500.000 (hijo 275.000); bonificación 99 % igual que el resto de los grupos I y II"
+   }
   },
   {
    "vigencia": [
@@ -189,7 +209,17 @@
     },
     "IV": "estatal"
    },
-   "reducciones_propias": [],
+   "reducciones_propias": [
+    {
+     "tipo": "fija",
+     "importe": 275000,
+     "grupos": [
+      "II"
+     ],
+     "edad_min": 75,
+     "_fuente": "Cap. IV 2023, ISD_CAT.txt líneas 60-65: personas del grupo II de 75 años o más, 275.000 € (Ley 2/2014, desde 1-2-2014)"
+    }
+   ],
    "reduccion_vivienda": {
     "pct": 0.95,
     "maximo": 500000,
@@ -435,8 +465,17 @@
     "Cap. IV 2014, ISD_CAT.txt líneas 454-520 (bonificación 99 % solo cónyuge; resto de grupos I-II: porcentaje medio ponderado por tramos de base imponible, art. 58 bis según art. 122.6 Ley 2/2014, vigor 1-2-2014)",
     "Cap. IV 2015-2019, ISD_CAT.txt: sin cambios en estos parámetros (diff normalizado); Cap. IV 2019 líneas 29-45, 139-143, 407-441, 454-462, 465-530"
    ],
-   "notas": "Ley 2/2014 (efectos 1-2-2014; enero de 2014 sigue el régimen anterior). Grupo II: cónyuge 100.000, hijo 100.000, resto de descendientes 50.000, ascendientes 30.000. Grupo III 8.000 (hermanos y sobrinos igual). Reducción 75 años (275.000) limitada desde 1-2-2014 al grupo II: no afecta a los herederos tipo. Se suprime la reducción adicional del art. 30. Cónyuge: bonificación 99 % (no modelado: el grupo II tipo es hijo). PENDIENTE bonificación grupos I-II (ver formula): porcentaje medio ponderado de la tabla por tramos de BASE IMPONIBLE (99 % hasta 100.000; 97 % 100-200 k; 95 % 200-300 k; 90 % 300-500 k; 80 % 500-750 k; 70 % 750 k-1 M; 60 % 1-1,5 M; 50 % 1,5-2 M; 40 % 2-2,5 M; 25 % 2,5-3 M; 20 % >3 M; % medios publicados 99; 98; 97; 94,20; 89,47; 84,60; 76,40; 69,80; 63,84; 57,37), aplicado sobre la cuota tributaria. No equivale a tramos_base_liquidable (daría 77.460 en lugar de 73.603,11 en el caso REAF). Los porcentajes se reducen a la mitad si se opta por reducciones de empresa familiar, forestales, agrarias, cultura, etc. (no caso tipo). Donaciones sin cambios: tarifa 5/7/9 % grupos I-II en escritura pública (Ley 5/2017 solo precisa plazo de elevación a público). Excluidos: los mismos que en 2011-2013 (Ley 5/2017 retoca la reducción por donación para primera empresa: destino, no caso tipo).",
-   "provisional": true
+   "notas": "Ley 2/2014 (efectos 1-2-2014; enero de 2014 sigue el régimen anterior). Grupo II: cónyuge 100.000, hijo 100.000, resto de descendientes 50.000, ascendientes 30.000. Grupo III 8.000 (hermanos y sobrinos igual). Reducción 75 años (275.000) limitada desde 1-2-2014 al grupo II: no afecta a los herederos tipo. Se suprime la reducción adicional del art. 30. Cónyuge: bonificación 99 % (bloque «conyuge»). PENDIENTE bonificación grupos I-II (ver formula): porcentaje medio ponderado de la tabla por tramos de BASE IMPONIBLE (99 % hasta 100.000; 97 % 100-200 k; 95 % 200-300 k; 90 % 300-500 k; 80 % 500-750 k; 70 % 750 k-1 M; 60 % 1-1,5 M; 50 % 1,5-2 M; 40 % 2-2,5 M; 25 % 2,5-3 M; 20 % >3 M; % medios publicados 99; 98; 97; 94,20; 89,47; 84,60; 76,40; 69,80; 63,84; 57,37), aplicado sobre la cuota tributaria. No equivale a tramos_base_liquidable (daría 77.460 en lugar de 73.603,11 en el caso REAF). Los porcentajes se reducen a la mitad si se opta por reducciones de empresa familiar, forestales, agrarias, cultura, etc. (no caso tipo). Donaciones sin cambios: tarifa 5/7/9 % grupos I-II en escritura pública (Ley 5/2017 solo precisa plazo de elevación a público). Excluidos: los mismos que en 2011-2013 (Ley 5/2017 retoca la reducción por donación para primera empresa: destino, no caso tipo). Desde el 18/11/2026: bloque «conyuge» (Heredero.conyuge) y reducción de 75 años o más (edad_min); los herederos tipo (hijo de 30 años) no cambian.",
+   "provisional": true,
+   "conyuge": {
+    "bonificacion": {
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    },
+    "_fuente": "Cap. IV 2014 y 2020, ISD_CAT.txt: bonificación del 99 % para el cónyuge (el resto del grupo II, por tabla); reducción del cónyuge 100.000, igual que la del hijo"
+   }
   },
   {
    "vigencia": [
@@ -457,7 +496,17 @@
     },
     "IV": "estatal"
    },
-   "reducciones_propias": [],
+   "reducciones_propias": [
+    {
+     "tipo": "fija",
+     "importe": 275000,
+     "grupos": [
+      "II"
+     ],
+     "edad_min": 75,
+     "_fuente": "Cap. IV 2023, ISD_CAT.txt líneas 60-65: personas del grupo II de 75 años o más, 275.000 € (Ley 2/2014, desde 1-2-2014)"
+    }
+   ],
    "reduccion_vivienda": {
     "pct": 0.95,
     "maximo": 500000,
@@ -705,8 +754,17 @@
     "Cap. IV 2024, ISD_CAT.txt líneas 33-53, 136-156, 560-700 (refundición en el Libro sexto del Código tributario de Cataluña, D.Leg. 1/2024, mismas cuantías)",
     "Cap. IV 2025-2026, ISD_CAT.txt: sin cambios en estos parámetros; Cap. IV 2026 líneas 33-53, 139-144, 685-831"
    ],
-   "notas": "Ley 5/2020 (efectos 1-5-2020; enero-abril de 2020 sigue el régimen 2014-2019). Coeficientes multiplicadores de grupos I-II en función del patrimonio preexistente (0-500.000: 1,00; 500.000,01-2.000.000: 1,10; 2.000.000,01-4.000.000: 1,15; >4.000.000: 1,20); III 1,5882 y IV 2,0 sin cambio. Cónyuge: 99 % (no modelado). PENDIENTE bonificaciones grupo I (tabla 99-20 %) y grupo II salvo cónyuge (tabla 60 % hasta 100.000; 55 % 100-200 k; 50 % 200-300 k; 45 % 300-500 k; 40 % 500-750 k; 35 % 750 k-1 M; 30 % 1-1,5 M; 25 % 1,5-2 M; 20 % 2-2,5 M; 10 % 2,5-3 M; 0 % >3 M; % medios publicados 60; 57,50; 55; 51; 47,33; 44,25; 39,50; 35,88; 32,70; 28,92), ver formula. Desde 1-5-2020 se pierde toda la bonificación (antes, la mitad) si se opta por reducciones de empresa familiar, forestales, agrarias, etc. Desde 1-1-2022 asimilación de acogidos a hijos (art. 60 bis). 2024: refundición D.Leg. 1/2024 sin cambio de cuantías. 2025 (DL 5/2025, vigor 27-6-2025): bonificación 99 % a descendientes/ascendientes de causante víctima mortal de violencia machista y reducción 95 % por donación de vivienda a víctimas (no caso tipo); DL 21/2025 (vigor 1-12-2025) y Ley 5/2026/11/2026: explotaciones agrarias y fincas forestales (excluidas). Ley 3/2023 (vigor 18-3-2023): donación para primera empresa sube a 200.000/400.000 y patrimonio del donatario a 500.000, suprime el límite de edad; donación primera vivienda admite terreno (destino, no caso tipo). Desde 1-5-2020 reducción 95 % de donaciones recibidas de fundaciones y asociaciones de interés general (no caso tipo). Donaciones del caso tipo: tarifa 5/7/9 % sin reducciones ni bonificación.",
-   "provisional": true
+   "notas": "Ley 5/2020 (efectos 1-5-2020; enero-abril de 2020 sigue el régimen 2014-2019). Coeficientes multiplicadores de grupos I-II en función del patrimonio preexistente (0-500.000: 1,00; 500.000,01-2.000.000: 1,10; 2.000.000,01-4.000.000: 1,15; >4.000.000: 1,20); III 1,5882 y IV 2,0 sin cambio. Cónyuge: 99 % (bloque «conyuge»). PENDIENTE bonificaciones grupo I (tabla 99-20 %) y grupo II salvo cónyuge (tabla 60 % hasta 100.000; 55 % 100-200 k; 50 % 200-300 k; 45 % 300-500 k; 40 % 500-750 k; 35 % 750 k-1 M; 30 % 1-1,5 M; 25 % 1,5-2 M; 20 % 2-2,5 M; 10 % 2,5-3 M; 0 % >3 M; % medios publicados 60; 57,50; 55; 51; 47,33; 44,25; 39,50; 35,88; 32,70; 28,92), ver formula. Desde 1-5-2020 se pierde toda la bonificación (antes, la mitad) si se opta por reducciones de empresa familiar, forestales, agrarias, etc. Desde 1-1-2022 asimilación de acogidos a hijos (art. 60 bis). 2024: refundición D.Leg. 1/2024 sin cambio de cuantías. 2025 (DL 5/2025, vigor 27-6-2025): bonificación 99 % a descendientes/ascendientes de causante víctima mortal de violencia machista y reducción 95 % por donación de vivienda a víctimas (no caso tipo); DL 21/2025 (vigor 1-12-2025) y Ley 5/2026/11/2026: explotaciones agrarias y fincas forestales (excluidas). Ley 3/2023 (vigor 18-3-2023): donación para primera empresa sube a 200.000/400.000 y patrimonio del donatario a 500.000, suprime el límite de edad; donación primera vivienda admite terreno (destino, no caso tipo). Desde 1-5-2020 reducción 95 % de donaciones recibidas de fundaciones y asociaciones de interés general (no caso tipo). Donaciones del caso tipo: tarifa 5/7/9 % sin reducciones ni bonificación. Desde el 18/11/2026: bloque «conyuge» (Heredero.conyuge) y reducción de 75 años o más (edad_min); los herederos tipo (hijo de 30 años) no cambian.",
+   "provisional": true,
+   "conyuge": {
+    "bonificacion": {
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    },
+    "_fuente": "Cap. IV 2014 y 2020, ISD_CAT.txt: bonificación del 99 % para el cónyuge (el resto del grupo II, por tabla); reducción del cónyuge 100.000, igual que la del hijo"
+   }
   }
  ]
 }

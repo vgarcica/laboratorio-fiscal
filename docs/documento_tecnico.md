@@ -63,8 +63,11 @@ aprobadas después del cierre de cada edición del REAF, porque el motor aplica 
 ## 3.2. Sucesiones
 
 Mismo esquema: reducciones estatales y autonómicas, tarifa, coeficiente por patrimonio preexistente y bonificaciones.
-Reproduce 147 de los 150 casos tipo del REAF (herencia y donación a un hijo). **Limitación**: los casos tipo solo
-cubren a los hijos; las reglas de hermanos y sobrinos no están contrastadas en todas las comunidades.
+Reproduce 147 de los 150 casos tipo del REAF (herencia y donación a un hijo). El cónyuge tributa como un hijo salvo
+en las normas que le dan reglas propias (Cataluña: bonificación del 99 % desde 2014 y reducción de 500.000 € en
+2011–2013; Canarias: reducción de 40.400 €); también se aplica la reducción catalana de 275.000 € para herederos de 75 o
+más años. **Limitación**: los casos tipo solo cubren a los hijos; las reglas de hermanos y sobrinos no están
+contrastadas en todas las comunidades.
 
 ## 3.3. IRPF
 
@@ -103,16 +106,42 @@ Andalucía, Galicia y Cantabria, cuyas bonificaciones dependen del ITSGF o de un
 
 ## 4.2. Sucesiones (2012–2023)
 
-No hay estadística estatal de herencias. Se combinan los fallecidos por comunidad, edad y estado civil (INE) con una
-distribución lognormal de la riqueza por edad (Encuesta Financiera de las Familias), escalada por la renta media de la
-comunidad. Supuestos: dos herederos por fallecido y vivienda habitual igual al 40 % del caudal. Un factor por comunidad
-(entre 0,23 y 0,97) ajusta el nivel a la recaudación observada.
+No hay estadística estatal de herencias. La única comunidad que publica sus autoliquidaciones con detalle es
+Cataluña, y sus herederos de 2023 sirven de plantilla (`motor/sucesiones_plantilla.py`): 115.369 herederos de 52.178
+herencias, por grupo de parentesco (descendientes menores de 21 años, cónyuges, resto del grupo II, grupos III y IV) y
+tramo de base imponible.
 
-**Validación**: sin ajuste, el modelo simula 2,5 veces lo recaudado, pero sigue bien la evolución (correlación
-mediana de 0,66; más de 0,5 en 10 de 15 comunidades). **Limitación**: infraestima el coste de las bonificaciones,
-porque no tiene cónyuges herederos ni una cola de grandes herencias. En Cataluña (2023) las bonificaciones fueron de 552
-M€ y el modelo da 318 M€; en Madrid la Memoria de Beneficios Fiscales da 3.645 M€ y el modelo, unos 2.000 M€. Las cifras
-de Sucesiones son órdenes de magnitud.
+- **Dentro de cada celda**, dos herederos con la dispersión que reproduce la cuota íntegra publicada de la celda; en
+  el tramo de más de 2 M€, una cola de Pareto con el índice que da la media del tramo.
+- **Otras reducciones** (vivienda, empresa familiar, seguros, discapacidad): la parte de la base que reducen se deduce
+  de cada celda, restando de la base imponible la liquidable y la reducción por parentesco, y se mantiene igual en
+  todas las comunidades y en la norma estatal.
+- **Cónyuges**: el 59 % tiene 75 o más años (memoria catalana de 2016).
+- **Patrimonio preexistente**: una fracción de los herederos de los grupos I y II tiene 1 M€; la fracción reproduce el
+  cociente entre cuota tributaria y cuota íntegra de Cataluña.
+- **Otras comunidades y años**: el número de herederos sigue a los fallecidos de la clase que corresponde a cada grupo
+  (casados para los cónyuges, solteros para los grupos III y IV; INE). La base sigue a la renta media relativa de la
+  comunidad por la riqueza media de los hogares de 65 o más años (EFF). En las herencias de más de 1 M€, la base total
+  sigue al patrimonio de más de 2 M€ declarado en el Impuesto sobre el Patrimonio (distribución de la sección 4.1).
+
+No hay factor de escala. El modelo anterior (dos hijos por fallecido, vivienda del 40 %, lognormal de la EFF) se
+conserva en `motor/sucesiones_agregado.py` para comparar.
+
+**Validación.**
+
+- **Cataluña, fuera de muestra** (memorias de 2013 a 2016): la cuota se desvía entre el −8 % y el +5 %. Esto incluye
+  2013, con la bonificación del 99 %, y 2014, el primer año de la Ley 2/2014. La base imponible queda entre un 8 % y
+  un 19 % por encima.
+- **Las 15 comunidades, 2012–2023**: la recaudación del impuesto (con donaciones) es 1,13 veces la caja simulada de
+  las herencias; el modelo anterior simulaba 2,5 veces lo recaudado. La correlación temporal mediana es de 0,82 (más
+  de 0,5 en 11 de 15 comunidades).
+- **Coste de los beneficios autonómicos de 2023** frente a las cifras oficiales: 1.741 M€ en Cataluña, frente a los
+  1.572 de la liquidación de beneficios fiscales (+11 %); 2.793 M€ en Madrid, frente a los 3.645 de la Memoria de
+  2025 (−23 %).
+
+**Limitaciones.** La plantilla supone que las demás comunidades tienen la composición de herederos y el peso de la
+vivienda y de la empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la simulada) y Canarias (0,6 veces) son
+las que peor ajustan. Las cifras de Sucesiones son órdenes de magnitud.
 
 ## 4.3. IRPF del ahorro (2024)
 
@@ -179,7 +208,7 @@ existe en las estadísticas agregadas; solo está en los microdatos de la AEAT.
 
 **Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
 configurador (de partida, la tarifa estatal), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa
-estatal, los beneficios autonómicos cuestan unos 6.900 M€.
+estatal, los beneficios autonómicos cuestan unos 9.000 M€.
 
 **IRPF del capital.** Puntos uniformes sobre la base del ahorro, o una escala nueva sobre la distribución calibrada. La
 escala del ahorro la fija la ley estatal en dos mitades iguales; un cambio de la escala se reparte por mitad entre el

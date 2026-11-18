@@ -84,7 +84,15 @@
     "Cap. IV 2012-2015 (Ley 4/2012 suprime bonificaciones desde 1-7-2012)"
    ],
    "notas": "Grupo I = 18 años: 40.400 € (importe del tramo 18-20 años; los menores tienen más). Grupo II hijo: 23.125 €.",
-   "provisional": true
+   "provisional": true,
+   "conyuge": {
+    "reducciones_parentesco": {
+     "II": {
+      "base": 40400
+     }
+    },
+    "_fuente": "Cap. IV 2014-2026, ISD_CAN.txt (grupo II): cónyuge 40.400 €; hijos 23.125 €"
+   }
   },
   {
    "vigencia": [
@@ -136,7 +144,15 @@
    "fuentes": [
     "Cap. IV 2016-2019 (Ley 11/2015)"
    ],
-   "provisional": true
+   "provisional": true,
+   "conyuge": {
+    "reducciones_parentesco": {
+     "II": {
+      "base": 40400
+     }
+    },
+    "_fuente": "Cap. IV 2014-2026, ISD_CAN.txt (grupo II): cónyuge 40.400 €; hijos 23.125 €"
+   }
   },
   {
    "vigencia": [
@@ -322,7 +338,15 @@
     "Cap. IV 2020-2022 (Ley 19/2019)"
    ],
    "notas": "Grupo II y III: 99,9 % de los primeros 55.000 € de cuota + % del tramo de la cuota total sobre el exceso (reproduce REAF 2022 al céntimo). Por encima de 305.000 € de cuota se asume 0 % sobre el exceso.",
-   "provisional": true
+   "provisional": true,
+   "conyuge": {
+    "reducciones_parentesco": {
+     "II": {
+      "base": 40400
+     }
+    },
+    "_fuente": "Cap. IV 2014-2026, ISD_CAN.txt (grupo II): cónyuge 40.400 €; hijos 23.125 €"
+   }
   },
   {
    "vigencia": [
@@ -379,7 +403,15 @@
     "Cap. IV 2023-2026 (DL 5/2023, vigor 6-9-2023)"
    ],
    "notas": "99,9 % grupos I, II y III desde 6-9-2023 (regla a 31-dic). Donaciones grupo III no comprobadas.",
-   "provisional": true
+   "provisional": true,
+   "conyuge": {
+    "reducciones_parentesco": {
+     "II": {
+      "base": 40400
+     }
+    },
+    "_fuente": "Cap. IV 2014-2026, ISD_CAN.txt (grupo II): cónyuge 40.400 €; hijos 23.125 €"
+   }
   }
  ]
 }

@@ -1,0 +1,341 @@
+"""Sucesiones, modelo agregado v2: herederos de Cataluña 2023 como plantilla (paso 4 de L1).
+
+  python -m motor.sucesiones_plantilla
+
+El modelo v1 (motor.sucesiones_agregado) construye los herederos con supuestos: lognormal de riqueza por edad (EFF),
+dos hijos por causante, el cónyuge no hereda y la vivienda es el 40 % del caudal. Le faltan los cónyuges herederos,
+la cola de grandes herencias y las reducciones por empresa familiar, y por eso infraestima el coste de las
+bonificaciones (contrastes de la sección 7 del artículo).
+
+El v2 parte de los herederos observados: las autoliquidaciones de Sucesiones de Cataluña devengadas en 2023 (datos
+abiertos de la ATC, datos/isd_cat_2023_tramos_grupo.csv), por grupo de parentesco (G1, cónyuge, resto del grupo II,
+G3, G4) y tramo de base imponible: número, base imponible y base liquidable.
+
+1. Celda = (grupo, tramo): un heredero con la base imponible media de la celda. El tramo abierto (más de 2 M€) se
+   reparte en una cola de Pareto cuyo índice sale de la media del tramo (alfa = m / (m − 2 M€)).
+2. Otras reducciones (vivienda, empresa familiar, seguros, discapacidad): la parte de la base que reducen se deduce
+   de la celda: phi = (BI − BL − reducción por parentesco de Cataluña) / BI. Si la celda queda casi entera reducida
+   (BL < 5 % de BI), phi no se identifica y se toma la del primer tramo identificado del mismo grupo. Se aplica la
+   misma phi en todas las comunidades y en la norma estatal (supuesto: igual peso de la vivienda y de la empresa
+   familiar por grupo y tramo que en Cataluña).
+3. Cónyuges: el 58,9 % tiene 75 años o más (memoria de 2016: 11.368 reducciones de personas mayores sobre 19.308
+   cónyuges), lo que en Cataluña da la reducción de 275.000 €. Las normas con reglas propias del cónyuge están en el
+   bloque «conyuge» de params/ccaa_isd (Cataluña y Canarias); en el resto el cónyuge tributa como un hijo.
+4. Otra comunidad y otro año: número de herederos de cada grupo × fallecidos de la clase correspondiente respecto a
+   Cataluña 2023 (casados para los cónyuges; solteros para G3 y G4; casados y viudos o separados para G1 y el resto
+   del grupo II; INE). Bases × nivel de riqueza respecto a Cataluña 2023: renta media relativa de la comunidad (IRPF)
+   × riqueza media de los hogares de 65 o más años (EFF, interpolada).
+5. Patrimonio preexistente: nulo (coeficiente mínimo). En Cataluña 2023 la cuota tributaria es un 3-6 % mayor que la
+   íntegra en los grupos I y II por este motivo: el modelo la infraestima en esa cuantía.
+
+Validación (salida datos/validacion_isd_v2.csv):
+  a) Cataluña 2023, dentro de muestra: cuota final por grupo frente a la publicada (742 M€).
+  b) Cataluña 2013-2016, fuera de muestra (memorias de la DGT): base imponible y cuota a ingresar; 2013 tiene la
+     bonificación del 99 % y 2014 la tabla de la Ley 2/2014.
+  c) Coste de los beneficios autonómicos de 2023 frente a las cifras oficiales: Cataluña, liquidación del presupuesto
+     de beneficios fiscales de 2023 (1.572 M€, de ellos 683 de bonificación; incluye donaciones y la mejora autonómica
+     de la reducción por vivienda, que el modelo deja en la norma estatal); Madrid, Memoria de Beneficios Fiscales del
+     presupuesto de 2025 (3.645 M€, adquisiciones por causa de muerte; previsión de 2025).
+  d) Las 15 comunidades, 2012-2023: caja simulada (media del devengo de t y t − 1) frente a la recaudación del ISD,
+     que incluye donaciones. El cociente ya no es un factor de escala: mide lo que el modelo no tiene.
+
+Escenarios de 2023 (datos/sensibilidad_mecanica_isd_v2.csv): vigente, norma estatal (sin beneficios autonómicos),
+tarifa +10 % y sin bonificaciones en cuota, sin escalar.
+"""
+from __future__ import annotations
+
+import copy
+import csv
+import math
+from collections import defaultdict
+
+from . import ip, isd
+from . import sucesiones_agregado as V1
+from .extraer_estadisticas import DATOS
+
+CCAA = ip.CCAA_REGIMEN_COMUN
+ANIO_PLANTILLA = 2023
+P75_CONYUGE = 11368 / 19308       # memoria del ISD de Cataluña 2016: reducciones de 75 o más años / cónyuges
+GRUPO = {"G1": "I", "G2_conyuge": "II", "G2_sin_conyuge": "II", "G3": "III", "G4": "IV"}
+EDAD = {"G1": 12, "G2_sin_conyuge": 55, "G3": 60, "G4": 55}
+CLASE = {"G1": ("casado", "otros"), "G2_sin_conyuge": ("casado", "otros"), "G2_conyuge": ("casado",),
+         "G3": ("soltero",), "G4": ("soltero",)}
+TOPE = 2_000_000                  # inicio del tramo abierto de la plantilla
+COLA = 1_000_000                  # herederos de la cola: base imponible de la plantilla de 1 M€ o más
+COLA_IP = 2_000_000               # patrimonio del IP con que se escala la cola (todos obligados a declarar)
+CORTES_PARETO = [1, 0.8, 0.6, 0.4, 0.2, 0.1, 0.05, 0.02, 0.01, 0.0]
+# Cataluña, memorias de la DGT (fuentes/estadisticas/isd_cat): base imponible y cuota a ingresar, M€
+CAT_OBS = {2013: (10350.6, 137.2), 2014: (9835.0, 281.8), 2015: (10933.8, 277.1), 2016: (10918.4, 317.3),
+           2023: (18059.0, 742.0)}
+CAT_GRUPOS_OBS = {2013: {"I": 0.1, "II": 4.4, "III": 74.9, "IV": 57.7}, 2014: {"I": 9.9, "II": 110.5, "III": 103.7, "IV": 57.7},
+                  2015: {"I": 0.8, "II": 91.8, "III": 122.5, "IV": 62.1}}
+MADRID_MEMORIA = 3645.0           # Memoria de Beneficios Fiscales de la Comunidad de Madrid 2025, mortis causa
+# Liquidación del presupuesto de beneficios fiscales de Cataluña de 2023 (proyecto de presupuesto de 2025), ISD, M€:
+# beneficios de la norma autonómica (sucesiones y donaciones) y bonificación de la cuota de los grupos I y II
+CAT_BENEFICIOS_2023 = 1572.2
+CAT_BONIFICACION_2023 = 683.2
+# Patrimonio preexistente: fracción de herederos de los grupos I y II con 1 M€ (coeficiente 1,10 en Cataluña 2023 y
+# 1,05 en la norma estatal), la que reproduce el cociente cuota tributaria / cuota íntegra de Cataluña 2023 por grupo
+PREEXISTENTE = 1_000_000
+
+
+def _rp_cat(g):
+    """Reducción por parentesco (y de 75 años) de Cataluña 2023 en la celda, con el motor."""
+    reg = isd._regimen_dict("CAT", ANIO_PLANTILLA, False)
+    if g == "G2_conyuge":
+        return sum(p * (isd._reduccion_parentesco(reg, isd.Heredero(1e9, "II", e, conyuge=True))
+                        + isd._reducciones_propias(reg, isd.Heredero(1e9, "II", e, conyuge=True), 1e9))
+                   for e, p in ((80, P75_CONYUGE), (68, 1 - P75_CONYUGE)))
+    h = isd.Heredero(1e9, GRUPO[g], EDAD[g])
+    return isd._reduccion_parentesco(reg, h) + isd._reducciones_propias(reg, h, 1e9)
+
+
+def _heredero(g, b, phi, edad=None, pp=0.0):
+    return isd.Heredero(b, GRUPO[g], edad or EDAD[g], pp, conyuge=g == "G2_conyuge", otras_reducciones=phi * b)
+
+
+def _edades(g):
+    return ((80, P75_CONYUGE), (68, 1 - P75_CONYUGE)) if g == "G2_conyuge" else ((None, 1.0),)
+
+
+def _qi(g, bases, phi):
+    """Cuota íntegra media (Cataluña 2023) de los herederos de la celda con esas bases (pesos iguales)."""
+    return sum(p * isd.liquidar(_heredero(g, b, phi, e), "CAT", ANIO_PLANTILLA).cuota_integra
+               for b in bases for e, p in _edades(g)) / len(bases)
+
+
+def _dispersion(g, bi, phi, qi_obs):
+    """d tal que los herederos bi·(1 − d) y bi·(1 + d) dan la cuota íntegra observada de la celda (0 ≤ d ≤ 0,95)."""
+    if qi_obs <= 0 or _qi(g, [bi], phi) >= qi_obs:
+        return 0.0
+    if _qi(g, [0.05 * bi, 1.95 * bi], phi) <= qi_obs:
+        return 0.95
+    lo, hi = 0.0, 0.95
+    for _ in range(40):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if _qi(g, [bi * (1 - m), bi * (1 + m)], phi) < qi_obs else (lo, m)
+    return (lo + hi) / 2
+
+
+def preexistente():
+    """{grupo de la plantilla: fracción con patrimonio preexistente} que reproduce QT/QI de Cataluña 2023."""
+    reg = isd._regimen_dict("CAT", ANIO_PLANTILLA, False)
+    k = isd.coeficiente(isd.Heredero(1, "II", 30, PREEXISTENTE), reg["coeficientes"])
+    out = {}
+    for r in csv.DictReader(open(DATOS / "isd_cat_2023_grupos.csv", encoding="utf-8")):
+        if r["grupo"] in ("G1", "G2_conyuge", "G2_sin_conyuge"):
+            out[r["grupo"]] = min(1.0, max(0.0, (float(r["cuota_tributaria_meur"]) / float(r["cuota_integra_meur"]) - 1) / (k - 1)))
+    return out
+
+
+def plantilla():
+    """[(grupo de la plantilla, número, base imponible, phi, ¿cola?)] de Cataluña 2023: dos herederos por celda con la
+    dispersión que reproduce su cuota íntegra, y cola de Pareto en el tramo abierto."""
+    filas = defaultdict(list)
+    for r in csv.DictReader(open(DATOS / "isd_cat_2023_tramos_grupo.csv", encoding="utf-8")):
+        n = int(r["autoliquidaciones"])
+        if n:
+            filas[r["grupo"]].append((int(r["base_desde_miles"]) * 1000, n, float(r["base_imponible_meur"]) * 1e6 / n,
+                                      float(r["base_liquidable_meur"]) * 1e6 / n, float(r["cuota_integra_meur"]) * 1e6 / n))
+    celdas = []
+    for g, fs in filas.items():
+        rp = _rp_cat(g)
+        phis = [(max(0.0, bi - bl - rp) / bi if bl >= 0.05 * bi else None) for _, _, bi, bl, _ in sorted(fs)]
+        primera = next((p for p in phis if p is not None), 0.0)
+        for (desde, n, bi, _, qi), phi in zip(sorted(fs), phis):
+            phi = primera if phi is None else phi
+            if desde < TOPE:
+                d = _dispersion(g, bi, phi, qi)
+                c = desde >= COLA
+                celdas += [(g, n / 2, bi * (1 - d), phi, c), (g, n / 2, bi * (1 + d), phi, c)] if d else [(g, n, bi, phi, c)]
+                continue
+            alfa = bi / (bi - desde)
+            for s0, s1 in zip(CORTES_PARETO[:-1], CORTES_PARETO[1:]):    # media de cada franja de supervivencia
+                m = desde * alfa / (alfa - 1) * (s0 ** (1 - 1 / alfa) - s1 ** (1 - 1 / alfa)) / (s0 - s1)
+                celdas.append((g, n * (s0 - s1), m, phi, True))
+    return celdas
+
+
+def _riqueza_mayores(eff, anio):
+    """Riqueza media de los hogares de 65 o más años (EFF, euros corrientes, interpolada)."""
+    v = []
+    for g in (4, 5):
+        med, sig = V1.riqueza(eff, anio, g)
+        v.append(med * math.exp(sig ** 2 / 2))
+    return sum(v) / 2
+
+
+def patrimonio_ip_cola(anios, umbral=COLA_IP):
+    """{(año, cc): base imponible del IP de los declarantes de `umbral` o más (M€)}, de la distribución calibrada
+    de cada comunidad y año (motor.ponderar: tramos nacionales reponderados a la base y la cuota de la comunidad)."""
+    from . import ponderar as P
+    tr, obs = P.cargar()
+    out = {}
+    for a in anios:
+        for cc in CCAA:
+            c = P.preparar(tr, obs, a, cc)
+            if c is not None:
+                out[(a, cc)] = float(sum(c["n"] * w * m for (_, m, _), w in zip(c["pts"], c["w"]) if m >= umbral)) / 1e6
+    return out
+
+
+class Modelo:
+    """cola: 'renta' (todos los herederos se escalan con la renta media y los fallecidos) o 'ip' (los de la cola, de
+    COLA o más, se escalan para que su base total siga al patrimonio del IP de más de COLA_IP de la comunidad)."""
+    def __init__(self, cola="ip"):
+        self.defu, self.eff, self.renta, self.rec = V1.cargar()
+        self.celdas = plantilla()
+        self.pp = preexistente()
+        self.cola = cola
+        self._nivel_ref = self.nivel("CAT", ANIO_PLANTILLA)
+        self.ip = patrimonio_ip_cola(range(2011, 2025)) if cola == "ip" else {}
+
+    def fallecidos(self, cc, anio, clases):
+        return sum(n for (a, c, _, e), n in self.defu.items() if a == anio and c == cc and e in clases)
+
+    def nivel(self, cc, anio):
+        return self.renta[(anio, cc)] / self.renta[(anio, "TOT")] * _riqueza_mayores(self.eff, anio)
+
+    def herederos(self, cc, anio):
+        """[(peso, Heredero)] de la comunidad y el año."""
+        esc = self.nivel(cc, anio) / self._nivel_ref
+        fn = {cl: self.fallecidos(cc, anio, cl) / self.fallecidos("CAT", ANIO_PLANTILLA, cl) for cl in set(CLASE.values())}
+        t = self.ip.get((anio, cc)), self.ip.get((ANIO_PLANTILLA, "CAT"))
+        f_cola = t[0] / t[1] / esc if self.cola == "ip" and t[0] else None
+        out = []
+        for g, n, bi, phi, cola in self.celdas:
+            w, b = n * (f_cola if f_cola is not None and cola else fn[CLASE[g]]), bi * esc
+            q = self.pp.get(g, 0.0)
+            for e, p in _edades(g):
+                for pp, pq in ((PREEXISTENTE, q), (0.0, 1 - q)):
+                    if p * pq > 0:
+                        out.append((w * p * pq, _heredero(g, b, phi, e, pp)))
+        return out
+
+    def liquidar(self, cc, anio, reg=None, por_grupo=False):
+        """Cuota a ingresar simulada (M€); con por_grupo, {grupo de parentesco: M€}. reg: régimen alternativo."""
+        acc = defaultdict(float)
+        for w, h in self.herederos(cc, anio):
+            acc[h.grupo] += w * isd.liquidar(h, cc, anio, permitir_supletorio=True, regimen_override=reg).a_ingresar / 1e6
+        return dict(acc) if por_grupo else sum(acc.values())
+
+    def base(self, cc, anio):
+        return sum(w * h.base_imponible for w, h in self.herederos(cc, anio)) / 1e6
+
+
+def _tarifa_mas10(reg):
+    def esc_t(t_):
+        if t_ == "estatal":
+            return [list(f) for f in ip.escalar_tarifa(isd.tarifa_isd_estatal(), 1.10).filas]
+        if isinstance(t_, dict):
+            return {kk: esc_t(vv) for kk, vv in t_.items()}
+        return [list(f) for f in ip.escalar_tarifa(ip.Tarifa.desde_filas(t_, "t"), 1.10).filas]
+    r = copy.deepcopy(reg)
+    r["tarifa"] = esc_t(r.get("tarifa", "estatal"))
+    return r
+
+
+def escenarios(M, anio=ANIO_PLANTILLA):
+    filas = []
+    for cc in CCAA:
+        reg = copy.deepcopy(isd._regimen_dict(cc, anio, False))
+        vig = M.liquidar(cc, anio)
+        est = M.liquidar(cc, anio, reg={})
+        mas10 = M.liquidar(cc, anio, reg=_tarifa_mas10(reg))
+        rsb = copy.deepcopy(reg)
+        rsb["bonificacion"] = {}
+        if "conyuge" in rsb:
+            rsb["conyuge"] = {k: v for k, v in rsb["conyuge"].items() if k != "bonificacion"}
+        sinb = M.liquidar(cc, anio, reg=rsb)
+        filas.append(dict(anio=anio, ccaa=cc, vigente_meur=round(vig, 1), norma_estatal_meur=round(est, 1),
+                          coste_beneficios_meur=round(est - vig, 1), tarifa_mas10_delta_meur=round(mas10 - vig, 1),
+                          sin_bonificacion_delta_meur=round(sinb - vig, 1)))
+    return filas
+
+
+def validar(M):
+    out = []
+    # a) Cataluña 2023 por grupo
+    obs = {r["grupo"]: float(r["cuota_final_meur"]) for r in csv.DictReader(open(DATOS / "isd_cat_2023_grupos.csv", encoding="utf-8"))}
+    sim = M.liquidar("CAT", 2023, por_grupo=True)
+    o_g = {"I": obs["G1"], "II": obs["G2_conyuge"] + obs["G2_sin_conyuge"], "III": obs["G3"], "IV": obs["G4"]}
+    for g in ("I", "II", "III", "IV"):
+        out.append(dict(contraste="CAT 2023 por grupo (dentro de muestra)", clave=g, observado=o_g[g], simulado=round(sim.get(g, 0), 1)))
+    # b) Cataluña 2013-2016 y 2023: base imponible y cuota
+    for a, (bi, q) in CAT_OBS.items():
+        out.append(dict(contraste="CAT base imponible", clave=a, observado=bi, simulado=round(M.base("CAT", a), 1)))
+        out.append(dict(contraste="CAT cuota a ingresar", clave=a, observado=q, simulado=round(M.liquidar("CAT", a), 1)))
+    for a, gs in CAT_GRUPOS_OBS.items():
+        sg = M.liquidar("CAT", a, por_grupo=True)
+        for g, v in gs.items():
+            out.append(dict(contraste=f"CAT {a} por grupo (fuera de muestra)", clave=g, observado=v, simulado=round(sg.get(g, 0), 1)))
+    # c) Cataluña (liquidación de beneficios fiscales de 2023) y Madrid (memoria de 2025)
+    rsb = copy.deepcopy(isd._regimen_dict("CAT", 2023, False))
+    rsb["bonificacion"] = {}
+    rsb["conyuge"] = {k: v for k, v in rsb.get("conyuge", {}).items() if k != "bonificacion"}
+    vig = M.liquidar("CAT", 2023)
+    out.append(dict(contraste="CAT beneficios autonómicos (liquidación 2023)", clave=2023, observado=CAT_BENEFICIOS_2023,
+                    simulado=round(M.liquidar("CAT", 2023, reg={}) - vig, 1)))
+    out.append(dict(contraste="CAT bonificación grupos I y II (liquidación 2023)", clave=2023, observado=CAT_BONIFICACION_2023,
+                    simulado=round(M.liquidar("CAT", 2023, reg=rsb) - vig, 1)))
+    out.append(dict(contraste="MAD coste de los beneficios propios", clave=2023, observado=MADRID_MEMORIA,
+                    simulado=round(M.liquidar("MAD", 2023, reg={}) - M.liquidar("MAD", 2023), 1)))
+    return out
+
+
+def serie(M, anios=range(2011, 2024)):
+    dev = {(a, cc): M.liquidar(cc, a) for cc in CCAA for a in anios}
+    filas = []
+    for cc in CCAA:
+        for a in list(anios)[1:]:
+            caja = 0.5 * (dev[(a, cc)] + dev[(a - 1, cc)])
+            filas.append(dict(anio=a, ccaa=cc, recaudacion_obs_meur=round(M.rec[(a, cc)], 2), caja_sim_meur=round(caja, 2),
+                              devengo_sim_meur=round(dev[(a, cc)], 2)))
+    return filas
+
+
+def _escribir(nombre, filas):
+    with open(DATOS / nombre, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(filas[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(filas)
+
+
+def main(cola="ip"):
+    M = Modelo(cola)
+    print(f"Plantilla: {len(M.celdas)} celdas; {sum(c[1] for c in M.celdas):,.0f} herederos; "
+          f"base {sum(c[1] * c[2] for c in M.celdas) / 1e6:,.0f} M€ (Cataluña 2023)")
+    val = validar(M)
+    print("\nValidación:")
+    for v in val:
+        print(f"  {v['contraste']:<42}{str(v['clave']):>6}  obs {v['observado']:9.1f}  sim {v['simulado']:9.1f}"
+              f"  ({100 * (v['simulado'] / v['observado'] - 1):+.0f} %)" if v["observado"] else "")
+    s = serie(M)
+    print("\nRecaudación del ISD (con donaciones) / caja simulada de Sucesiones, 2012-2023, y correlación temporal:")
+    for cc in CCAA:
+        o = [r["recaudacion_obs_meur"] for r in s if r["ccaa"] == cc]
+        c = [r["caja_sim_meur"] for r in s if r["ccaa"] == cc]
+        mo, mc = sum(o) / len(o), sum(c) / len(c)
+        den = math.sqrt(sum((x - mo) ** 2 for x in o) * sum((y - mc) ** 2 for y in c))
+        r_ = sum((x - mo) * (y - mc) for x, y in zip(o, c)) / den if den else float("nan")
+        print(f"  {cc}  obs/sim {sum(o) / sum(c):5.2f}  r = {r_:+.2f}   2023: obs {o[-1]:6.0f}  sim {c[-1]:6.0f}")
+        val.append(dict(contraste="recaudación / caja simulada 2012-2023", clave=cc, observado=round(sum(o), 1), simulado=round(sum(c), 1)))
+        val.append(dict(contraste="correlación temporal 2012-2023", clave=cc, observado=1.0, simulado=round(r_, 3)))
+    to, tc = sum(r["recaudacion_obs_meur"] for r in s), sum(r["caja_sim_meur"] for r in s)
+    print(f"  conjunto: obs/sim {to / tc:.2f}")
+    esc = escenarios(M)
+    t = {k: sum(f[k] for f in esc) for k in esc[0] if k.endswith("meur")}
+    print("\nEscenarios 2023 (M€, efecto mecánico, sin escalar):")
+    for f in esc:
+        print(f"  {f['ccaa']:<5}{f['vigente_meur']:8.0f}{f['norma_estatal_meur']:9.0f}{f['coste_beneficios_meur']:9.0f}"
+              f"{f['tarifa_mas10_delta_meur']:8.1f}{f['sin_bonificacion_delta_meur']:9.0f}")
+    print(f"  TOTAL{t['vigente_meur']:8.0f}{t['norma_estatal_meur']:9.0f}{t['coste_beneficios_meur']:9.0f}"
+          f"{t['tarifa_mas10_delta_meur']:8.1f}{t['sin_bonificacion_delta_meur']:9.0f}")
+    _escribir("validacion_isd_v2.csv", val)
+    _escribir("serie_isd_v2.csv", s)
+    _escribir("sensibilidad_mecanica_isd_v2.csv", esc)
+
+
+if __name__ == "__main__":
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else "ip")

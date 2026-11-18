@@ -58,7 +58,11 @@ de fondos, valor de referencia) se suponen cumplidos; cada fichero lo indica en 
 ## Decisiones de modelización
 - Límite conjunto del ITSGF con cuota íntegra del IP antes de bonificaciones (modelo 718 casilla 152; DGT V0420-23).
 - AND 2023 (opción diferencia/100 %): se modela la diferencia (misma carga total).
-- ISD: sin ajuar doméstico (como REAF); grupo II = hijo; bonificaciones del cónyuge no modeladas.
+- ISD: sin ajuar doméstico (como REAF); el grupo II de los casos tipo es un hijo. El cónyuge (`Heredero.conyuge`) tributa
+  como un hijo salvo en Cataluña (bonificación del 99 % desde 2014; reducción de 500.000 € en 2011-2013) y Canarias
+  (reducción de 40.400 € desde 2012), revisado con el capítulo IV de 2023; sin modelar, la mejora de la vivienda del
+  cónyuge en Galicia y el aumento por hijos menores en Aragón. Reducción catalana de 75 años o más (275.000 €):
+  todos los grupos en 2011-2013 y grupo II desde 2014.
 - Distribución fija nominal en el panel; la versión real (deflactada) queda como decisión para el paso 3.
 
 ## IRPF (15/11/2026)
