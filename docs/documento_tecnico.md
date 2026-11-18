@@ -1,7 +1,8 @@
 ---
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
-date: "Versión de 17 de noviembre de 2026"
+author: "Víctor García (Universitat Politècnica de Catalunya, Departamento de Estadística e Investigación Operativa)"
+date: "Versión de 18 de noviembre de 2026"
 lang: es
 ---
 
@@ -174,7 +175,7 @@ familiar, sobre todo), que la harían mayor. Es efecto mecánico: el modo «con 
 reforma observada permite estimar cómo se eludiría. Con el límite vigente, una tasa del 2 % desde 100 M€ daría 34 M€
 (de 0 a 205 según el reparto del IRPF); desde 1 M€, 318 M€ (de 36 a 1.872). Sin límite conjunto apenas recauda: la
 tarifa estatal ya supera el 2 % en los patrimonios grandes. El intervalo es amplio porque depende de un dato que no
-existe en las estadísticas agregadas; se podrá calcular con los microdatos solicitados.
+existe en las estadísticas agregadas; solo está en los microdatos de la AEAT.
 
 **Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
 configurador (de partida, la tarifa estatal), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa
@@ -236,7 +237,7 @@ todas las comunidades es una extrapolación.
 
 | Medida | Dato que falta |
 |---|---|
-| Tasa Zucman exacta (en el panel, estimada) | El IRPF y el patrimonio de cada contribuyente a la vez, incluidos los bienes exentos; la AEAT solo publica totales. Se podrá calcular con la muestra de microdatos solicitada |
+| Tasa Zucman exacta (en el panel, estimada) | El IRPF y el patrimonio de cada contribuyente a la vez, incluidos los bienes exentos; la AEAT solo publica totales. Está en los microdatos de la AEAT, no en las estadísticas publicadas |
 | Traspasos entre fondos de inversión | Las plusvalías latentes y el volumen traspasado por los grandes patrimonios (hoy solo se conoce que los declarantes de IP tenían 153.000 M€ en fondos en 2024) |
 | SOCIMI | Beneficios, dividendos y tributación de sus socios; es sobre todo Impuesto sobre Sociedades |
 | IVA y Sociedades | En preparación |
