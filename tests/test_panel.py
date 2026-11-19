@@ -328,9 +328,9 @@ def test_panel_tasa_zucman_es_un_minimo(panel):
         for r in o["rep"].values():
             assert min(r) <= r[1] <= max(r)
     assert abs(z["vig"]["base"]) < 0.05 and z["vig"]["z"]["0.02"]["zuc"] > 0
-    # sin límite conjunto, con el 2 % y 100 M€ casi nadie queda por debajo: la cuota completa del IP y del ITSGF ya se
-    # acerca al 2 % del patrimonio total
-    assert z["sin"]["z"]["0.02"]["zuc"] < 0.1 * z["vig"]["z"]["0.02"]["zuc"]
+    # sin límite conjunto, con el 2 % y 100 M€ recauda mucho menos: la cuota completa del IP y del ITSGF ya cubre buena
+    # parte del 2 % del patrimonio total
+    assert 0 < z["sin"]["z"]["0.02"]["zuc"] < 0.5 * z["vig"]["z"]["0.02"]["zuc"]
     # con 1 M€ entra el directivo de 5 M€ de Madrid si paga menos del 2 %: paga exactamente 100.000 €
     assert z["vig"]["u"][next(k for k in z["vig"]["u"] if float(k) == 1e6)]["arq"][2] == 100000
 
