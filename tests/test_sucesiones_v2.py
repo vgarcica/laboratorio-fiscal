@@ -77,6 +77,7 @@ def test_cifras_del_articulo():
     assert sum(float(r["sin_bonificacion_delta_meur"]) for r in e) == pytest.approx(4922, abs=10)
 
 
+@pytest.mark.skipif(not (DATOS.parent / "docs" / "sucesiones" / "borrador_articulo_ISD.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_borrador_de_sucesiones_usa_el_modelo_v2():
     """Sucesiones salió del artículo de Patrimonio (19/11/2026) y pasó a su propio borrador, con las cifras del modelo v2."""
     raiz = DATOS.parent

@@ -50,6 +50,7 @@ def test_anexo_c_se_genera():
     assert "Cuadro C2" in s and "| −23 % (−13 a −31) |" in s and "8 de 10 (p = 0,055)" in s and "| −17 % |" in s
 
 
+@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_el_borrador_lleva_el_anexo_c_generado():
     s = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "anexo_c.py")], capture_output=True, check=True,
                        env={"PYTHONIOENCODING": "utf-8", **__import__("os").environ}).stdout.decode("utf-8")

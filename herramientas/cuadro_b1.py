@@ -108,7 +108,10 @@ def markdown() -> str:
 
 
 def insertar(texto: str) -> bool:
-    """Sustituye el bloque entre las marcas del borrador. Devuelve False si las marcas no están."""
+    """Sustituye el bloque entre las marcas del borrador. Devuelve False si las marcas o el borrador (privado, fuera
+    del repositorio) no están."""
+    if not BORRADOR.exists():
+        return False
     s = BORRADOR.read_text(encoding="utf-8")
     ini, fin = MARCAS
     if ini not in s or fin not in s:

@@ -130,6 +130,7 @@ def test_compensacion_de_las_subidas():
     assert c["subidas"]["b_lo"] < c["subidas"]["agregada"] < c["subidas"]["b_hi"] < 0
 
 
+@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
     from motor import banda_conductual as B
     texto = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
@@ -152,6 +153,7 @@ def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
 
 
 
+@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_cierre_figuras_y_banda_por_remuestreo():
     """19/11/2026: figuras del ITSGF, del margen y de las reformas a todo el ancho; banda con el intervalo del 90 %."""
     s = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")

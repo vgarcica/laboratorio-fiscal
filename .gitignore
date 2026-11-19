@@ -7,3 +7,7 @@ __pycache__/
 *.tmp
 # PDF y CSV pesados del INE: se descargan con herramientas/descargar_*.py (ver biblio/FUENTES.md)
 fuentes/**/*.pdf
+# Borradores de los artículos y herramientas que contienen su texto: privados, solo en el equipo de Víctor (19/11/2026)
+docs/borrador_articulo_*
+docs/sucesiones/borrador_articulo_*
+herramientas/cambios_*.py
