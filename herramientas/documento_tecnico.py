@@ -34,6 +34,8 @@ th,td{border-bottom:1px solid var(--linea);padding:6px 8px;text-align:left;verti
 th{color:var(--tenue);font-weight:600}
 math{font-size:1.05em}
 .volver{font-size:14px;margin:0 0 14px}
+figure{margin:18px 0}img{max-width:100%;height:auto;background:#fff;border-radius:4px}
+figcaption{font-size:14px;color:var(--tenue);margin-top:4px}
 """
 
 
@@ -53,7 +55,7 @@ def main():
         cab.write_text('<p class="volver"><a href="index.html#metodo">← Volver al laboratorio</a></p>', encoding="utf-8")
         subprocess.run([pandoc(), str(FUENTE), "-o", str(SALIDA), "--standalone", "--embed-resources", "--mathml",
                         "--toc", "--toc-depth=1", "--css", str(css), "--include-before-body", str(cab),
-                        "--metadata", "toc-title=Contenido"], check=True)
+                        "--metadata", "toc-title=Contenido", "--resource-path", str(RAIZ / "docs")], check=True)
     print(f"Escrito {SALIDA.relative_to(RAIZ)} ({SALIDA.stat().st_size // 1024} KB)")
 
 

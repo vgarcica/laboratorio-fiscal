@@ -297,7 +297,21 @@ todas las comunidades es una extrapolación.
 | SOCIMI | Beneficios, dividendos y tributación de sus socios; es sobre todo Impuesto sobre Sociedades |
 | IVA y Sociedades | En preparación |
 
-# 8. Reproducibilidad
+# 8. Figuras de los resultados
+
+Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir de los mismos datos que el laboratorio.
+
+![Tipo medio simulado del Patrimonio y de Grandes Fortunas con límite conjunto, por comunidad y año, con la distribución de declarantes fija de 2012.](figuras/fig1_tipo_simulado.png){width=100%}
+
+![Patrimonio y Grandes Fortunas, 2021–2024: a) recaudación de las 15 comunidades y la esperada (efecto mecánico de las normas de cada año más el crecimiento común); b) Madrid, donde los ingresos del ITSGF de 2022 pasan a ser de Patrimonio desde 2023.](figuras/fig_itsgf_agregado.png){width=100%}
+
+![Margen recaudatorio en 2024: recaudación con la norma vigente y efecto mecánico de suprimir las bonificaciones, de la armonización completa, de un impuesto mínimo del 2 % desde 100 M€ (con el patrimonio de los microdatos de la AEAT), de suprimir el límite conjunto y de combinar medidas. El impuesto mínimo y la supresión del límite no se suman: sin límite se paga más Patrimonio y el mínimo recauda menos.](figuras/fig_margen.png){width=100%}
+
+![Reformas autonómicas del Patrimonio, 2013–2024: efecto mecánico frente a variación observada de la recaudación, neta del crecimiento común; a) todas; b) ampliación.](figuras/fig3_reformas_v2.png){width=100%}
+
+![Peso de Madrid en el conjunto de las 15 comunidades: declaraciones de IRPF de más de 601.000 € y base declarada del Patrimonio.](figuras/fig2_peso_madrid.png){width=100%}
+
+# 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
 datos derivados y 636 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas

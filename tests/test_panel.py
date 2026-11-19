@@ -466,3 +466,30 @@ def test_panel_tasa_zucman_con_bienes_exentos(panel):
             assert sin["zuc"] < w["zuc"]                                            # sin límite se paga más Patrimonio
     assert "microdatos" in z["nota"] and "Alcázar" in z["nota"] and "5.200 M€" in z["nota"] and "no se suma" in z["nota"]
     assert "estadística agregada" in z["nota5"] and "cota baja" in z["nota_agr"]
+
+
+def test_panel_tasa_zucman_diseno_y_fuentes(panel):
+    """Se aplica a todo el patrimonio (Zucman) o solo al exceso sobre el umbral (Alcázar et al.); patrimonio de los
+    microdatos, agregado (cota baja) o a precios de mercado (Observatorio Fiscal de la UE, solo desde 100 M€)."""
+    z = panel["zuc_dis"]
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    assert 'id="p-zd"' in html and 'data-v="todo" aria-pressed="true"' in html and 'data-v="mercado"' in html
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    assert d["zuc_micro"]["mercado"] == {"u": 1e8, "w": round(1.55 * 185.7e9)}
+    for lim in ("vig", "sin"):
+        orden = [z[f"todo|{f}|{lim}"] for f in ("agregado", "micro", "mercado")]
+        assert orden == sorted(orden)                                   # cota baja < microdatos < mercado
+        for f in ("agregado", "micro", "mercado"):
+            assert z[f"exceso|{f}|{lim}"] < z[f"todo|{f}|{lim}"]
+            assert z[f"todo|{f}|sin"] < z[f"todo|{f}|vig"]
+    assert z["todo|mercado|vig"] == pytest.approx(4814, abs=10) and z["exceso|micro|vig"] == pytest.approx(1795, abs=10)
+    assert z["mercado50"] == pytest.approx(z["micro50"])                # Forbes solo da 100 M€: con 50 M€, microdatos
+    assert "<details" in panel["zuc_total"]["nota"] and "<summary>" in panel["zuc_total"]["nota"]
+
+
+def test_panel_ayudas_debajo_de_su_etiqueta():
+    """El texto de cada botón «i» se coloca justo debajo de la etiqueta que lo lleva (o de su fila .cab)."""
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert "(a.closest('.cab') || a).insertAdjacentElement('afterend', p)" in app
+    css = (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
+    assert ".seg.mini{display:inline-flex;flex-wrap:wrap" in css

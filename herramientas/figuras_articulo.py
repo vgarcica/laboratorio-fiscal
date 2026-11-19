@@ -119,14 +119,14 @@ barras = [("Norma vigente", 0, None),
           ("Armonización completa\ny sin límite conjunto", sm("arm_sin_ccaa") + sm("arm_sin_estado") - hoy, None)]
 fig, ax = plt.subplots(figsize=(6.6, 4.1))
 y = list(range(len(barras)))[::-1]
-ax.barh(y, [hoy] * len(barras), color="#0c6b6b", height=.6, label="Recaudación con la norma vigente (modelo)")
+ax.barh(y, [hoy] * len(barras), color="#0c6b6b", height=.6, label="Recaudación con la norma vigente (simulada; la observada es de 2.104 M€)")
 # parte de la tasa Zucman (rayada): toda la barra del mínimo solo; en la combinada, lo que añade sobre la supresión del límite
 _zz = {i: (b[1] if "Zucman" in b[0] else b[1] - lim if "e impuesto" in b[0] else 0) for i, b in enumerate(barras)}
-ax.barh(y, [b[1] - _zz[i] for i, b in enumerate(barras)], left=hoy, color="#b8730a", height=.6, label="Recaudación adicional (efecto mecánico)")
+ax.barh(y, [b[1] - _zz[i] for i, b in enumerate(barras)], left=hoy, color="#b8730a", height=.6, label="Recaudación adicional: efecto mecánico, con el modelo de este artículo")
 _k = [i for i in range(len(barras)) if _zz[i] > 0]
 ax.barh([y[i] for i in _k], [_zz[i] for i in _k], left=[hoy + barras[i][1] - _zz[i] for i in _k], color="#f3dfb8",
         edgecolor="#b8730a", hatch="////", lw=.8, height=.6,
-        label="Impuesto mínimo, con el patrimonio de los microdatos de la AEAT (Alcázar et al., 2026)")
+        label="Impuesto mínimo: 2 % de todo el patrimonio, incluidos los exentos, de los microdatos de la AEAT\n(Alcázar et al., 2026), menos lo que ya se paga de IRPF, IP e ITSGF")
 for yy, (t, d, e) in zip(y, barras):
     if e: ax.errorbar(hoy + d, yy, xerr=[[e[0]], [e[1]]], color="#17212b", lw=.9, capsize=3)
     tot = hoy + d + (e[1] if e else 0)
@@ -134,7 +134,7 @@ for yy, (t, d, e) in zip(y, barras):
 ax.set_yticks(y); ax.set_yticklabels([b[0] for b in barras], fontsize=7.5); ax.tick_params(axis="x", labelsize=7)
 ax.set_xlim(0, 8700); ax.set_xlabel("M€ (2024)", fontsize=8); ax.set_axisbelow(True)
 fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=1, frameon=False, fontsize=6.5)
-fig.tight_layout(rect=(0, 0.13, 1, 1)); fig.savefig(OUT + "fig_margen.png"); plt.close(fig)
+fig.tight_layout(rect=(0, 0.16, 1, 1)); fig.savefig(OUT + "fig_margen.png"); plt.close(fig)
 print("margen 2024:", round(hoy), [round(b[1]) for b in barras], "cotas límite", round(lim_i), round(lim_s))
 
 # Figura 4: Sucesiones, recaudación observada y simulada (escalada)

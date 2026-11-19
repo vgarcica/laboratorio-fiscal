@@ -112,6 +112,11 @@ for (const lim of ['vig', 'sin']) for (const z of [0.02, 0.03]) for (const u of 
 run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e8"); run('balance()'); out.zuc_total.nota = el('g-split').innerHTML; out.zuc_total.ayuda = el('p-zt-n').textContent;
 for (const u of [1e6, 5e6, 1e7, 3e7, 5e7, 1e8]) { run(`G.zu = ${u}`); out.zuc_total['u|' + u] = zucT(); }
 run("G.zu = 5e6"); run('balance()'); out.zuc_total.nota5 = el('g-split').innerHTML;
+out.zuc_dis = {};
+for (const zd of ['todo', 'exceso']) for (const zf of ['micro', 'agregado', 'mercado']) for (const lim of ['vig', 'sin']) {
+  run(`G.zd = '${zd}'; G.zf = '${zf}'; G.lim = '${lim}'; G.zu = 1e8`); out.zuc_dis[`${zd}|${zf}|${lim}`] = zucT(); }
+run("G.zd = 'todo'; G.zf = 'mercado'; G.lim = 'vig'; G.zu = 5e7"); out.zuc_dis.mercado50 = zucT(); out.zuc_dis.micro50 = (run("G.zf = 'micro'"), zucT());
+run("G.zd = 'todo'; G.lim = 'vig'; G.zu = 1e8");
 run("G.zf = 'agregado'; G.zu = 1e8"); out.zuc_total.agregado = zucT(); run('balance()'); out.zuc_total.nota_agr = el('g-split').innerHTML; run("G.zf = 'micro'");
 run("G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
 // número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo

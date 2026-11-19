@@ -131,7 +131,10 @@ print("parte de cada tramo con participaciones no cotizadas exentas (DGT 2022):"
 # Grandes patrimonios según los microdatos de la AEAT (Panel de Hogares de 2023, módulo del IP; patrimonio total con los
 # exentos, a valores fiscales): Alcázar, Cantó y García-Rodríguez (2026), «Un tope a la riqueza para España», the Wealth
 # Cap Project, apartado 6.1. [umbral €, personas, patrimonio neto total €, IP + ITSGF pagado / patrimonio]
-out["zuc_micro"] = dict(anio=2023, puntos=[[1e7, 14902, 506.6e9, 0.0020], [1e8, 538, 190.7e9, 0.0015]])
+out["zuc_micro"] = dict(anio=2023, puntos=[[1e7, 14902, 506.6e9, 0.0020], [1e8, 538, 190.7e9, 0.0015]],
+                        # Observatorio Fiscal de la UE (Parrinello, Varaschin y Zucman, 2025, cuadro 1): 27 milmillonarios
+                        # de Forbes con 185.700 M€; multiplicador de 1,55 para pasar a los de más de 100 M€
+                        mercado=dict(u=1e8, w=round(1.55 * 185.7e9)))
 # tarifa y mínimo estatales del IP: suelo de la armonización completa (la mayor entre la cuota propia y la estatal)
 out["reg_est"] = dict(min=ip.minimo_exento_estatal(ANIO_IP), filas=[[f[0], f[2]] for f in ip.tarifa_ip_estatal(ANIO_IP).filas])
 
