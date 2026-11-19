@@ -204,17 +204,19 @@ imponible más los bienes exentos, sobre todo participaciones en la empresa fami
 tramos de base imponible sale del cuadro 5 del libro de la DGT de 2022 (exenciones por tramo; las celdas en secreto
 estadístico se recuperan por diferencia con el total y con el texto del libro), con el nivel de 2024 de los cinco tramos
 de la AEAT: los exentos son del 60 % al 68 % de la base entre 0,7 y 50 M€, el 85 % y el 73 % entre 50 y 100 M€ y el 141 %
-por encima de 100 M€. Es una cota baja: los valores son fiscales (catastrales o contables), no de mercado, y faltan
-quienes declaran poca base y mucho patrimonio exento. Es efecto mecánico: el modo «con elusión» no la rebaja, porque ninguna reforma
+por encima de 100 M€. Los exentos no se reparten por igual: casi todo (el 84 %) son participaciones no cotizadas, y
+solo una parte de cada tramo las tiene (en el de más de 100 M€, 75 de 123 declarantes; en el de 25 a 50 M€, 348 de 739).
+El panel concentra los exentos del tramo en esos titulares y deja al resto sin exentos. Es una cota baja: los valores
+son fiscales (catastrales o contables), no de mercado, y faltan quienes declaran poca base y mucho patrimonio exento. Es efecto mecánico: el modo «con elusión» no la rebaja, porque ninguna reforma
 observada permite estimar cómo se eludiría.
 
-Con el límite vigente, una tasa del 2 % desde 100 M€ daría unos 830 M€ (de 460 a 1.220 según el reparto del IRPF),
-pagados por unos 320 declarantes; al 3 %, unos 1.610 M€. Solo sobre el patrimonio sujeto daría 34 M€ (de 0 a 205): la
+Con el límite vigente, una tasa del 2 % desde 100 M€ daría unos 1.040 M€ (de 740 a 1.400 según el reparto del IRPF),
+pagados por unos 320 declarantes; al 3 %, unos 1.890 M€. Solo sobre el patrimonio sujeto daría 34 M€ (de 0 a 205): la
 base sin exentos no es la de la propuesta. Para comparar: el Observatorio Fiscal de la UE, con patrimonios valorados a
 precios de mercado a partir de listas de grandes fortunas, estima para España del orden de 3.300 a 5.200 M€ (cifras
 citadas por el Ministerio de Derechos Sociales, febrero de 2026); la diferencia con el panel está sobre todo en la
-valoración y en quién declara. Sin límite conjunto, la tasa del 2 % casi no recauda: la cuota completa del IP y del
-ITSGF ya se acerca a ese porcentaje del patrimonio total. El intervalo es amplio porque depende de un dato que no
+valoración y en quién declara. Sin límite conjunto, la tasa del 2 % recauda mucho menos (unos 360 M€): la cuota completa
+del IP y del ITSGF ya cubre buena parte de ese porcentaje del patrimonio total. El intervalo es amplio porque depende de un dato que no
 existe en las estadísticas agregadas; solo está en los microdatos de la AEAT.
 
 **Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del

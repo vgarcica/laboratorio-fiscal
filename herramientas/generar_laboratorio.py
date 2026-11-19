@@ -99,15 +99,18 @@ def _exentos_dgt_2022():
         if m:
             v = m.group(2).split()
             assert len(v) == 8, l
-            filas.append((m.group(1), [num(x) for x in v[1::2]]))        # importes (M€) de las cuatro exenciones
+            filas.append((m.group(1), [num(x) for x in v[1::2]], num(v[6])))   # importes (M€); titulares de no cotizadas
     assert len(filas) == 21 and filas[-1][0] == "Total"
     tot = filas[-1][1]; filas = filas[:-1]
     bi22 = [v["bi"][1] for (a, _), v in sorted(tramos.items()) if a == 2022 and "bi" in v and v["bi"][0] > 0]
+    n22 = [v["bi"][0] for (a, _), v in sorted(tramos.items()) if a == 2022 and "bi" in v and v["bi"][0] > 0]
     assert len(bi22) == 20
+    global _titulares
+    _titulares = [min(1.0, f[2] / n) for f, n in zip(filas, n22)]
     resto_af = tot[1] - sum(f[1][1] for f in filas if f[1][1] is not None)
     neg100 = 0.378 * tot[2]; resto_neg = tot[2] - neg100 - sum(f[1][2] for f in filas if f[1][2] is not None)
     out = []
-    for i, (et, v) in enumerate(filas):
+    for i, (et, v, _) in enumerate(filas):
         if v[1] is None: v[1] = resto_af * bi22[i] / (bi22[18] + bi22[19])
         if v[2] is None: v[2] = neg100 if i == 19 else resto_neg
         out.append(sum(v))
@@ -119,7 +122,12 @@ _lims = out["pat_lim"]
 _k = [_tramo_aeat(d) for d in _lims]
 _f = {k: _aeat[k][1] / (sum(e for e, kk in zip(_ex22, _k) if kk == k) / sum(b for b, kk in zip(_bi22, _k) if kk == k)) for k in set(_k)}
 out["exentos"] = [round(e / b * _f[k], 4) for e, b, k in zip(_ex22, _bi22, _k)]       # uno por tramo de out["pat_lim"]
+# Los exentos no se reparten por igual: casi todo son participaciones no cotizadas, que solo tiene una parte de cada
+# tramo (DGT 2022: declarantes con esa exención / declarantes del tramo). La tasa Zucman se calcula aparte para los
+# titulares, que concentran los exentos del tramo, y para el resto, sin exentos.
+out["exentos_tit"] = [round(x, 4) for x in _titulares]
 print("bienes exentos / base imponible por tramo (DGT 2022, nivel AEAT 2024):", list(zip(_lims, out["exentos"])))
+print("parte de cada tramo con participaciones no cotizadas exentas (DGT 2022):", list(zip(_lims, out["exentos_tit"])))
 # tarifa y mínimo estatales del IP: suelo de la armonización completa (la mayor entre la cuota propia y la estatal)
 out["reg_est"] = dict(min=ip.minimo_exento_estatal(ANIO_IP), filas=[[f[0], f[2]] for f in ip.tarifa_ip_estatal(ANIO_IP).filas])
 

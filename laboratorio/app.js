@@ -194,9 +194,18 @@ const RV = 0.8, rebajaMax = () => G.lim === 'vig' ? RV : G.rmax;
 // tramo, con el tipo que paga esa media; (3) si el umbral cae dentro de un tramo (30 M€, en el de 25 a 50 M€), se supone
 // una cola de Pareto con la media del tramo; (4) la base es, como en la propuesta de Zucman, el patrimonio total: la base
 // imponible más los bienes exentos, con su proporción en cada tramo de base (D.exentos: reparto entre los 20 tramos de la
-// DGT de 2022, con el nivel de cada tramo de la AEAT de 2024). Es una cota baja: valores fiscales, no de mercado.
+// DGT de 2022, con el nivel de cada tramo de la AEAT de 2024). Los exentos se concentran en quienes tienen participaciones
+// no cotizadas exentas (D.exentos_tit: su parte del tramo); el resto del tramo no tiene exentos. Es una cota baja:
+// valores fiscales, no de mercado.
 function zucTramo(cc, i, m, pagado) {       // [tasa Zucman por declarante del tramo i (€), parte del tramo que la paga]
-  const f = 1 + D.exentos[i], a = D.pat_lim[i], b = i + 1 < D.pat_lim.length ? D.pat_lim[i + 1] : Infinity, u = G.zu / f;
+  const h = D.exentos_tit ? D.exentos_tit[i] : 1, x = D.exentos[i];
+  const grupos = h > 0 && h < 1 ? [[h, 1 + x / h], [1 - h, 1]] : [[1, 1 + x]];
+  let z = 0, s = 0;
+  for (const [w, f] of grupos) { const r = zucGrupo(cc, i, m, pagado, f); z += w * r[0]; s += w * r[1]; }
+  return [z, s];
+}
+function zucGrupo(cc, i, m, pagado, f) {   // un grupo del tramo con patrimonio total = f × base
+  const a = D.pat_lim[i], b = i + 1 < D.pat_lim.length ? D.pat_lim[i + 1] : Infinity, u = G.zu / f;
   if (!G.zt || u >= b) return [0, 0];
   let s = 1, mz = m;
   if (u > a && a === 0) { if (m < u) return [0, 0]; }      // primer tramo (desde 0): sin cola de Pareto, la media decide

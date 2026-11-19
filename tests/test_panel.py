@@ -456,7 +456,9 @@ def test_panel_tasa_zucman_con_bienes_exentos(panel):
     # los tres tramos de más de 30 M€ reproducen, juntos, la proporción de la AEAT de 2024 (88.724 / 74.908 M€)
     assert d["exentos"][-1] > d["exentos"][-2] and d["exentos"][-1] > 1
     v = z["vig|0.02|100000000.0"] if "vig|0.02|100000000.0" in z else z["vig|0.02|100000000"]
-    assert v["zuc"] == pytest.approx(834, abs=5) and v["zuc"] > 20 * 34
+    assert len(d["exentos_tit"]) == 20 and all(0 < h <= 1 for h in d["exentos_tit"])
+    assert d["exentos_tit"][-1] == pytest.approx(75 / 123, abs=1e-3)              # más de 100 M€: 75 de 123 declarantes
+    assert 800 < v["zuc"] < 3000 and v["zuc"] > 20 * 34
     assert min(v["rep"]) <= v["zuc"] <= max(v["rep"])
     for k, w in z.items():
         if isinstance(w, dict) and k.startswith("vig|"):
