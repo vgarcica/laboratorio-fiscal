@@ -142,9 +142,10 @@ def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
         a, b = r["central_min"], r["central_max"]
         central = f"+{a:.0f}" if round(a) == round(b) else f"+{a:.0f} a +{b:.0f}"
         assert f"| {central} (+{r['banda_inf']:.0f} a +{r['banda_sup']:.0f}) |" in cuadro, (r["escenario"], r["anio"])
-    # Opción (ii): tarifas y mínimo, sí; bonificaciones (3 filas) y armonización, no; tampoco las dos del límite conjunto.
+    # Opción (ii): tarifas y mínimo, sí; bonificaciones (3 filas) y armonización, no; tampoco las dos del límite conjunto
+    # ni la del impuesto mínimo (Zucman).
     assert [r["aplica"] for r in filas] == [True] * 3 + [False] * 4
-    assert cuadro.count("No estimada") == 6
+    assert cuadro.count("No estimada") == 7
     no = [r["veces"] for r in filas if not r["aplica"]]
     mayor = B.compensacion()["subidas"]["max_mec"]
     assert f"de {min(no):.0f} a {max(no):.0f} veces" in texto and f"({mayor:.0f} M€)" in texto
@@ -164,3 +165,18 @@ def test_cierre_figuras_y_banda_por_remuestreo():
     assert "+72 a +91 (+65 a +103)" in s and "+88 a +109 (+79 a +123)" in s and "+84 a +87 (+76 a +99)" in s
     assert "rango intercuartílico" not in s.split("# Anexo C")[0] and "13 % al 31 %" in s and "17 % a cuatro años" in s
     assert "2.096 M€" in s and "6.220 M€" in s and "# 7. Discusión y conclusiones" in s and "# 8." not in s
+
+
+@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+def test_tasa_zucman_en_el_articulo():
+    """Cuadro 2, apartado 5.3 y figura 3: las cifras salen de datos/zucman_escenarios.csv (herramientas/zucman_cifras.js)."""
+    import csv
+    z = {(r["fuente"], r["tipo"], r["limite"]): r for r in csv.DictReader(open(RAIZ / "datos" / "zucman_escenarios.csv", encoding="utf-8"))}
+    v, s_ = z[("micro", "0.02", "vig")], z[("micro", "0.02", "sin")]
+    assert round(float(v["zucman_meur"]), -1) == 2870 and round(float(s_["zucman_meur"]), -1) == 2020
+    assert round(float(v["zucman_min"]), -1) == 2270 and round(float(v["zucman_max"]), -1) == 3470
+    assert round(float(s_["total_meur"]), -1) == 5440 and round(float(z[("agregado", "0.02", "vig")]["zucman_meur"]), -1) == 1040
+    t = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    for cifra in ("+2870 (+2270 a +3470) para el Estado; sin límite conjunto, +2020", "unos 2.870 M€", "unos 2.020 M€",
+                  "unos 5.440 M€", "538 personas", "190.700 M€", "2.700 M€", "5.200 M€", "1.040 M€", "Alcázar et al. (2026)"):
+        assert cifra in t, cifra
