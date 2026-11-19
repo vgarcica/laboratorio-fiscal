@@ -82,8 +82,44 @@ def _tramos_aeat(fichero):
     return [(desde(e), float(imp.replace(".", ""))) for e, _, _, imp in filas]
 _bi = _tramos_aeat("fuentes/estadisticas/aeat_html/AEAT_2024_tramos_bi.html")
 _ex = _tramos_aeat("fuentes/estadisticas/aeat_html/AEAT_2024_exentos_tramos_bi.html")
-out["exentos"] = [[round(d), round(e / b, 4)] for (d, b), (_, e) in zip(_bi, _ex) if d >= 300_000]
-print("bienes exentos / base imponible por tramo (AEAT 2024):", out["exentos"])
+_aeat = [(d, e / b) for (d, b), (_, e) in zip(_bi, _ex) if d >= 300_000]       # [(desde €, exentos / base)], 2024
+# Reparto fino: cuadro 5 del libro de la DGT de 2022 (exenciones por los 20 tramos de base imponible, los mismos del
+# panel; vivienda habitual, bienes afectos, acciones negociadas y no negociadas). Las celdas en secreto estadístico se
+# recuperan: bienes afectos de 75-100 y más de 100 M€, por diferencia con el total, repartida según la base; acciones
+# negociadas de más de 100 M€, el 37,8 % del total que da el texto del libro, y las de 75-100 M€, por diferencia.
+def _exentos_dgt_2022():
+    import re as _re
+    t = open("fuentes/estadisticas/libros_ip_pdf/Libro_IP_2022.txt", encoding="utf-8").read()
+    t = t[t.index("EXENCIONES SEGÚN TRAMOS DE BASE IMPONIBLE. IP 2022"):]
+    t = t[:t.index("(*) La exención se establece")]
+    num = lambda x: None if x == "s.e." else float(x.replace(".", "").replace(",", "."))   # noqa: E731
+    filas = []
+    for l in t.splitlines():
+        m = _re.match(r"\s*(Menor o igual a 700|[\d.]+-[\d.]+|Más de 100\.000|Total)\s+(.*)$", l)
+        if m:
+            v = m.group(2).split()
+            assert len(v) == 8, l
+            filas.append((m.group(1), [num(x) for x in v[1::2]]))        # importes (M€) de las cuatro exenciones
+    assert len(filas) == 21 and filas[-1][0] == "Total"
+    tot = filas[-1][1]; filas = filas[:-1]
+    bi22 = [v["bi"][1] for (a, _), v in sorted(tramos.items()) if a == 2022 and "bi" in v and v["bi"][0] > 0]
+    assert len(bi22) == 20
+    resto_af = tot[1] - sum(f[1][1] for f in filas if f[1][1] is not None)
+    neg100 = 0.378 * tot[2]; resto_neg = tot[2] - neg100 - sum(f[1][2] for f in filas if f[1][2] is not None)
+    out = []
+    for i, (et, v) in enumerate(filas):
+        if v[1] is None: v[1] = resto_af * bi22[i] / (bi22[18] + bi22[19])
+        if v[2] is None: v[2] = neg100 if i == 19 else resto_neg
+        out.append(sum(v))
+    return out, bi22
+_ex22, _bi22 = _exentos_dgt_2022()
+# nivel de 2024: en cada tramo de la AEAT, la proporción de 2024; dentro de él, el reparto de 2022 entre los tramos de la DGT
+_tramo_aeat = lambda d: max(k for k, (a, _) in enumerate(_aeat) if d >= a or k == 0)    # noqa: E731
+_lims = out["pat_lim"]
+_k = [_tramo_aeat(d) for d in _lims]
+_f = {k: _aeat[k][1] / (sum(e for e, kk in zip(_ex22, _k) if kk == k) / sum(b for b, kk in zip(_bi22, _k) if kk == k)) for k in set(_k)}
+out["exentos"] = [round(e / b * _f[k], 4) for e, b, k in zip(_ex22, _bi22, _k)]       # uno por tramo de out["pat_lim"]
+print("bienes exentos / base imponible por tramo (DGT 2022, nivel AEAT 2024):", list(zip(_lims, out["exentos"])))
 # tarifa y mínimo estatales del IP: suelo de la armonización completa (la mayor entre la cuota propia y la estatal)
 out["reg_est"] = dict(min=ip.minimo_exento_estatal(ANIO_IP), filas=[[f[0], f[2]] for f in ip.tarifa_ip_estatal(ANIO_IP).filas])
 

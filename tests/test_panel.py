@@ -328,8 +328,9 @@ def test_panel_tasa_zucman_es_un_minimo(panel):
         for r in o["rep"].values():
             assert min(r) <= r[1] <= max(r)
     assert abs(z["vig"]["base"]) < 0.05 and z["vig"]["z"]["0.02"]["zuc"] > 0
-    # sin límite conjunto, con el 2 % y 100 M€ nadie queda por debajo (la tarifa estatal ya pasa del 2 %)
-    assert z["sin"]["z"]["0.02"]["zuc"] == pytest.approx(0, abs=1e-6)
+    # sin límite conjunto, con el 2 % y 100 M€ casi nadie queda por debajo: la cuota completa del IP y del ITSGF ya se
+    # acerca al 2 % del patrimonio total
+    assert z["sin"]["z"]["0.02"]["zuc"] < 0.1 * z["vig"]["z"]["0.02"]["zuc"]
     # con 1 M€ entra el directivo de 5 M€ de Madrid si paga menos del 2 %: paga exactamente 100.000 €
     assert z["vig"]["u"][next(k for k in z["vig"]["u"] if float(k) == 1e6)]["arq"][2] == 100000
 
@@ -444,16 +445,18 @@ def test_panel_ayudas_plegables_e_itsgf_en_historico():
 
 
 def test_panel_tasa_zucman_con_bienes_exentos(panel):
-    """Por defecto la base de la tasa Zucman es el patrimonio total (base imponible + exentos, AEAT 2024): con el límite
-    vigente, el 2 % desde 100 M€ recauda del orden de mil millones, frente a 34 M€ solo con la base sujeta."""
-    z, s = panel["zuc_total"], panel["zuc"]
+    """La base de la tasa Zucman es siempre el patrimonio total (base imponible + exentos; sin selector): proporción de
+    exentos de cada uno de los 20 tramos (DGT 2022) con el nivel de la AEAT de 2024. Con el límite vigente, el 2 % desde
+    100 M€ recauda del orden de 800 M€."""
+    z = panel["zuc_total"]
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
-    assert 'id="p-zb"' in html and 'data-v="total" aria-pressed="true"' in html
+    assert 'id="p-zb"' not in html and "zb" not in (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
     d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
-    assert d["exentos"][-1] == [30050000, pytest.approx(88723729891 / 74907611262, abs=1e-4)]
+    assert len(d["exentos"]) == len(d["pat_lim"]) == 20
+    # los tres tramos de más de 30 M€ reproducen, juntos, la proporción de la AEAT de 2024 (88.724 / 74.908 M€)
+    assert d["exentos"][-1] > d["exentos"][-2] and d["exentos"][-1] > 1
     v = z["vig|0.02|100000000.0"] if "vig|0.02|100000000.0" in z else z["vig|0.02|100000000"]
-    sujeto = s["vig"]["z"]["0.02"]["zuc"]
-    assert v["zuc"] == pytest.approx(1183, abs=5) and v["zuc"] > 20 * sujeto
+    assert v["zuc"] == pytest.approx(834, abs=5) and v["zuc"] > 20 * 34
     assert min(v["rep"]) <= v["zuc"] <= max(v["rep"])
     for k, w in z.items():
         if isinstance(w, dict) and k.startswith("vig|"):

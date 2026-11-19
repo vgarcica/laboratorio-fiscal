@@ -199,17 +199,18 @@ publica la cuota del IRPF de los declarantes del IP de cada comunidad (11.414 M�
 de patrimonio, y se reparte entre los tramos en proporción al patrimonio (exagera el IRPF de las grandes fortunas) o por
 igual entre declarantes (lo infravalora), con la media de ambos repartos como cifra central; (2) se aplica a la media de
 cada tramo, con el tipo que paga esa media; (3) el umbral de 30 M€ cae dentro del tramo de 25 a 50 M€, donde se supone
-una cola de Pareto con la media del tramo; (4) la base, como en la propuesta de Zucman, es por defecto el patrimonio
-total: la base imponible más los bienes exentos, sobre todo participaciones en la empresa familiar. La AEAT publica los
-exentos por tramo de base imponible (2024): son el 87 % de la base entre 0,3 y 1,5 M€, el 66 % y el 61 % en los dos
-tramos siguientes y el 118 % por encima de 30 M€, donde superan a la propia base. El panel aplica esa proporción a cada
-tramo. Es una cota baja: los valores son fiscales (catastrales o contables), no de mercado, y faltan quienes declaran
-poca base y mucho patrimonio exento. Es efecto mecánico: el modo «con elusión» no la rebaja, porque ninguna reforma
+una cola de Pareto con la media del tramo; (4) la base, como en la propuesta de Zucman, es el patrimonio total: la base
+imponible más los bienes exentos, sobre todo participaciones en la empresa familiar. Su proporción en cada uno de los 20
+tramos de base imponible sale del cuadro 5 del libro de la DGT de 2022 (exenciones por tramo; las celdas en secreto
+estadístico se recuperan por diferencia con el total y con el texto del libro), con el nivel de 2024 de los cinco tramos
+de la AEAT: los exentos son del 60 % al 68 % de la base entre 0,7 y 50 M€, el 85 % y el 73 % entre 50 y 100 M€ y el 141 %
+por encima de 100 M€. Es una cota baja: los valores son fiscales (catastrales o contables), no de mercado, y faltan
+quienes declaran poca base y mucho patrimonio exento. Es efecto mecánico: el modo «con elusión» no la rebaja, porque ninguna reforma
 observada permite estimar cómo se eludiría.
 
-Con el límite vigente, una tasa del 2 % desde 100 M€ daría unos 1.180 M€ (de 680 a 1.690 según el reparto del IRPF),
-pagados por unos 530 declarantes; al 3 %, unos 2.250 M€. Solo sobre el patrimonio sujeto, la opción alternativa del
-panel, el 2 % daría 34 M€ (de 0 a 205). Para comparar: el Observatorio Fiscal de la UE, con patrimonios valorados a
+Con el límite vigente, una tasa del 2 % desde 100 M€ daría unos 830 M€ (de 460 a 1.220 según el reparto del IRPF),
+pagados por unos 320 declarantes; al 3 %, unos 1.610 M€. Solo sobre el patrimonio sujeto daría 34 M€ (de 0 a 205): la
+base sin exentos no es la de la propuesta. Para comparar: el Observatorio Fiscal de la UE, con patrimonios valorados a
 precios de mercado a partir de listas de grandes fortunas, estima para España del orden de 3.300 a 5.200 M€ (cifras
 citadas por el Ministerio de Derechos Sociales, febrero de 2026); la diferencia con el panel está sobre todo en la
 valoración y en quién declara. Sin límite conjunto, la tasa del 2 % casi no recauda: la cuota completa del IP y del
