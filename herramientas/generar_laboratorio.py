@@ -178,6 +178,10 @@ out["exceso_libre"] = {cc: round(max(0.0, obs[(ANIO_IP, cc)]["exceso_limite"][1]
 # conjunto), M€. Para estimar la tasa Zucman, que cuenta el IRPF: no se publica por tramo de patrimonio.
 out["irpf_ip"] = {r["ccaa"]: round(float(r["importe_meur"]), 2) for r in csv.DictReader(open("datos/ip_ccaa.csv", encoding="utf-8"))
                   if r["anio"] == str(ANIO_IP) and r["variable"] == "cuota_irpf" and r["ccaa"] in CC}
+# Base imponible del IRPF (general más ahorro) de los mismos declarantes (AEAT 2024, casilla 030), M€: para llevar a ellos
+# los cambios del IRPF del configurador, que interactúan con el límite conjunto y con la tasa Zucman.
+out["irpf_ip_bi"] = {r["ccaa"]: round(float(r["importe_meur"]), 2) for r in csv.DictReader(open("datos/ip_ccaa.csv", encoding="utf-8"))
+                     if r["anio"] == str(ANIO_IP) and r["variable"] == "bi_irpf" and r["ccaa"] in CC}
 
 # ---------- 3 bis'. Respuesta de los contribuyentes en el Patrimonio (motor.banda_conductual)
 from motor import banda_conductual as BC

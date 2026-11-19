@@ -493,3 +493,14 @@ def test_panel_ayudas_debajo_de_su_etiqueta():
     assert "(a.closest('.cab') || a).insertAdjacentElement('afterend', p)" in app
     css = (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
     assert ".seg.mini{display:inline-flex;flex-wrap:wrap" in css
+
+
+def test_panel_irpf_y_patrimonio_no_se_suman(panel):
+    """Subir el IRPF del ahorro (+2 puntos): una parte la pagan los declarantes del IP; con el límite conjunto vigente,
+    quien está en el tope paga menos Patrimonio; sin límite, el Patrimonio no cambia; la tasa Zucman descuenta ese IRPF."""
+    d = panel["irpf_ip"]
+    assert 100 < d["vig"]["di"] < 1187                                    # parte del IRPF adicional, no todo
+    assert d["vig"]["pat"] < -1                                           # el límite absorbe parte
+    assert d["sin"]["pat"] == pytest.approx(panel["sin_limite"]["pat"][0] + panel["sin_limite"]["pat"][1], abs=0.5)
+    assert d["zuc"] < d["zuc0"]                                           # la tasa descuenta el IRPF adicional
+    assert "no se suman sin más" in d["nota"] and "tope del límite conjunto" in d["nota"]

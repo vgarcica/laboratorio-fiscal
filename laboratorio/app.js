@@ -213,7 +213,7 @@ function zucGrupo(cc, i, m, pagado, pagadoHoy, f) {   // un grupo del tramo con 
   let s = 1, mz = m;
   if (u > a && a === 0) { if (m < u) return [0, 0, 0, 0, 0, 0, 0]; }   // primer tramo (desde 0): la media decide
   else if (u > a) { const al = m / (m - a); s = Math.pow(a / u, al); mz = u * al / (al - 1); }
-  const irpf = irpfTramo(cc, mz, G.zrep), baseZ = G.zd === 'exceso' ? f * mz - G.zu : f * mz;
+  const irpf = irpfTramo(cc, mz, G.zrep) + dIrpfTramo(cc, mz), baseZ = G.zd === 'exceso' ? f * mz - G.zu : f * mz;
   const z = Math.max(0, G.zt * baseZ - irpf - pagado / m * mz);
   return [s * z, z > 0 ? s : 0, s, s * f * mz, s * pagado / m * mz, s * (pagadoHoy || pagado) / m * mz, s * irpf];
 }
@@ -247,7 +247,7 @@ function zucFuentePunto(u) {
 function zucMicro() {                       // {cc: [tasa M€, personas]} o null si no aplica
   if (G.zf === 'agregado' || !G.zt || enMicro) return null;
   const u0 = D.zuc_micro.puntos[0][0], bajo = G.zu < u0, P = zucFuentePunto(bajo ? u0 : G.zu);
-  const k = JSON.stringify(G); if (cacheMicro.k === k) return cacheMicro.v;
+  const k = JSON.stringify([G, $('k-pts').value]); if (cacheMicro.k === k) return cacheMicro.v;
   const zu = G.zu; enMicro = true;
   const st = {}, agr = {}; let W = 0, Tip = 0, Tip0 = 0, N = 0, I = 0;
   try {
@@ -264,6 +264,27 @@ function zucMicro() {                       // {cc: [tasa M€, personas]} o nul
   v._ = { n: P.n, w: P.w, tip, irpf: irpf / P.w, suma: bajo, u: uz, mercado: !!P.mercado, t0: P.t };
   cacheMicro = { k, v }; return v;
 }
+// Cambios del IRPF (capital y trabajo) que pagan los declarantes del Patrimonio. No se publica qué parte de cada
+// distribución del IRPF son declarantes del IP: se calcula el cambio de cuota de los N contribuyentes de mayor base del
+// ahorro y de la base general (N = declarantes del IP de la comunidad) y se reescala para que su base sume la que
+// declaran (D.irpf_ip_bi, AEAT 2024): los de mayor base doblan o triplican la de los declarantes del IP. Se reparte
+// entre tramos como su IRPF (irpfTramo). Entra en el límite conjunto (quien está en el tope paga menos Patrimonio si sube
+// su IRPF) y en la tasa Zucman, que descuenta el IRPF.
+let cacheDI = { k: null, v: {} };
+function dIrpfIP(cc) {                      // € adicionales de IRPF del conjunto de declarantes del IP de la comunidad
+  const k = JSON.stringify([G.aho, G.tra, G.suelo, $('k-pts').value]);
+  if (cacheDI.k !== k) cacheDI = { k, v: {} };
+  if (cacheDI.v[cc] !== undefined) return cacheDI.v[cc];
+  const N = D.pat[cc].reduce((s, p) => s + p[0], 0), pts = +$('k-pts').value / 100;
+  const top = (arr, f) => { let n = 0, d = 0, b = 0;
+    for (const p of arr.slice().sort((x, y) => y[1] - x[1])) { const w = Math.min(p[0], N - n); if (w <= 0) break; n += w; d += w * f(p); b += w * p[1]; }
+    return [d, b]; };
+  const [da, ba] = D.aho ? top(D.aho[cc], ([, b]) => cuotaAh(G.aho, b) - cuotaAh(VIGA, b) + pts * b) : [0, 0];
+  const [dg, bg] = D.tra ? top(D.tra[cc], ([, b, m]) => dTra(b, m) + dSuelo(cc, b, m)) : [0, 0];
+  const esc = ba + bg > 0 && D.irpf_ip_bi ? Math.min(1, D.irpf_ip_bi[cc] * 1e6 / (ba + bg)) : 0;
+  return (cacheDI.v[cc] = (da + dg) * esc);
+}
+const dIrpfTramo = (cc, m) => { const d = dIrpfIP(cc); return d ? d * irpfTramo(cc, m, G.zrep) / (D.irpf_ip[cc] * 1e6) : 0; };
 function irpfTramo(cc, m, modo) {           // IRPF estimado de un declarante del IP con patrimonio sujeto m (€)
   const pts = D.pat[cc], I = D.irpf_ip[cc] * 1e6;
   const prop = I * m / pts.reduce((s, p) => s + p[0] * p[1], 0), cap = I / pts.reduce((s, p) => s + p[0], 0);
@@ -290,6 +311,12 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     else if (R === 0) { c = pr[2]; gg = g; }
     else if (R < RV) { c = pr[2] * (1 - fracLim(f, R, cota)); gg = g * (1 - fracLim(fgv, R, cota)); }
     else { c = pr[2] * (1 - f) - (cota === 'inf' ? extra * pr[2] * f * (R - RV) / RV : 0); gg = g * (1 - fgv); }
+    const dI = R > 0 ? dIrpfTramo(cc, m) : 0;
+    if (dI && pr[2] > 0 && c + gg > 0) {     // parte del tramo en el tope: la fracción reducida sobre la rebaja máxima
+      const fa = Math.max(0, 1 - c / pr[2]), sTope = Math.min(1, fa / R);
+      const red = dI > 0 ? Math.min(dI * sTope, Math.max(0, (R - fa) * pr[2])) : -Math.min(-dI * sTope, fa * pr[2]);
+      const k = Math.max(0, 1 - red / (c + gg)); c *= k; gg *= k;
+    }
     const hoy = pagos(cc, m, tlL, g0), nuevo = pg(cc, m, c, gg), z = zucTramo(cc, i, m, nuevo[0] + nuevo[1], hoy[0] + hoy[1]);
     dc += n * (nuevo[0] - hoy[0]); de += n * (nuevo[1] - hoy[1]); dz += n * z[0]; nz += n * z[1];
     for (let k = 0; k < 5; k++) st[k] += n * z[k + 2];
@@ -462,6 +489,8 @@ function balance() {
     }
     $('g-split').innerHTML += `<details class="nota plegada"><summary><b>Valor estimado.</b> Tasa Zucman del ${dec(100 * T, 0)} % de ${dis} desde ${umb}: ${smeur(z)} para el Estado (entre ${smeur(Math.min(a, b))} y ${smeur(Math.max(a, b))} según cómo se reparta el IRPF)${mi ? '' : ', pagados por unos ' + miles(nz) + ' declarantes'}. Detalles</summary><p class="nota">${cuerpo} ${ref} Efecto mecánico: sin elusión ni cambios de residencia.</p></details>`;
   }
+  const dIt = D.ccaa.reduce((s, cc) => s + dIrpfIP(cc), 0) / 1e6;
+  if (Math.abs(dIt) >= 0.5) $('g-split').innerHTML += `<p class="nota">El IRPF y el Patrimonio no se suman sin más: de los cambios del IRPF, unos ${smeur(dIt)} los pagan los declarantes del Patrimonio (estimado: su base del IRPF se conoce por comunidad, no su reparto entre tramos). ${rebajaMax() > 0 ? 'Quien está en el tope del límite conjunto paga menos Patrimonio en la misma cuantía' : 'Sin límite conjunto, el Patrimonio no cambia'}${G.zt ? ', y la tasa Zucman descuenta ese IRPF' : ''}.</p>`;
   const co = D.lim_cotas, soloLim = G.lim === 'sin' && G.rmax === 0 && !T && !G.arm && !G.au.tar && !G.au.min && !G.au.sinbon && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
   if (soloLim) $('g-cotas').textContent = 'Suprimir el límite conjunto con las normas vigentes aporta ' + miles(co.central) + ' M€ según el modelo. Con los datos declarados y el tope legal del 80 %, el efecto está entre ' + miles(co.inf) + ' y ' + miles(co.sup) + ' M€.';

@@ -119,6 +119,13 @@ run("G.zd = 'todo'; G.zf = 'mercado'; G.lim = 'vig'; G.zu = 5e7"); out.zuc_dis.m
 run("G.zd = 'todo'; G.lim = 'vig'; G.zu = 1e8");
 run("G.zf = 'agregado'; G.zu = 1e8"); out.zuc_total.agregado = zucT(); run('balance()'); out.zuc_total.nota_agr = el('g-split').innerHTML; run("G.zf = 'micro'");
 run("G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
+// IRPF y Patrimonio: los cambios del IRPF de los declarantes del IP entran en el límite conjunto y en la tasa Zucman
+{ const pat2 = () => run('D.ccaa.reduce((s, cc) => { const p = patrimonio(cc); return s + p[0] + p[1]; }, 0)');
+  const zt = () => run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).z, 0)'), di = () => run('D.ccaa.reduce((s, cc) => s + dIrpfIP(cc), 0)') / 1e6;
+  run("G.resp = false; G.lim = 'vig'; G.zt = 0; G.zu = 1e8; G.zf = 'micro'; G.zd = 'todo'"); out.irpf_ip = {};
+  el('k-pts').value = 2; out.irpf_ip.vig = { pat: pat2(), di: di() }; run('balance()'); out.irpf_ip.nota = el('g-split').innerHTML;
+  run("G.lim = 'sin'"); out.irpf_ip.sin = { pat: pat2(), di: di() }; run("G.lim = 'vig'; G.zt = 0.02");
+  out.irpf_ip.zuc = zt(); el('k-pts').value = 0; out.irpf_ip.zuc0 = zt(); run("G.zt = 0"); run('balance()'); }
 // número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo
 out.tramos = {};
 for (const k of [5, 2, 3, 8]) { el('p-k').value = k; run('tramosK()'); out.tramos[k] = run('G.tabla.map(r => r.slice())'); }

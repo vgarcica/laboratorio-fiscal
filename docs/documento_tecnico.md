@@ -239,6 +239,17 @@ estatal, los beneficios autonómicos cuestan unos 9.000 M€.
 escala del ahorro la fija la ley estatal en dos mitades iguales; un cambio de la escala se reparte por mitad entre el
 Estado y las comunidades.
 
+**IRPF y Patrimonio juntos.** Los cambios del IRPF no se suman sin más a los del Patrimonio. Una parte la pagan los
+declarantes del Patrimonio, y quien está en el tope del límite conjunto paga entonces menos Patrimonio (y Grandes
+Fortunas) en la misma cuantía, hasta la rebaja máxima; si el IRPF baja, paga más. La tasa Zucman descuenta también ese
+IRPF. No se publica qué parte de cada distribución del IRPF son declarantes del Patrimonio: el panel calcula el cambio
+de cuota de los contribuyentes de mayor base del ahorro y de la base general (tantos como declarantes del Patrimonio
+tiene la comunidad) y lo reescala para que su base sume la que declaran (AEAT 2024; los de mayor base doblan o triplican
+la de los declarantes del Patrimonio). Se reparte entre tramos como su IRPF, y la parte de cada tramo que está en el
+tope es su fracción reducida por el límite sobre la rebaja máxima. Ejemplo: 2 puntos más en la base del ahorro aportan
+1.187 M€ de IRPF; unos 325 M€ los pagan los declarantes del Patrimonio, y el límite conjunto rebaja su Patrimonio en unos
+40 M€.
+
 **IRPF del trabajo.** Una escala general estatal nueva y, opcionalmente, esa misma escala como suelo de la autonómica
 (con la escala estatal vigente, las comunidades ganarían 2.346 M€, sobre todo Madrid).
 
@@ -301,15 +312,11 @@ todas las comunidades es una extrapolación.
 
 Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir de los mismos datos que el laboratorio.
 
-![Tipo medio simulado del Patrimonio y de Grandes Fortunas con límite conjunto, por comunidad y año, con la distribución de declarantes fija de 2012.](figuras/fig1_tipo_simulado.png){width=100%}
-
 ![Patrimonio y Grandes Fortunas, 2021–2024: a) recaudación de las 15 comunidades y la esperada (efecto mecánico de las normas de cada año más el crecimiento común); b) Madrid, donde los ingresos del ITSGF de 2022 pasan a ser de Patrimonio desde 2023.](figuras/fig_itsgf_agregado.png){width=100%}
 
 ![Margen recaudatorio en 2024: recaudación con la norma vigente y efecto mecánico de suprimir las bonificaciones, de la armonización completa, de un impuesto mínimo del 2 % desde 100 M€ (con el patrimonio de los microdatos de la AEAT), de suprimir el límite conjunto y de combinar medidas. El impuesto mínimo y la supresión del límite no se suman: sin límite se paga más Patrimonio y el mínimo recauda menos.](figuras/fig_margen.png){width=100%}
 
 ![Reformas autonómicas del Patrimonio, 2013–2024: efecto mecánico frente a variación observada de la recaudación, neta del crecimiento común; a) todas; b) ampliación.](figuras/fig3_reformas_v2.png){width=100%}
-
-![Peso de Madrid en el conjunto de las 15 comunidades: declaraciones de IRPF de más de 601.000 € y base declarada del Patrimonio.](figuras/fig2_peso_madrid.png){width=100%}
 
 # 9. Reproducibilidad
 
