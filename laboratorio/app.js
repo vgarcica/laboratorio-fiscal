@@ -76,7 +76,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), nucleo: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -197,21 +197,61 @@ const RV = 0.8, rebajaMax = () => G.lim === 'vig' ? RV : G.rmax;
 // DGT de 2022, con el nivel de cada tramo de la AEAT de 2024). Los exentos se concentran en quienes tienen participaciones
 // no cotizadas exentas (D.exentos_tit: su parte del tramo); el resto del tramo no tiene exentos. Es una cota baja:
 // valores fiscales, no de mercado.
-function zucTramo(cc, i, m, pagado) {       // [tasa Zucman por declarante del tramo i (€), parte del tramo que la paga]
+// zucTramo devuelve, por declarante del tramo: [tasa (€), parte que la paga, parte por encima del umbral, patrimonio total,
+// IP + ITSGF pagado, IP + ITSGF pagado hoy, IRPF] de los que están por encima del umbral (los cinco últimos, para la
+// fuente de microdatos).
+function zucTramo(cc, i, m, pagado, pagadoHoy) {
   const h = D.exentos_tit ? D.exentos_tit[i] : 1, x = D.exentos[i];
   const grupos = h > 0 && h < 1 ? [[h, 1 + x / h], [1 - h, 1]] : [[1, 1 + x]];
-  let z = 0, s = 0;
-  for (const [w, f] of grupos) { const r = zucGrupo(cc, i, m, pagado, f); z += w * r[0]; s += w * r[1]; }
-  return [z, s];
+  const r = [0, 0, 0, 0, 0, 0, 0];
+  for (const [w, f] of grupos) zucGrupo(cc, i, m, pagado, pagadoHoy, f).forEach((v, k) => { r[k] += w * v; });
+  return r;
 }
-function zucGrupo(cc, i, m, pagado, f) {   // un grupo del tramo con patrimonio total = f × base
+function zucGrupo(cc, i, m, pagado, pagadoHoy, f) {   // un grupo del tramo con patrimonio total = f × base
   const a = D.pat_lim[i], b = i + 1 < D.pat_lim.length ? D.pat_lim[i + 1] : Infinity, u = G.zu / f;
-  if (!G.zt || u >= b) return [0, 0];
+  if (!G.zt || u >= b) return [0, 0, 0, 0, 0, 0, 0];
   let s = 1, mz = m;
-  if (u > a && a === 0) { if (m < u) return [0, 0]; }      // primer tramo (desde 0): sin cola de Pareto, la media decide
+  if (u > a && a === 0) { if (m < u) return [0, 0, 0, 0, 0, 0, 0]; }   // primer tramo (desde 0): la media decide
   else if (u > a) { const al = m / (m - a); s = Math.pow(a / u, al); mz = u * al / (al - 1); }
-  const z = Math.max(0, G.zt * f * mz - irpfTramo(cc, mz, G.zrep) - pagado / m * mz);
-  return [s * z, z > 0 ? s : 0];
+  const irpf = irpfTramo(cc, mz, G.zrep), z = Math.max(0, G.zt * f * mz - irpf - pagado / m * mz);
+  return [s * z, z > 0 ? s : 0, s, s * f * mz, s * pagado / m * mz, s * (pagadoHoy || pagado) / m * mz, s * irpf];
+}
+// Fuente de microdatos (G.zf = 'micro', por defecto): el número de personas y el patrimonio total por encima del umbral
+// salen de los microdatos de la AEAT de 2023 (D.zuc_micro: más de 10 y de 100 M€; 30 y 50 M€, con una cola de Pareto
+// entre los dos puntos); lo que ya pagan de IP e ITSGF, de los mismos microdatos con la norma vigente, y en cada escenario
+// cambia en la proporción que da el modelo agregado para el mismo grupo; el IRPF por persona, del modelo agregado. La
+// tasa nacional se reparte entre comunidades según su patrimonio total por encima del umbral en el modelo agregado.
+// Por debajo de 10 M€ no hay dato y se usa la estimación agregada.
+function zucMicroPunto(u) {
+  const [p1, p2] = D.zuc_micro.puntos;
+  if (u < p1[0]) return null;
+  if (u === p1[0]) return { n: p1[1], w: p1[2], t: p1[3] };
+  if (u === p2[0]) return { n: p2[1], w: p2[2], t: p2[3] };
+  const x = Math.log(u / p1[0]) / Math.log(p2[0] / p1[0]);     // interpolación en logaritmos (Pareto entre los dos puntos)
+  const n = p1[1] * Math.pow(p2[1] / p1[1], x), k1 = p1[2] / p1[1] / p1[0], k2 = p2[2] / p2[1] / p2[0];
+  return { n, w: n * u * k1 * Math.pow(k2 / k1, x), t: p1[3] * Math.pow(p2[3] / p1[3], x) };
+}
+let enMicro = false, cacheMicro = { k: null, v: null };
+// Con un umbral por debajo de 10 M€, los de más de 10 M€ salen de los microdatos y los que quedan entre el umbral y
+// 10 M€, del modelo agregado: la tasa es la agregada más la corrección de los de más de 10 M€ (v._.suma = true).
+function zucMicro() {                       // {cc: [tasa M€, personas]} o null si no aplica
+  if (G.zf !== 'micro' || !G.zt || enMicro) return null;
+  const u0 = D.zuc_micro.puntos[0][0], bajo = G.zu < u0, P = zucMicroPunto(bajo ? u0 : G.zu);
+  const k = JSON.stringify(G); if (cacheMicro.k === k) return cacheMicro.v;
+  const zu = G.zu; enMicro = true;
+  const st = {}, agr = {}; let W = 0, Tip = 0, Tip0 = 0, N = 0, I = 0;
+  try {
+    if (bajo) G.zu = u0;
+    for (const cc of D.ccaa) { const r = patrimonio(cc); st[cc] = r.st; agr[cc] = [r.z, r.nz]; W += r.st[1]; Tip += r.st[2]; Tip0 += r.st[3]; N += r.st[0]; I += r.st[4]; }
+  } finally { enMicro = false; G.zu = zu; }
+  const tip = P.t * (Tip0 > 0 ? Tip / Tip0 : 1), irpf = N > 0 ? I / N * P.n : 0;
+  const Z = Math.max(0, G.zt * P.w - tip * P.w - irpf) / 1e6, v = {};
+  for (const cc of D.ccaa) {
+    const m = W > 0 ? [Z * st[cc][1] / W, Z > 0 ? P.n * st[cc][1] / W : 0] : [0, 0];
+    v[cc] = bajo ? [m[0] - agr[cc][0], m[1] - agr[cc][1]] : m;
+  }
+  v._ = { n: P.n, w: P.w, tip, irpf: irpf / P.w, suma: bajo, u: bajo ? u0 : zu };
+  cacheMicro = { k, v }; return v;
 }
 function irpfTramo(cc, m, modo) {           // IRPF estimado de un declarante del IP con patrimonio sujeto m (€)
   const pts = D.pat[cc], I = D.irpf_ip[cc] * 1e6;
@@ -223,7 +263,7 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
   const R = rebajaMax();
   if (R > 0 && R !== RV && !cota) {         // límite intermedio: el central es el punto medio de las dos cotas
     const a = patrimonio(cc, 'inf'), b = patrimonio(cc, 'sup'), r = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    r.z = (a.z + b.z) / 2; r.nz = (a.nz + b.nz) / 2; return r;
+    r.z = (a.z + b.z) / 2; r.nz = (a.nz + b.nz) / 2; r.st = a.st.map((v, k) => (v + b.st[k]) / 2); return r;
   }
   let extra = 0;                            // rebaja por encima del 80 %: parte de la rebaja adicional posible que cabe
   if (R > RV && cota === 'inf') {
@@ -231,7 +271,7 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     for (const [n, m, f, tlL, tlNL] of D.pat[cc]) pot += n * propia(cc, m, f, tlL, tlNL)[2] * f * (R - RV) / RV;
     extra = pot > 0 ? Math.min(1, D.exceso_libre[cc] * 1e6 / pot) : 0;
   }
-  let dc = 0, de = 0, dz = 0, nz = 0;
+  let dc = 0, de = 0, dz = 0, nz = 0; const st = [0, 0, 0, 0, 0];
   D.pat[cc].forEach(([n, m, f, tlL, tlNL], i) => {
     const fgv = Math.min(0.8, D.mu * f), g = tarifa(G.tabla, m), g0 = tarifa(VIG, m) * (1 - fgv), pr = propia(cc, m, f, tlL, tlNL);
     let c, gg;
@@ -239,10 +279,13 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     else if (R === 0) { c = pr[2]; gg = g; }
     else if (R < RV) { c = pr[2] * (1 - fracLim(f, R, cota)); gg = g * (1 - fracLim(fgv, R, cota)); }
     else { c = pr[2] * (1 - f) - (cota === 'inf' ? extra * pr[2] * f * (R - RV) / RV : 0); gg = g * (1 - fgv); }
-    const hoy = pagos(cc, m, tlL, g0), nuevo = pg(cc, m, c, gg), z = zucTramo(cc, i, m, nuevo[0] + nuevo[1]);
+    const hoy = pagos(cc, m, tlL, g0), nuevo = pg(cc, m, c, gg), z = zucTramo(cc, i, m, nuevo[0] + nuevo[1], hoy[0] + hoy[1]);
     dc += n * (nuevo[0] - hoy[0]); de += n * (nuevo[1] - hoy[1]); dz += n * z[0]; nz += n * z[1];
+    for (let k = 0; k < 5; k++) st[k] += n * z[k + 2];
   });
-  const r = [dc / 1e6, (de + dz) / 1e6]; r.z = dz / 1e6; r.nz = nz;   // la tasa Zucman la cobra el Estado
+  const mi = zucMicro();
+  if (mi) { dz = (mi._.suma ? dz : 0) + mi[cc][0] * 1e6; nz = (mi._.suma ? nz : 0) + mi[cc][1]; }
+  const r = [dc / 1e6, (de + dz) / 1e6]; r.z = dz / 1e6; r.nz = nz; r.st = st;   // la tasa Zucman la cobra el Estado
   return r;
 }
 // Respuesta de los contribuyentes en el Patrimonio: factor sobre el efecto mecánico de una comunidad según su signo.
@@ -344,6 +387,7 @@ function balance() {
   const T = G.zt, umb = miles(G.zu / 1e6) + ' M€';
   $('p-zt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zt));
   $('p-zu').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zu));
+  $('p-zf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === G.zf));
   $('p-zt-n').textContent = !T ? 'Sin tasa. La propuesta de Zucman (2024) es un impuesto mínimo: quien tenga un patrimonio de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos de un porcentaje de su patrimonio abona la diferencia al Estado. A quien ya paga ese porcentaje o más, la tasa no le afecta.'
     : 'Quien tenga un patrimonio total, con los bienes exentos, de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de su patrimonio abona la diferencia al Estado; a quien ya paga ese porcentaje o más, la tasa no le afecta. Exacta en los contribuyentes tipo; en la recaudación es una estimación, porque falta el IRPF de cada contribuyente, que solo está en los microdatos de la Agencia Tributaria.';
   $('p-rmax-n').textContent = G.lim === 'vig' ? 'Hoy la cuota de Patrimonio se rebaja hasta que, sumada a la del IRPF, no pase del 60 % de la base del IRPF, pero nunca más del 80 %. Pulsa «Eliminar» para quitar o cambiar el tope.'
@@ -392,7 +436,10 @@ function balance() {
     const zr = G.zrep, S = m => { G.zrep = m; const v = D.ccaa.reduce((s, cc) => s + patrimonio(cc).z, 0); G.zrep = zr; return v; };
     const z = S(zr), a = S('prop'), b = S('cap'), nz = D.ccaa.reduce((s, cc) => s + patrimonio(cc).nz, 0);
     const dentro = D.pat_lim.some((l, i) => G.zu > l && i + 1 < D.pat_lim.length && G.zu < D.pat_lim[i + 1]);
-    $('g-split').innerHTML += `<p class="nota"><b>Valor estimado.</b> Tasa Zucman del ${dec(100 * T, 0)} % desde ${umb}: ${smeur(z)} para el Estado, pagados por unos ${miles(nz)} declarantes (entre ${smeur(Math.min(a, b))} y ${smeur(Math.max(a, b))} según cómo se reparta su IRPF). Falta el IRPF de cada contribuyente, que solo está en los microdatos: la Agencia Tributaria publica la cuota del IRPF de los declarantes del Patrimonio de cada comunidad (${miles(D.ccaa.reduce((s, cc) => s + D.irpf_ip[cc], 0))} M€ en 2024), pero no por tramo de patrimonio, y se reparte en proporción al patrimonio o por igual entre declarantes; se muestra el punto medio. Se aplica al patrimonio medio de cada tramo${dentro ? ' y, dentro del tramo en que cae el umbral, a una cola de Pareto con la media del tramo' : ''}. La base es el patrimonio total declarado: la base imponible más los bienes exentos, sobre todo participaciones en la empresa familiar, con la proporción de cada tramo de base (Dirección General de Tributos, 2022, con el nivel de la Agencia Tributaria de 2024). Es una cota baja: los valores son fiscales, no de mercado (las participaciones no cotizadas, por su valor contable), y faltan quienes tienen poca base y mucho patrimonio exento. Efecto mecánico: sin elusión ni cambios de residencia.</p>`;
+    const mi = zucMicro(), ref = 'Para comparar: con los mismos microdatos, Alcázar, Cantó y García-Rodríguez (2026) estiman 2.700 M€ para un 2 % aplicado solo a la parte del patrimonio que excede de 100 M€ y sin descontar lo que ya se paga; el Observatorio Fiscal de la UE (Parrinello, Varaschin y Zucman, 2025), con listas de grandes fortunas a precios de mercado y suponiendo que hoy pagan el 0,2 % de su patrimonio, 5.200 M€ al 2 % y 9.300 M€ al 3 % desde 100 M€.';
+    $('g-split').innerHTML += mi
+      ? `<p class="nota"><b>Valor estimado.</b> Tasa Zucman del ${dec(100 * T, 0)} % desde ${umb}: ${smeur(z)} para el Estado (entre ${smeur(Math.min(a, b))} y ${smeur(Math.max(a, b))} según cómo se reparta el IRPF). Patrimonio de los microdatos de la Agencia Tributaria de 2023 (Alcázar, Cantó y García-Rodríguez, 2026): unas ${miles(mi._.n)} personas con más de ${miles(mi._.u / 1e6)} M€, que suman ${miles(mi._.w / 1e9)} mil millones de euros, con los bienes exentos y a valores fiscales${mi._.u !== 1e7 && mi._.u !== 1e8 ? ' (umbral interpolado entre los de 10 y 100 M€ con una cola de Pareto)' : ''}${mi._.suma ? '; los microdatos publicados empiezan en 10 M€, y los que quedan entre ' + umb + ' y 10 M€ salen de la estadística agregada' : ''}. Ya pagan un ${dec(100 * mi._.tip, 2)} % de su patrimonio en Patrimonio y Grandes Fortunas (con la norma vigente, ${dec(100 * zucMicroPunto(mi._.u).t, 2)} %, de los mismos microdatos; el cambio por escenario sale del modelo agregado) y un ${dec(100 * mi._.irpf, 2)} % en IRPF (estimado: la Agencia Tributaria publica el IRPF de los declarantes del Patrimonio por comunidad, no por tramo). La tasa es el ${dec(100 * T, 0)} % de todo su patrimonio menos lo que ya pagan, de modo que no se suma sin más a la supresión del límite conjunto: si se suprime, pagan más Patrimonio y la tasa baja. ${ref} Efecto mecánico: sin elusión ni cambios de residencia.</p>`
+      : `<p class="nota"><b>Valor estimado con la estadística agregada.</b> Tasa Zucman del ${dec(100 * T, 0)} % desde ${umb}: ${smeur(z)} para el Estado, pagados por unos ${miles(nz)} declarantes (entre ${smeur(Math.min(a, b))} y ${smeur(Math.max(a, b))} según cómo se reparta su IRPF). Falta el IRPF de cada contribuyente, que solo está en los microdatos: la Agencia Tributaria publica la cuota del IRPF de los declarantes del Patrimonio de cada comunidad (${miles(D.ccaa.reduce((s, cc) => s + D.irpf_ip[cc], 0))} M€ en 2024), pero no por tramo de patrimonio, y se reparte en proporción al patrimonio o por igual entre declarantes; se muestra el punto medio. Se aplica al patrimonio medio de cada tramo${dentro ? ' y, dentro del tramo en que cae el umbral, a una cola de Pareto con la media del tramo' : ''}. La base es el patrimonio total declarado: la base imponible más los bienes exentos, sobre todo participaciones en la empresa familiar, con la proporción de cada tramo de base (Dirección General de Tributos, 2022, con el nivel de la Agencia Tributaria de 2024). Es una cota baja: los valores son fiscales, no de mercado (las participaciones no cotizadas, por su valor contable), y faltan quienes tienen poca base y mucho patrimonio exento. Efecto mecánico: sin elusión ni cambios de residencia. ${ref}</p>`;
   }
   const co = D.lim_cotas, soloLim = G.lim === 'sin' && G.rmax === 0 && !T && !G.arm && !G.au.tar && !G.au.min && !G.au.sinbon && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
@@ -487,6 +534,7 @@ seg('g-pest', v => { G.pest = v; ['pat', 'suc', 'cap', 'tra'].forEach(k => $('g-
 seg('p-lim', v => { G.lim = v; G.rmax = 0; balance(); });
 seg('p-zt', v => { G.zt = +v; balance(); });
 seg('p-zu', v => { G.zu = +v; balance(); });
+seg('p-zf', v => { G.zf = v; balance(); });
 $('p-rmax').addEventListener('input', e => { if (G.lim !== 'vig') { G.rmax = +e.target.value / 100; balance(); } });
 seg('g-resp', v => { G.resp = v === 'resp'; balance(); });
 ['p-min', 'p-top'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
@@ -507,7 +555,7 @@ $('t-vig').addEventListener('click', () => { G.tra = VIGT.map(r => r.slice()); $
 if (!D.tra) { $('t-bloque').hidden = true; $('t-gris').hidden = false; $('t-falta').textContent = 'Falta: ' + D.tra_falta; }
 else $('t-nota').textContent = 'Validación: el modelo, calibrado solo con la cuota estatal, predice la cuota autonómica de cada comunidad con un error del ' + dec(D.tra_err[0], 2) + ' % en mediana y del ' + dec(D.tra_err[1], 2) + ' % como máximo. Los cambios que solo afectan a rentas de más de 150.000 € dependen de un reparto dentro del tramo que no se puede contrastar. No incorpora comportamiento ni cambios en deducciones.';
 $('p-vig').addEventListener('click', () => {
-  G.tabla = VIG.map(r => r.slice()); G.nucleo = VIG.map(r => r.slice()); G.lim = 'vig'; G.zt = 0; G.zu = 1e8; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
+  G.tabla = VIG.map(r => r.slice()); G.nucleo = VIG.map(r => r.slice()); G.lim = 'vig'; G.zt = 0; G.zu = 1e8; G.zf = 'micro'; G.arm = false; $('p-arm').checked = false; G.au = { tar: 0, min: 0, sinbon: false }; $('u-tar').value = 0; $('u-min').value = 0; $('u-bon').checked = false; $('p-min').value = 3.7; $('p-top').value = 3.5; $('p-k').value = 3;
   $('p-lim').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o.dataset.v === 'vig')); pintaTabla(); balance();
 });
 seg('h-imp', v => { H.imp = v; historico(); });

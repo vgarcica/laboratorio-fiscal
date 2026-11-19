@@ -445,23 +445,24 @@ def test_panel_ayudas_plegables_e_itsgf_en_historico():
 
 
 def test_panel_tasa_zucman_con_bienes_exentos(panel):
-    """La base de la tasa Zucman es siempre el patrimonio total (base imponible + exentos; sin selector): proporción de
-    exentos de cada uno de los 20 tramos (DGT 2022) con el nivel de la AEAT de 2024. Con el límite vigente, el 2 % desde
-    100 M€ recauda del orden de 800 M€."""
+    """Base de la tasa Zucman: el patrimonio total (base imponible + exentos). Fuente por defecto: los microdatos de la AEAT
+    de 2023 (Alcázar, Cantó y García-Rodríguez, 2026: 538 personas y 190.700 M€ por encima de 100 M€; 14.902 y 506.600 M€
+    por encima de 10 M€). Alternativa: la estadística agregada (cota baja), con los exentos de los 20 tramos de la DGT."""
     z = panel["zuc_total"]
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
-    assert 'id="p-zb"' not in html and "zb" not in (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert 'id="p-zb"' not in html and 'id="p-zf"' in html and 'data-v="micro" aria-pressed="true"' in html
     d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
-    assert len(d["exentos"]) == len(d["pat_lim"]) == 20
-    # los tres tramos de más de 30 M€ reproducen, juntos, la proporción de la AEAT de 2024 (88.724 / 74.908 M€)
-    assert d["exentos"][-1] > d["exentos"][-2] and d["exentos"][-1] > 1
-    v = z["vig|0.02|100000000.0"] if "vig|0.02|100000000.0" in z else z["vig|0.02|100000000"]
-    assert len(d["exentos_tit"]) == 20 and all(0 < h <= 1 for h in d["exentos_tit"])
+    assert len(d["exentos"]) == len(d["pat_lim"]) == 20 and len(d["exentos_tit"]) == 20
     assert d["exentos_tit"][-1] == pytest.approx(75 / 123, abs=1e-3)              # más de 100 M€: 75 de 123 declarantes
-    assert 800 < v["zuc"] < 3000 and v["zuc"] > 20 * 34
-    assert min(v["rep"]) <= v["zuc"] <= max(v["rep"])
+    assert d["zuc_micro"]["puntos"] == [[1e7, 14902, 506.6e9, 0.002], [1e8, 538, 190.7e9, 0.0015]]
+    v = z["vig|0.02|100000000.0"] if "vig|0.02|100000000.0" in z else z["vig|0.02|100000000"]
+    assert v["zuc"] == pytest.approx(2871, abs=10) and min(v["rep"]) <= v["zuc"] <= max(v["rep"])
+    assert z["agregado"] == pytest.approx(1044, abs=5)                              # cota baja
+    us = [z[k] for k in sorted((k for k in z if k.startswith("u|")), key=lambda k: float(k[2:]))]
+    assert us == sorted(us, reverse=True)                                           # más umbral, menos tasa
     for k, w in z.items():
         if isinstance(w, dict) and k.startswith("vig|"):
             sin = z[k.replace("vig|", "sin|")]
-            assert sin["zuc"] <= w["zuc"] + 1e-6                     # sin límite, la cuota del IP ya cubre más
-    assert "bienes exentos" in z["nota"] and "cota baja" in z["nota"] and "total, con los bienes exentos" in z["ayuda"]
+            assert sin["zuc"] < w["zuc"]                                            # sin límite se paga más Patrimonio
+    assert "microdatos" in z["nota"] and "Alcázar" in z["nota"] and "5.200 M€" in z["nota"] and "no se suma" in z["nota"]
+    assert "estadística agregada" in z["nota5"] and "cota baja" in z["nota_agr"]
