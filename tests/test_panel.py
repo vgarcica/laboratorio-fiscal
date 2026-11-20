@@ -298,13 +298,14 @@ def test_panel_respuesta_de_los_contribuyentes(panel):
 
 
 def test_panel_tasa_zucman_controles():
-    """La tasa Zucman es un impuesto mínimo con tipo (No, 1-4 %) y umbral (1 a 100 M€); por defecto, sin tasa y 100 M€."""
+    """La tasa Zucman es un impuesto mínimo con tipo (No, 1-4 %) y umbral (10 a 100 M€); por defecto, sin tasa y 100 M€."""
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
     app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
     assert 'data-v="zuc"' not in html and "Tasa Zucman, en gris" not in html and 'id="p-zt-b" hidden' not in html
     assert 'data-v="0" aria-pressed="true">No<' in html and 'data-v="100000000" aria-pressed="true">100 M€<' in html
-    for u in ("1000000", "5000000", "10000000", "30000000", "50000000"):
+    for u in ("10000000", "30000000", "50000000"):
         assert f'data-v="{u}" aria-pressed="false"' in html
+    assert 'data-v="1000000"' not in html and 'data-v="5000000"' not in html      # sin umbrales de 1 y 5 M€ (20/11/2026)
     assert "zt: 0, zu: 1e8," in app and "topeZ" not in app
 
 

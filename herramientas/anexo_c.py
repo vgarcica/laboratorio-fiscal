@@ -6,6 +6,7 @@ Las cifras salen de `python -m motor.robustez_comportamiento`; este script solo 
 """
 import csv
 import pathlib
+import re
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 import sys  # noqa: E402
@@ -69,8 +70,15 @@ print("El cuadro C1 repite los resultados de comportamiento de los apartados 5.4
 print("**Cuadro C1. Resultados de comportamiento con otros supuestos**\n")
 print("| Resultado (apartado) | Central | Euros reales | Umbral del 2 % | Umbral del 10 % | Más donantes |")
 print("|---|---|---|---|---|---|")
+def fila_cuadro(celdas):
+    """En los cuadros, la revista pide punto decimal: se quitan los separadores de millares y la coma pasa a punto."""
+    t = "| " + " | ".join(celdas) + " |"
+    t = re.sub(r"(?<=\d)\.(?=\d{3}(?!\d))", "", t)
+    return re.sub(r"(?<=\d),(?=\d)", ".", t)
+
+
 for f in filas:
-    print("| " + " | ".join(f) + " |")
+    print(fila_cuadro(f))
 print(f"\nCentral: distribución fija de 2012 en euros nominales, umbral del 5 % y donantes sin reformas en 2022–2024 (siete). "
       f"Euros reales: la distribución de 2012 se actualiza cada año con el IPC de diciembre (INE); los tipos de 2024 suben "
       f"hasta {n(V[('distribucion', 'real-nominal', 'max_dif_tipo_pp')], 2, False)} puntos. Umbral: efecto mecánico mínimo, "
@@ -116,7 +124,7 @@ filas2 = [
      f"{pc(W['literatura_compensacion_4_anios'])} %"),
 ]
 for f in filas2:
-    print(f"| {f[0]} | {f[1]} |")
+    print(fila_cuadro(f))
 print(f"\nDejar una fuera: la compensación se estima con las demás reformas del mismo signo y se aplica al efecto mecánico de "
       f"la que se deja fuera. Ruido: diferencia entre la variación observada de la recaudación y el crecimiento común en las "
       f"comunidades cuyo cambio normativo de ese año no llega al 2 % de la cuota; la desviación típica robusta es el rango "

@@ -191,7 +191,7 @@ de 1.424 a 1.701 M€. Por encima del 80 %, la rebaja adicional no puede pasar d
 deja absorber (278 M€ en 2024).
 
 **Tasa Zucman.** Impuesto mínimo estatal sobre los grandes patrimonios, en la línea de Zucman (2024): quien tenga un
-patrimonio total igual o superior al umbral (1, 5, 10, 30, 50 o 100 M€; por defecto, 100 M€) y pague entre IRPF, IP e
+patrimonio total igual o superior al umbral (10, 30, 50 o 100 M€; por defecto, 100 M€) y pague entre IRPF, IP e
 ITSGF menos de un porcentaje de todo su patrimonio (1, 2, 3 o 4 %; por defecto, sin tasa) abona la diferencia al
 Estado. A quien ya paga ese porcentaje o más, la tasa no le afecta. Se puede combinar con el límite conjunto vigente o
 con su supresión, y no se suma sin más a ella: lo que ya se paga se descuenta, así que si se suprime el límite se paga
@@ -209,8 +209,7 @@ para el mismo grupo (sin límite conjunto, se multiplica por unos 4). El IRPF po
 del patrimonio por encima de 100 M€): la AEAT publica la cuota del IRPF de los declarantes del IP de cada comunidad
 (11.414 M€ en las 15 en 2024), pero no por tramo, y se reparte en proporción al patrimonio o por igual entre
 declarantes, con la media como cifra central. La tasa nacional se reparte entre comunidades según su patrimonio por
-encima del umbral en el modelo agregado. Con umbrales de 1 y 5 M€, los de más de 10 M€ salen de los microdatos y el
-resto, del modelo agregado. Con el límite vigente, el 2 % desde 100 M€ daría unos **2.870 M€** (de 2.270 a 3.470 según el
+encima del umbral en el modelo agregado. Con el límite vigente, el 2 % desde 100 M€ daría unos **2.870 M€** (de 2.270 a 3.470 según el
 reparto del IRPF) y el 3 %, unos 4.780 M€; sin límite conjunto, unos 2.020 y 3.930 M€.
 
 *Estadística agregada (cota baja).* El mismo cálculo con la distribución del IP por tramos y los exentos de cada uno de
