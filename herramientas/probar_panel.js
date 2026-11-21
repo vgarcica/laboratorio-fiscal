@@ -38,6 +38,7 @@ const banda = () => [pat(), run("D.ccaa.map(cc => patrimonio(cc, 'inf')).reduce(
 run('G.au = { tar: 10, min: 0, sinbon: false }'); out.tarifas_mas10 = banda(); out.tarifas_mas10_mad = run("patrimonio('MAD')");
 run('balance()'); out.tarifas_mas10_texto = el('g-split').innerHTML;
 run('G.au = { tar: 0, min: -100, sinbon: false }'); out.minimo_menos100 = banda();
+run('globalThis._nd = D.pat_nd; D.pat_nd = null'); out.minimo_menos100_declarantes = banda(); run('D.pat_nd = globalThis._nd');   // el motor solo ve a los declarantes
 run('G.au = { tar: 0, min: 0, sinbon: true }'); out.sin_bonificaciones = pat();
 run('G.au = { tar: 0, min: 0, sinbon: false }');
 if (run('!!D.aho')) {
@@ -138,7 +139,11 @@ run("G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
   run('balance()'); out.qp.html = el('g-qp').innerHTML.slice(0, 400); out.qp.nota = el('g-qp-n').innerHTML; }
 // quien no declara: aviso si la reforma grava por debajo del mínimo exento vigente
 run("G.resp = false; G.lim = 'vig'; G.zt = 0"); run('balance()'); out.nodecl = { defecto: el('g-split').innerHTML.includes('Infravalorado') };
-run('G.au.min = -300'); run('balance()'); out.nodecl.minimo = el('g-split').innerHTML; run('G.au.min = 0');
+run('G.au.min = -300'); run('balance()'); out.nodecl.minimo = el('g-split').innerHTML;
+out.nodecl.nd = run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).trnd.reduce((a, x) => a + x[1], 0), 0)') / 1e6;
+out.nodecl.pat = run('D.ccaa.reduce((s, cc) => { const p = patrimonio(cc); return s + p[0] + p[1]; }, 0)');
+out.nodecl.qp = run(`(() => { const filas = D.ccaa.map(cc => ({ cc, patMec: patrimonio(cc) })); const t = filas.reduce((s, x) => s + x.patMec[0] + x.patMec[1], 0); return quienPaga(filas, k => k === 'pat' ? t : 0, GRUPOS_Q.piketty).pat; })()`);
+run('G.au.min = 0'); out.nodecl.nd0 = run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).trnd.reduce((a, x) => a + x[1], 0), 0)');
 run('G.tabla = [[0.1, 0.5], [3.7, 1.7], [6.04799803, 2.1], [11.39599606, 3.5]]'); run('balance()'); out.nodecl.tabla = el('g-split').innerHTML.includes('todas las comunidades');
 run('G.tabla = VIG.map(r => r.slice())'); run('balance()');
 // número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo

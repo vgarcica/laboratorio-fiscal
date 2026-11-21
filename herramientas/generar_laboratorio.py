@@ -224,6 +224,51 @@ try:
 except AH.FaltanDatos as e:
     out["tra"], out["tra_falta"] = None, str(e)
 
+# ---------- 3 sexies. Patrimonio de quien no declara (motor.eff_patrimonio, EFF 2022)
+# La estadística del IP solo recoge a los obligados a declarar. Por debajo de 700.000 € de base (el primer tramo de la
+# distribución) se añaden los adultos que no declaran, con la base aproximada de la EFF (datos/eff_base_ip.csv). El
+# nivel se ajusta con un factor k sobre la base de la EFF (valor de mercado frente a valor fiscal, 2022 frente a 2024)
+# que iguala los adultos de 0,7 a 1 M€ a los declarantes de esos tramos en 2024; se comprueba con los de 1 a 2 M€. Se
+# reparten entre comunidades como sus declarantes de 0,7 a 1 M€; en cada una solo cuentan por debajo de su mínimo exento
+# vigente (por encima, ya declaran) y se les restan los declarantes del primer tramo que quedan por debajo. Vigente: no pagan; con una reforma que baje el mínimo exento o el primer tramo
+# estatal, sí. Es una aproximación: la EFF no trae la comunidad ni la base imponible del impuesto.
+def _no_declarantes():
+    from scipy.optimize import brentq
+    H = [(float(r["desde"]), float(r["hasta"]), float(r["adultos"]), float(r["base_media"]))
+         for r in csv.DictReader(open("datos/eff_base_ip.csv", encoding="utf-8"))]
+    lim = out["pat_lim"]; i07, i1, i2 = lim.index(700000), lim.index(1000000), lim.index(2000000)
+    dec = lambda a, b: sum(out["pat"][cc][i][0] for cc in CC for i in range(a, b))    # noqa: E731
+    def entre(k, t0, t1):                                   # adultos y base de la EFF (× k) entre t0 y t1
+        n = sb = 0.0
+        for a, b, w, m in H:
+            lo, hi = k * a, k * b
+            o0, o1 = max(lo, t0), min(hi, t1)
+            if hi > lo and o1 > o0:
+                fr = (o1 - o0) / (hi - lo); n += w * fr; sb += w * fr * (o0 + o1) / 2 if b > a and a > 0 else w * fr * k * m
+        return n, sb
+    k = brentq(lambda k: entre(k, 7e5, 1e6)[0] - dec(i07, i1), 0.05, 3)
+    bordes = list(range(0, 700001, 50000))
+    nac = [entre(k, bordes[j], bordes[j + 1]) for j in range(len(bordes) - 1)]
+    cuota = {cc: sum(out["pat"][cc][i][0] for i in range(i07, i1)) for cc in CC}; tc = sum(cuota.values())
+    res = {}
+    for cc in CC:
+        pts = [[n * cuota[cc] / tc, sb / n if n else 0] for n, sb in nac]
+        # por encima del mínimo exento vigente de la comunidad hay cuota y obligación de declarar: ya están en la
+        # estadística; por debajo, se restan los declarantes del primer tramo que no caben por encima del mínimo
+        mn = out["reg"][cc]["min"]
+        arriba = sum(x[0] for j, x in enumerate(pts) if bordes[j] >= mn)
+        for j, x in enumerate(pts):
+            if bordes[j] >= mn:
+                x[0] = 0.0
+        quitar = max(0.0, out["pat"][cc][0][0] - arriba)
+        for x in reversed(pts):
+            q_ = min(quitar, x[0]); x[0] -= q_; quitar -= q_
+        res[cc] = [[round(n, 1), round(m)] for n, m in pts]       # todas las franjas: mismo orden en todas
+    return dict(k=round(k, 4), bordes=bordes, n=round(sum(x[0] for v in res.values() for x in v)),
+                val_1_2=[round(entre(k, 1e6, 2e6)[0]), round(dec(i1, i2))]), res
+out["nd"], out["pat_nd"] = _no_declarantes()
+print("no declarantes (EFF):", out["nd"])
+
 # ---------- 3 quinquies. Quién paga por grupos de riqueza de los adultos
 # Adultos (18 o más) de las 15 comunidades a 1/1/2025 (INE, tabla 56940): definen el 1 %, el 0,1 % y el 0,01 %.
 _adultos = sum(int(r["poblacion_18_o_mas"]) for r in csv.DictReader(open("datos/poblacion_adulta_ccaa.csv", encoding="utf-8")))

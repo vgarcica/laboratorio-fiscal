@@ -461,6 +461,30 @@ Autonómica</em>, capítulo IV, y el boletín oficial). Las franjas llegan
 hasta 2025. Los periodos de gobierno que se superponen están recopilados
 a mano y pendientes de cotejar con fuente oficial; coincidir en el
 tiempo no prueba causa.</p>
+<p><strong>Quien hoy no declara el Patrimonio.</strong> La estadística
+del impuesto solo recoge a los obligados a declarar, de modo que una
+reforma que baje el mínimo exento o el primer tramo estatal alcanzaría a
+personas que no están en los datos. El laboratorio las añade por debajo
+de 700.000 € de base (el primer tramo de la distribución) con la
+Encuesta Financiera de las Familias de 2022
+(<code>motor/eff_patrimonio.py</code>,
+<code>datos/eff_base_ip.csv</code>). La base del impuesto se aproxima
+como la riqueza neta menos la vivienda principal neta de su deuda
+(exenta hasta 300.000 € por adulto), los planes de pensiones y el
+negocio propio, repartida entre los adultos del hogar. La encuesta
+valora los inmuebles a precio de mercado y es de 2022: un factor (0,39)
+lleva su base a la del impuesto de 2024 igualando los adultos de 0,7 a 1
+M€ a los declarantes de esos tramos, y con él la encuesta da 65.900
+adultos de 1 a 2 M€, frente a 71.500 declarantes. Se reparten entre
+comunidades como sus declarantes de 0,7 a 1 M€; en cada una solo cuentan
+por debajo de su mínimo exento vigente (por encima ya declaran) y se
+descuentan los declarantes del primer tramo. Con la norma vigente no
+pagan; si una reforma les alcanza, pagan sin límite conjunto activo.
+Bajar el mínimo exento 300.000 € en todas las comunidades aportaría unos
+483 M€, de los que 112 M€ de quienes hoy no declaran, y el 9 % siguiente
+al 1 % más rico pagaría 47 M€. Es una aproximación: la encuesta no da la
+comunidad ni la base del impuesto. El panel lo indica con una nota
+cuando la reforma llega por debajo del mínimo vigente.</p>
 <p><strong>Quién lo paga.</strong> Reparte el cambio de recaudación de
 cada impuesto entre grupos de riqueza de los adultos: el 0,01 %, el 0,09
 % y el 0,9 % siguientes, el 9 %, el 40 % y el 50 % más pobre (o el 1 %,
@@ -562,14 +586,12 @@ qué</h1>
 </thead>
 <tbody>
 <tr>
-<td>Patrimonio de quien hoy no declara (al bajar el mínimo exento o el
-primer tramo estatal, el panel avisa de que la cifra es una cota
-baja)</td>
-<td>La distribución del patrimonio por debajo del mínimo exento por
-comunidad. La EFF la da para España, pero no por comunidad ni en base
-imponible del impuesto (sin vivienda habitual ni bienes exentos); el
-Panel de Hogares, con los bienes inmuebles y financieros de cada hogar,
-permitiría hacerlo</td>
+<td>Patrimonio exacto de quien hoy no declara (en el panel, estimado con
+la EFF)</td>
+<td>La distribución por comunidad y en base imponible del impuesto. La
+EFF la da para España y a precio de mercado; el Panel de Hogares, con
+los inmuebles a valor catastral y los activos financieros de cada hogar,
+permitiría medirla</td>
 </tr>
 <tr>
 <td>Tasa Zucman exacta (en el panel, estimada)</td>

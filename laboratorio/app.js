@@ -296,7 +296,7 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
   if (R > 0 && R !== RV && !cota) {         // límite intermedio: el central es el punto medio de las dos cotas
     const a = patrimonio(cc, 'inf'), b = patrimonio(cc, 'sup'), r = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     r.z = (a.z + b.z) / 2; r.nz = (a.nz + b.nz) / 2; r.st = a.st.map((v, k) => (v + b.st[k]) / 2);
-    r.tr = a.tr.map((x, i) => x.map((v, k) => (v + b.tr[i][k]) / 2)); return r;
+    r.tr = a.tr.map((x, i) => x.map((v, k) => (v + b.tr[i][k]) / 2)); r.trnd = a.trnd.map((x, i) => x.map((v, k) => (v + b.trnd[i][k]) / 2)); return r;
   }
   let extra = 0;                            // rebaja por encima del 80 %: parte de la rebaja adicional posible que cabe
   if (R > RV && cota === 'inf') {
@@ -323,9 +323,16 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     for (let k = 0; k < 5; k++) st[k] += n * z[k + 2];
     tr[i] = [n, n * (nuevo[0] + nuevo[1] - hoy[0] - hoy[1]), n * z[0], n * m];   // quién paga: por tramo
   });
+  // quien hoy no declara (EFF, D.pat_nd): no paga con la norma vigente; con una reforma que grave por debajo del mínimo
+  // exento o del primer tramo estatal, paga sin límite conjunto activo (renta y patrimonio bajos)
+  const trnd = (D.pat_nd ? D.pat_nd[cc] : []).map(([n, m]) => {
+    const c = propia(cc, m, 0, 0, 0)[2], gg = tarifa(G.tabla, m), nuevo = c + gg > 0 ? pg(cc, m, c, gg) : [0, 0];
+    dc += n * nuevo[0]; de += n * nuevo[1];
+    return [n, n * (nuevo[0] + nuevo[1]), 0, n * m];
+  });
   const mi = zucMicro();
   if (mi) { dz = (mi._.suma ? dz : 0) + mi[cc][0] * 1e6; nz = (mi._.suma ? nz : 0) + mi[cc][1]; }
-  const r = [dc / 1e6, (de + dz) / 1e6]; r.z = dz / 1e6; r.nz = nz; r.st = st; r.tr = tr;   // la tasa Zucman la cobra el Estado
+  const r = [dc / 1e6, (de + dz) / 1e6]; r.z = dz / 1e6; r.nz = nz; r.st = st; r.tr = tr; r.trnd = trnd;   // la tasa Zucman la cobra el Estado
   return r;
 }
 // Respuesta de los contribuyentes en el Patrimonio: factor sobre el efecto mecánico de una comunidad según su signo.
@@ -493,10 +500,11 @@ function balance() {
   }
   const dIt = D.ccaa.reduce((s, cc) => s + dIrpfIP(cc), 0) / 1e6;
   if (Math.abs(dIt) >= 0.5) $('g-split').innerHTML += `<p class="nota">El IRPF y el Patrimonio no se suman sin más: de los cambios del IRPF, unos ${smeur(dIt)} los pagan los declarantes del Patrimonio (estimado: su base del IRPF se conoce por comunidad, no su reparto entre tramos). ${rebajaMax() > 0 ? 'Quien está en el tope del límite conjunto paga menos Patrimonio en la misma cuantía' : 'Sin límite conjunto, el Patrimonio no cambia'}${G.zt ? ', y la tasa Zucman descuenta ese IRPF' : ''}.</p>`;
-  // Quien hoy no declara el Patrimonio no está en los datos: si la reforma grava por debajo del mínimo exento vigente
-  // (palanca del mínimo o primer tramo del impuesto estatal), la recaudación y su reparto quedan infravalorados.
+  // Quien hoy no declara el Patrimonio no está en la estadística del impuesto: si la reforma grava por debajo del mínimo
+  // exento vigente (palanca del mínimo o primer tramo del impuesto estatal), su parte se estima con la EFF (D.pat_nd).
   const bajo = D.ccaa.filter(cc => Math.min(D.reg[cc].min + G.au.min * 1000, (G.arm || JSON.stringify(G.tabla) !== JSON.stringify(VIG)) ? G.tabla[0][0] * 1e6 : Infinity) < D.reg[cc].min - 1);
-  if (bajo.length) $('g-split').innerHTML += `<p class="nota aviso" id="g-nodecl"><b>Infravalorado.</b> La reforma grava patrimonios por debajo del mínimo exento vigente en ${bajo.length === D.ccaa.length ? 'todas las comunidades' : bajo.length + (bajo.length === 1 ? ' comunidad' : ' comunidades')}. Los datos solo recogen a quienes hoy declaran el Patrimonio (${miles(D.qp.n_ip)} personas, el ${dec(100 * D.qp.n_ip / D.qp.adultos, 1)} % de los adultos): quien está por debajo del mínimo y no tiene que declarar no cuenta. La recaudación adicional y su reparto por grupos de riqueza son, por tanto, una cota baja.</p>`;
+  const ndTot = filas.reduce((s, r) => s + (r.patMec.trnd || []).reduce((a, x) => a + x[1], 0), 0) / 1e6;
+  if (bajo.length) $('g-split').innerHTML += `<p class="nota aviso" id="g-nodecl"><b>Estimado.</b> La reforma grava patrimonios por debajo del mínimo exento vigente en ${bajo.length === D.ccaa.length ? 'todas las comunidades' : bajo.length + (bajo.length === 1 ? ' comunidad' : ' comunidades')}. Quien hoy no declara el Patrimonio no está en la estadística del impuesto: su parte (${smeur(ndTot)} sin elusión) se estima con la Encuesta Financiera de las Familias de 2022 (Banco de España), con una base aproximada (sin la vivienda habitual hasta 300.000 €, los planes de pensiones ni el negocio propio) llevada a valor fiscal con un factor que reproduce los declarantes de 1 a 2 M€, y repartida entre comunidades como los declarantes de 0,7 a 1 M€. Es una aproximación: la encuesta no da la comunidad ni la base del impuesto.</p>`;
   const co = D.lim_cotas, soloLim = G.lim === 'sin' && G.rmax === 0 && !T && !G.arm && !G.au.tar && !G.au.min && !G.au.sinbon && JSON.stringify(G.tabla) === JSON.stringify(VIG);
   $('g-cotas').hidden = !soloLim;
   if (soloLim) $('g-cotas').textContent = 'Suprimir el límite conjunto con las normas vigentes aporta ' + miles(co.central) + ' M€ según el modelo. Con los datos declarados y el tope legal del 80 %, el efecto está entre ' + miles(co.inf) + ' y ' + miles(co.sup) + ' M€.';
@@ -520,7 +528,7 @@ function balance() {
   if (Math.abs(q.sinAsignar) >= EPS) filasQ.push({ nom: 'Sin asignar', p: [['t-suc', q.sinAsignar]] });
   const modoQ = modoSigno(filasQ.flatMap(r => r.p.map(x => x[1]))), escQ = Math.max(...filasQ.map(r => recorrido(r.p, modoQ)), 1e-9);
   $('g-qp').innerHTML = filasQ.map(r => filaS(r.nom, r.p, escQ, modoQ, smeur(r.p.reduce((s, x) => s + x[1], 0)))).join('');
-  $('g-qp-n').innerHTML = `<summary>Cómo se reparte. ${G.qg === 'deciles' ? 'Decil 10: el 10 % más rico.' : ''} Patrimonio y Grandes Fortunas, por la distribución de los declarantes; IRPF y Sucesiones, aproximados. Detalles</summary><p class="nota">Grupos de los ${miles(D.qp.adultos / 1e6)} millones de adultos de las 15 comunidades (INE, 1 de enero de 2025), por su puesto en la riqueza. <b>Patrimonio y Grandes Fortunas</b>: los ${miles(D.qp.n_ip)} declarantes, ordenados por su base imponible, ocupan los primeros puestos (menos de la mitad del 1 % más rico); se supone que quien declara es más rico que quien no declara. La tasa Zucman, con los microdatos, en proporción al patrimonio. <b>IRPF</b> (aproximación): no se publica la renta y el patrimonio de cada persona a la vez. Una regla estadística (cópula gaussiana) asigna a cada nivel de renta una probabilidad de estar en cada grupo de riqueza, con una correlación entre los puestos en renta y en riqueza de ${dec(D.qp.rho_tra, 2)} en la base general y de ${dec(D.qp.rho_aho, 2)} en la del ahorro. La Encuesta Financiera de las Familias de 2022 (Banco de España) da la diferencia entre las dos: el 10 % más rico recibe el ${dec(100 * D.qp.eff.partes.general['0.1'], 0)} % de la renta que va a la base general y el ${dec(100 * D.qp.eff.partes.ahorro['0.1'], 0)} % de la que va a la del ahorro. El nivel lo fija la Agencia Tributaria: los declarantes del Patrimonio declaran la base del IRPF que se publica para ellos (${miles(D.qp.objetivo_meur)} M€ en 2024); con la encuesta sola tendrían ${miles(D.qp.eff.ip_meur)} M€, porque la encuesta recoge mal la cúspide. Es la parte más incierta: en una subida de 2 puntos del ahorro, el 1 % más rico pagaría el 44 % con esta regla y el 16 % con las correlaciones de la encuesta sola. <b>Sucesiones</b> (aproximación): cada heredero cuenta en el grupo al que llega solo con su herencia; con los datos públicos solo se conocen los umbrales de la cúspide (${dec(q.umbrales[0][1] / 1e6, 1)} M€ para el 0,01 % y ${dec(q.umbrales[1][1] / 1e6, 1)} M€ para el 0,1 %, en base imponible del Patrimonio), y el resto queda sin asignar. ${G.resp ? 'Patrimonio, con elusión: la compensación se reparte en proporción.' : ''}</p>`;
+  $('g-qp-n').innerHTML = `<summary>Cómo se reparte. ${G.qg === 'deciles' ? 'Decil 10: el 10 % más rico.' : ''} Patrimonio y Grandes Fortunas, por la distribución de los declarantes; IRPF y Sucesiones, aproximados. Detalles</summary><p class="nota">Grupos de los ${miles(D.qp.adultos / 1e6)} millones de adultos de las 15 comunidades (INE, 1 de enero de 2025), por su puesto en la riqueza. <b>Patrimonio y Grandes Fortunas</b>: los ${miles(D.qp.n_ip)} declarantes, ordenados por su base imponible, ocupan los primeros puestos (menos de la mitad del 1 % más rico); se supone que quien declara es más rico que quien no declara. Quien no declara, si la reforma le alcanza, por su base aproximada en la Encuesta Financiera de las Familias. La tasa Zucman, con los microdatos, en proporción al patrimonio. <b>IRPF</b> (aproximación): no se publica la renta y el patrimonio de cada persona a la vez. Una regla estadística (cópula gaussiana) asigna a cada nivel de renta una probabilidad de estar en cada grupo de riqueza, con una correlación entre los puestos en renta y en riqueza de ${dec(D.qp.rho_tra, 2)} en la base general y de ${dec(D.qp.rho_aho, 2)} en la del ahorro. La Encuesta Financiera de las Familias de 2022 (Banco de España) da la diferencia entre las dos: el 10 % más rico recibe el ${dec(100 * D.qp.eff.partes.general['0.1'], 0)} % de la renta que va a la base general y el ${dec(100 * D.qp.eff.partes.ahorro['0.1'], 0)} % de la que va a la del ahorro. El nivel lo fija la Agencia Tributaria: los declarantes del Patrimonio declaran la base del IRPF que se publica para ellos (${miles(D.qp.objetivo_meur)} M€ en 2024); con la encuesta sola tendrían ${miles(D.qp.eff.ip_meur)} M€, porque la encuesta recoge mal la cúspide. Es la parte más incierta: en una subida de 2 puntos del ahorro, el 1 % más rico pagaría el 44 % con esta regla y el 16 % con las correlaciones de la encuesta sola. <b>Sucesiones</b> (aproximación): cada heredero cuenta en el grupo al que llega solo con su herencia; con los datos públicos solo se conocen los umbrales de la cúspide (${dec(q.umbrales[0][1] / 1e6, 1)} M€ para el 0,01 % y ${dec(q.umbrales[1][1] / 1e6, 1)} M€ para el 0,1 %, en base imponible del Patrimonio), y el resto queda sin asignar. ${G.resp ? 'Patrimonio, con elusión: la compensación se reparte en proporción.' : ''}</p>`;
   // contribuyentes tipo
   const arq = arquetipos($('g-res').value), pat = w => w >= 1e8 ? miles(w / 1e6) + ' M€' : dec(w / 1e6, 1) + ' M€';
   $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)}<br>${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1.5 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
@@ -615,8 +623,11 @@ function zucGrupos(grupos) {                // reparto de la tasa Zucman de la f
 function quienPaga(filas, neto, grupos) {    // {tax: [M€ por grupo]}, más la parte de Sucesiones sin asignar
   const nt = D.pat_lim.length, trIP = Array.from({ length: nt }, () => [0, 0, 0]), trZ = Array.from({ length: nt }, () => [0, 0]);
   for (const r of filas) r.patMec.tr.forEach((x, i) => { trIP[i][0] += x[0]; trIP[i][1] += x[1]; trIP[i][2] += x[3]; trZ[i][0] += x[0]; trZ[i][1] += x[2]; });
-  const zt = filas.reduce((s, r) => s + r.patMec.z, 0), ipTot = trIP.reduce((s, x) => s + x[1], 0) / 1e6;
-  const shIP = repTramos(trIP, grupos).map(v => ipTot ? v / 1e6 / ipTot : 0);
+  const trND = (D.pat_nd ? D.pat_nd[D.ccaa[0]] : []).map(() => [0, 0]);   // quien no declara, por debajo de todos
+  for (const r of filas) (r.patMec.trnd || []).forEach((x, i) => { trND[i][0] += x[0]; trND[i][1] += x[1]; });
+  const comb = [...trND, ...trIP];
+  const zt = filas.reduce((s, r) => s + r.patMec.z, 0), ipTot = comb.reduce((s, x) => s + x[1], 0) / 1e6;
+  const shIP = repTramos(comb, grupos).map(v => ipTot ? v / 1e6 / ipTot : 0);
   const mi = zucMicro(), shZ = !zt ? grupos.map(() => 0) : mi && !mi._.suma ? zucGrupos(grupos)
     : (() => { const v = repTramos(trZ, grupos), s = v.reduce((a, b) => a + b, 0); return v.map(x => s ? x / s : 0); })();
   const pat = grupos.map((_, g) => (neto('pat') - zt) * shIP[g] + zt * shZ[g]);

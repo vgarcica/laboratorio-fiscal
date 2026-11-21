@@ -201,8 +201,9 @@ def test_panel_reproduce_la_subida_de_tarifas_del_cuadro_2(panel):
 
 def test_panel_reproduce_el_minimo_y_las_bonificaciones_del_cuadro_2(panel):
     m = _sens("minimo_-100k")
-    (sup, _), (inf, _) = panel["minimo_menos100"]
+    (sup, _), (inf, _) = panel["minimo_menos100_declarantes"]   # el motor (cuadro 2) solo ve a quien hoy declara
     assert sup == pytest.approx(m["delta_meur"], abs=0.5) and inf == pytest.approx(m["delta_min_meur"], abs=0.5)
+    assert panel["minimo_menos100"][0][0] > sup                     # el panel suma a quien no declara (EFF)
     b = _sens("sin_bonificacion")
     assert panel["sin_bonificaciones"][0] == pytest.approx(b["delta_meur"], abs=0.5)
     assert round(panel["sin_bonificaciones"][0]) == 915
@@ -563,9 +564,15 @@ def test_quien_paga_por_defecto_1_9_40_50():
 
 
 def test_panel_aviso_de_quien_no_declara(panel):
-    """Si la reforma grava por debajo del mínimo exento vigente, el balance avisa de que falta quien hoy no declara."""
+    """Si la reforma grava por debajo del mínimo exento vigente, quien hoy no declara se estima con la EFF y se avisa."""
     n = panel["nodecl"]
-    assert not n["defecto"] and "Infravalorado" in n["minimo"] and "cota baja" in n["minimo"] and n["tabla"]
+    assert not n["defecto"] and "Estimado." in n["minimo"] and "Encuesta Financiera" in n["minimo"] and n["tabla"]
+    # con la EFF: quien no declara no paga con la norma vigente y sí al bajar el mínimo exento 300.000 €
+    assert n["nd0"] == 0 and 100 < n["nd"] < 0.5 * n["pat"]
+    assert n["qp"][1] > 0 and sum(n["qp"]) == pytest.approx(n["pat"], rel=1e-6)   # el 9 % siguiente ya paga
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    assert 0.2 < d["nd"]["k"] < 0.6 and abs(d["nd"]["val_1_2"][0] / d["nd"]["val_1_2"][1] - 1) < 0.15
+    assert len({len(v) for v in d["pat_nd"].values()}) == 1                        # mismas franjas en todas
 
 
 def test_eff_renta_riqueza():
