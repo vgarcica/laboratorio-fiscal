@@ -126,6 +126,7 @@ def test_panel_reproduce_el_agregado_del_ahorro(panel, aho):
     assert panel["ahorro_top30"] == pytest.approx(top30, rel=2e-4)
 
 
+@pytest.mark.skipif(not (RAIZ / "datos" / "sensibilidad_mecanica_isd_v2.csv").exists(), reason="modelo de Sucesiones: no va en el paquete del artículo")
 def test_panel_sucesiones_al_cien_por_cien(panel):
     # coste de los beneficios autonómicos de 2023 del modelo v2 (motor.sucesiones_plantilla); el panel agrupa herederos
     import csv
