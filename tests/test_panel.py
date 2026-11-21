@@ -546,3 +546,12 @@ def test_licencia_mit_y_casillas_iguales():
     assert ".conm input{flex:none;width:16px;height:16px" in (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
     pa = RAIZ / "herramientas" / "paquete_codigo.py"                      
     assert not pa.exists() or 'm.name == "LICENSE"' in pa.read_text(encoding="utf-8")
+
+
+def test_quien_paga_por_defecto_1_9_40_50():
+    """«Quién lo paga» se abre con los grupos 1 / 9 / 40 / 50 %, el primer botón del selector."""
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    cuerpo = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    assert "qg: 'piketty'" in app
+    sel = cuerpo.split('id="g-qg"')[1].split("</div>")[0]
+    assert sel.index('data-v="piketty" aria-pressed="true"') < sel.index('data-v="cuspide" aria-pressed="false"')

@@ -76,7 +76,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), nucleo: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', zd: 'todo', qg: 'cuspide', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', zd: 'todo', qg: 'piketty', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {

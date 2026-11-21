@@ -324,7 +324,7 @@ Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir
 # 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
-datos derivados y 672 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
+datos derivados y 673 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
 cifras que el motor. El repositorio público y su DOI se añadirán aquí cuando estén disponibles.
 
 # Referencias

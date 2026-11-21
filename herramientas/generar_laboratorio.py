@@ -9,7 +9,11 @@ y periodos de gobierno. Todo sale del motor y de datos/, sin cifras escritas a m
 import csv, json, math, sys
 from collections import defaultdict
 sys.path.insert(0, '.')
-from motor import ip, irpf, isd, ponderar as P, sucesiones_plantilla as SP
+from motor import ip, irpf, isd, ponderar as P
+try:
+    from motor import sucesiones_plantilla as SP
+except ImportError:            # versión reducida sin el modelo de Sucesiones
+    SP = None
 from motor import limite_conjunto as LC, armonizacion as AR, ahorro_agregado as AH, trabajo_agregado as TR
 
 CC = list(ip.NOMBRES)
@@ -255,11 +259,13 @@ print("quién paga:", out["qp"])
 # ---------- 4. Sucesiones: herederos de 2023 del modelo v2 (motor.sucesiones_plantilla: plantilla de Cataluña 2023,
 # cónyuges y cola de Pareto, sin factor de escala), con la norma vigente y la base liquidable estatal. Se agrupan los
 # herederos con el mismo grupo, el mismo coeficiente estatal y una base parecida (escalones del 12 %).
-MS = SP.Modelo()
 e_isd = isd.estado_isd()
 out["isd_estatal"] = dict(tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]])
 out["suc"] = {}
-for cc in CC:
+if SP is None:                  # sin el modelo: se conservan los casos del datos.json ya generado
+    out["suc"] = json.load(open("laboratorio/datos.json", encoding="utf-8"))["suc"]
+MS = SP.Modelo() if SP else None
+for cc in (CC if SP else []):
     acc = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
     for w, h in MS.herederos(cc, ANIO_ISD):
         vig = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True)
