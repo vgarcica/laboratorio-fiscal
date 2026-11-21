@@ -16,3 +16,6 @@ docs/envio/
 # Microdatos con condiciones de uso: nunca al repositorio ni al zip
 fuentes/eff_microdatos/
 fuentes/microdatos/
+
+# Microdatos del IEF (Panel de Hogares y paneles de renta y patrimonio): condiciones de uso, nunca al repositorio
+fuentes/ief_microdatos/

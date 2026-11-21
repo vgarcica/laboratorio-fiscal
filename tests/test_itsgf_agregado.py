@@ -10,7 +10,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 
 def m(x):
-    return f"{x:,.0f}".replace(",", ".")
+    """Formato del artículo: sin separador de millares en cuatro cifras, espacio duro en cinco o más."""
+    d = f"{x:.0f}"
+    return d if len(d) <= 4 else f"{x:,.0f}".replace(",", " ")
 
 
 def test_serie_y_desviacion_del_itsgf():

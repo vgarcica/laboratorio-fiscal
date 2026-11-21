@@ -45,6 +45,7 @@ def test_central_del_csv_coincide_con_los_resultados_publicados():
 def test_anexo_c_se_genera():
     s = subprocess.run([sys.executable, str(RAIZ / "herramientas" / "anexo_c.py")], capture_output=True, check=True,
                        env={"PYTHONIOENCODING": "utf-8", **__import__("os").environ}).stdout.decode("utf-8")
+    s = s.replace(" ", " ")                 # espacios duros de los cuadros (formato_cuadros)
     assert "Cuadro C1" in s and s.count("\n| ") == 24 and "+80 % (p = 0.003)" in s
     # cuadro C2: validación de la banda (motor.banda_conductual.validacion)
     assert "Cuadro C2" in s and "| −23 % (−13 a −31) |" in s and "8 de 10 (p = 0.055)" in s and "| −17 % |" in s
@@ -56,5 +57,5 @@ def test_el_borrador_lleva_el_anexo_c_generado():
                        env={"PYTHONIOENCODING": "utf-8", **__import__("os").environ}).stdout.decode("utf-8")
     texto = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     assert s.strip().replace("\r", "") in texto.replace("\r", "")
-    for frase in ("+73 % con la distribución en euros reales", "con el 2 % entran cuatro", "no puede bajar de 0,125"):
+    for frase in ("+73 % con la distribución en euros reales", "con el 2 % entran cuatro", "no puede bajar de 0.125"):
         assert frase in texto

@@ -8,6 +8,9 @@ import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#dddddd", "grid.linewidth": .6, "figure.dpi": 200})
 from motor import ip as _ip
+sys.path.insert(0, "herramientas")
+from formato_cuadros import agrupar as _agrupar   # punto decimal; millares sin separador (4 cifras) o con espacio duro
+_n = lambda x: _agrupar(f"{abs(x):.0f}") if x >= 0 else "−" + _agrupar(f"{abs(x):.0f}")   # noqa: E731
 CC15 = set(_ip.NOMBRES)
 R = lambda f: list(csv.DictReader(open(f"datos/{f}", encoding="utf-8")))
 OUT = "docs/figuras/"
@@ -25,7 +28,7 @@ ax.axvline(2022, color="#999999", lw=.8, ls="--"); ax.text(2022.1, ax.get_ylim()
 ax.set_ylabel("Tipo medio simulado (% del patrimonio)"); ax.legend(ncol=3, frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 1.2))
 fig.tight_layout(); fig.savefig(OUT + "fig1_tipo_simulado.png"); plt.close(fig)
 
-# Figura 2: peso de Madrid en IRPF > 601.000 € y en la base imponible del IP
+# Figura 2: peso de Madrid en IRPF > 601 000 € y en la base imponible del IP
 n = defaultdict(dict)
 for r in R("movilidad_irpf_panel.csv"):
     n[int(r["anio"])][r["ccaa"]] = float(r["n601"])
@@ -34,7 +37,7 @@ for r in R("ip_ccaa.csv"):
     if r["variable"] == "bi" and r["ccaa"] in CC15:
         bi[int(r["anio"])][r["ccaa"]] = float(r["importe_meur"])
 fig, ax = plt.subplots(figsize=(6.3, 3.1))
-a1 = sorted(n); ax.plot(a1, [100 * n[a]["MAD"] / sum(n[a].values()) for a in a1], color="#17212b", lw=1.8, label="Declaraciones de IRPF con más de 601.000 €")
+a1 = sorted(n); ax.plot(a1, [100 * n[a]["MAD"] / sum(n[a].values()) for a in a1], color="#17212b", lw=1.8, label="Declaraciones de IRPF con más de 601 000 €")
 a2 = [a for a in sorted(bi) if "MAD" in bi[a] and a >= 2012]; ax.plot(a2, [100 * bi[a]["MAD"] / sum(bi[a].values()) for a in a2], color="#b8730a", lw=1.8, label="Base imponible declarada del IP")
 ax.set_ylabel("Peso de Madrid en las 15 CCAA (%)"); ax.set_ylim(0, 60); ax.legend(frameon=False, fontsize=8, loc="lower left")
 fig.tight_layout(); fig.savefig(OUT + "fig2_peso_madrid.png"); plt.close(fig)
@@ -91,7 +94,7 @@ fig, (b1, b2) = plt.subplots(1, 2, figsize=(6.6, 3.0), gridspec_kw=dict(width_ra
 b1.bar(an, ipv, color="#0c6b6b", width=.6, label="Patrimonio (comunidades)")
 b1.bar(an, itv, bottom=ipv, color="#b8730a", width=.6, label="Grandes Fortunas (Estado)")
 b1.scatter(list(esp), list(esp.values()), marker="D", s=22, color="#17212b", zorder=3, label="Esperado (efecto mecánico\ny crecimiento común)")
-for a, i, t in zip(an, ipv, itv): b1.text(a, max(i + t, esp.get(a, 0)) + 50, f"{i + t:,.0f}".replace(",", "."), ha="center", fontsize=7)
+for a, i, t in zip(an, ipv, itv): b1.text(a, max(i + t, esp.get(a, 0)) + 50, _n(i + t), ha="center", fontsize=7)
 b1.set_ylim(0, 2400); b1.set_axisbelow(True); b2.set_axisbelow(True); b1.set_xticks(an); b1.set_ylabel("M€", fontsize=8); b1.tick_params(labelsize=7)
 b1.set_title("a) Las 15 comunidades", fontsize=8.5)
 mi = [obs[a]["MAD"][0] for a in an]; mt = [obs[a]["MAD"][1] for a in an]
@@ -124,14 +127,14 @@ barras = [("Norma vigente", 0, 0),
 barras.sort(key=lambda b: b[1])
 fig, ax = plt.subplots(figsize=(6.6, 4.4))
 y = list(range(len(barras)))[::-1]
-ax.barh(y, [hoy] * len(barras), color="#0c6b6b", height=.6, label="Recaudación con la norma vigente (simulada; la observada es de 2.104 M€)")
+ax.barh(y, [hoy] * len(barras), color="#0c6b6b", height=.6, label="Recaudación con la norma vigente (simulada; la observada es de 2104 M€)")
 ax.barh(y, [b[1] - b[2] for b in barras], left=hoy, color="#b8730a", height=.6, label="Recaudación adicional: efecto mecánico, con el modelo de este artículo")
 _k = [i for i, b in enumerate(barras) if b[2] > 0]
 ax.barh([y[i] for i in _k], [barras[i][2] for i in _k], left=[hoy + barras[i][1] - barras[i][2] for i in _k], color="#f3dfb8",
         edgecolor="#b8730a", hatch="////", lw=.8, height=.6,
         label="Impuesto mínimo: 2 % de todo el patrimonio, incluidos los exentos, de los microdatos de la AEAT\n(Alcázar et al., 2026), menos lo que ya se paga de IRPF, IP e ITSGF")
 for yy, (t, d, _) in zip(y, barras):
-    ax.text(hoy + d + 80, yy, (f"+{d:,.0f}".replace(",", ".") if d else f"{hoy:,.0f}".replace(",", ".")) + " M€", va="center", fontsize=7.5)
+    ax.text(hoy + d + 80, yy, ("+" + _n(d) if d else _n(hoy)) + " M€", va="center", fontsize=7.5)
 ax.set_yticks(y); ax.set_yticklabels([b[0] for b in barras], fontsize=7.5); ax.tick_params(axis="x", labelsize=7)
 ax.set_xlim(0, 8700); ax.set_xlabel("M€ (2024)", fontsize=8); ax.set_axisbelow(True)
 fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=1, frameon=False, fontsize=6.5)
@@ -143,7 +146,7 @@ va = R("validacion_agregada_ip.csv"); print("| Año | CCAA con dato | Error medi
 for a in sorted({r["anio"] for r in va}):
     f = [r for r in va if r["anio"] == a]
     e = lambda k: [abs(float(r[k + "_sim"]) / float(r[k + "_obs"]) - 1) * 100 for r in f if float(r[k + "_obs"]) > 1]
-    print(f"| {a} | {len(f)} | {st.median(e('bl')):.1f} | {st.median(e('cuota')):.1f} | {max(e('cuota')):.1f} |".replace(".", ","))
+    print(f"| {a} | {len(f)} | {st.median(e('bl')):.1f} | {st.median(e('cuota')):.1f} | {max(e('cuota')):.1f} |")
 
 
 
@@ -159,7 +162,7 @@ lo = [float(r["delta_central"]) - float(r["cota_inf"]) for r in L]; hi = [float(
 ax.bar(x, v, color="#0c6b6b", width=.65)
 ax.errorbar(x, v, yerr=[[max(0, a) for a in lo], [max(0, b) for b in hi]], fmt="none", ecolor="#17212b", lw=.8, capsize=2.5)
 for i, val in enumerate(v):
-    ax.text(i, val + max(hi[i], 0) + 40, f"{val:,.0f}".replace(",", "."), ha="center", va="bottom", fontsize=6.5)
+    ax.text(i, val + max(hi[i], 0) + 40, _n(val), ha="center", va="bottom", fontsize=6.5)
 ax.set_xticks(list(x)); ax.set_xticklabels([_NOM_CORTO.get(r["ccaa"], r["ccaa"]) for r in L], fontsize=6.8, rotation=40, ha="right", rotation_mode="anchor")
 ax.set_ylabel("M€ (2024)", fontsize=8); ax.tick_params(axis="y", labelsize=7); ax.set_axisbelow(True)
 ax.set_ylim(0, max(a + b for a, b in zip(v, hi)) * 1.12)
@@ -178,8 +181,8 @@ grs = GR + ["99 % restante"]
 v = [val[("sin_limite", g)] for g in GR] + [sum(val[("sin_limite", g)] for g in ("9 % siguiente", "40 % siguiente", "50 % más pobre"))]
 a1.bar(range(4), v, color=COLG + ["#dddddd"], width=.65)
 for i, x_ in enumerate(v):
-    a1.text(i, x_ + 40, f"{x_:,.0f}".replace(",", "."), ha="center", fontsize=7)
-a1.set_xticks(range(4)); a1.set_xticklabels(["0,01 %", "0,09 %", "0,9 %", "99 %"], fontsize=7)
+    a1.text(i, x_ + 40, _n(x_), ha="center", fontsize=7)
+a1.set_xticks(range(4)); a1.set_xticklabels(["0.01 %", "0.09 %", "0.9 %", "99 %"], fontsize=7)
 a1.set_xlabel("Grupo de riqueza (adultos, de más a menos rico)", fontsize=6.8)
 a1.set_ylabel("M€ (2024)", fontsize=8); a1.tick_params(axis="y", labelsize=7); a1.set_ylim(0, max(v) * 1.15)
 a1.set_title("a) Sin límite conjunto", fontsize=8.5); a1.set_axisbelow(True)
@@ -196,7 +199,7 @@ a2.set_yticks(y); a2.set_yticklabels([e for _, e in MED], fontsize=7); a2.set_xl
 a2.set_xlabel("% de la recaudación adicional de cada medida", fontsize=7.5); a2.tick_params(axis="x", labelsize=7)
 a2.set_title("b) Reparto de cada medida", fontsize=8.5); a2.set_axisbelow(True)
 from matplotlib.patches import Patch
-fig.legend([Patch(color=c) for c in COLG], ["0,01 % más rico (unas 4.000 personas)", "0,09 % siguiente (unas 36.000)", "0,9 % siguiente (unas 360.000)"],
+fig.legend([Patch(color=c) for c in COLG], ["0.01 % más rico (unas 4000 personas)", "0.09 % siguiente (unas 36 000)", "0.9 % siguiente (unas 360 000)"],
            loc="lower center", ncol=3, frameon=False, fontsize=6.5)
 fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(OUT + "fig_quien_paga.png"); plt.close(fig)
 print("quién paga (sin límite, M€):", [round(x) for x in v])

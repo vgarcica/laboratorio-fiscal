@@ -11,18 +11,23 @@ import re
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 import sys  # noqa: E402
 sys.path.insert(0, str(RAIZ))
+sys.path.insert(0, str(RAIZ / "herramientas"))
+from formato_cuadros import numeros, anchos  # noqa: E402
+import contextlib  # noqa: E402
+import io  # noqa: E402
+_BUF = io.StringIO(); _RED = contextlib.redirect_stdout(_BUF); _RED.__enter__()   # todo pasa por el formato al final
 V = {(r["prueba"], r["variante"], r["indicador"]): float(r["valor"])
      for r in csv.DictReader(open(RAIZ / "datos" / "robustez_comportamiento.csv", encoding="utf-8"))}
 
 
 def n(x, d=0, signo=True):
     s = f"{x:+.{d}f}" if signo else f"{x:.{d}f}"
-    return s.replace("-", "−").replace(".", ",")
+    return s.replace("-", "−")
 
 
 def p(x, placebo=False):
     s = f"{x:.3f}" if placebo or x < 0.01 else f"{x:.2f}"
-    return "p = " + s.replace(".", ",")
+    return "p = " + s
 
 
 def comp(u):
@@ -58,8 +63,8 @@ filas = [
     ("Base del IP sobre el tipo simulado (5.5)", reg("nominal", "base_ip_lbi"), reg("real", "base_ip_lbi"), "—", "—", "—"),
     ("Andalucía 2022: declarantes / base / base media (5.5)", cs55("sin reforma (5 %)"), "—", cs55("sin reforma (2 %)"),
      cs55("sin reforma (10 %)"), cs55("todas salvo MAD")),
-    ("Declaraciones de más de 601.000 € (6)", reg("nominal", "movilidad_n601"), reg("real", "movilidad_n601"), "—", "—", "—"),
-    ("Declaraciones de 150.000 a 601.000 € (6)", reg("nominal", "movilidad_n150"), reg("real", "movilidad_n150"), "—", "—", "—"),
+    ("Declaraciones de más de 601000 € (6)", reg("nominal", "movilidad_n601"), reg("real", "movilidad_n601"), "—", "—", "—"),
+    ("Declaraciones de 150000 a 601000 € (6)", reg("nominal", "movilidad_n150"), reg("real", "movilidad_n150"), "—", "—", "—"),
     ("Madrid 2022–2024: declarantes de renta alta (6)", cs6(C6, "MAD", "n601"), "—", "—", "—", cs6(A6, "MAD", "n601")),
     ("Madrid 2022–2024: base del ahorro (6)", cs6(C6, "MAD", "bi_ahorro601"), "—", "—", "—", cs6(A6, "MAD", "bi_ahorro601")),
     ("Andalucía 2022–2024: declarantes de renta alta (6)", cs6(C6, "AND", "n601"), "—", "—", "—", cs6(A6, "AND", "n601")),
@@ -71,10 +76,8 @@ print("**Cuadro C1. Resultados de comportamiento con otros supuestos**\n")
 print("| Resultado (apartado) | Central | Euros reales | Umbral del 2 % | Umbral del 10 % | Más donantes |")
 print("|---|---|---|---|---|---|")
 def fila_cuadro(celdas):
-    """En los cuadros, la revista pide punto decimal: se quitan los separadores de millares y la coma pasa a punto."""
-    t = "| " + " | ".join(celdas) + " |"
-    t = re.sub(r"(?<=\d)\.(?=\d{3}(?!\d))", "", t)
-    return re.sub(r"(?<=\d),(?=\d)", ".", t)
+    """Fila de cuadro (el formato de números lo aplica formato_cuadros al final)."""
+    return "| " + " | ".join(celdas) + " |"
 
 
 for f in filas:
@@ -133,3 +136,5 @@ print(f"\nDejar una fuera: la compensación se estima con las demás reformas de
       f"{n(W['literatura_tipo_medio_pp'], 2, False)} puntos), y la pérdida se aplica a la cuota tras la subida. La compensación "
       f"del cuadro 2 es la del primer año y recoge también el desplazamiento de bases entre comunidades.\n")
 print("Fuente: elaboración propia.")
+_RED.__exit__(None, None, None)
+sys.stdout.write(anchos(numeros(_BUF.getvalue())))   # punto decimal y anchos de columna (formato_cuadros)

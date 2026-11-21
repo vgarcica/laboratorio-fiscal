@@ -78,6 +78,11 @@ def _tabla(cabecera, lineas):
 
 
 def markdown() -> str:
+    from formato_cuadros import anchos, numeros   # anchos de columna proporcionales y formato de números
+    return anchos(numeros(_markdown()))
+
+
+def _markdown() -> str:
     fs = filas()
     cab = ["Comunidad"] + [str(a) for a in ANIOS]
     estatal_min = [_miles(ip.minimo_exento_estatal(a)) for a in ANIOS]

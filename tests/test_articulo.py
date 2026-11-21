@@ -164,7 +164,7 @@ def test_cierre_figuras_y_banda_por_remuestreo():
         assert s.count(f"![Figura {k}.") == 1
     assert "+72 a +91 (+65 a +103)" in s and "+88 a +109 (+79 a +123)" in s and "+84 a +87 (+76 a +99)" in s
     assert "rango intercuartílico" not in s.split("# Anexo C")[0] and "13 % al 31 %" in s and "17 % a cuatro años" in s
-    assert "2.096 M€" in s and "6.220 M€" in s and "# 7. Discusión y conclusiones" in s and "# 8." not in s
+    assert "2096 M€" in s and "6220 M€" in s and "# 7. Discusión y conclusiones" in s and "# 8." not in s
 
 
 @pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
@@ -177,8 +177,8 @@ def test_tasa_zucman_en_el_articulo():
     assert round(float(v["zucman_min"]), -1) == 2270 and round(float(v["zucman_max"]), -1) == 3470
     assert round(float(s_["total_meur"]), -1) == 5440 and round(float(z[("agregado", "0.02", "vig")]["zucman_meur"]), -1) == 1040
     t = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
-    for cifra in ("+2870 (+2270 a +3470) para el Estado; sin límite conjunto, +2020", "unos 2.870 M€", "unos 2.020 M€",
-                  "unos 5.440 M€", "538 personas", "190.700 M€", "2.700 M€", "5.200 M€", "1.040 M€", "Alcázar et al. (2026)"):
+    for cifra in ("+2870 (+2270 a +3470) para el Estado; sin límite conjunto, +2020", "unos 2870 M€", "unos 2020 M€",
+                  "unos 5440 M€", "538 personas", "190 700 M€", "2700 M€", "5200 M€", "1040 M€", "Alcázar et al. (2026)"):
         assert cifra in t, cifra
 
 
@@ -194,9 +194,9 @@ def test_quien_paga_y_limite_por_comunidad():
     assert p53.index("figuras/fig_limite_ccaa.png") < p53.index("Esa segunda parte se puede acotar")
     assert p53.index("figuras/fig_margen.png") < p53.index("**¿Quién lo paga?**") < p53.index("figuras/fig_quien_paga.png")
     v = {(r["medida"], r["grupo"]): float(r["meur"]) for r in csv.DictReader(open(RAIZ / "datos" / "quien_paga.csv", encoding="utf-8"))}
-    sl = [v[("sin_limite", g)] for g in ("0,01 % más rico", "0,09 % siguiente", "0,9 % siguiente")]
-    assert f"{100 * sl[0] / sum(sl):.0f} % en el 0,01 %" in s and f"{100 * sl[1] / sum(sl):.0f} % en el 0,09 %" in s
-    assert "(2.310 M€)" in s and "(1.080 M€)" in s and "24 M€ (figura 5)" in s and "216.645 declarantes" in s
+    sl = [v[("sin_limite", g)] for g in ("0,01 % más rico", "0,09 % siguiente", "0,9 % siguiente")]   # claves de datos/quien_paga.csv
+    assert f"{100 * sl[0] / sum(sl):.0f} % en el 0.01 %" in s and f"{100 * sl[1] / sum(sl):.0f} % en el 0.09 %" in s
+    assert "(2310 M€)" in s and "(1080 M€)" in s and "24 M€ (figura 5)" in s and "216 645 declarantes" in s
     L24 = {r["ccaa"]: float(r["delta_central"]) for r in csv.DictReader(open(RAIZ / "datos" / "limite_conjunto_cotas.csv", encoding="utf-8")) if r["anio"] == "2024"}
     assert 0.78 < (L24["MAD"] + L24["CAT"]) / sum(L24.values()) < 0.82 and "cuatro quintas partes del efecto total (figura 3)" in s
     assert "| INE, Estadística Continua de Población |" in s and "Instituto Nacional de Estadística." in s
