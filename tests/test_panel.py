@@ -441,7 +441,7 @@ def test_panel_tramos_nuevos_por_debajo(panel):
 def test_panel_ayudas_plegables_e_itsgf_en_historico():
     html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
     app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
-    assert html.count('class="ayuda plegable"') == 7 and html.count("data-ancla=") == 7
+    assert html.count('class="ayuda plegable"') == 8 and html.count("data-ancla=") == 8
     assert "p.plegable" in app and "'Más información'" in app and "aria-expanded" in app
     assert "H.imp === 'IP'" in app and 'class="itsgf"' in app and "Grandes Fortunas</text>" in app
     assert "para quitar o cambiar el tope" in app and "quien ya paga más no paga nada" not in app
@@ -582,3 +582,20 @@ def test_eff_renta_riqueza():
     for b in ("general", "ahorro"):
         assert 0 < v[(b, "parte_top_0.01")] < v[(b, "parte_top_0.1")] < v[(b, "parte_top_0.5")] < 1
     assert v[("ahorro", "parte_top_0.1")] > v[("general", "parte_top_0.1")]
+
+
+def test_patrimonio_en_cuatro_subbloques_y_zucman_plegada():
+    """Patrimonio: límite conjunto, Grandes Fortunas, tasa Zucman y normas autonómicas, en ese orden y separados; las
+    opciones de la tasa Zucman (umbral, base y fuente) solo se ven con tasa."""
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    pat = html.split('id="g-pat"')[1].split('id="g-suc"')[0]
+    t = [x.split("</h4>")[0].split(">")[-1] for x in pat.split('class="subt"')[1:]]
+    assert t == ["Límite conjunto con el IRPF", "Impuesto Temporal de Solidaridad de las Grandes Fortunas", "Tasa Zucman",
+                 "Normas autonómicas"]
+    assert pat.count('<section class="sub"') == 4 and 'id="p-zt-opc" hidden' in pat
+    assert pat.index('id="p-zt-opc"') < pat.index('id="p-zu"') < pat.index('id="p-zf"')
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert "$('p-zt-opc').hidden = !T;" in app
+    css = (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
+    assert ".subt{" in css and "text-transform:uppercase" in css.split(".subt{")[1].split("}")[0]
+    assert "text-transform:none" in css.split(".sub label,.sub .etq{")[1].split("}")[0]

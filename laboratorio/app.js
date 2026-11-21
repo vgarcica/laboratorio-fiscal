@@ -436,6 +436,7 @@ function balance() {
   $('p-zu').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zu));
   $('p-zf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === G.zf));
   $('p-zd').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === G.zd));
+  $('p-zt-opc').hidden = !T;                  // umbral, base y fuente: solo con tasa
   $('p-zt-n').textContent = !T ? 'Sin tasa. La propuesta de Zucman (2024) es un impuesto mínimo: quien tenga un patrimonio de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos de un porcentaje de su patrimonio abona la diferencia al Estado. A quien ya paga ese porcentaje o más, la tasa no le afecta.'
     : 'Quien tenga un patrimonio total, con los bienes exentos, de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de ' + (G.zd === 'exceso' ? 'la parte de su patrimonio que excede de ' + umb : 'todo su patrimonio') + ' abona la diferencia al Estado; a quien ya paga ese porcentaje o más, la tasa no le afecta. Exacta en los contribuyentes tipo; en la recaudación es una estimación, porque falta el IRPF de cada contribuyente, que solo está en los microdatos de la Agencia Tributaria.';
   $('p-rmax-n').textContent = G.lim === 'vig' ? 'Hoy la cuota de Patrimonio se rebaja hasta que, sumada a la del IRPF, no pase del 60 % de la base del IRPF, pero nunca más del 80 %. Pulsa «Eliminar» para quitar o cambiar el tope.'

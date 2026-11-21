@@ -143,6 +143,12 @@ td small{display:block;color:var(--tenue);font-size:11.5px}
 .seg.mini{display:inline-flex;flex-wrap:wrap;max-width:100%;margin:0 0 8px}.seg.mini button{flex:none;font-size:12.5px;padding:4px 10px;white-space:nowrap}
 details.plegada{margin:6px 0}details.plegada summary{cursor:pointer;font-size:13px;color:var(--tenue);list-style-position:outside}details.plegada summary::marker{color:var(--ccaa)}details.plegada[open] summary{margin-bottom:4px}
 input[type=range]:disabled{opacity:.5;cursor:not-allowed}
+/* subbloques del Patrimonio: título en mayúsculas, opciones en minúsculas, separador entre bloques */
+.sub{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--linea);padding-top:14px;margin-top:4px}
+.sub:first-child{border-top:0;padding-top:0;margin-top:0}
+.subt{font-family:var(--f-titulo);font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta);margin:0}
+.sub label,.sub .etq{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:500;color:var(--tinta)}
+#p-zt-opc{display:flex;flex-direction:column;gap:4px}#p-zt-opc[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -196,22 +202,14 @@ input[type=range]:disabled{opacity:.5;cursor:not-allowed}
       </div></div>
 
     <div class="grupo" id="g-pat">
-      <p class="ayuda">Impuesto estatal armonizado sobre el patrimonio. <b>Los tramos y tipos de partida son los del Impuesto de Grandes Fortunas vigente</b> (Ley 38/2022): 1,7 % desde 3,7 M€ de patrimonio sujeto, 2,1 % desde 6,0 M€ y 3,5 % desde 11,4 M€, es decir, desde 3, 5,3 y 10,7 M€ tras su mínimo exento de 700.000 €. Es el nivel que hoy rige como mínimo en toda España: se paga la diferencia con lo pagado a la comunidad.</p>
-      <div><span class="etq">Límite conjunto con el IRPF</span>
+      <section class="sub"><h4 class="subt">Límite conjunto con el IRPF</h4>
         <div class="seg" id="p-lim"><button type="button" data-v="vig" aria-pressed="true">Vigente</button><button type="button" data-v="sin" aria-pressed="false">Eliminar</button></div>
         <div class="ctl" id="p-rmax-b" style="margin-top:10px"><div class="cab"><label for="p-rmax" style="margin:0">Rebaja máxima de la cuota de Patrimonio</label><output id="p-rmax-o"></output></div>
           <input type="range" id="p-rmax" min="0" max="90" step="5" value="80" disabled>
           <p class="ayuda plegable" data-ancla='label[for="p-rmax"]' id="p-rmax-n"></p></div>
-        </div>
-      <div class="ctl" id="p-zt-b" style="margin-top:10px"><span class="etq">Tasa Zucman: impuesto mínimo sobre el patrimonio</span>
-          <div class="seg mini" id="p-zt" role="group" aria-label="Tipo mínimo de la tasa Zucman"><button type="button" data-v="0" aria-pressed="true">No</button><button type="button" data-v="0.01" aria-pressed="false">1 %</button><button type="button" data-v="0.02" aria-pressed="false">2 %</button><button type="button" data-v="0.03" aria-pressed="false">3 %</button><button type="button" data-v="0.04" aria-pressed="false">4 %</button></div>
-          <span class="etq" style="margin-top:8px">A partir de un patrimonio de</span>
-          <div class="seg mini" id="p-zu" role="group" aria-label="Umbral de la tasa Zucman"><button type="button" data-v="10000000" aria-pressed="false">10 M€</button><button type="button" data-v="30000000" aria-pressed="false">30 M€</button><button type="button" data-v="50000000" aria-pressed="false">50 M€</button><button type="button" data-v="100000000" aria-pressed="true">100 M€</button></div>
-          <span class="etq" style="margin-top:8px">Se aplica a</span>
-          <div class="seg mini" id="p-zd" role="group" aria-label="Base de la tasa Zucman"><button type="button" data-v="todo" aria-pressed="true">Todo el patrimonio</button><button type="button" data-v="exceso" aria-pressed="false">Solo el exceso</button></div>
-          <span class="etq" style="margin-top:8px">Patrimonio de las grandes fortunas</span>
-          <div class="seg mini" id="p-zf" role="group" aria-label="Fuente del patrimonio de la tasa Zucman"><button type="button" data-v="micro" aria-pressed="true">Microdatos AEAT</button><button type="button" data-v="agregado" aria-pressed="false">Agregado (cota baja)</button><button type="button" data-v="mercado" aria-pressed="false">Mercado (Forbes)</button></div>
-          <p class="ayuda plegable" data-ancla="#p-zt-b > .etq" id="p-zt-n"></p></div>
+      </section>
+      <section class="sub"><h4 class="subt" id="p-it-t">Impuesto Temporal de Solidaridad de las Grandes Fortunas</h4>
+      <p class="ayuda plegable" data-ancla="#p-it-t">Impuesto estatal armonizado sobre el patrimonio. <b>Los tramos y tipos de partida son los del Impuesto de Grandes Fortunas vigente</b> (Ley 38/2022): 1,7 % desde 3,7 M€ de patrimonio sujeto, 2,1 % desde 6,0 M€ y 3,5 % desde 11,4 M€, es decir, desde 3, 5,3 y 10,7 M€ tras su mínimo exento de 700.000 €. Es el nivel que hoy rige como mínimo en toda España: se paga la diferencia con lo pagado a la comunidad.</p>
       <div class="ctl"><div class="cab"><label for="p-min" style="margin:0">Patrimonio a partir del cual se paga</label><output id="p-min-o"></output></div>
         <input type="range" id="p-min" min="0.1" max="4" step="0.1" value="3.7"></div>
       <div class="ctl"><div class="cab"><label for="p-top" style="margin:0">Tipo marginal máximo</label><output id="p-top-o"></output></div>
@@ -219,15 +217,29 @@ input[type=range]:disabled{opacity:.5;cursor:not-allowed}
       <div class="ctl"><div class="cab"><label for="p-k" style="margin:0">Número de tramos</label><output id="p-k-o"></output></div>
         <input type="range" id="p-k" min="1" max="8" step="1" value="3"></div>
       <table class="tramos"><thead><tr><th>Desde (M€)</th><th>Tipo (%)</th></tr></thead><tbody id="p-tabla"></tbody></table>
-      <div><span class="etq" id="u-etq">Normas autonómicas, las 15 comunidades a la vez</span>
+      </section>
+      <section class="sub" id="p-zt-b"><h4 class="subt">Tasa Zucman</h4>
+          <span class="etq">Impuesto mínimo sobre el patrimonio</span>
+          <div class="seg mini" id="p-zt" role="group" aria-label="Tipo mínimo de la tasa Zucman"><button type="button" data-v="0" aria-pressed="true">No</button><button type="button" data-v="0.01" aria-pressed="false">1 %</button><button type="button" data-v="0.02" aria-pressed="false">2 %</button><button type="button" data-v="0.03" aria-pressed="false">3 %</button><button type="button" data-v="0.04" aria-pressed="false">4 %</button></div>
+          <div id="p-zt-opc" hidden>
+          <span class="etq" style="margin-top:8px">A partir de un patrimonio de</span>
+          <div class="seg mini" id="p-zu" role="group" aria-label="Umbral de la tasa Zucman"><button type="button" data-v="10000000" aria-pressed="false">10 M€</button><button type="button" data-v="30000000" aria-pressed="false">30 M€</button><button type="button" data-v="50000000" aria-pressed="false">50 M€</button><button type="button" data-v="100000000" aria-pressed="true">100 M€</button></div>
+          <span class="etq" style="margin-top:8px">Se aplica a</span>
+          <div class="seg mini" id="p-zd" role="group" aria-label="Base de la tasa Zucman"><button type="button" data-v="todo" aria-pressed="true">Todo el patrimonio</button><button type="button" data-v="exceso" aria-pressed="false">Solo el exceso</button></div>
+          <span class="etq" style="margin-top:8px">Patrimonio de las grandes fortunas</span>
+          <div class="seg mini" id="p-zf" role="group" aria-label="Fuente del patrimonio de la tasa Zucman"><button type="button" data-v="micro" aria-pressed="true">Microdatos AEAT</button><button type="button" data-v="agregado" aria-pressed="false">Agregado (cota baja)</button><button type="button" data-v="mercado" aria-pressed="false">Mercado (Forbes)</button></div>
+          </div>
+          <p class="ayuda plegable" data-ancla="#p-zt-b > .subt" id="p-zt-n"></p></section>
+      <section class="sub"><h4 class="subt" id="u-etq">Normas autonómicas</h4>
+        <span class="etq">Las 15 comunidades a la vez</span>
         <div class="ctl"><div class="cab"><label for="u-tar" style="margin:0">Tarifas autonómicas</label><output id="u-tar-o"></output></div>
           <input type="range" id="u-tar" min="-30" max="30" step="1" value="0"></div>
         <div class="ctl"><div class="cab"><label for="u-min" style="margin:0">Mínimo exento</label><output id="u-min-o"></output></div>
           <input type="range" id="u-min" min="-300" max="300" step="50" value="0"></div>
         <label class="conm"><input type="checkbox" id="u-bon"> Suprimir las bonificaciones generales</label>
-        <p class="ayuda plegable" data-ancla="#u-etq">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Suprimir las bonificaciones deja a cada comunidad su propia tarifa y su mínimo: Madrid, por ejemplo, cobraría su tarifa entera. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p></div>
+        <p class="ayuda plegable" data-ancla="#u-etq">Cambian los tipos, el mínimo exento o la bonificación de cada comunidad sobre su norma de 2024. Suprimir las bonificaciones deja a cada comunidad su propia tarifa y su mínimo: Madrid, por ejemplo, cobraría su tarifa entera. Con el límite conjunto vigente el resultado es un intervalo, porque el límite puede absorber parte de una subida.</p>
       <div><label class="conm" id="p-arm-l"><input type="checkbox" id="p-arm"> Armonización completa del impuesto autonómico</label>
-        <p class="ayuda plegable" data-ancla="#p-arm-l">Además de suprimir las bonificaciones, pone como suelo la tarifa y el mínimo exento estatales del Impuesto sobre el Patrimonio: cada contribuyente paga la mayor de dos cuotas, la de su comunidad (con las palancas de arriba) o la estatal. Afecta a quien tiene una norma propia más baja que la estatal en algún tramo, como Illes Balears y Región de Murcia (mínimo exento de 3 y 3,7 M€). Lo sigue recaudando la comunidad.</p></div>
+        <p class="ayuda plegable" data-ancla="#p-arm-l">Además de suprimir las bonificaciones, pone como suelo la tarifa y el mínimo exento estatales del Impuesto sobre el Patrimonio: cada contribuyente paga la mayor de dos cuotas, la de su comunidad (con las palancas de arriba) o la estatal. Afecta a quien tiene una norma propia más baja que la estatal en algún tramo, como Illes Balears y Región de Murcia (mínimo exento de 3 y 3,7 M€). Lo sigue recaudando la comunidad.</p></div></section>
       <button type="button" class="boton" id="p-vig">Volver a la norma vigente</button>
     </div>
 
@@ -796,6 +808,7 @@ function balance() {
   $('p-zu').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === G.zu));
   $('p-zf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === G.zf));
   $('p-zd').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === G.zd));
+  $('p-zt-opc').hidden = !T;                  // umbral, base y fuente: solo con tasa
   $('p-zt-n').textContent = !T ? 'Sin tasa. La propuesta de Zucman (2024) es un impuesto mínimo: quien tenga un patrimonio de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos de un porcentaje de su patrimonio abona la diferencia al Estado. A quien ya paga ese porcentaje o más, la tasa no le afecta.'
     : 'Quien tenga un patrimonio total, con los bienes exentos, de ' + umb + ' o más y pague entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de ' + (G.zd === 'exceso' ? 'la parte de su patrimonio que excede de ' + umb : 'todo su patrimonio') + ' abona la diferencia al Estado; a quien ya paga ese porcentaje o más, la tasa no le afecta. Exacta en los contribuyentes tipo; en la recaudación es una estimación, porque falta el IRPF de cada contribuyente, que solo está en los microdatos de la Agencia Tributaria.';
   $('p-rmax-n').textContent = G.lim === 'vig' ? 'Hoy la cuota de Patrimonio se rebaja hasta que, sumada a la del IRPF, no pase del 60 % de la base del IRPF, pero nunca más del 80 %. Pulsa «Eliminar» para quitar o cambiar el tope.'
