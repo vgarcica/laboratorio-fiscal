@@ -34,6 +34,11 @@ for (const zf of ['micro', 'agregado']) for (const zt of [0.02, 0.03]) for (cons
   filas.push([`minimo_${100 * zt}pc_100M`, zf, zt, 1e8, lim, tot().toFixed(1), zuc().toFixed(1), Math.min(...r).toFixed(1), Math.max(...r).toFixed(1), n.toFixed(0)]);
 }
 run("G.zt = 0; G.lim = 'sin'"); filas.push(['sin_limite', '-', 0, 0, 'sin', tot().toFixed(1), 0, 0, 0, 0]);
+// armonización completa (con el límite conjunto vigente), sola y con el mínimo del 2 % desde 100 M€ (figura 4)
+run("G.lim = 'vig'; G.zt = 0; G.arm = true"); filas.push(['armonizacion', '-', 0, 0, 'vig', tot().toFixed(1), 0, 0, 0, 0]);
+run("G.zf = 'micro'; G.zt = 0.02; G.zu = 1e8"); { const r = rep(), n = run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).nz, 0)');
+  filas.push(['armonizacion_minimo_2pc_100M', 'micro', 0.02, 1e8, 'vig', tot().toFixed(1), zuc().toFixed(1), Math.min(...r).toFixed(1), Math.max(...r).toFixed(1), n.toFixed(0)]); }
+run('G.zt = 0; G.arm = false');
 run("G.lim = 'vig'; G.zf = 'micro'");
 fs.writeFileSync(path.join(__dirname, '..', 'datos', 'zucman_escenarios.csv'), filas.map(f => f.join(',')).join('\n') + '\n');
 console.log(filas.map(f => f.join(',')).join('\n'));

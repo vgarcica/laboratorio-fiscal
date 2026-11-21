@@ -107,34 +107,35 @@ sm = lambda k: sum(float(r[k]) for r in A)                     # noqa: E731
 hoy = sm("hoy_ccaa") + sm("hoy_estado")
 lim = sum(float(r["delta_central"]) for r in L); lim_i = sum(float(r["cota_inf"]) for r in L); lim_s = sum(float(r["cota_sup"]) for r in L)
 # tasa Zucman (herramientas/zucman_cifras.js): mínimo del 2 % desde 100 M€ con el patrimonio de los microdatos de la AEAT
-Z = {(r["fuente"], r["tipo"], r["limite"]): r for r in R("zucman_escenarios.csv")}
+Z = {(r["fuente"], r["tipo"], r["limite"]): r for r in R("zucman_escenarios.csv") if r["escenario"].startswith("minimo_")}
 zv, zs = Z[("micro", "0.02", "vig")], Z[("micro", "0.02", "sin")]
-barras = [("Norma vigente", 0, None),
-          ("Sin bonificaciones", sm("sinbon_ccaa") + sm("sinbon_estado") - hoy, None),
-          ("Armonización completa\n(tarifa y mínimo estatales\ncomo suelo, sin bonificaciones)", sm("arm_ccaa") + sm("arm_estado") - hoy, None),
-          ("Impuesto mínimo del 2 %\ndesde 100 M€ (Zucman)", float(zv["zucman_meur"]),
-           (float(zv["zucman_meur"]) - float(zv["zucman_min"]), float(zv["zucman_max"]) - float(zv["zucman_meur"]))),
-          ("Sin límite conjunto", lim, (lim - lim_i, lim_s - lim)),
-          ("Sin límite conjunto e impuesto\nmínimo del 2 % desde 100 M€", float(zs["total_meur"]), None),
-          ("Armonización completa\ny sin límite conjunto", sm("arm_sin_ccaa") + sm("arm_sin_estado") - hoy, None)]
-fig, ax = plt.subplots(figsize=(6.6, 4.1))
+za = next(r for r in R("zucman_escenarios.csv") if r["escenario"] == "armonizacion_minimo_2pc_100M")
+arm = sm("arm_ccaa") + sm("arm_estado") - hoy
+# (etiqueta, efecto total, parte del impuesto mínimo): de menor a mayor efecto, la mayor abajo. Sin bandas: las
+# combinaciones no tienen intervalo propio; los de la supresión del límite y del mínimo solo están en el texto.
+barras = [("Norma vigente", 0, 0),
+          ("Sin bonificaciones", sm("sinbon_ccaa") + sm("sinbon_estado") - hoy, 0),
+          ("Armonización completa\n(tarifa y mínimo estatales\ncomo suelo, sin bonificaciones)", arm, 0),
+          ("Impuesto mínimo del 2 %\ndesde 100 M€ (Zucman)", float(zv["zucman_meur"]), float(zv["zucman_meur"])),
+          ("Sin límite conjunto", lim, 0),
+          ("Armonización completa e impuesto\nmínimo del 2 % desde 100 M€", float(za["total_meur"]), float(za["total_meur"]) - arm),
+          ("Armonización completa\ny sin límite conjunto", sm("arm_sin_ccaa") + sm("arm_sin_estado") - hoy, 0),
+          ("Sin límite conjunto e impuesto\nmínimo del 2 % desde 100 M€", float(zs["total_meur"]), float(zs["total_meur"]) - lim)]
+barras.sort(key=lambda b: b[1])
+fig, ax = plt.subplots(figsize=(6.6, 4.4))
 y = list(range(len(barras)))[::-1]
 ax.barh(y, [hoy] * len(barras), color="#0c6b6b", height=.6, label="Recaudación con la norma vigente (simulada; la observada es de 2.104 M€)")
-# parte de la tasa Zucman (rayada): toda la barra del mínimo solo; en la combinada, lo que añade sobre la supresión del límite
-_zz = {i: (b[1] if "Zucman" in b[0] else b[1] - lim if "e impuesto" in b[0] else 0) for i, b in enumerate(barras)}
-ax.barh(y, [b[1] - _zz[i] for i, b in enumerate(barras)], left=hoy, color="#b8730a", height=.6, label="Recaudación adicional: efecto mecánico, con el modelo de este artículo")
-_k = [i for i in range(len(barras)) if _zz[i] > 0]
-ax.barh([y[i] for i in _k], [_zz[i] for i in _k], left=[hoy + barras[i][1] - _zz[i] for i in _k], color="#f3dfb8",
+ax.barh(y, [b[1] - b[2] for b in barras], left=hoy, color="#b8730a", height=.6, label="Recaudación adicional: efecto mecánico, con el modelo de este artículo")
+_k = [i for i, b in enumerate(barras) if b[2] > 0]
+ax.barh([y[i] for i in _k], [barras[i][2] for i in _k], left=[hoy + barras[i][1] - barras[i][2] for i in _k], color="#f3dfb8",
         edgecolor="#b8730a", hatch="////", lw=.8, height=.6,
         label="Impuesto mínimo: 2 % de todo el patrimonio, incluidos los exentos, de los microdatos de la AEAT\n(Alcázar et al., 2026), menos lo que ya se paga de IRPF, IP e ITSGF")
-for yy, (t, d, e) in zip(y, barras):
-    if e: ax.errorbar(hoy + d, yy, xerr=[[e[0]], [e[1]]], color="#17212b", lw=.9, capsize=3)
-    tot = hoy + d + (e[1] if e else 0)
-    ax.text(tot + 80, yy, (f"+{d:,.0f}".replace(",", ".") if d else f"{hoy:,.0f}".replace(",", ".")) + " M€", va="center", fontsize=7.5)
+for yy, (t, d, _) in zip(y, barras):
+    ax.text(hoy + d + 80, yy, (f"+{d:,.0f}".replace(",", ".") if d else f"{hoy:,.0f}".replace(",", ".")) + " M€", va="center", fontsize=7.5)
 ax.set_yticks(y); ax.set_yticklabels([b[0] for b in barras], fontsize=7.5); ax.tick_params(axis="x", labelsize=7)
 ax.set_xlim(0, 8700); ax.set_xlabel("M€ (2024)", fontsize=8); ax.set_axisbelow(True)
 fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=1, frameon=False, fontsize=6.5)
-fig.tight_layout(rect=(0, 0.16, 1, 1)); fig.savefig(OUT + "fig_margen.png"); plt.close(fig)
+fig.tight_layout(rect=(0, 0.15, 1, 1)); fig.savefig(OUT + "fig_margen.png"); plt.close(fig)
 print("margen 2024:", round(hoy), [round(b[1]) for b in barras], "cotas límite", round(lim_i), round(lim_s))
 
 # Figura 4: Sucesiones, recaudación observada y simulada (escalada)

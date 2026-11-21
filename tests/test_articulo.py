@@ -171,7 +171,7 @@ def test_cierre_figuras_y_banda_por_remuestreo():
 def test_tasa_zucman_en_el_articulo():
     """Cuadro 2, apartado 5.3 y figura 3: las cifras salen de datos/zucman_escenarios.csv (herramientas/zucman_cifras.js)."""
     import csv
-    z = {(r["fuente"], r["tipo"], r["limite"]): r for r in csv.DictReader(open(RAIZ / "datos" / "zucman_escenarios.csv", encoding="utf-8"))}
+    z = {(r["fuente"], r["tipo"], r["limite"]): r for r in csv.DictReader(open(RAIZ / "datos" / "zucman_escenarios.csv", encoding="utf-8")) if r["escenario"].startswith("minimo_")}
     v, s_ = z[("micro", "0.02", "vig")], z[("micro", "0.02", "sin")]
     assert round(float(v["zucman_meur"]), -1) == 2870 and round(float(s_["zucman_meur"]), -1) == 2020
     assert round(float(v["zucman_min"]), -1) == 2270 and round(float(v["zucman_max"]), -1) == 3470
