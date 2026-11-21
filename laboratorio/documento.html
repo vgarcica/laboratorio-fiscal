@@ -481,24 +481,30 @@ imponible excluye los bienes exentos, algunos titulares de empresas
 familiares estarían en un grupo más alto con su patrimonio total.
 <em>IRPF</em> (aproximación, solo en el panel): no se publican a la vez
 la renta y el patrimonio de cada persona. Una cópula gaussiana entre el
-puesto en renta y el puesto en riqueza da, para cada nivel de base del
-ahorro o general, la probabilidad de estar en cada grupo de riqueza. Su
-único parámetro, la correlación (0,69), se calibra para que los
-declarantes del Patrimonio declaren la base del IRPF que la AEAT publica
-para ellos (44.218 M€ en 2024: casilla 030 por comunidad más la parte de
-las ganancias del ahorro, casilla 032, en la proporción nacional). Un
-solo parámetro sirve para el trabajo y el ahorro, porque la AEAT solo
-publica la base total de esos declarantes. Es la parte más incierta: en
-una subida de 2 puntos del ahorro, el 1 % más rico pagaría el 40 % con
-la correlación calibrada, el 21 % con 0,5 y el 58 % con 0,85; si la
-renta del ahorro está más ligada a la riqueza que la del trabajo, la
-parte de la cúspide es mayor. Con microdatos que unan renta y patrimonio
-(el Panel de Hogares de la AEAT y el IEF, o la Encuesta Financiera de
-las Familias) se podría estimar la relación por separado para cada tipo
-de renta. <em>Sucesiones</em> (aproximación): cada heredero cuenta en el
-grupo al que llegaría solo con su herencia (base imponible); con los
-datos públicos solo se conocen los umbrales del 0,01 % y del 0,1 %, de
-la distribución del Patrimonio, y el resto del cambio queda sin asignar.
+puesto en renta y el puesto en riqueza da, para cada nivel de base, la
+probabilidad de estar en cada grupo de riqueza, con una correlación para
+la base general (0,66) y otra para la del ahorro (0,72). La Encuesta
+Financiera de las Familias de 2022 del Banco de España (microdatos,
+cinco imputaciones; renta de 2021 y riqueza neta repartidas por igual
+entre los adultos del hogar; <code>motor/eff_renta_riqueza.py</code>) da
+la parte de cada renta que recibe el 10 % de adultos más rico: el 20 %
+de la que va a la base general (trabajo, pensiones, actividades y
+alquileres) y el 52 % de la que va a la del ahorro (intereses,
+dividendos y plusvalías). Calibradas solo con la encuesta, las
+correlaciones serían 0,35 y 0,45, y los declarantes del Patrimonio
+tendrían 16.522 M€ de base del IRPF, frente a los 44.218 M€ que publica
+la AEAT para ellos (casilla 030 por comunidad más la parte de las
+ganancias del ahorro, casilla 032, en la proporción nacional): la
+encuesta recoge mal la cúspide. Por eso de la EFF se toma solo la
+diferencia entre las dos bases (en la escala z de Fisher) y el nivel se
+fija con el dato fiscal. Es la parte más incierta: en una subida de 2
+puntos del ahorro, el 1 % más rico pagaría el 44 % con esta regla y el
+16 % con las correlaciones de la encuesta sola. Con los microdatos del
+Panel de Hogares (AEAT, IEF e INE) se podría medir directamente.
+<em>Sucesiones</em> (aproximación): cada heredero cuenta en el grupo al
+que llegaría solo con su herencia (base imponible); con los datos
+públicos solo se conocen los umbrales del 0,01 % y del 0,1 %, de la
+distribución del Patrimonio, y el resto del cambio queda sin asignar.
 Con la escala estatal como mínimo al 100 %, unas cuatro quintas partes
 quedan sin asignar.</p>
 <h1 id="respuesta-de-los-contribuyentes">6. Respuesta de los
@@ -555,6 +561,16 @@ qué</h1>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Patrimonio de quien hoy no declara (al bajar el mínimo exento o el
+primer tramo estatal, el panel avisa de que la cifra es una cota
+baja)</td>
+<td>La distribución del patrimonio por debajo del mínimo exento por
+comunidad. La EFF la da para España, pero no por comunidad ni en base
+imponible del impuesto (sin vivienda habitual ni bienes exentos); el
+Panel de Hogares, con los bienes inmuebles y financieros de cada hogar,
+permitiría hacerlo</td>
+</tr>
 <tr>
 <td>Tasa Zucman exacta (en el panel, estimada)</td>
 <td>El IRPF y el patrimonio de cada contribuyente a la vez, incluidos
@@ -617,7 +633,7 @@ ampliación.</figcaption>
 <h1 id="reproducibilidad">9. Reproducibilidad</h1>
 <p>Todo el cálculo está en código abierto (Python, sin servicios
 externos): motor, parámetros con su fuente normativa, datos derivados y
-673 pruebas automáticas. Una de ellas ejecuta el código del panel y
+675 pruebas automáticas. Una de ellas ejecuta el código del panel y
 comprueba que da las mismas cifras que el motor. El repositorio público
 y su DOI se añadirán aquí cuando estén disponibles.</p>
 <h1 id="referencias">Referencias</h1>

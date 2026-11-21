@@ -1,0 +1,9 @@
+base,medida,valor,minimo_imputaciones,maximo_imputaciones
+general,parte_top_0.01,0.031,0.0293,0.0327
+general,parte_top_0.1,0.2006,0.1993,0.2016
+general,parte_top_0.5,0.6564,0.6553,0.6568
+general,rho_rangos,0.5276,0.5268,0.5282
+ahorro,parte_top_0.01,0.1321,0.1226,0.1464
+ahorro,parte_top_0.1,0.5199,0.4966,0.5359
+ahorro,parte_top_0.5,0.9334,0.9309,0.9364
+ahorro,rho_rangos,0.3186,0.3177,0.3197

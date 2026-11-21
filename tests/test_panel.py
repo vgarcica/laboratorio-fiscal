@@ -514,7 +514,11 @@ def test_panel_quien_paga_por_grupos_de_riqueza(panel):
     todos los grupos; de Sucesiones solo se asigna la cúspide y el resto queda sin asignar."""
     d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))["qp"]
     assert d["adultos"] == 40021893 and d["n_ip"] == 216645
-    assert 0.5 < d["rho"] < 0.9 and d["ccaa_ip"] == pytest.approx(d["objetivo_meur"], rel=1e-3)
+    assert 0.5 < d["rho_tra"] < d["rho_aho"] < 0.9 and d["ccaa_ip"] == pytest.approx(d["objetivo_meur"], rel=1e-3)
+    e = d["eff"]                                   # EFF 2022: el ahorro, más ligado a la riqueza; la cúspide, mal recogida
+    assert e["rho_tra"] < e["rho_aho"] and e["partes"]["ahorro"]["0.1"] > 2 * e["partes"]["general"]["0.1"]
+    assert e["ip_meur"] < 0.5 * d["objetivo_meur"]
+    assert d["partes"]["ahorro"]["0.1"] > d["partes"]["general"]["0.1"]
     q = panel["qp"]
     s = q["sin_limite"]
     assert sum(s["pat"]) == pytest.approx(s["tot"]["pat"], rel=1e-6) and s["tot"]["pat"] == pytest.approx(3412, abs=5)
@@ -556,3 +560,18 @@ def test_quien_paga_por_defecto_1_9_40_50():
     assert "qg: 'piketty'" in app
     sel = cuerpo.split('id="g-qg"')[1].split("</div>")[0]
     assert sel.index('data-v="piketty" aria-pressed="true"') < sel.index('data-v="cuspide" aria-pressed="false"')
+
+
+def test_panel_aviso_de_quien_no_declara(panel):
+    """Si la reforma grava por debajo del mínimo exento vigente, el balance avisa de que falta quien hoy no declara."""
+    n = panel["nodecl"]
+    assert not n["defecto"] and "Infravalorado" in n["minimo"] and "cota baja" in n["minimo"] and n["tabla"]
+
+
+def test_eff_renta_riqueza():
+    """datos/eff_renta_riqueza.csv (motor.eff_renta_riqueza, EFF 2022): parte de cada renta del 1, 10 y 50 % más rico."""
+    import csv
+    v = {(r["base"], r["medida"]): float(r["valor"]) for r in csv.DictReader(open(RAIZ / "datos" / "eff_renta_riqueza.csv", encoding="utf-8"))}
+    for b in ("general", "ahorro"):
+        assert 0 < v[(b, "parte_top_0.01")] < v[(b, "parte_top_0.1")] < v[(b, "parte_top_0.5")] < 1
+    assert v[("ahorro", "parte_top_0.1")] > v[("general", "parte_top_0.1")]

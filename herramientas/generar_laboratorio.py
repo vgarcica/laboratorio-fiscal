@@ -227,10 +227,14 @@ except AH.FaltanDatos as e:
 # ---------- 3 quinquies. Quién paga por grupos de riqueza de los adultos
 # Adultos (18 o más) de las 15 comunidades a 1/1/2025 (INE, tabla 56940): definen el 1 %, el 0,1 % y el 0,01 %.
 _adultos = sum(int(r["poblacion_18_o_mas"]) for r in csv.DictReader(open("datos/poblacion_adulta_ccaa.csv", encoding="utf-8")))
-# IRPF: no hay datos conjuntos de renta y riqueza. Regla aproximada (solo para el panel): cópula gaussiana entre el
-# puesto en riqueza y el puesto en renta de los adultos, con un único rho calibrado para que los declarantes del
-# Patrimonio (los más ricos: tantos como declaran) declaren la base del IRPF que publica la AEAT para ellos (2024:
-# casilla 030 por comunidad, más la parte de ganancias del ahorro de la casilla 032, nacional, en la misma proporción).
+# IRPF: no hay datos fiscales conjuntos de renta y riqueza. Regla aproximada (solo para el panel): cópula gaussiana
+# entre el puesto en riqueza y el puesto en renta de los adultos, con una correlación para la base general y otra para la
+# del ahorro. La EFF 2022 (motor.eff_renta_riqueza, datos/eff_renta_riqueza.csv) da la parte de cada renta que tiene el
+# 10 % más rico; calibradas solo con ella, las correlaciones dejan a los declarantes del Patrimonio con mucha menos base
+# del IRPF de la que publica la AEAT (la encuesta recoge mal la cúspide). Por eso de la EFF se toma solo la diferencia
+# entre las dos bases (en la escala z de Fisher), y el nivel se fija con el dato fiscal: los declarantes del Patrimonio
+# (los más ricos: tantos como declaran) declaran la base del IRPF que publica la AEAT para ellos (2024: casilla 030 por
+# comunidad, más la parte de ganancias del ahorro de la casilla 032, nacional, en la misma proporción).
 def _calibrar_rho():
     from scipy.stats import norm
     from scipy.optimize import brentq
@@ -245,15 +249,26 @@ def _calibrar_rho():
         ceros = max(0.0, _adultos - w.sum())
         v = (ceros + np.cumsum(w) - w / 2) / _adultos
         return w, b, norm.ppf(np.clip(v, 1e-9, 1 - 1e-9))
-    G_ = [puntos(out["tra"]), puntos(out["aho"])]
-    zq = norm.ppf(1 - q)
-    def esperado(rho):
-        s_ = np.sqrt(1 - rho ** 2)
-        return sum(float((w * b * norm.sf((zq - rho * z) / s_)).sum()) for w, b, z in G_)
-    rho = brentq(lambda r: esperado(r) - objetivo, 0.0, 0.999)
-    return dict(adultos=_adultos, n_ip=round(n_ip), rho=round(rho, 4), objetivo_meur=round(objetivo / 1e6, 1),
-                ccaa_ip=round(esperado(rho) / 1e6, 1))
-out["qp"] = _calibrar_rho() if out.get("tra") and out.get("aho") else dict(adultos=_adultos, rho=None)
+    G_ = dict(general=puntos(out["tra"]), ahorro=puntos(out["aho"]))
+    def arriba(k, rho, qq):                                         # base k que tienen los qq más ricos
+        w, b, z = G_[k]; s_ = np.sqrt(1 - rho ** 2)
+        return float((w * b * norm.sf((norm.ppf(1 - qq) - rho * z) / s_)).sum())
+    tot = {k: float((G_[k][0] * G_[k][1]).sum()) for k in G_}
+    eff = {(r["base"], r["medida"]): float(r["valor"]) for r in csv.DictReader(open("datos/eff_renta_riqueza.csv", encoding="utf-8"))}
+    r_eff = {k: brentq(lambda r: arriba(k, r, 0.1) / tot[k] - eff[(k, "parte_top_0.1")], -0.99, 0.999) for k in G_}
+    dz = math.atanh(r_eff["ahorro"]) - math.atanh(r_eff["general"])
+    par = lambda r: (r, math.tanh(math.atanh(r) + dz))              # noqa: E731
+    esperado = lambda r: arriba("general", par(r)[0], q) + arriba("ahorro", par(r)[1], q)   # noqa: E731
+    rt = brentq(lambda r: esperado(r) - objetivo, 0.0, 0.99); ra = par(rt)[1]
+    partes = lambda rg, rh: {k: {f"{qq:g}": round(arriba(k, (rg, rh)[i], qq) / tot[k], 3) for qq in (0.01, 0.1, 0.5)}   # noqa: E731
+                             for i, k in enumerate(("general", "ahorro"))}
+    return dict(adultos=_adultos, n_ip=round(n_ip), rho_tra=round(rt, 4), rho_aho=round(ra, 4),
+                objetivo_meur=round(objetivo / 1e6, 1), ccaa_ip=round(esperado(rt) / 1e6, 1),
+                eff=dict(rho_tra=round(r_eff["general"], 4), rho_aho=round(r_eff["ahorro"], 4),
+                         ip_meur=round((arriba("general", r_eff["general"], q) + arriba("ahorro", r_eff["ahorro"], q)) / 1e6, 1),
+                         partes={k: {qq: eff[(k, f"parte_top_{qq}")] for qq in ("0.01", "0.1", "0.5")} for k in G_}),
+                partes=partes(rt, ra))
+out["qp"] = _calibrar_rho() if out.get("tra") and out.get("aho") else dict(adultos=_adultos, rho_tra=None, rho_aho=None)
 print("quién paga:", out["qp"])
 
 # ---------- 4. Sucesiones: herederos de 2023 del modelo v2 (motor.sucesiones_plantilla: plantilla de Cataluña 2023,

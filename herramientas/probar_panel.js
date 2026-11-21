@@ -136,6 +136,11 @@ run("G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
   run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e8; G.zf = 'micro'; G.zd = 'todo'"); out.qp.zucman = qp('cuspide'); run("G.zt = 0");
   el('k-pts').value = 2; el('s-niv').value = 100; out.qp.irpf_isd = qp('piketty'); el('k-pts').value = 0; el('s-niv').value = 0;
   run('balance()'); out.qp.html = el('g-qp').innerHTML.slice(0, 400); out.qp.nota = el('g-qp-n').innerHTML; }
+// quien no declara: aviso si la reforma grava por debajo del mínimo exento vigente
+run("G.resp = false; G.lim = 'vig'; G.zt = 0"); run('balance()'); out.nodecl = { defecto: el('g-split').innerHTML.includes('Infravalorado') };
+run('G.au.min = -300'); run('balance()'); out.nodecl.minimo = el('g-split').innerHTML; run('G.au.min = 0');
+run('G.tabla = [[0.1, 0.5], [3.7, 1.7], [6.04799803, 2.1], [11.39599606, 3.5]]'); run('balance()'); out.nodecl.tabla = el('g-split').innerHTML.includes('todas las comunidades');
+run('G.tabla = VIG.map(r => r.slice())'); run('balance()');
 // número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo
 out.tramos = {};
 for (const k of [5, 2, 3, 8]) { el('p-k').value = k; run('tramosK()'); out.tramos[k] = run('G.tabla.map(r => r.slice())'); }
