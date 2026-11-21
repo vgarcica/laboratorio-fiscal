@@ -180,3 +180,23 @@ def test_tasa_zucman_en_el_articulo():
     for cifra in ("+2870 (+2270 a +3470) para el Estado; sin límite conjunto, +2020", "unos 2.870 M€", "unos 2.020 M€",
                   "unos 5.440 M€", "538 personas", "190.700 M€", "2.700 M€", "5.200 M€", "1.040 M€", "Alcázar et al. (2026)"):
         assert cifra in t, cifra
+
+
+@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+def test_quien_paga_y_limite_por_comunidad():
+    """21/11/2026: figura 3 (límite por comunidad) tras el primer párrafo de 5.3; párrafo y figura 5 de quién paga, con
+    las cifras de datos/quien_paga.csv y datos/limite_conjunto_cotas.csv; siete figuras numeradas en orden."""
+    import csv
+    s = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    for k in range(1, 8):
+        assert s.count(f"![Figura {k}.") == 1
+    p53 = s.split("**5.3.")[1]
+    assert p53.index("figuras/fig_limite_ccaa.png") < p53.index("Esa segunda parte se puede acotar")
+    assert p53.index("figuras/fig_margen.png") < p53.index("**¿Quién lo paga?**") < p53.index("figuras/fig_quien_paga.png")
+    v = {(r["medida"], r["grupo"]): float(r["meur"]) for r in csv.DictReader(open(RAIZ / "datos" / "quien_paga.csv", encoding="utf-8"))}
+    sl = [v[("sin_limite", g)] for g in ("0,01 % más rico", "0,09 % siguiente", "0,9 % siguiente")]
+    assert f"{100 * sl[0] / sum(sl):.0f} % en el 0,01 %" in s and f"{100 * sl[1] / sum(sl):.0f} % en el 0,09 %" in s
+    assert "(2.310 M€)" in s and "(1.080 M€)" in s and "24 M€ (figura 5)" in s and "216.645 declarantes" in s
+    L24 = {r["ccaa"]: float(r["delta_central"]) for r in csv.DictReader(open(RAIZ / "datos" / "limite_conjunto_cotas.csv", encoding="utf-8")) if r["anio"] == "2024"}
+    assert 0.78 < (L24["MAD"] + L24["CAT"]) / sum(L24.values()) < 0.82 and "cuatro quintas partes del efecto total (figura 3)" in s
+    assert "| INE, Estadística Continua de Población |" in s and "Instituto Nacional de Estadística." in s

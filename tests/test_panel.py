@@ -537,3 +537,11 @@ def test_quien_paga_csv_del_articulo():
     assert round(v[("sin_limite", "0,01 % más rico")]) == 2311 and round(v[("sin_limite", "0,09 % siguiente")]) == 1077
     assert v[("zucman_2", "0,09 % siguiente")] == 0 and round(v[("zucman_2", "0,01 % más rico")]) == 2871
     assert all(v[(m, g)] == 0 for m, _ in v for g in ("9 % siguiente", "40 % siguiente", "50 % más pobre"))
+
+
+def test_licencia_mit_y_casillas_iguales():
+    """Licencia MIT en la raíz y casillas que no se encogen con el texto."""
+    assert (RAIZ / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
+    assert "licencia MIT" in (RAIZ / "README.md").read_text(encoding="utf-8")
+    assert ".conm input{flex:none;width:16px;height:16px" in (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
+    assert 'm.name == "LICENSE"' in (RAIZ / "herramientas" / "paquete_codigo.py").read_text(encoding="utf-8")

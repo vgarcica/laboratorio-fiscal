@@ -130,3 +130,8 @@ python3 -m motor.panel --desde 2011 --hasta 2025
 Ver `_meta` de cada JSON y el campo `provisional` de cada régimen. Un régimen deja de ser
 provisional cuando sus parámetros coinciden en dos fuentes independientes (AEAT y Hacienda
 Cap. IV) y la liquidación reproduce los ejemplos del Panorama REAF del año.
+
+## Licencia
+
+Código, parámetros y laboratorio: licencia MIT (`LICENSE`). Los datos derivados de fuentes oficiales (AEAT, Ministerio
+de Hacienda, INE, Banco de España y demás, ver `biblio/FUENTES.md`) mantienen las condiciones de reutilización de su fuente.
