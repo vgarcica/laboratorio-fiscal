@@ -126,6 +126,16 @@ run("G.lim = 'vig'; G.zt = 0; G.zu = 1e8"); run('balance()');
   el('k-pts').value = 2; out.irpf_ip.vig = { pat: pat2(), di: di() }; run('balance()'); out.irpf_ip.nota = el('g-split').innerHTML;
   run("G.lim = 'sin'"); out.irpf_ip.sin = { pat: pat2(), di: di() }; run("G.lim = 'vig'; G.zt = 0.02");
   out.irpf_ip.zuc = zt(); el('k-pts').value = 0; out.irpf_ip.zuc0 = zt(); run("G.zt = 0"); run('balance()'); }
+// quién paga por grupos de riqueza: cada impuesto se reparte entero entre los grupos (más Sucesiones sin asignar)
+{ const qp = (grupos) => run(`(() => { const filas = D.ccaa.map(cc => ({ cc, patMec: patrimonio(cc) }));
+      const tot = { pat: filas.reduce((s, x) => s + x.patMec[0] + x.patMec[1], 0), cap: D.ccaa.reduce((s, cc) => { const v = capital(cc); return s + v[0] + v[1]; }, 0),
+        tra: D.ccaa.reduce((s, cc) => { const v = trabajo(cc); return s + v[0] + v[1]; }, 0), suc: D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0) };
+      const q = quienPaga(filas, k => tot[k], GRUPOS_Q['${grupos}']);
+      return { tot, pat: q.pat, cap: q.cap, tra: q.tra, suc: q.suc, sinAsignar: q.sinAsignar, umbrales: q.umbrales }; })()`);
+  run("G.resp = false; G.lim = 'sin'; G.rmax = 0; G.zt = 0"); out.qp = { sin_limite: qp('cuspide'), deciles: qp('deciles') };
+  run("G.lim = 'vig'; G.zt = 0.02; G.zu = 1e8; G.zf = 'micro'; G.zd = 'todo'"); out.qp.zucman = qp('cuspide'); run("G.zt = 0");
+  el('k-pts').value = 2; el('s-niv').value = 100; out.qp.irpf_isd = qp('piketty'); el('k-pts').value = 0; el('s-niv').value = 0;
+  run('balance()'); out.qp.html = el('g-qp').innerHTML.slice(0, 400); out.qp.nota = el('g-qp-n').innerHTML; }
 // número de tramos del impuesto estatal: los tres vigentes no se tocan; los nuevos van por debajo
 out.tramos = {};
 for (const k of [5, 2, 3, 8]) { el('p-k').value = k; run('tramosK()'); out.tramos[k] = run('G.tabla.map(r => r.slice())'); }

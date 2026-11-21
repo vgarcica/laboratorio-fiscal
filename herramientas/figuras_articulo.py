@@ -165,3 +165,59 @@ for a in sorted({r["anio"] for r in va}):
     f = [r for r in va if r["anio"] == a]
     e = lambda k: [abs(float(r[k + "_sim"]) / float(r[k + "_obs"]) - 1) * 100 for r in f if float(r[k + "_obs"]) > 1]
     print(f"| {a} | {len(f)} | {st.median(e('bl')):.1f} | {st.median(e('cuota')):.1f} | {max(e('cuota')):.1f} |".replace(".", ","))
+
+
+
+_NOM_CORTO = {"AND": "Andalucía", "ARA": "Aragón", "AST": "Asturias", "BAL": "Baleares", "CAN": "Canarias", "CNT": "Cantabria",
+              "CYL": "Castilla y León", "CLM": "Castilla-La Mancha", "CAT": "Cataluña", "VAL": "C. Valenciana", "EXT": "Extremadura",
+              "GAL": "Galicia", "MAD": "Madrid", "MUR": "Murcia", "RIO": "La Rioja"}
+# Figura del apartado 5.3: supresión del límite conjunto por comunidad (2024), con las cotas contables
+L = [r for r in R("limite_conjunto_cotas.csv") if r["anio"] == "2024"]
+L.sort(key=lambda r: -float(r["delta_central"]))
+fig, ax = plt.subplots(figsize=(6.6, 3.4))
+x = range(len(L)); v = [float(r["delta_central"]) for r in L]
+lo = [float(r["delta_central"]) - float(r["cota_inf"]) for r in L]; hi = [float(r["cota_sup"]) - float(r["delta_central"]) for r in L]
+ax.bar(x, v, color="#0c6b6b", width=.65)
+ax.errorbar(x, v, yerr=[[max(0, a) for a in lo], [max(0, b) for b in hi]], fmt="none", ecolor="#17212b", lw=.8, capsize=2.5)
+for i, val in enumerate(v):
+    ax.text(i, val + max(hi[i], 0) + 40, f"{val:,.0f}".replace(",", "."), ha="center", va="bottom", fontsize=6.5)
+ax.set_xticks(list(x)); ax.set_xticklabels([_NOM_CORTO.get(r["ccaa"], r["ccaa"]) for r in L], fontsize=6.8, rotation=40, ha="right", rotation_mode="anchor")
+ax.set_ylabel("M€ (2024)", fontsize=8); ax.tick_params(axis="y", labelsize=7); ax.set_axisbelow(True)
+ax.set_ylim(0, max(a + b for a, b in zip(v, hi)) * 1.12)
+fig.tight_layout(); fig.savefig(OUT + "fig_limite_ccaa.png"); plt.close(fig)
+
+# Figura del apartado 5.3: quién paga cada medida, por grupos de riqueza de los adultos (herramientas/quien_paga.js)
+Q = R("quien_paga.csv")
+MED = [("tarifas_10", "Tarifas +10 %"), ("sin_bonificaciones", "Sin bonificaciones"), ("armonizacion", "Armonización completa"),
+       ("sin_limite", "Sin límite conjunto"), ("zucman_2", "Impuesto mínimo del 2 %\ndesde 100 M€"),
+       ("sin_limite_y_zucman_2", "Sin límite conjunto e\nimpuesto mínimo del 2 %")]
+GR = ["0,01 % más rico", "0,09 % siguiente", "0,9 % siguiente"]
+COLG = ["#0c6b6b", "#5aa3a0", "#b9dbd9"]
+val = {(r["medida"], r["grupo"]): float(r["meur"]) for r in Q}
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.6, 3.2), gridspec_kw=dict(width_ratios=[1, 1.55]))
+grs = GR + ["99 % restante"]
+v = [val[("sin_limite", g)] for g in GR] + [sum(val[("sin_limite", g)] for g in ("9 % siguiente", "40 % siguiente", "50 % más pobre"))]
+a1.bar(range(4), v, color=COLG + ["#dddddd"], width=.65)
+for i, x_ in enumerate(v):
+    a1.text(i, x_ + 40, f"{x_:,.0f}".replace(",", "."), ha="center", fontsize=7)
+a1.set_xticks(range(4)); a1.set_xticklabels(["0,01 %", "0,09 %", "0,9 %", "99 %"], fontsize=7)
+a1.set_xlabel("Grupo de riqueza (adultos, de más a menos rico)", fontsize=6.8)
+a1.set_ylabel("M€ (2024)", fontsize=8); a1.tick_params(axis="y", labelsize=7); a1.set_ylim(0, max(v) * 1.15)
+a1.set_title("a) Sin límite conjunto", fontsize=8.5); a1.set_axisbelow(True)
+y = list(range(len(MED)))[::-1]
+for (m, et), yy in zip(MED, y):
+    tot = sum(val[(m, g)] for g in GR + ["9 % siguiente", "40 % siguiente", "50 % más pobre"]); izq = 0
+    for g, c in zip(GR, COLG):
+        w = 100 * val[(m, g)] / tot if tot else 0
+        a2.barh(yy, w, left=izq, color=c, height=.6)
+        if w >= 8:
+            a2.text(izq + w / 2, yy, f"{w:.0f}", ha="center", va="center", fontsize=6.5, color="white" if c != "#b9dbd9" else "#17212b")
+        izq += w
+a2.set_yticks(y); a2.set_yticklabels([e for _, e in MED], fontsize=7); a2.set_xlim(0, 100)
+a2.set_xlabel("% de la recaudación adicional de cada medida", fontsize=7.5); a2.tick_params(axis="x", labelsize=7)
+a2.set_title("b) Reparto de cada medida", fontsize=8.5); a2.set_axisbelow(True)
+from matplotlib.patches import Patch
+fig.legend([Patch(color=c) for c in COLG], ["0,01 % más rico (unas 4.000 personas)", "0,09 % siguiente (unas 36.000)", "0,9 % siguiente (unas 360.000)"],
+           loc="lower center", ncol=3, frameon=False, fontsize=6.5)
+fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(OUT + "fig_quien_paga.png"); plt.close(fig)
+print("quién paga (sin límite, M€):", [round(x) for x in v])

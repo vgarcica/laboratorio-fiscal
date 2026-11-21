@@ -505,3 +505,35 @@ def test_panel_irpf_y_patrimonio_no_se_suman(panel):
     assert d["sin"]["pat"] == pytest.approx(panel["sin_limite"]["pat"][0] + panel["sin_limite"]["pat"][1], abs=0.5)
     assert d["zuc"] < d["zuc0"]                                           # la tasa descuenta el IRPF adicional
     assert "no se suman sin más" in d["nota"] and "tope del límite conjunto" in d["nota"]
+
+
+def test_panel_quien_paga_por_grupos_de_riqueza(panel):
+    """«Quién lo paga»: cada impuesto se reparte entero entre los grupos de riqueza de los adultos; el Patrimonio cae en
+    el 1 % más rico (los declarantes son el 0,54 % de los adultos); la tasa Zucman, solo en el 0,01 %; el IRPF llega a
+    todos los grupos; de Sucesiones solo se asigna la cúspide y el resto queda sin asignar."""
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))["qp"]
+    assert d["adultos"] == 40021893 and d["n_ip"] == 216645
+    assert 0.5 < d["rho"] < 0.9 and d["ccaa_ip"] == pytest.approx(d["objetivo_meur"], rel=1e-3)
+    q = panel["qp"]
+    s = q["sin_limite"]
+    assert sum(s["pat"]) == pytest.approx(s["tot"]["pat"], rel=1e-6) and s["tot"]["pat"] == pytest.approx(3412, abs=5)
+    assert [round(x) for x in s["pat"][:3]] == [2311, 1077, 24] and all(abs(x) < 1e-6 for x in s["pat"][3:])
+    assert s["umbrales"][0][1] == pytest.approx(17.6e6, rel=0.01) and s["umbrales"][1][1] == pytest.approx(2.6e6, rel=0.01)
+    assert sum(q["deciles"]["pat"]) == pytest.approx(q["deciles"]["pat"][0], rel=1e-9)        # todo en el decil 10
+    z = q["zucman"]
+    assert z["pat"][0] == pytest.approx(sum(z["pat"]), rel=1e-6) and z["pat"][0] == pytest.approx(2871, abs=5)
+    r = q["irpf_isd"]                                                     # piketty: 1 / 9 / 40 / 50 %
+    assert sum(r["cap"]) == pytest.approx(r["tot"]["cap"], rel=1e-6) and all(x > 0 for x in r["cap"])
+    assert sum(r["suc"]) + r["sinAsignar"] == pytest.approx(r["tot"]["suc"], rel=1e-6)
+    assert r["suc"][0] > 0 and r["suc"][1:] == [0, 0, 0] and r["sinAsignar"] > 0
+    assert "cópula gaussiana" in q["nota"] and "sin asignar" in q["nota"] and "<summary>" in q["nota"]
+
+
+def test_quien_paga_csv_del_articulo():
+    """datos/quien_paga.csv (herramientas/quien_paga.js): figura 5 de la propuesta del apartado 5.3."""
+    import csv
+    filas = list(csv.DictReader(open(RAIZ / "datos" / "quien_paga.csv", encoding="utf-8")))
+    v = {(r["medida"], r["grupo"]): float(r["meur"]) for r in filas}
+    assert round(v[("sin_limite", "0,01 % más rico")]) == 2311 and round(v[("sin_limite", "0,09 % siguiente")]) == 1077
+    assert v[("zucman_2", "0,09 % siguiente")] == 0 and round(v[("zucman_2", "0,01 % más rico")]) == 2871
+    assert all(v[(m, g)] == 0 for m, _ in v for g in ("9 % siguiente", "40 % siguiente", "50 % más pobre"))

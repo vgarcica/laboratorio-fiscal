@@ -269,6 +269,8 @@ nueve casos, con la norma, la fecha y la fuente en `datos/normas_historico.json`
 capítulo IV, y el boletín oficial). Las franjas llegan hasta 2025. Los periodos de gobierno que se
 superponen están recopilados a mano y pendientes de cotejar con fuente oficial; coincidir en el tiempo no prueba causa.
 
+**Quién lo paga.** Reparte el cambio de recaudación de cada impuesto entre grupos de riqueza de los adultos: el 0,01 %, el 0,09 % y el 0,9 % siguientes, el 9 %, el 40 % y el 50 % más pobre (o el 1 %, 9 %, 40 % y 50 %, o deciles). Los grupos se definen sobre los 40,0 millones de residentes de 18 o más años de las 15 comunidades a 1 de enero de 2025 (INE, Estadística Continua de Población, tabla 56940), la fecha de devengo del Patrimonio de 2024. *Patrimonio y Grandes Fortunas*: los 216.645 declarantes (el 0,54 % de los adultos), ordenados por su base imponible, ocupan los primeros puestos; se supone que quien declara es más rico que quien no declara. El cambio de cada tramo de base se reparte entre los grupos en proporción a los puestos del tramo que caen en cada uno. Con interpolación lineal dentro del tramo y una cola de Pareto en el último, el 0,01 % empieza en unos 17,6 M€ de base imponible y el 0,1 %, en unos 2,6 M€. La tasa Zucman con microdatos se reparte en proporción al patrimonio por encima de cada puesto (cola de Pareto entre los dos puntos publicados). Como la base imponible excluye los bienes exentos, algunos titulares de empresas familiares estarían en un grupo más alto con su patrimonio total. *IRPF* (aproximación, solo en el panel): no se publican a la vez la renta y el patrimonio de cada persona. Una cópula gaussiana entre el puesto en renta y el puesto en riqueza da, para cada nivel de base del ahorro o general, la probabilidad de estar en cada grupo de riqueza. Su único parámetro, la correlación (0,69), se calibra para que los declarantes del Patrimonio declaren la base del IRPF que la AEAT publica para ellos (44.218 M€ en 2024: casilla 030 por comunidad más la parte de las ganancias del ahorro, casilla 032, en la proporción nacional). *Sucesiones* (aproximación): cada heredero cuenta en el grupo al que llegaría solo con su herencia (base imponible); con los datos públicos solo se conocen los umbrales del 0,01 % y del 0,1 %, de la distribución del Patrimonio, y el resto del cambio queda sin asignar. Con la escala estatal como mínimo al 100 %, unas cuatro quintas partes quedan sin asignar.
+
 # 6. Respuesta de los contribuyentes
 
 Por defecto el panel muestra el efecto **«Con elusión»** en el Patrimonio; el resto de impuestos es mecánico.
@@ -315,12 +317,14 @@ Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir
 
 ![Margen recaudatorio en 2024: recaudación con la norma vigente y efecto mecánico de suprimir las bonificaciones, de la armonización completa, de un impuesto mínimo del 2 % desde 100 M€ (con el patrimonio de los microdatos de la AEAT), de suprimir el límite conjunto y de combinar medidas. El impuesto mínimo y la supresión del límite no se suman: sin límite se paga más Patrimonio y el mínimo recauda menos.](figuras/fig_margen.png){width=100%}
 
+![Quién lo paga, 2024: a) supresión del límite conjunto por grupos de riqueza de los adultos (M€); b) parte de la recaudación adicional de cada medida que paga cada grupo. El 99 % restante no paga ninguna de estas medidas.](figuras/fig_quien_paga.png)
+
 ![Reformas autonómicas del Patrimonio, 2013–2024: efecto mecánico frente a variación observada de la recaudación, neta del crecimiento común; a) todas; b) ampliación.](figuras/fig3_reformas_v2.png){width=100%}
 
 # 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
-datos derivados y 636 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
+datos derivados y 670 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
 cifras que el motor. El repositorio público y su DOI se añadirán aquí cuando estén disponibles.
 
 # Referencias

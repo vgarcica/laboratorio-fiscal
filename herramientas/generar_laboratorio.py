@@ -220,6 +220,38 @@ try:
 except AH.FaltanDatos as e:
     out["tra"], out["tra_falta"] = None, str(e)
 
+# ---------- 3 quinquies. Quién paga por grupos de riqueza de los adultos
+# Adultos (18 o más) de las 15 comunidades a 1/1/2025 (INE, tabla 56940): definen el 1 %, el 0,1 % y el 0,01 %.
+_adultos = sum(int(r["poblacion_18_o_mas"]) for r in csv.DictReader(open("datos/poblacion_adulta_ccaa.csv", encoding="utf-8")))
+# IRPF: no hay datos conjuntos de renta y riqueza. Regla aproximada (solo para el panel): cópula gaussiana entre el
+# puesto en riqueza y el puesto en renta de los adultos, con un único rho calibrado para que los declarantes del
+# Patrimonio (los más ricos: tantos como declaran) declaren la base del IRPF que publica la AEAT para ellos (2024:
+# casilla 030 por comunidad, más la parte de ganancias del ahorro de la casilla 032, nacional, en la misma proporción).
+def _calibrar_rho():
+    from scipy.stats import norm
+    from scipy.optimize import brentq
+    import numpy as np
+    n_ip = sum(p[0] for cc in CC for p in out["pat"][cc])
+    q = n_ip / _adultos
+    b030 = sum(out["irpf_ip_bi"][cc] for cc in CC) * 1e6
+    objetivo = b030 * (1 + 7_558_157_530 / 36_754_259_139)          # AEAT 2024, resumen nacional: casillas 032 y 030
+    def puntos(dist):
+        pts = sorted((x[1], x[0]) for cc in CC for x in dist[cc])
+        w = np.array([p[1] for p in pts]); b = np.array([p[0] for p in pts])
+        ceros = max(0.0, _adultos - w.sum())
+        v = (ceros + np.cumsum(w) - w / 2) / _adultos
+        return w, b, norm.ppf(np.clip(v, 1e-9, 1 - 1e-9))
+    G_ = [puntos(out["tra"]), puntos(out["aho"])]
+    zq = norm.ppf(1 - q)
+    def esperado(rho):
+        s_ = np.sqrt(1 - rho ** 2)
+        return sum(float((w * b * norm.sf((zq - rho * z) / s_)).sum()) for w, b, z in G_)
+    rho = brentq(lambda r: esperado(r) - objetivo, 0.0, 0.999)
+    return dict(adultos=_adultos, n_ip=round(n_ip), rho=round(rho, 4), objetivo_meur=round(objetivo / 1e6, 1),
+                ccaa_ip=round(esperado(rho) / 1e6, 1))
+out["qp"] = _calibrar_rho() if out.get("tra") and out.get("aho") else dict(adultos=_adultos, rho=None)
+print("quién paga:", out["qp"])
+
 # ---------- 4. Sucesiones: herederos de 2023 del modelo v2 (motor.sucesiones_plantilla: plantilla de Cataluña 2023,
 # cónyuges y cola de Pareto, sin factor de escala), con la norma vigente y la base liquidable estatal. Se agrupan los
 # herederos con el mismo grupo, el mismo coeficiente estatal y una base parecida (escalones del 12 %).

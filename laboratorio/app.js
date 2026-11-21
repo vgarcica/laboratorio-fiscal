@@ -76,7 +76,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), nucleo: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', zd: 'todo', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', zd: 'todo', qg: 'cuspide', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
   let q = 0;
   for (let i = 0; i < tabla.length; i++) {
@@ -295,7 +295,8 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
   const R = rebajaMax();
   if (R > 0 && R !== RV && !cota) {         // límite intermedio: el central es el punto medio de las dos cotas
     const a = patrimonio(cc, 'inf'), b = patrimonio(cc, 'sup'), r = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    r.z = (a.z + b.z) / 2; r.nz = (a.nz + b.nz) / 2; r.st = a.st.map((v, k) => (v + b.st[k]) / 2); return r;
+    r.z = (a.z + b.z) / 2; r.nz = (a.nz + b.nz) / 2; r.st = a.st.map((v, k) => (v + b.st[k]) / 2);
+    r.tr = a.tr.map((x, i) => x.map((v, k) => (v + b.tr[i][k]) / 2)); return r;
   }
   let extra = 0;                            // rebaja por encima del 80 %: parte de la rebaja adicional posible que cabe
   if (R > RV && cota === 'inf') {
@@ -303,7 +304,7 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     for (const [n, m, f, tlL, tlNL] of D.pat[cc]) pot += n * propia(cc, m, f, tlL, tlNL)[2] * f * (R - RV) / RV;
     extra = pot > 0 ? Math.min(1, D.exceso_libre[cc] * 1e6 / pot) : 0;
   }
-  let dc = 0, de = 0, dz = 0, nz = 0; const st = [0, 0, 0, 0, 0];
+  let dc = 0, de = 0, dz = 0, nz = 0; const st = [0, 0, 0, 0, 0], tr = [];
   D.pat[cc].forEach(([n, m, f, tlL, tlNL], i) => {
     const fgv = Math.min(0.8, D.mu * f), g = tarifa(G.tabla, m), g0 = tarifa(VIG, m) * (1 - fgv), pr = propia(cc, m, f, tlL, tlNL);
     let c, gg;
@@ -320,10 +321,11 @@ function patrimonio(cc, cota) {           // [comunidades, Estado] en M€. cota
     const hoy = pagos(cc, m, tlL, g0), nuevo = pg(cc, m, c, gg), z = zucTramo(cc, i, m, nuevo[0] + nuevo[1], hoy[0] + hoy[1]);
     dc += n * (nuevo[0] - hoy[0]); de += n * (nuevo[1] - hoy[1]); dz += n * z[0]; nz += n * z[1];
     for (let k = 0; k < 5; k++) st[k] += n * z[k + 2];
+    tr[i] = [n, n * (nuevo[0] + nuevo[1] - hoy[0] - hoy[1]), n * z[0], n * m];   // quién paga: por tramo
   });
   const mi = zucMicro();
   if (mi) { dz = (mi._.suma ? dz : 0) + mi[cc][0] * 1e6; nz = (mi._.suma ? nz : 0) + mi[cc][1]; }
-  const r = [dc / 1e6, (de + dz) / 1e6]; r.z = dz / 1e6; r.nz = nz; r.st = st;   // la tasa Zucman la cobra el Estado
+  const r = [dc / 1e6, (de + dz) / 1e6]; r.z = dz / 1e6; r.nz = nz; r.st = st; r.tr = tr;   // la tasa Zucman la cobra el Estado
   return r;
 }
 // Respuesta de los contribuyentes en el Patrimonio: factor sobre el efecto mecánico de una comunidad según su signo.
@@ -507,6 +509,14 @@ function balance() {
   const modo = modoSigno(filas.flatMap(r => partes(r).map(x => x[1])));
   const esc = Math.max(...filas.map(r => recorrido(partes(r), modo)), 1e-9);
   $('g-ccaa').innerHTML = filas.map(r => filaS(D.nombres[r.cc], partes(r), esc, modo, smeur(suma(r)))).join('');
+  // quién paga, por grupos de riqueza
+  $('g-qg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === G.qg));
+  const grupos = GRUPOS_Q[G.qg], q = quienPaga(filas, neto, grupos);
+  const filasQ = grupos.map((g, i) => ({ nom: g[0], p: K.map(k => ['t-' + k, q[k][i]]) }));
+  if (Math.abs(q.sinAsignar) >= EPS) filasQ.push({ nom: 'Sin asignar', p: [['t-suc', q.sinAsignar]] });
+  const modoQ = modoSigno(filasQ.flatMap(r => r.p.map(x => x[1]))), escQ = Math.max(...filasQ.map(r => recorrido(r.p, modoQ)), 1e-9);
+  $('g-qp').innerHTML = filasQ.map(r => filaS(r.nom, r.p, escQ, modoQ, smeur(r.p.reduce((s, x) => s + x[1], 0)))).join('');
+  $('g-qp-n').innerHTML = `<summary>Cómo se reparte. ${G.qg === 'deciles' ? 'Decil 10: el 10 % más rico.' : ''} Patrimonio y Grandes Fortunas, por la distribución de los declarantes; IRPF y Sucesiones, aproximados. Detalles</summary><p class="nota">Grupos de los ${miles(D.qp.adultos / 1e6)} millones de adultos de las 15 comunidades (INE, 1 de enero de 2025), por su puesto en la riqueza. <b>Patrimonio y Grandes Fortunas</b>: los ${miles(D.qp.n_ip)} declarantes, ordenados por su base imponible, ocupan los primeros puestos (menos de la mitad del 1 % más rico); se supone que quien declara es más rico que quien no declara. La tasa Zucman, con los microdatos, en proporción al patrimonio. <b>IRPF</b> (aproximación): no se publica la renta y el patrimonio de cada persona a la vez. Una regla estadística (cópula gaussiana) asigna a cada nivel de renta una probabilidad de estar en cada grupo de riqueza; su único parámetro (correlación de ${dec(D.qp.rho, 2)} entre los puestos en renta y en riqueza) hace que los declarantes del Patrimonio declaren la base del IRPF que publica la Agencia Tributaria para ellos (${miles(D.qp.objetivo_meur)} M€ en 2024). <b>Sucesiones</b> (aproximación): cada heredero cuenta en el grupo al que llega solo con su herencia; con los datos públicos solo se conocen los umbrales de la cúspide (${dec(q.umbrales[0][1] / 1e6, 1)} M€ para el 0,01 % y ${dec(q.umbrales[1][1] / 1e6, 1)} M€ para el 0,1 %, en base imponible del Patrimonio), y el resto queda sin asignar. ${G.resp ? 'Patrimonio, con elusión: la compensación se reparte en proporción.' : ''}</p>`;
   // contribuyentes tipo
   const arq = arquetipos($('g-res').value), pat = w => w >= 1e8 ? miles(w / 1e6) + ' M€' : dec(w / 1e6, 1) + ' M€';
   $('g-arq').innerHTML = arq.map(r => `<tr><td>${r.a.nombre}</td><td>${pat(r.a.patrimonio)}</td><td>${eur(r.gen)}<br>${eur(r.rAh)}</td><td>${eur(r.hoy)}</td><td>${eur(r.nuevo)}</td><td>${Math.abs(r.nuevo - r.hoy) < 1.5 ? '0 €' : sig(r.nuevo - r.hoy) + miles(Math.abs(r.nuevo - r.hoy)) + ' €'}</td><td>${pct(r.hoy / r.a.patrimonio)} → ${pct(r.nuevo / r.a.patrimonio)}</td></tr>`).join('');
@@ -514,6 +524,112 @@ function balance() {
   $('g-nota').textContent = 'Nombre: tamaño del patrimonio · perfil de renta (renta normal: 3 % del patrimonio, y además 40.000 € de salario en el de patrimonio alto y 100.000 € en el gran patrimonio; directivo: 150.000 € de salario y 2 %; renta minimizada: 0,1 % a 0,3 %). Renta anual: la declarada en el IRPF, arriba la del trabajo (base general) y abajo la del capital (base del ahorro). Paga hoy y pagaría: IRPF (con la escala autonómica de la comunidad elegida), Patrimonio y Grandes Fortunas del año. Carga sobre el patrimonio: esa suma dividida por el patrimonio. El salario del trabajador de clase media es la base general media de los declarantes de 2024 (' + eur(D.salario_medio) + '). Las herencias no entran en los contribuyentes tipo. ' +
     (G.lim === 'vig' ? 'Con el límite conjunto, quien declara poca renta reduce su cuota de patrimonio hasta un 80 %.' : 'Sin límite conjunto, la cuota de patrimonio deja de depender de la renta declarada.') +
     (T ? ' Con la tasa Zucman, quien tiene ' + umb + ' o más y paga entre IRPF, Patrimonio y Grandes Fortunas menos del ' + dec(100 * T, 0) + ' % de su patrimonio abona la diferencia (cálculo exacto en los contribuyentes tipo).' : '');
+}
+
+
+/* ================= Quién paga: grupos de riqueza de los adultos ================= */
+// Grupos por su puesto en la riqueza de los adultos de las 15 comunidades (D.qp.adultos, INE 1/1/2025). Cada grupo es
+// un intervalo [t0, t1] de «fracción de adultos más ricos». Cómo se reparte cada impuesto:
+//  - Patrimonio y Grandes Fortunas: los declarantes, ordenados por su base imponible (tramos de la distribución
+//    nacional), ocupan los primeros puestos; dentro de un tramo, a partes iguales. Supuesto: quien declara es más rico
+//    que quien no declara (217.000 declarantes, la mitad del 1 %). La tasa Zucman, con la cola de Pareto de los
+//    microdatos (o por tramos, con la estadística agregada), en proporción al patrimonio.
+//  - IRPF: no hay datos conjuntos de renta y riqueza. Regla aproximada: cópula gaussiana entre el puesto en renta y el
+//    puesto en riqueza, con rho calibrado (D.qp.rho) para que los declarantes del Patrimonio declaren la base del IRPF
+//    que publica la AEAT. Se aplica a cada punto de la distribución del ahorro y de la base general.
+//  - Sucesiones: cada heredero, en el grupo al que llega su herencia por sí sola (su patrimonio es al menos ese). Solo
+//    se conocen los umbrales de la cúspide (del 0,01 % y del 0,1 %, por la distribución del Patrimonio): el resto queda
+//    «sin asignar».
+const GRUPOS_Q = {
+  cuspide: [['0,01 % más rico', 0, 1e-4], ['0,09 % siguiente', 1e-4, 1e-3], ['0,9 % siguiente', 1e-3, 1e-2], ['9 % siguiente', 0.01, 0.1], ['40 % siguiente', 0.1, 0.5], ['50 % más pobre', 0.5, 1]],
+  piketty: [['1 % más rico', 0, 0.01], ['9 % siguiente', 0.01, 0.1], ['40 % siguiente', 0.1, 0.5], ['50 % más pobre', 0.5, 1]],
+  deciles: Array.from({ length: 10 }, (_, k) => ['Decil ' + (10 - k), k / 10, (k + 1) / 10]),
+};
+const fiN = x => {                          // función de distribución normal (Abramowitz y Stegun 7.1.26)
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+  return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+};
+function fiInv(p) {                         // inversa de la normal (Acklam)
+  if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239],
+    b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+    c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+    d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], pl = 0.02425;
+  if (p < pl) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p > 1 - pl) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  const q = p - 0.5, r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+// puntos del IRPF de todas las comunidades, con su puesto en la renta de los adultos (z normal)
+const puntosRenta = dist => {
+  if (!dist) return [];
+  const pts = D.ccaa.flatMap(cc => dist[cc].map(p => [cc, ...p])).sort((x, y) => x[2] - y[2]);
+  const A = D.qp.adultos, tot = pts.reduce((s, p) => s + p[1], 0); let acc = Math.max(0, A - tot);
+  return pts.map(p => { const v = (acc + p[1] / 2) / A; acc += p[1]; return [...p, fiInv(Math.min(1 - 1e-9, Math.max(1e-9, v)))]; });
+};
+let PTS_AHO = null, PTS_TRA = null;
+function repRenta(pts, f, grupos) {         // reparte el cambio de cuota f(punto) (€) entre los grupos de riqueza
+  const rho = D.qp.rho, s = Math.sqrt(1 - rho * rho), r = grupos.map(() => 0);
+  for (const p of pts) {
+    const d = f(p); if (!d) continue;
+    const z = p[p.length - 1];
+    grupos.forEach(([, t0, t1], g) => { r[g] += d * (fiN((fiInv(1 - t0) - rho * z) / s) - fiN((fiInv(1 - t1) - rho * z) / s)); });
+  }
+  return r;
+}
+function repTramos(tr, grupos) {             // tr[i] = [declarantes, € ]; los tramos altos ocupan los primeros puestos
+  const A = D.qp.adultos, r = grupos.map(() => 0); let arriba = 0;
+  for (let i = tr.length - 1; i >= 0; i--) {
+    const [n, d] = tr[i]; if (n <= 0) continue;
+    const a = arriba / A, b = (arriba + n) / A;
+    grupos.forEach(([, t0, t1], g) => { const o = Math.max(0, Math.min(b, t1) - Math.max(a, t0)); r[g] += d * o / (b - a); });
+    arriba += n;
+  }
+  return r;
+}
+function umbralTramos(tr, rango) {          // base imponible del IP del declarante en el puesto «rango» (Pareto en el tramo)
+  let arriba = 0;
+  for (let i = tr.length - 1; i >= 0; i--) {
+    const n = tr[i][0]; if (n <= 0) continue;
+    if (arriba + n >= rango) { const a = D.pat_lim[i], b = i + 1 < D.pat_lim.length ? D.pat_lim[i + 1] : Infinity, m = tr[i][2] / n;
+      if (!isFinite(b)) { const al = m / (m - a); return a * Math.pow((arriba + n) / rango, 1 / al); }
+      return b - (b - a) * (rango - arriba) / n; }
+    arriba += n;
+  }
+  return 0;
+}
+function zucGrupos(grupos) {                // reparto de la tasa Zucman de la fuente de microdatos (o mercado)
+  const A = D.qp.adultos, [p1, p2] = D.zuc_micro.puntos, u0 = Math.max(G.zu, p1[0]);
+  const nDe = u => p1[1] * Math.pow(p2[1] / p1[1], Math.log(u / p1[0]) / Math.log(p2[0] / p1[0]));
+  const uDe = n => p1[0] * Math.pow(p2[0] / p1[0], Math.log(n / p1[1]) / Math.log(p2[1] / p1[1]));
+  const wDe = u => { const P = zucMicroPunto(Math.max(u, p1[0])) || { w: 0 }; return P.w; };
+  const N = nDe(u0), W = wDe(u0);
+  return grupos.map(([, t0, t1]) => { const r0 = Math.min(N, t0 * A), r1 = Math.min(N, t1 * A); if (r1 <= r0) return 0;
+    const w0 = r0 > 0 ? wDe(uDe(r0)) : 0, w1 = wDe(uDe(r1)); return (w1 - w0) / W; });
+}
+function quienPaga(filas, neto, grupos) {    // {tax: [M€ por grupo]}, más la parte de Sucesiones sin asignar
+  const nt = D.pat_lim.length, trIP = Array.from({ length: nt }, () => [0, 0, 0]), trZ = Array.from({ length: nt }, () => [0, 0]);
+  for (const r of filas) r.patMec.tr.forEach((x, i) => { trIP[i][0] += x[0]; trIP[i][1] += x[1]; trIP[i][2] += x[3]; trZ[i][0] += x[0]; trZ[i][1] += x[2]; });
+  const zt = filas.reduce((s, r) => s + r.patMec.z, 0), ipTot = trIP.reduce((s, x) => s + x[1], 0) / 1e6;
+  const shIP = repTramos(trIP, grupos).map(v => ipTot ? v / 1e6 / ipTot : 0);
+  const mi = zucMicro(), shZ = !zt ? grupos.map(() => 0) : mi && !mi._.suma ? zucGrupos(grupos)
+    : (() => { const v = repTramos(trZ, grupos), s = v.reduce((a, b) => a + b, 0); return v.map(x => s ? x / s : 0); })();
+  const pat = grupos.map((_, g) => (neto('pat') - zt) * shIP[g] + zt * shZ[g]);
+  if (!PTS_AHO) { PTS_AHO = puntosRenta(D.aho); PTS_TRA = puntosRenta(D.tra); }
+  const pts = +$('k-pts').value / 100;
+  const norm = (v, tot) => { const s = v.reduce((a, b) => a + b, 0); return v.map(x => Math.abs(s) > 1e-9 ? tot * x / s : 0); };
+  const cap = norm(repRenta(PTS_AHO, p => p[1] * (cuotaAh(G.aho, p[2]) - cuotaAh(VIGA, p[2]) + pts * p[2]), grupos), neto('cap'));
+  const tra = D.tra ? norm(repRenta(PTS_TRA, p => p[1] * (dTra(p[2], p[3]) + dSuelo(p[0], p[2], p[3])), grupos), neto('tra')) : grupos.map(() => 0);
+  // Sucesiones: umbrales de la cúspide (0,01 % y 0,1 % de los adultos) en patrimonio, de la distribución del IP
+  const A = D.qp.adultos, cortes = [[1e-4, umbralTramos(trIP, 1e-4 * A)], [1e-3, umbralTramos(trIP, 1e-3 * A)]];
+  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100, suc = grupos.map(() => 0); let sinAsignar = 0;
+  if (niv) for (const cc of D.ccaa) for (const [w, base, bl, coef, vig] of D.suc[cc]) {
+    const d = w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
+    const t = base >= cortes[0][1] ? 0.5e-4 : base >= cortes[1][1] ? 0.5e-3 : null;      // centro del grupo de la cúspide
+    const g = t === null ? -1 : grupos.findIndex(([, t0, t1]) => t >= t0 && t < t1);
+    if (g < 0) sinAsignar += d; else suc[g] += d;
+  }
+  return { pat, suc, cap, tra, sinAsignar, umbrales: cortes };
 }
 
 /* ================= Histórico ================= */
@@ -586,6 +702,7 @@ seg('p-zt', v => { G.zt = +v; balance(); });
 seg('p-zu', v => { G.zu = +v; balance(); });
 seg('p-zf', v => { G.zf = v; balance(); });
 seg('p-zd', v => { G.zd = v; balance(); });
+seg('g-qg', v => { G.qg = v; balance(); });
 $('p-rmax').addEventListener('input', e => { if (G.lim !== 'vig') { G.rmax = +e.target.value / 100; balance(); } });
 seg('g-resp', v => { G.resp = v === 'resp'; balance(); });
 ['p-min', 'p-top'].forEach(id => $(id).addEventListener('input', () => { proponer(); pintaTabla(); balance(); }));
