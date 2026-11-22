@@ -87,3 +87,21 @@ def test_borrador_de_sucesiones_usa_el_modelo_v2():
         assert cifra in s, cifra
     pat = (raiz / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     assert "Extensión: el Impuesto sobre Sucesiones" not in pat and "Micó-Millán" not in pat and "9.000 M€" not in pat
+
+
+def test_distribucion_y_minimo_estatal():
+    """Cuadros 5 y 6 del borrador de Sucesiones: suman el coste del cuadro 4 y el mínimo crece con su nivel."""
+    d = list(csv.DictReader(open(DATOS / "isd_v2_distribucion.csv", encoding="utf-8")))
+    e = {r["ccaa"]: r for r in csv.DictReader(open(DATOS / "sensibilidad_mecanica_isd_v2.csv", encoding="utf-8"))}
+    for cc, r in e.items():
+        x = [f for f in d if f["ccaa"] == cc]
+        assert sum(float(f["vigente_meur"]) for f in x) == pytest.approx(float(r["vigente_meur"]), abs=0.2)
+        assert sum(float(f["coste_beneficios_meur"]) for f in x) == pytest.approx(float(r["coste_beneficios_meur"]), abs=0.2)
+    ct = sum(float(f["coste_beneficios_meur"]) for f in d)
+    grandes = sum(float(f["coste_beneficios_meur"]) for f in d if int(f["tramo_desde"]) >= 1_000_000)
+    assert grandes / ct == pytest.approx(0.337, abs=0.005)
+    a = list(csv.DictReader(open(DATOS / "isd_v2_armonizacion.csv", encoding="utf-8")))
+    t = lambda amb, s: sum(float(r["delta_meur"]) for r in a if r["ambito"] == amb and float(r["nivel"]) == s)   # noqa: E731
+    assert t("todos", 0.25) < t("todos", 0.5) < t("todos", 0.75) < t("todos", 1.0)
+    assert t("todos", 1.0) == pytest.approx(ct, abs=10) and t("todos", 1.0) >= ct - 0.5   # donde la comunidad da más, no baja
+    assert t("grandes", 1.0) == pytest.approx(3015, abs=5) and t("todos", 0.5) == pytest.approx(4150, abs=5)

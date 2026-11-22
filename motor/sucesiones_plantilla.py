@@ -294,6 +294,50 @@ def serie(M, anios=range(2011, 2024)):
     return filas
 
 
+TRAMOS_HEREDERO = (0, 100_000, 500_000, 1_000_000, 2_000_000)     # base imponible del heredero (euros)
+NIVELES_MINIMO = (0.25, 0.5, 0.75, 1.0)                            # mínimo estatal: fracción de la cuota estatal
+UMBRAL_GRANDES = 1_000_000                                         # mínimo solo para herederos de 1 M€ o más
+
+
+def _clase(h):
+    return "G2_conyuge" if h.conyuge else {"I": "G1", "II": "G2_sin_conyuge", "III": "G3", "IV": "G4"}[h.grupo]
+
+
+def _cuotas(M, cc, anio):
+    """[(peso, heredero, cuota vigente, cuota con la norma estatal)] en euros."""
+    return [(w, h, isd.liquidar(h, cc, anio, permitir_supletorio=True).a_ingresar,
+             isd.liquidar(h, cc, anio, permitir_supletorio=True, regimen_override={}).a_ingresar)
+            for w, h in M.herederos(cc, anio)]
+
+
+def distribucion(M, anio=ANIO_PLANTILLA, Q=None):
+    """Coste de los beneficios autonómicos por comunidad, tramo de base imponible del heredero y grupo de parentesco."""
+    acc = defaultdict(lambda: [0.0] * 4)
+    for cc in CCAA:
+        for w, h, v, e in (Q or {}).get(cc) or _cuotas(M, cc, anio):
+            t = max(x for x in TRAMOS_HEREDERO if h.base_imponible >= x)
+            a = acc[(cc, t, _clase(h))]
+            a[0] += w; a[1] += w * h.base_imponible / 1e6; a[2] += w * v / 1e6; a[3] += w * e / 1e6
+    return [dict(anio=anio, ccaa=cc, tramo_desde=t, grupo=g, herederos=round(a[0], 1), base_meur=round(a[1], 2),
+                 vigente_meur=round(a[2], 3), norma_estatal_meur=round(a[3], 3), coste_beneficios_meur=round(a[3] - a[2], 3))
+            for (cc, t, g), a in sorted(acc.items())]
+
+
+def armonizacion(M, anio=ANIO_PLANTILLA, Q=None):
+    """Mínimo estatal: cada heredero paga al menos s × su cuota con la norma estatal (s en NIVELES_MINIMO), en todos los
+    herederos o solo en los de UMBRAL_GRANDES o más de base imponible. Efecto mecánico, M€."""
+    filas = []
+    for cc in CCAA:
+        q = (Q or {}).get(cc) or _cuotas(M, cc, anio)
+        vig = sum(w * v for w, _, v, _ in q) / 1e6
+        for ambito, umbral in (("todos", 0), ("grandes", UMBRAL_GRANDES)):
+            for s in NIVELES_MINIMO:
+                c = sum(w * (max(v, s * e) if h.base_imponible >= umbral else v) for w, h, v, e in q) / 1e6
+                filas.append(dict(anio=anio, ccaa=cc, ambito=ambito, nivel=s, vigente_meur=round(vig, 2),
+                                  cuota_meur=round(c, 2), delta_meur=round(c - vig, 2)))
+    return filas
+
+
 def _escribir(nombre, filas):
     with open(DATOS / nombre, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]), lineterminator="\n")
@@ -334,6 +378,20 @@ def main(cola="ip"):
     _escribir("validacion_isd_v2.csv", val)
     _escribir("serie_isd_v2.csv", s)
     _escribir("sensibilidad_mecanica_isd_v2.csv", esc)
+    Q = {cc: _cuotas(M, cc, ANIO_PLANTILLA) for cc in CCAA}
+    dis, arm = distribucion(M, Q=Q), armonizacion(M, Q=Q)
+    ct = sum(f["coste_beneficios_meur"] for f in dis)
+    print(f"\nCoste de los beneficios por tramo de base del heredero (2023, M€; total {ct:,.0f}):")
+    for t in TRAMOS_HEREDERO:
+        x = [f for f in dis if f["tramo_desde"] == t]
+        c, n = sum(f["coste_beneficios_meur"] for f in x), sum(f["herederos"] for f in x)
+        print(f"  desde {t / 1e6:4.1f} M€  herederos {n:9,.0f}  coste {c:7,.0f}  ({100 * c / ct:4.1f} %)")
+    print("\nMínimo estatal (2023, M€ adicionales, todas las comunidades):")
+    for ambito in ("todos", "grandes"):
+        print(f"  {ambito:<8}" + "".join(f"  {s:.0%}: {sum(f['delta_meur'] for f in arm if f['ambito'] == ambito and f['nivel'] == s):7,.0f}"
+                                         for s in NIVELES_MINIMO))
+    _escribir("isd_v2_distribucion.csv", dis)
+    _escribir("isd_v2_armonizacion.csv", arm)
 
 
 if __name__ == "__main__":
