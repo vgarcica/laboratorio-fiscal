@@ -293,6 +293,18 @@ def validar(M):
                     simulado=round(M.liquidar("CAT", 2023, reg=rsb) - vig, 1)))
     out.append(dict(contraste="MAD coste de los beneficios propios", clave=2023, observado=MADRID_MEMORIA,
                     simulado=round(M.liquidar("MAD", 2023, reg={}) - M.liquidar("MAD", 2023), 1)))
+    # d) Andalucía, fuera de muestra: importe de las autoliquidaciones de sucesiones por año de devengo y grupo de
+    #    parentesco (Agencia Tributaria de Andalucía, BADEA; datos/isd_and_badea_grupos.csv)
+    obs_and = defaultdict(dict)
+    for r in csv.DictReader(open(DATOS / "isd_and_badea_grupos.csv", encoding="utf-8")):
+        obs_and[int(r["anio_devengo"])][r["grupo"]] = int(r["importe_miles"]) / 1000
+    for a in sorted(obs_and):
+        if a > ANIO_PLANTILLA:
+            continue
+        sg = M.liquidar("AND", a, por_grupo=True)
+        for g in ("I", "II", "III", "IV"):
+            out.append(dict(contraste="AND por grupo (fuera de muestra)", clave=f"{a} {g}", observado=obs_and[a][g],
+                            simulado=round(sg.get(g, 0), 1)))
     return out
 
 
