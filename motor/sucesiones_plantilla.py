@@ -77,6 +77,11 @@ CAT_BONIFICACION_2023 = 683.2
 # Patrimonio preexistente: fracción de herederos de los grupos I y II con 1 M€ (coeficiente 1,10 en Cataluña 2023 y
 # 1,05 en la norma estatal), la que reproduce el cociente cuota tributaria / cuota íntegra de Cataluña 2023 por grupo
 PREEXISTENTE = 1_000_000
+# Grupo III por subgrupo: herederos de Cataluña devengados en 2016 (memoria de la DGT, cuadro por parentesco): colaterales
+# por consanguinidad de 2º grado (hermanos) 3.736 y de 3º (sobrinos y tíos) 5.261; colaterales por afinidad de 2º y 3º
+# grado 185 + 510; descendientes y ascendientes por afinidad 226 + 11 (total 9.929). Cada celda del grupo III se reparte
+# así, con la misma base: Cataluña no distingue subgrupos, de modo que la plantilla no cambia.
+SUBGRUPOS_G3 = {"colateral2": 3736, "colateral3": 5261, "afin_colateral": 695, "afin_linea": 237}
 
 
 def _rp_cat(g):
@@ -90,8 +95,15 @@ def _rp_cat(g):
     return isd._reduccion_parentesco(reg, h) + isd._reducciones_propias(reg, h, 1e9)
 
 
-def _heredero(g, b, phi, edad=None, pp=0.0):
-    return isd.Heredero(b, GRUPO[g], edad or EDAD[g], pp, conyuge=g == "G2_conyuge", otras_reducciones=phi * b)
+def _heredero(g, b, phi, edad=None, pp=0.0, sub=""):
+    return isd.Heredero(b, GRUPO[g], edad or EDAD[g], pp, conyuge=g == "G2_conyuge", otras_reducciones=phi * b, subgrupo=sub)
+
+
+def _subgrupos(g):
+    if g != "G3":
+        return (("", 1.0),)
+    t = sum(SUBGRUPOS_G3.values())
+    return tuple((k, v / t) for k, v in SUBGRUPOS_G3.items())
 
 
 def _edades(g):
@@ -208,8 +220,9 @@ class Modelo:
             q = self.pp.get(g, 0.0)
             for e, p in _edades(g):
                 for pp, pq in ((PREEXISTENTE, q), (0.0, 1 - q)):
-                    if p * pq > 0:
-                        out.append((w * p * pq, _heredero(g, b, phi, e, pp)))
+                    for sub, ps in _subgrupos(g):
+                        if p * pq * ps > 0:
+                            out.append((w * p * pq * ps, _heredero(g, b, phi, e, pp, sub)))
         return out
 
     def liquidar(self, cc, anio, reg=None, por_grupo=False):

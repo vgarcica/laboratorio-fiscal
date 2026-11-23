@@ -69,12 +69,12 @@ def test_cataluna_fuera_de_muestra(modelo, anio):
 def test_cifras_del_articulo():
     v = {(r["contraste"], r["clave"]): float(r["simulado"]) for r in csv.DictReader(open(DATOS / "validacion_isd_v2.csv", encoding="utf-8"))}
     assert v[("CAT beneficios autonómicos (liquidación 2023)", "2023")] == pytest.approx(1741, abs=5)
-    assert v[("MAD coste de los beneficios propios", "2023")] == pytest.approx(2793, abs=5)
+    assert v[("MAD coste de los beneficios propios", "2023")] == pytest.approx(2785, abs=5)
     e = list(csv.DictReader(open(DATOS / "sensibilidad_mecanica_isd_v2.csv", encoding="utf-8")))
-    assert sum(float(r["vigente_meur"]) for r in e) == pytest.approx(2386, abs=5)
+    assert sum(float(r["vigente_meur"]) for r in e) == pytest.approx(2390, abs=5)
     assert sum(float(r["norma_estatal_meur"]) for r in e) == pytest.approx(11341, abs=10)
-    assert sum(float(r["coste_beneficios_meur"]) for r in e) == pytest.approx(8954, abs=10)
-    assert sum(float(r["sin_bonificacion_delta_meur"]) for r in e) == pytest.approx(4922, abs=10)
+    assert sum(float(r["coste_beneficios_meur"]) for r in e) == pytest.approx(8951, abs=10)
+    assert sum(float(r["sin_bonificacion_delta_meur"]) for r in e) == pytest.approx(4913, abs=10)
 
 
 @pytest.mark.skipif(not (DATOS.parent / "docs" / "sucesiones" / "borrador_articulo_ISD.md").exists(), reason="borrador privado: no está en el repositorio")
@@ -83,7 +83,7 @@ def test_borrador_de_sucesiones_usa_el_modelo_v2():
     raiz = DATOS.parent
     s = (raiz / "docs" / "sucesiones" / "borrador_articulo_ISD.md").read_text(encoding="utf-8")
     for cifra in ("115.369", "−8 % y el +5 %", "0,82", "1,13 veces", "11.300 M€", "9.000 M€", "4.900 M€", "1.741 M€",
-                  "2.793 M€", "fig4_sucesiones_v2.png", "| **Total** | **2.386** | **11.341** | **8.954** | **4.922** |"):
+                  "2.785 M€", "fig4_sucesiones_v2.png", "| **Total** | **2.390** | **11.341** | **8.951** | **4.913** |"):
         assert cifra in s, cifra
     pat = (raiz / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     assert "Extensión: el Impuesto sobre Sucesiones" not in pat and "Micó-Millán" not in pat and "9.000 M€" not in pat
@@ -99,9 +99,37 @@ def test_distribucion_y_minimo_estatal():
         assert sum(float(f["coste_beneficios_meur"]) for f in x) == pytest.approx(float(r["coste_beneficios_meur"]), abs=0.2)
     ct = sum(float(f["coste_beneficios_meur"]) for f in d)
     grandes = sum(float(f["coste_beneficios_meur"]) for f in d if int(f["tramo_desde"]) >= 1_000_000)
-    assert grandes / ct == pytest.approx(0.337, abs=0.005)
+    assert grandes / ct == pytest.approx(0.336, abs=0.005)
     a = list(csv.DictReader(open(DATOS / "isd_v2_armonizacion.csv", encoding="utf-8")))
     t = lambda amb, s: sum(float(r["delta_meur"]) for r in a if r["ambito"] == amb and float(r["nivel"]) == s)   # noqa: E731
     assert t("todos", 0.25) < t("todos", 0.5) < t("todos", 0.75) < t("todos", 1.0)
     assert t("todos", 1.0) == pytest.approx(ct, abs=10) and t("todos", 1.0) >= ct - 0.5   # donde la comunidad da más, no baja
-    assert t("grandes", 1.0) == pytest.approx(3015, abs=5) and t("todos", 0.5) == pytest.approx(4150, abs=5)
+    assert t("grandes", 1.0) == pytest.approx(3011, abs=5) and t("todos", 0.5) == pytest.approx(4150, abs=5)
+
+
+@pytest.mark.parametrize("cc,anio,sub,campo,esperado", [
+    ("ARA", 2023, "colateral2", "reduccion_parentesco", 15000), ("ARA", 2023, "colateral3", "reduccion_parentesco", 7993.46),
+    ("CNT", 2023, "colateral2", "reduccion_parentesco", 25000), ("CNT", 2023, "afin_linea", "reduccion_parentesco", 8000),
+    ("GAL", 2023, "colateral2", "reduccion_parentesco", 16000), ("GAL", 2018, "colateral2", "reduccion_parentesco", 8000),
+    ("BAL", 2023, "afin_colateral", "coeficiente", 1.6575), ("BAL", 2023, "colateral3", "coeficiente", 1.2706),
+    ("BAL", 2012, "afin_colateral", "coeficiente", 1.95),
+])
+def test_grupo_iii_por_subgrupo(cc, anio, sub, campo, esperado):
+    """Reglas del grupo III que distinguen hermanos, sobrinos y afines (Tributación Autonómica, cap. IV)."""
+    r = isd.liquidar(isd.Heredero(200_000, "III", 50, subgrupo=sub), cc, anio).como_dict()
+    assert r[campo] == pytest.approx(esperado)
+
+
+@pytest.mark.parametrize("cc,anio,sub,pct", [
+    ("MAD", 2023, "colateral2", 0.25), ("MAD", 2023, "afin_colateral", 0.0), ("MAD", 2020, "colateral2", 0.15),
+    ("MAD", 2020, "colateral3", 0.10), ("BAL", 2023, "colateral3", 0.5), ("BAL", 2023, "afin_linea", 0.25),
+    ("CNT", 2024, "colateral2", 0.5), ("CNT", 2023, "colateral2", 0.0), ("CAN", 2019, "colateral3", 0.999), ("CAN", 2018, "colateral3", 0.0),
+])
+def test_bonificacion_grupo_iii(cc, anio, sub, pct):
+    r = isd.liquidar(isd.Heredero(200_000, "III", 50, subgrupo=sub), cc, anio)
+    assert r.bonificacion == pytest.approx(pct * r.cuota_tributaria)
+
+
+def test_reparto_del_grupo_iii():
+    t = sum(SP.SUBGRUPOS_G3.values())
+    assert t == 9929 and SP.SUBGRUPOS_G3["colateral2"] / t == pytest.approx(0.376, abs=0.001)

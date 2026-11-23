@@ -128,7 +128,18 @@
     "Cap. IV 2018-2022 (Ley 10/2018, vigor 1-11-2018)"
    ],
    "notas": "REAF 2018 (febrero) es anterior a la Ley 10/2018.",
-   "provisional": true
+   "provisional": true,
+   "reducciones_parentesco": {
+    "III": {
+     "base": 7993.46,
+     "subgrupos": {
+      "colateral2": {
+       "base": 15000
+      }
+     },
+     "_fuente": "Cap. IV 2019-2023, ISD_ARA.txt: mejora de la reducción por hermanos, 15.000 € (Ley 10/2018, vigor 1-11-2018)"
+    }
+   }
   },
   {
    "vigencia": [
@@ -171,7 +182,18 @@
     "Cap. IV 2023-2026 (Ley 8/2022)"
    ],
    "provisional": true,
-   "notas": "Reducción propia I-II (cónyuge, ascendientes, descendientes): completa el total de reducciones hasta el límite; menores de edad: 100 % hasta 3 M (no modelado para grupo I tipo de 18 años). Donaciones a hijos: reducción con requisito de patrimonio preexistente; vivienda 2011-2017 al 99 % con límite estatal (supuesto)."
+   "notas": "Reducción propia I-II (cónyuge, ascendientes, descendientes): completa el total de reducciones hasta el límite; menores de edad: 100 % hasta 3 M (no modelado para grupo I tipo de 18 años). Donaciones a hijos: reducción con requisito de patrimonio preexistente; vivienda 2011-2017 al 99 % con límite estatal (supuesto).",
+   "reducciones_parentesco": {
+    "III": {
+     "base": 7993.46,
+     "subgrupos": {
+      "colateral2": {
+       "base": 15000
+      }
+     },
+     "_fuente": "Cap. IV 2019-2023, ISD_ARA.txt: mejora de la reducción por hermanos, 15.000 € (Ley 10/2018, vigor 1-11-2018)"
+    }
+   }
   }
  ]
 }

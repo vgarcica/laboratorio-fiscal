@@ -199,7 +199,13 @@
      "base": 50000
     },
     "III": {
-     "base": 8000
+     "base": 8000,
+     "subgrupos": {
+      "colateral2": {
+       "base": 25000
+      }
+     },
+     "_fuente": "Cap. IV 2019 y 2023, ISD_CNT.txt: colaterales de 2º grado por consanguinidad 25.000 €, resto 8.000 € (Ley 9/2017, vigor 2018)"
     },
     "IV": "estatal"
    },
@@ -296,7 +302,7 @@
   {
    "vigencia": [
     2019,
-    2026
+    2023
    ],
    "reducciones_parentesco": {
     "I": {
@@ -308,7 +314,13 @@
      "base": 50000
     },
     "III": {
-     "base": 8000
+     "base": 8000,
+     "subgrupos": {
+      "colateral2": {
+       "base": 25000
+      }
+     },
+     "_fuente": "Cap. IV 2019 y 2023, ISD_CNT.txt: colaterales de 2º grado por consanguinidad 25.000 €, resto 8.000 € (Ley 9/2017, vigor 2018)"
     },
     "IV": "estatal"
    },
@@ -328,6 +340,125 @@
     "II": {
      "tipo": "porcentaje",
      "pct": 1.0
+    }
+   },
+   "donaciones": {
+    "tarifa": [
+     [
+      0,
+      0,
+      0.01
+     ],
+     [
+      50000,
+      500,
+      0.1
+     ],
+     [
+      100000,
+      5500,
+      0.2
+     ],
+     [
+      400000,
+      65500,
+      0.3
+     ]
+    ],
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 1.0
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2019-2026 (Ley 11/2018)"
+   ],
+   "notas": "Desde 2024 bonificación del 50 % para colaterales de 2º grado (no afecta al sobrino tipo).",
+   "coeficientes": {
+    "tramos_patrimonio_preexistente": [
+     0,
+     403000,
+     2007000,
+     4020000
+    ],
+    "I_II": [
+     1.0,
+     1.05,
+     1.1,
+     1.2
+    ],
+    "III": [
+     1.5882,
+     1.6676,
+     1.7471,
+     1.9059
+    ],
+    "IV": [
+     2.0,
+     2.1,
+     2.2,
+     2.4
+    ]
+   },
+   "provisional": true
+  },
+  {
+   "vigencia": [
+    2024,
+    2026
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 50000,
+     "por_anio_menor_21": 5000,
+     "maximo": 1000000000000.0
+    },
+    "II": {
+     "base": 50000
+    },
+    "III": {
+     "base": 8000,
+     "subgrupos": {
+      "colateral2": {
+       "base": 25000
+      }
+     },
+     "_fuente": "Cap. IV 2019 y 2023, ISD_CNT.txt: colaterales de 2º grado por consanguinidad 25.000 €, resto 8.000 € (Ley 9/2017, vigor 2018)"
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.95,
+    "maximo": 125000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 1.0
+    },
+    "III": {
+     "tipo": "ninguna",
+     "subgrupos": {
+      "colateral2": {
+       "tipo": "porcentaje",
+       "pct": 0.5
+      }
+     },
+     "_fuente": "Cap. IV 2024, ISD_CNT.txt: bonificación del 50 % para colaterales de 2º grado por consanguinidad (Ley 3/2023, vigor 2024)"
     }
    },
    "donaciones": {

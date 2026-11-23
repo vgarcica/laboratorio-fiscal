@@ -309,8 +309,18 @@
      "pct": 0.99
     },
     "III": {
-     "tipo": "porcentaje",
-     "pct": 0.1
+     "tipo": "ninguna",
+     "subgrupos": {
+      "colateral2": {
+       "tipo": "porcentaje",
+       "pct": 0.15
+      },
+      "colateral3": {
+       "tipo": "porcentaje",
+       "pct": 0.1
+      }
+     },
+     "_fuente": "Cap. IV 2019 y 2021, ISD_MAD.txt: colaterales de 2º grado 15 % y de 3º grado 10 %, por consanguinidad (Ley 6/2018, vigor 2019)"
     }
    },
    "donaciones": {
@@ -324,8 +334,18 @@
       "pct": 0.99
      },
      "III": {
-      "tipo": "porcentaje",
-      "pct": 0.1
+      "tipo": "ninguna",
+      "subgrupos": {
+       "colateral2": {
+        "tipo": "porcentaje",
+        "pct": 0.15
+       },
+       "colateral3": {
+        "tipo": "porcentaje",
+        "pct": 0.1
+       }
+      },
+      "_fuente": "Cap. IV 2019 y 2021, ISD_MAD.txt: colaterales de 2º grado 15 % y de 3º grado 10 %, por consanguinidad (Ley 6/2018, vigor 2019)"
      }
     }
    },
@@ -481,7 +501,16 @@
     },
     "III": {
      "tipo": "porcentaje",
-     "pct": 0.25
+     "pct": 0.25,
+     "subgrupos": {
+      "afin_colateral": {
+       "tipo": "ninguna"
+      },
+      "afin_linea": {
+       "tipo": "ninguna"
+      }
+     },
+     "_fuente": "Cap. IV 2023, ISD_MAD.txt: colaterales de 2º o 3º grado por consanguinidad, 25 % (Ley 7/2022, desde 28-10-2022); afines, sin bonificación"
     }
    },
    "donaciones": {
@@ -496,7 +525,16 @@
      },
      "III": {
       "tipo": "porcentaje",
-      "pct": 0.25
+      "pct": 0.25,
+      "subgrupos": {
+       "afin_colateral": {
+        "tipo": "ninguna"
+       },
+       "afin_linea": {
+        "tipo": "ninguna"
+       }
+      },
+      "_fuente": "Cap. IV 2023, ISD_MAD.txt: colaterales de 2º o 3º grado por consanguinidad, 25 % (Ley 7/2022, desde 28-10-2022); afines, sin bonificación"
      }
     }
    },

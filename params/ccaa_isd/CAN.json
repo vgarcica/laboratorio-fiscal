@@ -97,6 +97,66 @@
   {
    "vigencia": [
     2016,
+    2018
+   ],
+   "reducciones_parentesco": {
+    "I": {
+     "base": 40400
+    },
+    "II": {
+     "base": 23125
+    },
+    "III": {
+     "base": 9300
+    },
+    "IV": "estatal"
+   },
+   "reduccion_vivienda": {
+    "pct": 0.99,
+    "maximo": 200000,
+    "grupos": [
+     "I",
+     "II"
+    ]
+   },
+   "bonificacion": {
+    "I": {
+     "tipo": "porcentaje",
+     "pct": 0.999
+    },
+    "II": {
+     "tipo": "porcentaje",
+     "pct": 0.999
+    }
+   },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.999
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.999
+     }
+    }
+   },
+   "fuentes": [
+    "Cap. IV 2016-2019 (Ley 11/2015)"
+   ],
+   "provisional": true,
+   "conyuge": {
+    "reducciones_parentesco": {
+     "II": {
+      "base": 40400
+     }
+    },
+    "_fuente": "Cap. IV 2014-2026, ISD_CAN.txt (grupo II): cónyuge 40.400 €; hijos 23.125 €"
+   }
+  },
+  {
+   "vigencia": [
+    2019,
     2019
    ],
    "reducciones_parentesco": {
@@ -127,6 +187,11 @@
     "II": {
      "tipo": "porcentaje",
      "pct": 0.999
+    },
+    "III": {
+     "tipo": "porcentaje",
+     "pct": 0.999,
+     "_fuente": "Cap. IV 2019 y 2023, ISD_CAN.txt: bonificación del 99,9 % para el grupo III (Ley 7/2018, vigor 2019)"
     }
    },
    "donaciones": {

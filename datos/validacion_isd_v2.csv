@@ -27,19 +27,19 @@ CAT 2015 por grupo (fuera de muestra),III,122.5,121.2
 CAT 2015 por grupo (fuera de muestra),IV,62.1,63.1
 CAT beneficios autonómicos (liquidación 2023),2023,1572.2,1740.9
 CAT bonificación grupos I y II (liquidación 2023),2023,683.2,573.4
-MAD coste de los beneficios propios,2023,3645.0,2793.1
+MAD coste de los beneficios propios,2023,3645.0,2785.3
 recaudación / caja simulada 2012-2023,AND,3647.7,4958.3
 correlación temporal 2012-2023,AND,1.0,0.935
-recaudación / caja simulada 2012-2023,ARA,1617.6,1610.4
-correlación temporal 2012-2023,ARA,1.0,0.395
+recaudación / caja simulada 2012-2023,ARA,1617.6,1604.1
+correlación temporal 2012-2023,ARA,1.0,0.394
 recaudación / caja simulada 2012-2023,AST,1183.4,1307.7
 correlación temporal 2012-2023,AST,1.0,0.847
-recaudación / caja simulada 2012-2023,BAL,1172.9,583.8
-correlación temporal 2012-2023,BAL,1.0,0.824
-recaudación / caja simulada 2012-2023,CAN,619.2,1082.2
-correlación temporal 2012-2023,CAN,1.0,0.53
-recaudación / caja simulada 2012-2023,CNT,465.9,284.7
-correlación temporal 2012-2023,CNT,1.0,-0.3
+recaudación / caja simulada 2012-2023,BAL,1172.9,588.5
+correlación temporal 2012-2023,BAL,1.0,0.829
+recaudación / caja simulada 2012-2023,CAN,619.2,1050.5
+correlación temporal 2012-2023,CAN,1.0,0.575
+recaudación / caja simulada 2012-2023,CNT,465.9,278.7
+correlación temporal 2012-2023,CNT,1.0,-0.255
 recaudación / caja simulada 2012-2023,CLM,850.8,639.5
 correlación temporal 2012-2023,CLM,1.0,0.847
 recaudación / caja simulada 2012-2023,CYL,2203.4,1864.7
@@ -48,10 +48,10 @@ recaudación / caja simulada 2012-2023,CAT,6583.1,4469.5
 correlación temporal 2012-2023,CAT,1.0,0.979
 recaudación / caja simulada 2012-2023,EXT,457.6,391.8
 correlación temporal 2012-2023,EXT,1.0,0.795
-recaudación / caja simulada 2012-2023,GAL,1890.4,1723.5
-correlación temporal 2012-2023,GAL,1.0,0.439
-recaudación / caja simulada 2012-2023,MAD,5589.8,4132.1
-correlación temporal 2012-2023,MAD,1.0,0.704
+recaudación / caja simulada 2012-2023,GAL,1890.4,1710.7
+correlación temporal 2012-2023,GAL,1.0,0.462
+recaudación / caja simulada 2012-2023,MAD,5589.8,4136.2
+correlación temporal 2012-2023,MAD,1.0,0.699
 recaudación / caja simulada 2012-2023,MUR,585.2,755.0
 correlación temporal 2012-2023,MUR,1.0,0.896
 recaudación / caja simulada 2012-2023,RIO,268.2,184.0

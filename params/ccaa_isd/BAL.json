@@ -137,7 +137,14 @@
      2.1,
      2.2,
      2.4
-    ]
+    ],
+    "III_afin_colateral": [
+     1.95,
+     2.0,
+     2.1,
+     2.3
+    ],
+    "_fuente_III_afin_colateral": "Cap. IV 2012, 2014 y 2023, ISD_BAL.txt: columna de colaterales de 2º y 3º grado por afinidad"
    },
    "bonificacion": {
     "I": {
@@ -425,7 +432,14 @@
      1.785,
      1.87,
      2.04
-    ]
+    ],
+    "III_afin_colateral": [
+     1.6575,
+     1.7,
+     1.785,
+     1.955
+    ],
+    "_fuente_III_afin_colateral": "Cap. IV 2012, 2014 y 2023, ISD_BAL.txt: columna de colaterales de 2º y 3º grado por afinidad"
    },
    "bonificacion": {
     "I": {
@@ -742,7 +756,14 @@
      1.785,
      1.87,
      2.04
-    ]
+    ],
+    "III_afin_colateral": [
+     1.6575,
+     1.7,
+     1.785,
+     1.955
+    ],
+    "_fuente_III_afin_colateral": "Cap. IV 2012, 2014 y 2023, ISD_BAL.txt: columna de colaterales de 2º y 3º grado por afinidad"
    },
    "bonificacion": {
     "I": {
@@ -1044,7 +1065,14 @@
      1.785,
      1.87,
      2.04
-    ]
+    ],
+    "III_afin_colateral": [
+     1.6575,
+     1.7,
+     1.785,
+     1.955
+    ],
+    "_fuente_III_afin_colateral": "Cap. IV 2012, 2014 y 2023, ISD_BAL.txt: columna de colaterales de 2º y 3º grado por afinidad"
    },
    "bonificacion": {
     "I": {
@@ -1057,7 +1085,18 @@
     },
     "III": {
      "tipo": "porcentaje",
-     "pct": 0.5
+     "pct": 0.25,
+     "subgrupos": {
+      "colateral2": {
+       "tipo": "porcentaje",
+       "pct": 0.5
+      },
+      "colateral3": {
+       "tipo": "porcentaje",
+       "pct": 0.5
+      }
+     },
+     "_fuente": "Cap. IV 2023, ISD_BAL.txt: 50% colaterales de 2º o 3º grado por consanguinidad (sin descendientes), 25% el resto del grupo III"
     }
    },
    "donaciones": {
@@ -1354,7 +1393,14 @@
      1.785,
      1.87,
      2.04
-    ]
+    ],
+    "III_afin_colateral": [
+     1.6575,
+     1.7,
+     1.785,
+     1.955
+    ],
+    "_fuente_III_afin_colateral": "Cap. IV 2012, 2014 y 2023, ISD_BAL.txt: columna de colaterales de 2º y 3º grado por afinidad"
    },
    "bonificacion": {
     "I": {
@@ -1367,7 +1413,18 @@
     },
     "III": {
      "tipo": "porcentaje",
-     "pct": 0.6
+     "pct": 0.35,
+     "subgrupos": {
+      "colateral2": {
+       "tipo": "porcentaje",
+       "pct": 0.6
+      },
+      "colateral3": {
+       "tipo": "porcentaje",
+       "pct": 0.6
+      }
+     },
+     "_fuente": "Cap. IV 2025, ISD_BAL.txt: 60% colaterales de 2º o 3º grado por consanguinidad (sin descendientes), 35% el resto del grupo III"
     }
    },
    "donaciones": {

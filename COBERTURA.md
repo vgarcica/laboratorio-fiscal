@@ -53,7 +53,7 @@ de fondos, valor de referencia) se suponen cumplidos; cada fichero lo indica en 
 ## ISD agregado (10/11/2026)
 - Defunciones INE 2009-2024 y EFF 2008-2024 incorporadas; `motor/sucesiones_agregado.py`.
 - Corrección: AND 2018-2021, la reducción hasta 250.000 € de los grupos III-IV es solo para discapacidad.
-- Pendiente: revisar caso a caso los parámetros del grupo III (colaterales) de todas las CCAA.
+- Grupo III cotejado con el cap. IV en las 15 CCAA (23/11/2026): subgrupos hermanos, sobrinos y tíos, afines (`Heredero.subgrupo`); reparto de Cataluña 2016. Sin casos tipo del REAF para el grupo III. Sin modelar: bonificaciones condicionadas de Valencia 2026 y las de La Palma y Lorca.
 
 ## Decisiones de modelización
 - Límite conjunto del ITSGF con cuota íntegra del IP antes de bonificaciones (modelo 718 casilla 152; DGT V0420-23).

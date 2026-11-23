@@ -136,8 +136,8 @@ conserva en `motor/sucesiones_agregado.py` para comparar.
   las herencias; el modelo anterior simulaba 2,5 veces lo recaudado. La correlación temporal mediana es de 0,82 (más
   de 0,5 en 11 de 15 comunidades).
 - **Coste de los beneficios autonómicos de 2023** frente a las cifras oficiales: 1.741 M€ en Cataluña, frente a los
-  1.572 de la liquidación de beneficios fiscales (+11 %); 2.793 M€ en Madrid, frente a los 3.645 de la Memoria de
-  2025 (−23 %).
+  1.572 de la liquidación de beneficios fiscales (+11 %); 2.785 M€ en Madrid, frente a los 3.645 de la Memoria de
+  2025 (−24 %).
 
 **Limitaciones.** La plantilla supone que las demás comunidades tienen la composición de herederos y el peso de la
 vivienda y de la empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la simulada) y Canarias (0,6 veces) son

@@ -21,6 +21,7 @@ from pathlib import Path
 from .ip import Tarifa, _en_vigencia, PARAMS
 
 GRUPOS = ("I", "II", "III", "IV")
+SUBGRUPOS = ("", "colateral2", "colateral3", "afin_colateral", "afin_linea")
 
 
 @lru_cache(maxsize=None)
@@ -41,6 +42,10 @@ class Heredero:
     conyuge: el adquirente del grupo II es el cónyuge (se aplica el bloque "conyuge" del régimen, si lo hay).
     otras_reducciones: importe de otras reducciones de la base (vivienda, empresa familiar, seguros...) dado
         desde fuera, sin regla propia; lo usa el modelo agregado (motor.sucesiones_plantilla).
+    subgrupo: dentro del grupo III, «colateral2» (hermanos), «colateral3» (sobrinos y tíos), «afin_colateral»
+        (colaterales por afinidad) o «afin_linea» (ascendientes y descendientes por afinidad); vacío, sin distinguir.
+        Las reglas propias de un subgrupo van en la clave «subgrupos» del grupo (reducciones y bonificaciones) o en
+        una fila «III_<subgrupo>» de los coeficientes.
     """
     base_imponible: float
     grupo: str = "II"
@@ -49,10 +54,20 @@ class Heredero:
     valor_vivienda: float = 0.0
     conyuge: bool = False
     otras_reducciones: float = 0.0
+    subgrupo: str = ""
 
     def __post_init__(self):
         if self.grupo not in GRUPOS:
             raise ValueError(f"grupo {self.grupo}")
+        if self.subgrupo not in SUBGRUPOS:
+            raise ValueError(f"subgrupo {self.subgrupo}")
+
+
+def _sub(spec, h):
+    """Regla propia del subgrupo del heredero, si la hay."""
+    if isinstance(spec, dict) and h.subgrupo and h.subgrupo in spec.get("subgrupos", {}):
+        return spec["subgrupos"][h.subgrupo]
+    return spec
 
 
 def reduccion_parentesco_estatal(h: Heredero) -> float:
@@ -69,7 +84,8 @@ def _grupo_coef(grupo):
 def coeficiente(h: Heredero, tabla=None) -> float:
     t = tabla or estado_isd()["coeficientes_multiplicadores"]
     tramos = t["tramos_patrimonio_preexistente"]  # [0, u1, u2, u3]: "de 0 a u1", "de más de u1 a u2"...
-    fila = t[_grupo_coef(h.grupo)]
+    fila = t.get(f"{h.grupo}_{h.subgrupo}") if h.subgrupo else None
+    fila = fila or t[_grupo_coef(h.grupo)]
     idx = sum(1 for u in tramos[1:] if h.patrimonio_preexistente > u)
     return fila[idx]
 
@@ -105,7 +121,7 @@ def _tarifa(reg, grupo, ccaa, anio):
 
 
 def _reduccion_parentesco(reg, h):
-    spec = reg.get("reducciones_parentesco", {}).get(h.grupo, "estatal")
+    spec = _sub(reg.get("reducciones_parentesco", {}).get(h.grupo, "estatal"), h)
     if spec == "estatal":
         return reduccion_parentesco_estatal(h)
     if h.grupo == "I" and "por_anio_menor_21" in spec:
@@ -304,7 +320,7 @@ def liquidar(h: Heredero, ccaa: str, anio: int, permitir_supletorio=False, modal
     coefs = reg.get("coeficientes", "estatal")
     k = coeficiente(h, None if coefs == "estatal" else coefs)
     ct = ci * k
-    bon = _bonificacion(reg.get("bonificacion", {}).get(h.grupo), h, bi, bl, ct, tar, k)
+    bon = _bonificacion(_sub(reg.get("bonificacion", {}).get(h.grupo), h), h, bi, bl, ct, tar, k)
     return LiquidacionISD(ccaa, anio, h.grupo, bi, rp, rprop, bl, ci, k, ct, bon, ct - bon)
 
 
