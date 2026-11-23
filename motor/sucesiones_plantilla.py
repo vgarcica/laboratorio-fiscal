@@ -358,8 +358,9 @@ def armonizacion(M, anio=ANIO_PLANTILLA, Q=None):
         for ambito, umbral in (("todos", 0), ("grandes", UMBRAL_GRANDES)):
             for s in NIVELES_MINIMO:
                 c = sum(w * (max(v, s * e) if h.base_imponible >= umbral else v) for w, h, v, e in q) / 1e6
+                af = sum(w for w, h, v, e in q if h.base_imponible >= umbral and s * e > v + 1)   # pagan más (más de 1 €)
                 filas.append(dict(anio=anio, ccaa=cc, ambito=ambito, nivel=s, vigente_meur=round(vig, 2),
-                                  cuota_meur=round(c, 2), delta_meur=round(c - vig, 2)))
+                                  cuota_meur=round(c, 2), delta_meur=round(c - vig, 2), herederos_afectados=round(af, 1)))
     return filas
 
 
