@@ -194,7 +194,13 @@ def patrimonio_ip_cola(anios, umbral=COLA_IP):
 class Modelo:
     """cola: 'renta' (todos los herederos se escalan con la renta media y los fallecidos) o 'ip' (los de la cola, de
     COLA o más, se escalan para que su base total siga al patrimonio del IP de más de COLA_IP de la comunidad)."""
-    def __init__(self, cola="ip"):
+    def __init__(self, cola="ip", escala="renta"):
+        """escala: 'renta' (central) o 'vivienda' (sensibilidad: las herencias medianas, por debajo de COLA en la
+        plantilla, siguen al valor tasado relativo de la vivienda libre en lugar de a la renta media relativa)."""
+        self.escala = escala
+        self.viv = ({(int(r["anio"]), r["ccaa"]): float(r["eur_m2"])
+                     for r in csv.DictReader(open(DATOS / "vivienda_tasada_ccaa.csv", encoding="utf-8"))}
+                    if escala == "vivienda" else {})
         self.defu, self.eff, self.renta, self.rec = V1.cargar()
         self.celdas = plantilla()
         self.pp = preexistente()
@@ -211,12 +217,17 @@ class Modelo:
     def herederos(self, cc, anio):
         """[(peso, Heredero)] de la comunidad y el año."""
         esc = self.nivel(cc, anio) / self._nivel_ref
+        esc_med = esc
+        if self.escala == "vivienda":
+            rel = lambda c_, a_: self.viv[(a_, c_)] / self.viv[(a_, "TOT")]   # noqa: E731
+            esc_med = (rel(cc, anio) * _riqueza_mayores(self.eff, anio)
+                       / (rel("CAT", ANIO_PLANTILLA) * _riqueza_mayores(self.eff, ANIO_PLANTILLA)))
         fn = {cl: self.fallecidos(cc, anio, cl) / self.fallecidos("CAT", ANIO_PLANTILLA, cl) for cl in set(CLASE.values())}
         t = self.ip.get((anio, cc)), self.ip.get((ANIO_PLANTILLA, "CAT"))
         f_cola = t[0] / t[1] / esc if self.cola == "ip" and t[0] else None
         out = []
         for g, n, bi, phi, cola in self.celdas:
-            w, b = n * (f_cola if f_cola is not None and cola else fn[CLASE[g]]), bi * esc
+            w, b = n * (f_cola if f_cola is not None and cola else fn[CLASE[g]]), bi * (esc if cola else esc_med)
             q = self.pp.get(g, 0.0)
             for e, p in _edades(g):
                 for pp, pq in ((PREEXISTENTE, q), (0.0, 1 - q)):
@@ -364,6 +375,44 @@ def armonizacion(M, anio=ANIO_PLANTILLA, Q=None):
     return filas
 
 
+UMBRAL_AND = 175_000      # Andalucía 2011-2016: reducción que deja exenta la base de los grupos I y II hasta 175.000 €
+
+
+def sensibilidad(M, anios_and=range(2011, 2018)):
+    """Tratamiento del sesgo detectado con Andalucía (decisión del 25/11/2026).
+
+    1) Opción C, escala de la vivienda: se adopta solo si (i) mejora claramente el grupo II de Andalucía en 2011-2017,
+       (ii) acerca Madrid a su cifra oficial y (iii) no empeora Cataluña 2013-2016. Se calcula para documentar el
+       resultado; no cumple (i) ni (iii), y queda como sensibilidad.
+    2) Opción A, cota baja de Andalucía: el coste de los herederos del grupo II con base de 175.000 € o más (los que
+       pagaban con la norma andaluza de 2011-2016) se multiplica por el cociente observado / simulado de su cuota en
+       2011-2017; el resto, sin cambios."""
+    obs = {}
+    for r in csv.DictReader(open(DATOS / "isd_and_badea_grupos.csv", encoding="utf-8")):
+        obs[(int(r["anio_devengo"]), r["grupo"])] = int(r["importe_miles"]) / 1000
+    filas = []
+    for nombre, m in (("renta", M), ("vivienda", Modelo(escala="vivienda"))):
+        g2 = [m.liquidar("AND", a, por_grupo=True).get("II", 0) / obs[(a, "II")] for a in anios_and]
+        cat = [m.liquidar("CAT", a) / CAT_OBS[a][1] - 1 for a in (2013, 2014, 2015, 2016)]
+        mad = m.liquidar("MAD", ANIO_PLANTILLA, reg={}) - m.liquidar("MAD", ANIO_PLANTILLA)
+        tot = sum(m.liquidar(cc, ANIO_PLANTILLA, reg={}) - m.liquidar(cc, ANIO_PLANTILLA) for cc in CCAA)
+        filas += [dict(escala=nombre, indicador="AND grupo II 2011-2017 sim/obs, mínimo", valor=round(min(g2), 3)),
+                  dict(escala=nombre, indicador="AND grupo II 2011-2017 sim/obs, máximo", valor=round(max(g2), 3)),
+                  dict(escala=nombre, indicador="MAD coste 2023 / memoria - 1", valor=round(mad / MADRID_MEMORIA - 1, 4)),
+                  dict(escala=nombre, indicador="CAT 2013-2016 error absoluto medio", valor=round(sum(map(abs, cat)) / 4, 4)),
+                  dict(escala=nombre, indicador="coste total 2023 (M€)", valor=round(tot, 1))]
+    r = sum(obs[(a, "II")] for a in anios_and) / sum(M.liquidar("AND", a, por_grupo=True)["II"] for a in anios_and)
+    Q = _cuotas(M, "AND", ANIO_PLANTILLA)
+    alto = sum(w * (e - v) for w, h, v, e in Q if h.grupo == "II" and h.base_imponible >= UMBRAL_AND) / 1e6
+    total_and = sum(w * (e - v) for w, h, v, e in Q) / 1e6
+    tot = next(f["valor"] for f in filas if f["escala"] == "renta" and f["indicador"].startswith("coste total"))
+    filas += [dict(escala="renta", indicador="AND grupo II 2011-2017 obs/sim (corrección)", valor=round(r, 4)),
+              dict(escala="renta", indicador="AND coste 2023 (M€)", valor=round(total_and, 1)),
+              dict(escala="renta", indicador="AND coste 2023, cota baja (M€)", valor=round(total_and - (1 - r) * alto, 1)),
+              dict(escala="renta", indicador="coste total 2023 con la cota baja de AND (M€)", valor=round(tot - (1 - r) * alto, 1))]
+    return filas
+
+
 def _escribir(nombre, filas):
     with open(DATOS / nombre, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0]), lineterminator="\n")
@@ -418,6 +467,11 @@ def main(cola="ip"):
                                          for s in NIVELES_MINIMO))
     _escribir("isd_v2_distribucion.csv", dis)
     _escribir("isd_v2_armonizacion.csv", arm)
+    sen = sensibilidad(M)
+    print("\nSesgo de Andalucía (opción C con la vivienda y cota baja, opción A):")
+    for f in sen:
+        print(f"  {f['escala']:<9}{f['indicador']:<52}{f['valor']}")
+    _escribir("isd_v2_sensibilidad.csv", sen)
 
 
 if __name__ == "__main__":

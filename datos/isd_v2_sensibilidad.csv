@@ -1,0 +1,15 @@
+escala,indicador,valor
+renta,"AND grupo II 2011-2017 sim/obs, mínimo",3.399
+renta,"AND grupo II 2011-2017 sim/obs, máximo",4.924
+renta,MAD coste 2023 / memoria - 1,-0.2359
+renta,CAT 2013-2016 error absoluto medio,0.0695
+renta,coste total 2023 (M€),8950.7
+vivienda,"AND grupo II 2011-2017 sim/obs, mínimo",3.083
+vivienda,"AND grupo II 2011-2017 sim/obs, máximo",4.524
+vivienda,MAD coste 2023 / memoria - 1,-0.1387
+vivienda,CAT 2013-2016 error absoluto medio,0.0751
+vivienda,coste total 2023 (M€),8539.2
+renta,AND grupo II 2011-2017 obs/sim (corrección),0.2415
+renta,AND coste 2023 (M€),1006.4
+renta,"AND coste 2023, cota baja (M€)",536.0
+renta,coste total 2023 con la cota baja de AND (M€),8480.4

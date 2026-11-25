@@ -133,3 +133,16 @@ def test_bonificacion_grupo_iii(cc, anio, sub, pct):
 def test_reparto_del_grupo_iii():
     t = sum(SP.SUBGRUPOS_G3.values())
     assert t == 9929 and SP.SUBGRUPOS_G3["colateral2"] / t == pytest.approx(0.376, abs=0.001)
+
+
+def test_sesgo_de_andalucia():
+    """Decisión del 25/11/2026: la escala de la vivienda (opción C) no cumple los criterios fijados y queda como
+    sensibilidad; Andalucía se acompaña de una cota baja (opción A)."""
+    f = {(r["escala"], r["indicador"]): float(r["valor"]) for r in csv.DictReader(open(DATOS / "isd_v2_sensibilidad.csv", encoding="utf-8"))}
+    # (i) Andalucía apenas mejora; (ii) Madrid se acerca; (iii) Cataluña empeora algo
+    assert f[("vivienda", "AND grupo II 2011-2017 sim/obs, mínimo")] > 3 and f[("renta", "AND grupo II 2011-2017 sim/obs, máximo")] > 4.5
+    assert abs(f[("vivienda", "MAD coste 2023 / memoria - 1")]) < abs(f[("renta", "MAD coste 2023 / memoria - 1")])
+    assert f[("vivienda", "CAT 2013-2016 error absoluto medio")] > f[("renta", "CAT 2013-2016 error absoluto medio")]
+    assert f[("renta", "AND coste 2023, cota baja (M€)")] == pytest.approx(536, abs=2)
+    assert f[("renta", "coste total 2023 con la cota baja de AND (M€)")] == pytest.approx(8480, abs=3)
+    assert f[("vivienda", "coste total 2023 (M€)")] == pytest.approx(8539, abs=3)
