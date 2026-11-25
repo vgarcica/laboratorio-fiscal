@@ -22,3 +22,7 @@ fuentes/ief_microdatos/
 
 # Artículos de terceros descargados para la revisión de la literatura (solo en local)
 biblio/pdf_isd/
+
+# Textos privados
+docs/articulo_*
+docs/resumen_largo_*
