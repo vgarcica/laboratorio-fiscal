@@ -1,7 +1,7 @@
 {
   "_meta": {
     "descripcion": "Normativa estatal supletoria del Impuesto sobre Sucesiones y Donaciones (Ley 29/1987), modalidad sucesiones.",
-    "estado_verificacion": "Transcrito de conocimiento previo; la tarifa se autoverifica por consistencia acumulada. PENDIENTE cotejo literal con el Capítulo IV de Hacienda / BOE.",
+    "estado_verificacion": "Cotejado el 25/11/2026 con el texto consolidado de la Ley 29/1987 en el BOE (BOE-A-1987-28141): reducciones del art. 20.2 (parentesco, discapacidad, seguros de vida, vivienda habitual 95 % con 122.606,47 €), tarifa del art. 21.2 (16 tramos: límites, cuotas y tipos) y coeficientes del art. 22.2 (tramos de patrimonio preexistente y valores). Coinciden todas las cifras.",
     "vigencia_cuantias": "Cuantías estatales sin cambios en 2011-2025 (no actualizadas desde 2007)."
   },
   "tarifa": [

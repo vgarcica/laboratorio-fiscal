@@ -146,3 +146,19 @@ def test_sesgo_de_andalucia():
     assert f[("renta", "AND coste 2023, cota baja (M€)")] == pytest.approx(536, abs=2)
     assert f[("renta", "coste total 2023 con la cota baja de AND (M€)")] == pytest.approx(8480, abs=3)
     assert f[("vivienda", "coste total 2023 (M€)")] == pytest.approx(8539, abs=3)
+
+
+def test_norma_estatal_cotejada_con_el_boe():
+    """Ley 29/1987 consolidada (BOE-A-1987-28141), arts. 20.2, 21.2 y 22.2, cotejada el 25/11/2026."""
+    e = isd.estado_isd()
+    assert [f[0] for f in e["tarifa"]] == [0.0, 7993.46, 15980.91, 23968.36, 31955.81, 39943.26, 47930.72, 55918.17, 63905.62,
+                                           71893.07, 79880.52, 119757.67, 159634.83, 239389.13, 398777.54, 797555.08]
+    assert [f[2] for f in e["tarifa"]] == pytest.approx([.0765, .085, .0935, .102, .1105, .119, .1275, .136, .1445, .153, .1615,
+                                                         .187, .2125, .255, .2975, .34])
+    assert e["tarifa"][-1][1] == pytest.approx(199291.40)
+    c = e["coeficientes_multiplicadores"]
+    assert c["tramos_patrimonio_preexistente"][1:] == [402678.11, 2007380.43, 4020770.98]
+    assert c["III"] == [1.5882, 1.6676, 1.7471, 1.9059] and c["IV"] == [2.0, 2.1, 2.2, 2.4]
+    r = e["reducciones_parentesco"]
+    assert (r["I"]["base"], r["I"]["por_anio_menor_21"], r["I"]["maximo"], r["III"]["base"]) == (15956.87, 3990.72, 47858.59, 7993.46)
+    assert e["otras_reducciones"]["vivienda_habitual"] == {"pct": 0.95, "maximo_por_sujeto": 122606.47}
