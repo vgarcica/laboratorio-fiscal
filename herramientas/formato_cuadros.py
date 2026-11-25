@@ -57,20 +57,23 @@ def numeros(md):
     return "\n".join(out)
 
 
-def separador(filas, alineacion=None, total=76):
+def separador(filas, alineacion=None, total=76, cabecera=True):
     """Línea |---| con guiones proporcionales al ancho de cada columna (pandoc reparte el ancho de la página en esa
     proporción). Mínimo: la palabra más larga, o la celda entera si es corta (12 caracteres o menos), más el margen
     de la celda; el ancho que sobra se reparte según lo que le falta a cada columna para su celda más larga.
-    total: caracteres que caben en una línea (unos 76 en Times de 12 puntos y 16 cm)."""
+    total: caracteres que caben en una línea (unos 76 en Times de 12 puntos y 16 cm).
+    cabecera: si es False, la cabecera (primera fila) solo cuenta por su palabra más larga, no por su longitud: las
+    cabeceras largas se reparten en varias líneas y el ancho va a las columnas con celdas largas."""
     n = max(len(f) for f in filas)
     alineacion = alineacion or [""] * n
     mins, desea = [], []
     for j in range(n):
         celdas = [f[j].strip() for f in filas if j < len(f)]
+        cuerpo = celdas if cabecera else [f[j].strip() for f in filas[1:] if j < len(f)]
         palabra = max((len(x) for c in celdas for x in c.split(" ")), default=3)   # el espacio duro no corta
-        corta = max((len(c) for c in celdas if len(c) <= 12), default=0)
+        corta = max((len(c) for c in cuerpo if len(c) <= 12), default=0)
         mins.append(max(palabra, corta, 3) + 3)
-        desea.append(max((len(c) for c in celdas), default=3) + 3)
+        desea.append(max((len(c) for c in cuerpo), default=3) + 3)
     w = list(mins)
     sobra = total - sum(mins)
     falta = [max(0, d - m) for d, m in zip(desea, mins)]
@@ -80,8 +83,8 @@ def separador(filas, alineacion=None, total=76):
     return "|" + "|".join("-" * (k - 1) + ":" if a == ":" else "-" * k for k, a in zip(d, alineacion)) + "|"
 
 
-def anchos(md):
-    """Recalcula la línea separadora de cada cuadro del markdown."""
+def anchos(md, cabecera=True, total=76):
+    """Recalcula la línea separadora de cada cuadro del markdown (cabecera: ver separador)."""
     L = md.split("\n"); i = 0
     while i < len(L):
         if L[i].startswith("|") and i + 1 < len(L) and re.fullmatch(r"\|(\s*:?-+:?\s*\|)+", L[i + 1].strip()):
@@ -90,7 +93,7 @@ def anchos(md):
                 j += 1
             filas = [[c for c in L[k].strip().strip("|").split("|")] for k in [i] + list(range(i + 2, j))]
             al = [":" if c.strip().endswith(":") else "" for c in L[i + 1].strip().strip("|").split("|")]
-            L[i + 1] = separador(filas, al)
+            L[i + 1] = separador(filas, al, total=total, cabecera=cabecera)
             i = j
         else:
             i += 1
