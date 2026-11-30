@@ -9,9 +9,11 @@ __pycache__/
 fuentes/**/*.pdf
 # Borradores de los artículos y herramientas que contienen su texto: privados, solo en el equipo de Víctor (19/11/2026)
 docs/borrador_articulo_*
+docs/patrimonio/borrador_articulo_*
 docs/sucesiones/borrador_articulo_*
 herramientas/cambios_*.py
 docs/envio/
+docs/patrimonio/envio/
 
 # Microdatos con condiciones de uso: nunca al repositorio ni al zip
 fuentes/eff_microdatos/
@@ -22,8 +24,15 @@ fuentes/ief_microdatos/
 
 # Artículos de terceros descargados para la revisión de la literatura (solo en local)
 biblio/pdf_isd/
+biblio/*.pdf
+desktop.ini
 
 # Textos privados
 docs/articulo_*
+docs/patrimonio/articulo_*
 docs/resumen_largo_*
+docs/patrimonio/resumen_largo_*
 docs/sucesiones/envio/
+docs/movilidad_elusion/borrador_*
+docs/movilidad_elusion/articulo_*
+docs/movilidad_elusion/envio/

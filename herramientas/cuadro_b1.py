@@ -20,8 +20,8 @@ sys.path.insert(0, str(RAIZ))
 from motor import ip  # noqa: E402
 
 ANIOS = (2012, 2021, 2022, 2024)
-BORRADOR = RAIZ / "docs" / "borrador_articulo_IP.md"
-SALIDA = RAIZ / "docs" / "cuadro_B1.md"
+BORRADOR = RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md"
+SALIDA = RAIZ / "docs" / "patrimonio" / "cuadro_B1.md"
 MARCAS = ("<!-- B1:inicio -->", "<!-- B1:fin -->")
 
 

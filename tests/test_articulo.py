@@ -130,10 +130,10 @@ def test_compensacion_de_las_subidas():
     assert c["subidas"]["b_lo"] < c["subidas"]["agregada"] < c["subidas"]["b_hi"] < 0
 
 
-@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+@pytest.mark.skipif(not (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
     from motor import banda_conductual as B
-    texto = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    texto = (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     cuadro = texto[texto.index("| Escenario | Año |"):texto.index("^a^ Efecto mecánico")]
     filas = B.aplicar()
     for r in filas:
@@ -154,10 +154,10 @@ def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
 
 
 
-@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+@pytest.mark.skipif(not (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_cierre_figuras_y_banda_por_remuestreo():
     """19/11/2026: figuras del ITSGF, del margen y de las reformas a todo el ancho; banda con el intervalo del 90 %."""
-    s = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    s = (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     for f in ("figuras/fig_itsgf_agregado.png", "figuras/fig_margen.png", "figuras/fig3_reformas_v2.png"):
         assert f in s and (RAIZ / "docs" / f).exists()
     for k in range(1, 6):
@@ -167,7 +167,7 @@ def test_cierre_figuras_y_banda_por_remuestreo():
     assert "2096 M€" in s and "6220 M€" in s and "# 7. Discusión y conclusiones" in s and "# 8." not in s
 
 
-@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+@pytest.mark.skipif(not (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_tasa_zucman_en_el_articulo():
     """Cuadro 2, apartado 5.3 y figura 3: las cifras salen de datos/zucman_escenarios.csv (herramientas/zucman_cifras.js)."""
     import csv
@@ -176,18 +176,18 @@ def test_tasa_zucman_en_el_articulo():
     assert round(float(v["zucman_meur"]), -1) == 2870 and round(float(s_["zucman_meur"]), -1) == 2020
     assert round(float(v["zucman_min"]), -1) == 2270 and round(float(v["zucman_max"]), -1) == 3470
     assert round(float(s_["total_meur"]), -1) == 5440 and round(float(z[("agregado", "0.02", "vig")]["zucman_meur"]), -1) == 1040
-    t = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    t = (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     for cifra in ("+2870 (+2270 a +3470) para el Estado; sin límite conjunto, +2020", "unos 2870 M€", "unos 2020 M€",
                   "unos 5440 M€", "538 personas", "190 700 M€", "2700 M€", "5200 M€", "1040 M€", "Alcázar et al. (2026)"):
         assert cifra in t, cifra
 
 
-@pytest.mark.skipif(not (RAIZ / "docs" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+@pytest.mark.skipif(not (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
 def test_quien_paga_y_limite_por_comunidad():
     """21/11/2026: figura 3 (límite por comunidad) tras el primer párrafo de 5.3; párrafo y figura 5 de quién paga, con
     las cifras de datos/quien_paga.csv y datos/limite_conjunto_cotas.csv; siete figuras numeradas en orden."""
     import csv
-    s = (RAIZ / "docs" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    s = (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
     for k in range(1, 8):
         assert s.count(f"![Figura {k}.") == 1
     p53 = s.split("**5.3.")[1]
