@@ -79,9 +79,31 @@ def test_limite_suelo_20_por_ciento():
 
 
 def test_parte_no_productiva_no_reducible():
-    l = _liq(10_700_000, bi_irpf=1_000, cuota_irpf=0, frac_no_productiva=0.5)
-    # Reducción limitada a la parte productiva (50 %) aunque el 80 % lo permitiría.
-    assert l.ip_tras_limite == pytest.approx(0.5 * l.ip_cuota_integra, rel=1e-12)
+    # Art. 31.Uno LIP: la cuota de bienes improductivos ni entra en suma_cuotas ni es reducible.
+    # Con BI_IRPF = 0, la parte productiva (50 %) se reduce por entero y queda exactamente la improductiva (50 %).
+    l0 = _liq(10_700_000, bi_irpf=0, cuota_irpf=0, frac_no_productiva=0.5)
+    assert l0.ip_tras_limite == pytest.approx(0.5 * l0.ip_cuota_integra, rel=1e-12)
+    # Con BI_IRPF = 1.000, el 60 % (600 €) cubre 600 € de la parte productiva, que por tanto tampoco se reduce.
+    l1 = _liq(10_700_000, bi_irpf=1_000, cuota_irpf=0, frac_no_productiva=0.5)
+    assert l1.ip_tras_limite == pytest.approx(0.5 * l1.ip_cuota_integra + 600.0, rel=1e-12)
+
+
+def test_galicia_dt3_bonificacion_menos_itsgf_a_pagar():
+    # DT 3.ª.Dos Ley 10/2023 (Galicia 2023-2025): bonificación del 50 % minorada en el ITSGF *a pagar*
+    # tras aplicar ese 50 %, lo que equivale a pagar max(0.5 * ip_tras_limite, itsgf_tras_limite) en IP y 0 en ITSGF.
+    # Contrastado con 1.747 declaraciones reales del Modelo 714 de Galicia 2023 (Panel de Hogares IEF-AEAT-INE).
+    for bi in (800_000, 4_000_000, 15_000_000, 40_000_000):
+        l = ip.liquidar(Contribuyente(bi), "GAL", 2024)
+        esperado = max(0.5 * l.ip_tras_limite, l.itsgf_tras_limite)
+        assert l.ip_a_ingresar == pytest.approx(esperado, abs=0.01)
+        assert l.itsgf_a_ingresar == pytest.approx(0.0, abs=0.01)
+    # A 4 M€ el ITSGF bruto es 5.100 €, inferior al 50 % del IP (18.273,18 €): ITSGF a pagar = 0 y bonificación plena del 50 %.
+    l4 = ip.liquidar(Contribuyente(4_000_000), "GAL", 2024)
+    assert l4.ip_bonificacion == pytest.approx(0.5 * l4.ip_tras_limite, abs=0.01)
+    assert l4.ip_a_ingresar == pytest.approx(18_273.18, abs=0.01)
+    # A 15 M€ el ITSGF (278.364,07 €) supera el 50 % del IP (154.905,22 €): se ingresa el ITSGF como IP.
+    l15 = ip.liquidar(Contribuyente(15_000_000), "GAL", 2024)
+    assert l15.ip_a_ingresar == pytest.approx(278_364.07, abs=0.01)
 
 
 def test_itsgf_deduce_ip_satisfecho():

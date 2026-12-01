@@ -21,13 +21,13 @@ def arm():
 
 def test_armonizacion_sin_suelo_es_el_coste_de_las_bonificaciones(arm):
     _, s = arm
-    assert s["sin_bonif_ccaa"] == pytest.approx(915, abs=1)          # cuadro 2 del artículo
+    assert s["sin_bonif_ccaa"] == pytest.approx(975, abs=1)          # v2 tras ajuste Galicia DT 3.ª (antes 915)
 
 
 def test_armonizacion_cifras_del_articulo(arm):
     _, s = arm
-    assert s["arm_ccaa_min"] == pytest.approx(964, abs=1) and s["arm_ccaa_max"] == pytest.approx(973, abs=1)
-    assert s["arm_sin_limite_ccaa"] == pytest.approx(4125, abs=1)
+    assert s["arm_ccaa_min"] == pytest.approx(1024, abs=1) and s["arm_ccaa_max"] == pytest.approx(1033, abs=1)
+    assert s["arm_sin_limite_ccaa"] == pytest.approx(4184, abs=1)
     assert -3 < s["arm_estado_max"] <= 0 and -3 < s["arm_sin_limite_estado"] <= 0
     assert s["arm_ccaa_min"] <= s["arm_ccaa_max"] and s["sin_bonif_ccaa"] <= s["arm_ccaa_min"]
 
@@ -105,7 +105,7 @@ def test_panel_reproduce_la_supresion_del_limite_y_sus_cotas(panel):
     for r in filas:
         assert sum(panel["sin_limite"]["por_ccaa"][r["ccaa"]]) == pytest.approx(r["delta_central"], abs=0.5), r["ccaa"]
     assert not panel["sin_limite"]["cotas_oculto"]
-    assert "2.921" in panel["sin_limite"]["cotas"] and "3.633" in panel["sin_limite"]["cotas"]
+    assert "2.902" in panel["sin_limite"]["cotas"] and "3.633" in panel["sin_limite"]["cotas"]
 
 
 def test_panel_reproduce_la_armonizacion(panel, arm):
@@ -194,9 +194,9 @@ def test_panel_reproduce_la_subida_de_tarifas_del_cuadro_2(panel):
     (sup, e_sup), (inf, _) = panel["tarifas_mas10"]
     assert sup == pytest.approx(m["delta_meur"], abs=0.5) and inf == pytest.approx(m["delta_min_meur"], abs=0.5)
     assert e_sup == pytest.approx(m["delta_estado_meur"], abs=0.1)
-    assert round(inf) == 114 and round(sup) == 142                      # cifras del artículo
+    assert round(inf) == 106 and round(sup) == 130                      # v2 tras ajuste Galicia DT 3.ª
     assert abs(panel["tarifas_mas10_mad"][0]) < 1e-6                    # en Madrid la bonificación absorbe la subida
-    assert "+114 M€ y +142 M€" in panel["tarifas_mas10_texto"]
+    assert "+106 M€ y +130 M€" in panel["tarifas_mas10_texto"]
 
 
 def test_panel_reproduce_el_minimo_y_las_bonificaciones_del_cuadro_2(panel):
@@ -206,7 +206,7 @@ def test_panel_reproduce_el_minimo_y_las_bonificaciones_del_cuadro_2(panel):
     assert panel["minimo_menos100"][0][0] > sup                     # el panel suma a quien no declara (EFF)
     b = _sens("sin_bonificacion")
     assert panel["sin_bonificaciones"][0] == pytest.approx(b["delta_meur"], abs=0.5)
-    assert round(panel["sin_bonificaciones"][0]) == 915
+    assert round(panel["sin_bonificaciones"][0]) == 975
 
 
 # --------------------------------------------------------------------------- secreto estadístico y validación por años
@@ -292,7 +292,7 @@ def test_panel_respuesta_de_los_contribuyentes(panel):
     r = panel["resp_tarifas"]
     assert r["central"] == pytest.approx(r["mec"] * (1 + c["agregada"]), rel=1e-3)
     assert r["a"] == pytest.approx(r["mec"] * (1 + c["b_hi"]), rel=1e-3) and r["b"] == pytest.approx(r["mec"] * (1 + c["b_lo"]), rel=1e-3)
-    assert "frente a +142 M€ de efecto mecánico" in r["nota"]
+    assert "frente a +130 M€ de efecto mecánico" in r["nota"]
     s = panel["resp_sinlim"]
     assert s["central"] == pytest.approx(s["mec"] * (1 + c["agregada"] * (1 - B.VIA_LIMITE)), rel=1e-3)
     assert s["b"] == pytest.approx(s["mec"] * (1 + c["agregada"]), rel=1e-3)
@@ -460,7 +460,7 @@ def test_panel_tasa_zucman_con_bienes_exentos(panel):
     assert d["zuc_micro"]["puntos"] == [[1e7, 14902, 506.6e9, 0.002], [1e8, 538, 190.7e9, 0.0015]]
     v = z["vig|0.02|100000000.0"] if "vig|0.02|100000000.0" in z else z["vig|0.02|100000000"]
     assert v["zuc"] == pytest.approx(2871, abs=10) and min(v["rep"]) <= v["zuc"] <= max(v["rep"])
-    assert z["agregado"] == pytest.approx(1044, abs=5)                              # cota baja
+    assert z["agregado"] == pytest.approx(1062, abs=5)                              # cota baja (v2 Galicia DT 3.ª)
     us = [z[k] for k in sorted((k for k in z if k.startswith("u|")), key=lambda k: float(k[2:]))]
     assert us == sorted(us, reverse=True)                                           # más umbral, menos tasa
     for k, w in z.items():
@@ -522,8 +522,8 @@ def test_panel_quien_paga_por_grupos_de_riqueza(panel):
     assert d["partes"]["ahorro"]["0.1"] > d["partes"]["general"]["0.1"]
     q = panel["qp"]
     s = q["sin_limite"]
-    assert sum(s["pat"]) == pytest.approx(s["tot"]["pat"], rel=1e-6) and s["tot"]["pat"] == pytest.approx(3412, abs=5)
-    assert [round(x) for x in s["pat"][:3]] == [2311, 1077, 24] and all(abs(x) < 1e-6 for x in s["pat"][3:])
+    assert sum(s["pat"]) == pytest.approx(s["tot"]["pat"], rel=1e-6) and s["tot"]["pat"] == pytest.approx(3448, abs=5)
+    assert [round(x) for x in s["pat"][:3]] == [2348, 1076, 24] and all(abs(x) < 1e-6 for x in s["pat"][3:])
     assert s["umbrales"][0][1] == pytest.approx(17.6e6, rel=0.01) and s["umbrales"][1][1] == pytest.approx(2.6e6, rel=0.01)
     assert sum(q["deciles"]["pat"]) == pytest.approx(q["deciles"]["pat"][0], rel=1e-9)        # todo en el decil 10
     z = q["zucman"]

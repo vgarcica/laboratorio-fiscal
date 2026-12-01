@@ -2,7 +2,7 @@
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
 author: "Víctor García (Universitat Politècnica de Catalunya, Departamento de Estadística e Investigación Operativa)"
-date: "Versión de 18 de noviembre de 2026"
+date: "Versión de 1 de diciembre de 2026"
 lang: es
 ---
 
@@ -48,17 +48,19 @@ regímenes). El motor sigue el orden legal:
 
 1. base liquidable = patrimonio sujeto − mínimo exento;
 2. cuota íntegra = tarifa de la comunidad (o la estatal, si no tiene propia);
-3. **límite conjunto con el IRPF** (art. 31 de la Ley 19/1991): la cuota íntegra del IRPF más la del IP no pueden
-   superar el 60 % de la base imponible del IRPF (sin las ganancias de elementos con más de un año). Si la superan, se
-   rebaja la cuota del IP, pero nunca más del 80 %: siempre se paga al menos el 20 %;
-4. bonificaciones autonómicas (porcentaje fijo, por umbral o ligadas al ITSGF);
+3. **límite conjunto con el IRPF** (art. 31 de la Ley 19/1991): la cuota íntegra del IRPF más la del IP (excluida la parte correspondiente a elementos improductivos no susceptibles de generar rendimientos en IRPF, art. 31.Uno LIP) no pueden superar el 60 % de la base imponible del IRPF (sin las ganancias de elementos con más de un año). Si la superan, se rebaja la cuota del IP, pero nunca más del 80 %: siempre se paga al menos el 20 %. El motor admite una fracción improductiva explícita (`frac_no_productiva`), aunque en la calculadora y los contribuyentes tipo se supone 0 por simplificación (mientras que en la recaudación agregada del configurador su efecto medio ya viene absorbido en la cuota tras el límite publicada por la AEAT);
+4. bonificaciones autonómicas (porcentaje fijo, por umbral o ligadas al ITSGF; en Galicia desde 2023, DT 3.ª de la Ley 10/2023, la bonificación del 50 % se minora en el ITSGF *a pagar* tras ese 50 %, verificado sobre las 1.747 declaraciones reales gallegas de 2023 en el Panel de Hogares IEF–AEAT–INE);
 5. **ITSGF**: tarifa estatal sobre el patrimonio que supera 3 M€ de base liquidable (con 700.000 € de mínimo exento),
    con su propio límite conjunto (IRPF + IP + ITSGF ≤ 60 % de la base del IRPF, rebaja máxima del 80 %; la cuota del IP
    que entra es la íntegra tras su propio límite y antes de bonificaciones, según las consultas de la DGT V0420-23 y
    V0424-23). Se descuenta lo pagado por IP. Lo recauda el Estado.
 
-**Validación.** El motor reproduce al céntimo 305 de los 315 casos tipo del REAF. Las diez diferencias son normas
-aprobadas después del cierre de cada edición del REAF, porque el motor aplica la norma vigente a 31 de diciembre.
+**Validación.** El motor reproduce al céntimo 299 de los 315 casos tipo del REAF. Diez diferencias corresponden a
+normas aprobadas después del cierre de cada edición del REAF (porque el motor aplica la norma vigente a 31 de diciembre)
+y las otras seis a Galicia desde 4 M€ en 2024 y 2026, donde el REAF resta el ITSGF bruto mientras que la DT 3.ª de la
+Ley 10/2023 y las 1.747 declaraciones reales gallegas de 2023 descuentan solo el ITSGF *a pagar* tras el 50 %. Además,
+el motor se ha validado persona a persona sobre 284.760 declaraciones reales del Modelo 714 (2016–2023) en el Panel de
+Hogares IEF–AEAT–INE.
 
 ## 3.2. Sucesiones
 
@@ -174,20 +176,20 @@ Al aumentar el número de tramos, los tres vigentes no cambian y los nuevos se a
 
 **Normas autonómicas.** Tarifas, mínimo exento y bonificaciones de cada comunidad. Con el límite conjunto vigente se
 da un intervalo: el valor alto supone que el límite absorbe la misma fracción de la cuota que hoy; el bajo, que absorbe
-toda la subida de quienes ya lo tienen activo. Ejemplo: subir un 10 % todas las tarifas aporta entre 114 y 142 M€.
+toda la subida de quienes ya lo tienen activo. Ejemplo: subir un 10 % todas las tarifas aporta entre 106 y 130 M€.
 
 **Armonización completa.** Suprime las bonificaciones y pone como suelo la tarifa y el mínimo estatales del IP. Con
-el límite vigente aporta entre 964 y 973 M€ a las comunidades, de los que 915 vienen de las bonificaciones.
+el límite vigente aporta entre 1.024 y 1.033 M€ a las comunidades, de los que 975 vienen de las bonificaciones.
 
-**Límite conjunto.** Suprimirlo aporta 3.412 M€ según el modelo. Sin pasar por el modelo, con la cuota íntegra, el
-número de declarantes, la recaudación de cada comunidad y el tope legal del 80 %, el efecto queda entre 2.921 y 3.633
+**Límite conjunto.** Suprimirlo aporta 3.448 M€ según el modelo. Sin pasar por el modelo, con la cuota íntegra, el
+número de declarantes, la recaudación de cada comunidad y el tope legal del 80 %, el efecto queda entre 2.902 y 3.633
 M€: en las diez comunidades sin bonificación general es un dato (981 M€), y en las cinco que ligan la bonificación al
 ITSGF se acota por arriba y por abajo.
 
 **Límite parcial.** La barra fija la rebaja máxima (hoy, el 80 %). Como no se sabe cuántos contribuyentes de cada tramo
 están en el tope, se dan dos cotas: la alta supone que la rebaja de todos baja en proporción; la baja, que solo baja la
 de quienes superan el nuevo tope. El panel muestra el punto medio. Con una rebaja máxima del 40 %, el efecto mecánico va
-de 1.424 a 1.701 M€. Por encima del 80 %, la rebaja adicional no puede pasar del exceso declarado que hoy el tope no
+de 1.468 a 1.719 M€. Por encima del 80 %, la rebaja adicional no puede pasar del exceso declarado que hoy el tope no
 deja absorber (278 M€ en 2024).
 
 **Tasa Zucman.** Impuesto mínimo estatal sobre los grandes patrimonios, en la línea de Zucman (2024): quien tenga un
@@ -217,7 +219,7 @@ los 20 tramos de base imponible: cuadro 5 del libro de la DGT de 2022 (las celda
 por diferencia con el total y con el texto del libro), con el nivel de 2024 de los cinco tramos de la AEAT. Los exentos
 son del 60 % al 68 % de la base entre 0,7 y 50 M€, el 85 % y el 73 % entre 50 y 100 M€ y el 141 % por encima de 100 M€, y
 se concentran en quienes tienen participaciones no cotizadas exentas (en el tramo de más de 100 M€, 75 de 123
-declarantes). Con el límite vigente, el 2 % desde 100 M€ daría unos 1.040 M€. Es una cota baja porque el patrimonio
+declarantes). Con el límite vigente, el 2 % desde 100 M€ daría unos 1.060 M€. Es una cota baja porque el patrimonio
 exento se reparte por igual dentro de cada tramo: por encima de 10 M€ el modelo agregado reproduce el número de
 personas de los microdatos (15.094 frente a 14.902) pero no su patrimonio (401.000 frente a 507.000 M€), y por encima
 de 100 M€ capta 333 de 538 personas y 86.000 de 191.000 M€.
@@ -327,7 +329,7 @@ Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir
 # 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
-datos derivados y 675 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
+datos derivados y 707 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
 cifras que el motor. El repositorio público y su DOI se añadirán aquí cuando estén disponibles.
 
 # Referencias

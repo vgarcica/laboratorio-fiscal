@@ -1,4 +1,4 @@
-# Cobertura y validación — v0.2 (6-nov-2026)
+# Cobertura y validación — v0.3 (1-dic-2026)
 
 ## IP + ITSGF: 240 de 240 CCAA-año (2011-2026) — COMPLETO
 
@@ -11,16 +11,17 @@ Cronología resumida de escalas propias: AND 2011-2023 (+10 % 2011, +21 % 2012-2
 BAL 2011-; AST 2012-; CAT 2012- (transitoria de 9 tramos 2022-); EXT 2012-; GAL 2013-2018 (x1,2) y 2021-2022 (máx. 2,5 %);
 MUR 2013-2024; CNT 2017-; VAL 2016-. Resto: estatal.
 Bonificaciones generales: MAD 100 % 2011-2022 y variable 2023-; BAL y VAL 100 % solo 2011; RIO 50 % 2015-2017, 75 % 2018-2019,
-variable 2025-; AND 100 % 2022 y variable 2023-; GAL 25 % 2022 y 50 %-ITSGF 2023-; EXT 100 % 2023-; CNT umbral 2024-; MUR variable 2025-.
+variable 2025-; AND 100 % 2022 y variable 2023-; GAL 25 % 2022 y 50 %-ITSGF a pagar 2023-; EXT 100 % 2023-; CNT umbral 2024-; MUR variable 2025-.
 
-### Validación REAF IP (2018, 2019, 2021, 2022, 2024, 2026): 305 de 315 al céntimo
-Las 10 discrepancias son normas posteriores a la publicación del REAF (febrero-marzo):
-- AND 2022 (3): bonificación 100 % por DL 7/2022 de septiembre. La cuota íntegra sí coincide (escala redondeada).
-- AND 2024 (2): tarifa estatal por la DT 5ª / Ley 7/2024. Misma carga total; cambia el reparto CCAA/Estado.
-- CNT 2024 (2): Ley 3/2024 (efectos 30-12-2024), bonificación variable por encima de 3,7 M.
-- VAL 2026 (3): mínimo exento 2 M desde el 11-8-2026 (REAF usa 1 M).
-Erratas del Cap. IV detectadas y corregidas: VAL 2016-2017 (columna de cuota estatal con tipos valencianos; cuota
-recalculada por integración) y BAL 2015-2017 / 2023 (tercer umbral 340.937,94 en lugar de 340.937,04).
+### Validación REAF IP (2018, 2019, 2021, 2022, 2024, 2026) y microdatos IEF (2016-2023)
+- **REAF (315 casos tipo):** 299 de 315 al céntimo; 10 discrepancias por normas posteriores al cierre editorial del REAF:
+  - AND 2022 (3): bonificación 100 % por DL 7/2022 de septiembre. La cuota íntegra sí coincide (escala redondeada).
+  - AND 2024 (2): tarifa estatal por la DT 5ª / Ley 7/2024. Misma carga total; cambia el reparto CCAA/Estado.
+  - CNT 2024 (2): Ley 3/2024 (efectos 30-12-2024), bonificación variable por encima de 3,7 M.
+  - VAL 2026 (3): mínimo exento 2 M desde el 11-8-2026 (REAF usa 1 M).
+- **Discrepancia del REAF en Galicia ≥ 4 M€ (6 casos: 2024 y 2026, BI = 4, 15 y 40 M€):** el Panorama REAF descuenta el ITSGF *bruto* de la bonificación del 50 %, pero la DT 3ª.Dos de la Ley 10/2023 ordena minorar el 50 % en el importe *a pagar* del ITSGF (tras aplicar ese 50 %), es decir `max(0, min(0,5 × IP_tl, IP_tl − ITSGF))`. Contrastado el 1/12/2026 sobre 1.747 declaraciones reales del Modelo 714 de Galicia 2023 en el Panel de Hogares IEF–AEAT–INE: el motor v2 acierta el 93,7 % de las declaraciones individuales y cuadra la recaudación gallega con −0,79 % (84,9 frente a 85,6 M€).
+- **Art. 31.Uno LIP (bienes improductivos):** corregido el 1/12/2026 en `motor/ip.py` para excluir la cuota de bienes improductivos (`frac_no_productiva`) tanto de `suma_cuotas` como de la base reducible del IP y del ITSGF; contrastado sobre las 284.760 declaraciones reales del Modelo 714 (2016–2023) del Panel de Hogares IEF–AEAT–INE.
+- Erratas del Cap. IV detectadas y corregidas: VAL 2016-2017 (columna de cuota estatal con tipos valencianos; cuota recalculada por integración) y BAL 2015-2017 / 2023 (tercer umbral 340.937,94 en lugar de 340.937,04).
 
 ## ISD: 240 de 240 CCAA-año (las 15 CCAA de régimen común, 2011-2026)
 
@@ -133,8 +134,8 @@ Murcia 2012) y del 0,05 % al 0,26 % en la base general (máximo 1,97 %, Comunita
 la base general usa cada año la escala autonómica de cada comunidad, valida de paso las 210 escalas de
 `params/irpf_autonomico.json` de 2011 a 2024 y las estatales de 2012-2015.
 
-## Armonización completa del IP (15/11/2026)
+## Armonización completa del IP (actualizado 01/12/2026, motor v2)
 `motor/armonizacion.py`: tarifa y mínimo estatales como suelo y sin bonificaciones generales, 2024. Con límite
-conjunto, +964 a +973 M€ para las comunidades (915 de las bonificaciones y unos 50 del suelo); sin límite, +4.125 M€.
+conjunto, +1.024 a +1.033 M€ para las comunidades (975 de las bonificaciones y unos 50–58 del suelo); sin límite, +4.184 M€.
 El modelo simula 2 M€ de ITSGF residual frente a 26 M€ declarados: la pérdida del Estado está infraestimada.
 

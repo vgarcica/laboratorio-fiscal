@@ -261,8 +261,10 @@ def _itsgf_tras_limite(c: Contribuyente, anio, ip_tras_limite):
     red = 0.0
     if c.bi_irpf is not None and ci > 0:
         lim = est["limite_conjunto"]
-        red = _reduccion_limite(ci * (1 - c.frac_no_productiva), ci,
-                                c.cuota_irpf + ip_tras_limite + ci, c.bi_irpf,
+        ci_prod = ci * (1 - c.frac_no_productiva)
+        ip_tl_prod = ip_tras_limite * (1 - c.frac_no_productiva)
+        red = _reduccion_limite(ci_prod, ci,
+                                c.cuota_irpf + ip_tl_prod + ci_prod, c.bi_irpf,
                                 lim["pct_base_irpf"], lim["reduccion_maxima"])
     return bl, ci, red, ci - red
 
@@ -286,10 +288,13 @@ def _bonificacion(spec: dict, c: Contribuyente, anio, ip_tras_limite, itsgf_tras
         sub = spec["debajo"] if ref <= spec["umbral"] else spec["encima"]
         return _bonificacion(sub, c, anio, ip_tras_limite, itsgf_tras)
     if t == "porcentaje_menos_itsgf":
-        # Bonificación porcentual minorada en la cuota del ITSGF (p. ej. Galicia mientras rija el ITSGF).
+        # Bonificación porcentual minorada en el ITSGF *a pagar* tras dicha bonificación
+        # (DT 3ª.Dos Ley 10/2023 de Galicia): b = max(0, pct * ip_tl - max(0, itsgf_tras - (1 - pct) * ip_tl))
+        # = max(0, min(pct * ip_tl, ip_tl - itsgf_tras)). Verificado sobre 1.747 M714 reales de Galicia 2023.
         b = spec["pct"] * ip_tras_limite
         if itsgf_vigente(anio):
-            b -= itsgf_tras
+            itsgf_a_pagar = max(0.0, itsgf_tras - (1.0 - spec["pct"]) * ip_tras_limite)
+            b -= itsgf_a_pagar
         return max(0.0, b)
     raise ValueError(f"Tipo de bonificación desconocido: {t}")
 
@@ -317,7 +322,10 @@ def liquidar(c: Contribuyente, ccaa: str, anio: int, permitir_supletorio=False,
     red = 0.0
     if c.bi_irpf is not None and ci > 0:
         lim = estado()["ip"]["limite_conjunto"]
-        red = _reduccion_limite(ci * (1 - c.frac_no_productiva), ci, ci + c.cuota_irpf, c.bi_irpf,
+        # Art. 31.Uno LIP: la cuota de elementos no susceptibles de producir rendimientos
+        # queda excluida tanto de la suma de cuotas como de la reducción del límite conjunto.
+        ci_prod = ci * (1 - c.frac_no_productiva)
+        red = _reduccion_limite(ci_prod, ci, ci_prod + c.cuota_irpf, c.bi_irpf,
                                 lim["pct_base_irpf"], lim["reduccion_maxima"])
     ip_tl = ci - red
 

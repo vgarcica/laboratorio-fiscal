@@ -149,7 +149,7 @@ function bonif(spec, base, tl, g) {       // réplica de motor.ip._bonificacion 
   if (t === 'porcentaje') return spec.pct * tl;
   if (t === 'diferencia_itsgf') return Math.max(0, tl - g);
   if (t === 'umbral') return bonif(base <= spec.umbral ? spec.debajo : spec.encima, base, tl, g);
-  if (t === 'porcentaje_menos_itsgf') return Math.max(0, spec.pct * tl - g);
+  if (t === 'porcentaje_menos_itsgf') return Math.max(0, Math.min(spec.pct * tl, tl - g));
   throw new Error('bonificación desconocida: ' + t);
 }
 function pagos(cc, base, tl, g) {          // [comunidad, Estado]: el estatal descuenta lo pagado a la comunidad

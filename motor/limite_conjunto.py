@@ -191,7 +191,7 @@ def cotas_contables(obs, anio, cc, central, pagado):
         return "bonifica hasta el ITSGF", inf, sup
     if t == "porcentaje_menos_itsgf" and _itsgf_es_ip_menos_c0(reg, anio):
         pct = reg.bonificacion["pct"]
-        inf = (1 - pct) * ci + (1 - pct) * max(0.0, ci - n * c0) - pagado
+        inf = max((1 - pct) * ci, ci - n * c0) - pagado
         return f"{100 * pct:.0f} % menos ITSGF", max(0.0, inf), ci - pagado
     # 100 % (Extremadura) o por umbral (Cantabria): sin límite se paga el ITSGF íntegro, que no supera la cuota
     # íntegra del IP salvo por el tipo máximo, que el modelo recoge en `sin`.
