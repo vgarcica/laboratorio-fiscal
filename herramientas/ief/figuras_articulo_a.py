@@ -83,16 +83,31 @@ def _plot_es(ax, anios, ys, ses, color, label, marker="o", ls="-", offset=0.0, m
     )
 
 
-def _decorar_es(ax, ref_x=2021.5, tag_itsgf="ITSGF"):
+def _decorar_es(ax, ref_x=2021.5, tag_itsgf=None, abajo=False):
+    # Etiqueta de la reforma en la lengua de la figura (sin códigos internos, 01/12/2026).
+    # abajo=True la pone al pie de la línea cuando la leyenda ocupa la parte superior.
+    if tag_itsgf is None:
+        tag_itsgf = TAG_REFORMA
     ax.axhline(0.0, color="#444444", lw=0.85, ls="-", zorder=1)
     ax.axvline(ref_x, color=C_RED, lw=1.0, ls="--", alpha=0.85, zorder=2)
     ymin, ymax = ax.get_ylim()
-    ax.text(ref_x + 0.08, ymax - 0.04 * (ymax - ymin), tag_itsgf,
-            color=C_RED, fontsize=7.8, fontweight="bold", va="top")
+    if abajo:
+        ax.text(ref_x + 0.08, ymin + 0.03 * (ymax - ymin), tag_itsgf,
+                color=C_RED, fontsize=7.8, fontweight="bold", va="bottom")
+    else:
+        ax.text(ref_x + 0.08, ymax - 0.04 * (ymax - ymin), tag_itsgf,
+                color=C_RED, fontsize=7.8, fontweight="bold", va="top")
+
+
+TAG_REFORMA = "ITSGF"
 
 
 def generar_figuras(idioma: str):
+    """Genera las cinco figuras. Desde el 01/12/2026, sin códigos internos (PAR11, 5_Patrimonio,
+    2_Renta...) en títulos y leyendas, y en español con punto decimal (regla del proyecto)."""
+    global TAG_REFORMA
     es = idioma == "es"
+    TAG_REFORMA = "ITSGF" if es else "Solidarity Tax"
     out_dir = OUT_BASE / idioma
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -111,11 +126,11 @@ def generar_figuras(idioma: str):
     a1, y1, s1, p1 = _serie_evento(r_mec, {"bloque": "B1_Balanceado", "especificacion": "log_bi_m714 (MAD)"})
     a2, y2, s2, p2 = _serie_evento(r_mec, {"bloque": "B1_Balanceado", "especificacion": "log_bi_mas_exentos (MAD)"})
     _plot_es(ax1, a1, 100 * y1, 100 * s1, C_NAVY,
-             "Base imponible IP (M714)" if es else "Taxable wealth (Form 714)", marker="o", offset=-0.07)
+             "Base imponible" if es else "Taxable wealth", marker="o", offset=-0.07)
     _plot_es(ax1, a2, 100 * y2, 100 * s2, C_TEAL,
-             "Base + empresa familiar exenta" if es else "Taxable + exempt business equity", marker="s", ls="--", offset=0.07, mfc="white")
-    ax1.set_title("A. Patrimonio declarado en M714 (panel balanceado MAD)" if es else "A. Reported wealth on Form 714 (balanced panel, Madrid)")
-    ax1.set_ylabel("Efecto DDD (puntos log × 100, IC 95 %)" if es else "DDD effect (100 × log points, 95% CI)")
+             "Base + participaciones exentas" if es else "Taxable + exempt business shares", marker="s", ls="--", offset=0.07, mfc="white")
+    ax1.set_title("A. Patrimonio declarado, cohorte equilibrada (Madrid)" if es else "A. Reported wealth, balanced cohort (Madrid)")
+    ax1.set_ylabel("Triple diferencia (puntos log × 100, IC 95 %)" if es else "Triple difference (log points × 100, 95% CI)")
     ax1.set_xticks(range(2018, 2024))
     ax1.set_ylim(-19, 8)
     _decorar_es(ax1)
@@ -126,9 +141,9 @@ def generar_figuras(idioma: str):
     _plot_es(ax2, a3, 100 * y3, 100 * s3, C_AMBER,
              "Madrid (cohorte BI 2018–19)" if es else "Madrid (2018–19 wealth cohort)", marker="o", offset=-0.07)
     _plot_es(ax2, a4, 100 * y4, 100 * s4, C_SLATE,
-             "3 CCAA tratadas (cohorte 2018–19)" if es else "3 treated regions (2018–19 cohort)", marker="D", ls="--", offset=0.07, mfc="white")
-    ax2.set_title("B. Riqueza financiera de terceros (5_Patrimonio)" if es else "B. Third-party financial wealth (5_Patrimonio)")
-    ax2.set_ylabel("Efecto DDD (puntos log × 100, IC 95 %)" if es else "DDD effect (100 × log points, 95% CI)")
+             "Tres CCAA tratadas (cohorte 2018–19)" if es else "Three treated regions (2018–19 cohort)", marker="D", ls="--", offset=0.07, mfc="white")
+    ax2.set_title("B. Riqueza financiera declarada por terceros" if es else "B. Third-party financial wealth")
+    ax2.set_ylabel("Triple diferencia (puntos log × 100, IC 95 %)" if es else "Triple difference (log points × 100, 95% CI)")
     ax2.set_xticks(range(2019, 2024))
     ax2.set_ylim(-15, 15)
     _decorar_es(ax2)
@@ -145,14 +160,14 @@ def generar_figuras(idioma: str):
     ax = axes[0]
     a1, y1, s1, _ = _serie_evento(r_mec, {"bloque": "B2_EmpFam", "especificacion": "tiene_par13_pct (sin PAR13 en 20)"})
     a2, y2, s2, _ = _serie_evento(r_mec, {"bloque": "B2_EmpFam", "especificacion": "share_emp_fam_pp (sin PAR13 20)"})
-    _plot_es(ax, a1, y1, s1, C_NAVY, "Adopta PAR13 exento (pp)" if es else "Adopts exempt PAR13 (pp)", marker="o", offset=-0.08)
-    _plot_es(ax, a2, y2, s2, C_TEAL, "Peso exento en patrimonio (pp)" if es else "Exempt business share (pp)", marker="s", ls="--", offset=0.08, mfc="white")
-    ax.set_title("A. Empresa familiar (sin PAR13 en 2020)" if es else "A. Family business (no PAR13 in 2020)")
+    _plot_es(ax, a1, y1, s1, C_NAVY, "Declara participaciones exentas (pp)" if es else "Reports exempt business shares (pp)", marker="o", offset=-0.08)
+    _plot_es(ax, a2, y2, s2, C_TEAL, "Peso exento en el patrimonio bruto (pp)" if es else "Exempt share of gross wealth (pp)", marker="s", ls="--", offset=0.08, mfc="white")
+    ax.set_title("A. Empresa familiar (sin exentas en 2020)" if es else "A. Family business (none exempt in 2020)")
     ax.set_ylabel("Puntos porcentuales (IC 95 %)" if es else "Percentage points (95% CI)")
     ax.set_xticks(range(2016, 2024))
     ax.tick_params(axis="x", labelsize=7.5)
     ax.set_ylim(-3.5, 11.5)
-    _decorar_es(ax)
+    _decorar_es(ax, abajo=True)
     ax.legend(frameon=False, fontsize=7.3, loc="upper left")
 
     # Panel B: Renta capital mobiliario y dividendos en 2_Renta vs placebo ganancias patrimoniales
@@ -160,24 +175,24 @@ def generar_figuras(idioma: str):
     a1, y1, s1, _ = _serie_evento(r_mec, {"bloque": "B4_Limite", "especificacion": "log_m2_capmob (RB/BI < 5%)"})
     a2, y2, s2, _ = _serie_evento(r_ev, {"especificacion": "DDD_MAD_UNW", "variable": "log_m22_dividendos"})
     a3, y3, s3, _ = _serie_evento(r_ev, {"especificacion": "DDD_MAD_2020", "variable": "log_m5_ganancias"})
-    _plot_es(ax, a1, y1, s1, C_NAVY, "Capital mob. (RB/BI < 5 %)" if es else "Capital inc. (Inc/W < 5%)", marker="o", offset=-0.10)
-    _plot_es(ax, a2, y2, s2, C_AMBER, "Dividendos (2_Renta)" if es else "Dividends (2_Renta)", marker="s", ls="--", offset=0.0)
-    _plot_es(ax, a3, y3, s3, C_SLATE, "Ganancias (placebo >1 año)" if es else "Cap. gains (excluded placebo)", marker="^", ls=":", offset=0.10, mfc="white")
-    ax.set_title("B. Renta realizada en 2_Renta (fuera M714)" if es else "B. Realized capital income (2_Renta)")
-    ax.set_ylabel("Efecto DDD en log(1 + renta)" if es else "DDD effect in log(1 + income)")
+    _plot_es(ax, a1, y1, s1, C_NAVY, "Capital mobiliario (renta < 5 % del patrim.)" if es else "Capital income (income < 5% of wealth)", marker="o", offset=-0.10)
+    _plot_es(ax, a2, y2, s2, C_AMBER, "Dividendos" if es else "Dividends", marker="s", ls="--", offset=0.0)
+    _plot_es(ax, a3, y3, s3, C_SLATE, "Ganancias > 1 año (fuera del límite)" if es else "Long-term gains (outside ceiling)", marker="^", ls=":", offset=0.10, mfc="white")
+    ax.set_title("B. Rentas del capital en el IRPF" if es else "B. Capital income in the income-tax return")
+    ax.set_ylabel("Efecto en log(1 + renta)" if es else "Effect on log(1 + income)")
     ax.set_xticks(range(2016, 2024))
     ax.tick_params(axis="x", labelsize=7.5)
     ax.set_ylim(-1.3, 1.8)
-    _decorar_es(ax)
+    _decorar_es(ax, abajo=True)
     ax.legend(frameon=False, fontsize=7.1, loc="upper left")
 
     # Panel C: Donaciones Grupo I-II (99 % bonif) vs Grupo III-IV (placebo)
     ax = axes[2]
     a1, y1, s1, _ = _serie_evento(r_mec, {"bloque": "B3_Donaciones", "especificacion": "dona_G12_hijos (MAD, bonif 99%)"})
     a2, y2, s2, _ = _serie_evento(r_mec, {"bloque": "B3_Donaciones", "especificacion": "dona_G34_colat (MAD, placebo)"})
-    _plot_es(ax, a1, y1, s1, C_NAVY, "Hijos y cónyuge (G I-II, 99 %)" if es else "Children/spouse (G I-II, 99% reb.)", marker="o", offset=-0.08)
-    _plot_es(ax, a2, y2, s2, C_SLATE, "Colaterales (G III-IV, placebo)" if es else "Collateral kin (G III-IV, placebo)", marker="s", ls="--", offset=0.08, mfc="white")
-    ax.set_title("C. Donaciones inter vivos (Causantes)" if es else "C. Inter-vivos gifts (Gift Registry)")
+    _plot_es(ax, a1, y1, s1, C_NAVY, "Hijos o cónyuge (bonificación 99 %)" if es else "Children or spouse (99% credit)", marker="o", offset=-0.08)
+    _plot_es(ax, a2, y2, s2, C_SLATE, "Colaterales (placebo)" if es else "Collateral relatives (placebo)", marker="s", ls="--", offset=0.08, mfc="white")
+    ax.set_title("C. Donaciones en vida" if es else "C. Gifts")
     ax.set_ylabel("Probabilidad anual de donar (pp)" if es else "Annual gifting probability (pp)")
     ax.set_xticks(range(2016, 2024))
     ax.tick_params(axis="x", labelsize=7.5)
@@ -197,10 +212,10 @@ def generar_figuras(idioma: str):
     a2, y2, s2, _ = _serie_evento(r_ela, {"bloque": "elasticidad", "especificacion": "eps_net_of_tax_STAT (15 CCAA, unw)"},
                                   col_y="valor", col_se="se", col_a="anio")
     m2 = a2 >= 2018
-    _plot_es(ax1, a1, y1, s1, C_NAVY, "MAD + 12 ctrl (balanceado)" if es else "Madrid + 12 ctrl (balanced)", marker="o", offset=-0.08)
-    _plot_es(ax1, a2[m2], y2[m2], s2[m2], C_TEAL, "15 CCAA régimen común" if es else "All 15 common-regime regions", marker="s", ls="--", offset=0.08, mfc="white")
-    ax1.set_title("A. Elasticidad de la riqueza gravable ∂ln(BI)/∂ln(1−τ)" if es else "A. Net-of-tax wealth elasticity ∂ln(BI)/∂ln(1−τ)")
-    ax1.set_ylabel("Elasticidad neta de impuesto (IC 95 %)" if es else "Net-of-tax elasticity (95% CI)")
+    _plot_es(ax1, a1, y1, s1, C_NAVY, "Madrid y 12 de control (equilibrada)" if es else "Madrid and 12 controls (balanced)", marker="o", offset=-0.08)
+    _plot_es(ax1, a2[m2], y2[m2], s2[m2], C_TEAL, "Las 15 CCAA de régimen común" if es else "All 15 common-regime regions", marker="s", ls="--", offset=0.08, mfc="white")
+    ax1.set_title("A. Elasticidad de la base respecto a 1 − τ" if es else "A. Elasticity of taxable wealth to 1 − τ")
+    ax1.set_ylabel("Elasticidad (IC 95 %)" if es else "Elasticity (95% CI)")
     ax1.set_xticks(range(2018, 2024))
     ax1.set_ylim(-3.2, 6.0)
     _decorar_es(ax1)
@@ -208,10 +223,10 @@ def generar_figuras(idioma: str):
 
     a1, y1, s1, _ = _serie_evento(r_mec, {"bloque": "B4_Limite", "especificacion": "log_m22_div (lim_activo_2021=1)"})
     a2, y2, s2, _ = _serie_evento(r_mec, {"bloque": "B4_Limite", "especificacion": "log_m22_div (lim_activo_2021=0)"})
-    _plot_es(ax2, a1, y1, s1, C_RED, "En el límite conjunto en 2021" if es else "Joint-cap bound in 2021", marker="o", offset=-0.08)
-    _plot_es(ax2, a2, y2, s2, C_SLATE, "No acotados por el límite en 2021" if es else "Unbound by joint cap in 2021", marker="s", ls="--", offset=0.08, mfc="white")
-    ax2.set_title("B. Dividendos (2_Renta) según exposición al límite 60 %" if es else "B. Dividends (2_Renta) by 2021 joint-cap binding status")
-    ax2.set_ylabel("Efecto DDD en log(1 + dividendos)" if es else "DDD effect in log(1 + dividends)")
+    _plot_es(ax2, a1, y1, s1, C_RED, "En el límite conjunto en 2021" if es else "Ceiling binding in 2021", marker="o", offset=-0.08)
+    _plot_es(ax2, a2, y2, s2, C_SLATE, "Fuera del límite en 2021" if es else "Ceiling not binding in 2021", marker="s", ls="--", offset=0.08, mfc="white")
+    ax2.set_title("B. Dividendos según el límite conjunto" if es else "B. Dividends by exposure to the joint ceiling")
+    ax2.set_ylabel("Efecto en log(1 + dividendos)" if es else "Effect on log(1 + dividends)")
     ax2.set_xticks(range(2016, 2024))
     ax2.set_ylim(-1.4, 1.1)
     _decorar_es(ax2)
@@ -227,11 +242,11 @@ def generar_figuras(idioma: str):
     a1, y1, s1, _ = _serie_evento(r_mov, {"especificacion": "ENT_MAD_vs_15_30", "modelo": "event_ref2021"})
     a2, y2, s2, _ = _serie_evento(r_mov, {"especificacion": "ENT_MAD_AND_vs_15_30", "modelo": "event_ref2021"})
     a3, y3, s3, _ = _serie_evento(r_mov, {"especificacion": "SAL_MAD_vs_15_30", "modelo": "event_ref2021"})
-    _plot_es(ax1, a1, y1, s1, C_NAVY, "Entrada a Madrid (desde 12 ctrl)" if es else "Inflow to Madrid (from 12 ctrl)", marker="o", offset=-0.10)
-    _plot_es(ax1, a2, y2, s2, C_AMBER, "Entrada a MAD + AND" if es else "Inflow to Madrid + Andalusia", marker="s", ls="--", offset=0.0, mfc="white")
-    _plot_es(ax1, a3, y3, s3, C_TEAL, "Salida desde Madrid" if es else "Outflow from Madrid", marker="^", ls=":", offset=0.10)
-    ax1.set_title("A. Movilidad interautonómica pooled (≥3,7 M vs. 1,5–3,0 M)" if es else "A. Pooled inter-regional mobility (≥€3.7M vs. €1.5–3.0M)")
-    ax1.set_ylabel("Efecto DD en tasa anual (pp, IC 95 %)" if es else "DD effect on annual move rate (pp, 95% CI)")
+    _plot_es(ax1, a1, y1, s1, C_NAVY, "Entradas a Madrid (desde 12 de control)" if es else "Into Madrid (from 12 controls)", marker="o", offset=-0.10)
+    _plot_es(ax1, a2, y2, s2, C_AMBER, "Entradas a Madrid o Andalucía" if es else "Into Madrid or Andalusia", marker="s", ls="--", offset=0.0, mfc="white")
+    _plot_es(ax1, a3, y3, s3, C_TEAL, "Salidas de Madrid" if es else "Out of Madrid", marker="^", ls=":", offset=0.10)
+    ax1.set_title("A. Cambios de residencia (≥ 3.7 M€ frente a 1.5–3.0 M€)" if es else "A. Moves between regions (≥ €3.7M vs €1.5–3.0M)")
+    ax1.set_ylabel("Efecto en la tasa anual (pp, IC 95 %)" if es else "Effect on annual move rate (pp, 95% CI)")
     ax1.set_xticks(range(2017, 2024))
     ax1.set_ylim(-1.15, 1.35)
     _decorar_es(ax1)
@@ -245,10 +260,10 @@ def generar_figuras(idioma: str):
         return 0.0
 
     etiquetas = [
-        ("MAD\n2022" if es else "Madrid\n2022"),
-        ("MAD\n2023" if es else "Madrid\n2023"),
-        ("3 CCAA\n2022" if es else "3 Treated\n2022"),
-        ("3 CCAA\n2023" if es else "3 Treated\n2023"),
+        ("Madrid\n2022" if es else "Madrid\n2022"),
+        ("Madrid\n2023" if es else "Madrid\n2023"),
+        ("Tres CCAA\n2022" if es else "Three regions\n2022"),
+        ("Tres CCAA\n2023" if es else "Three regions\n2023"),
     ]
     pares = [("MAD", 2022), ("MAD", 2023), ("TRAT_3", 2022), ("TRAT_3", 2023)]
     v_emp = np.array([_val_fug(reg, a, "fuga_emp_fam") for reg, a in pares])
@@ -258,16 +273,16 @@ def generar_figuras(idioma: str):
     xs = np.arange(len(etiquetas))
     w_bar = 0.54
 
-    ax2.bar(xs, v_emp, width=w_bar, color=C_NAVY, label="Empresa familiar (PAR13)" if es else "Family business (PAR13)")
-    ax2.bar(xs, v_don, width=w_bar, bottom=v_emp, color=C_AMBER, label="Donaciones y otra base" if es else "Gifts & other base erosion")
-    ax2.bar(xs, v_ren, width=w_bar, bottom=v_emp + v_don, color=C_RED, label="Compresión renta (límite 60 %)" if es else "Capital inc. compression (60% cap)")
+    ax2.bar(xs, v_emp, width=w_bar, color=C_NAVY, label="Exención de empresa familiar" if es else "Family-business exemption")
+    ax2.bar(xs, v_don, width=w_bar, bottom=v_emp, color=C_AMBER, label="Donaciones y resto de la base" if es else "Gifts and rest of the base")
+    ax2.bar(xs, v_ren, width=w_bar, bottom=v_emp + v_don, color=C_RED, label="Rentas del capital (límite conjunto)" if es else "Capital income (joint ceiling)")
     for i, tot in enumerate(v_tot):
-        ax2.text(xs[i], tot + 0.5, f"−{tot:.1f} %", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#222222")
+        ax2.text(xs[i], tot + 0.5, (f"−{tot:.1f} %" if es else f"−{tot:.1f}%"), ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#222222")
     ax2.set_xticks(xs)
     ax2.set_xticklabels(etiquetas)
     ax2.set_ylim(0, 26)
-    ax2.set_ylabel("Fuga recaudatoria (% del ingreso mecánico)" if es else "Revenue leakage (% of mechanical revenue)")
-    ax2.set_title("B. Descomposición de fugas del ITSGF por canal" if es else "B. ITSGF revenue leakage by avoidance channel")
+    ax2.set_ylabel("Recaudación perdida (% de la mecánica)" if es else "Revenue lost (% of mechanical revenue)")
+    ax2.set_title("B. Recaudación perdida por canal" if es else "B. Revenue lost by channel")
     ax2.legend(frameon=False, fontsize=7.5, loc="upper left")
 
     fig.tight_layout()
@@ -278,10 +293,10 @@ def generar_figuras(idioma: str):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.8, 3.7))
 
     tramos_ord = [
-        ("0_Placebo_22_30_vs_12_20", "Placebo\n0.0 %" if es else "Placebo\n0.0%"),
-        ("1_Tramo_37_60_17pct", "3,7–6,0 M€\n1.7 %" if es else "€3.7–6.0M\n1.7%"),
-        ("2_Tramo_60_114_21pct", "6,0–11,4 M€\n2.1 %" if es else "€6.0–11.4M\n2.1%"),
-        ("3_Tramo_ge114_35pct", "≥11,4 M€\n3.5 %" if es else "≥€11.4M\n3.5%"),
+        ("0_Placebo_22_30_vs_12_20", "Falsificación\n0.0 %" if es else "Falsification\n0.0%"),
+        ("1_Tramo_37_60_17pct", "3.7–6.0 M€\n1.7 %" if es else "€3.7–6.0M\n1.7%"),
+        ("2_Tramo_60_114_21pct", "6.0–11.4 M€\n2.1 %" if es else "€6.0–11.4M\n2.1%"),
+        ("3_Tramo_ge114_35pct", "≥ 11.4 M€\n3.5 %" if es else "≥ €11.4M\n3.5%"),
     ]
     xs = np.arange(len(tramos_ord))
     for anio_d, off, col, mk, mfc, lbl in [
@@ -297,22 +312,22 @@ def generar_figuras(idioma: str):
                      ms=5.2, elinewidth=1.3, capsize=3.2, label=lbl, zorder=4)
     ax1.axhline(0.0, color="#444444", lw=0.85, zorder=1)
     ax1.axvline(0.5, color=C_RED, lw=1.0, ls="--", alpha=0.85, zorder=2)
-    ax1.text(0.56, 7.2, "Umbral ITSGF (3,7 M€)" if es else "ITSGF threshold (€3.7M)", color=C_RED, fontsize=7.6, fontweight="bold")
+    ax1.text(0.56, 7.2, "Umbral (3.7 M€)" if es else "Threshold (€3.7M)", color=C_RED, fontsize=7.6, fontweight="bold")
     ax1.set_xticks(xs)
     ax1.set_xticklabels([t[1] for t in tramos_ord])
     ax1.set_ylim(-18, 9)
-    ax1.set_ylabel("Efecto DDD en log(BI) × 100 (IC 95 %)" if es else "DDD effect on 100 × log(BI) (95% CI)")
-    ax1.set_title("A. Falsificación bajo umbral y dosis-respuesta" if es else "A. Below-threshold placebo & bracket dose-response")
+    ax1.set_ylabel("Efecto en log de la base × 100 (IC 95 %)" if es else "Effect on log taxable wealth × 100 (95% CI)")
+    ax1.set_title("A. Falsificación bajo el umbral y respuesta por tramo" if es else "A. Falsification below the threshold and response by bracket")
     ax1.legend(frameon=False, fontsize=7.8, loc="lower left")
 
     a1, y1, s1, _ = _serie_evento(r_car, {"submuestra": "P11pos_P13cero_2019", "partida": "PAR11_nocot_GRAV_sh"})
     a2, y2, s2, _ = _serie_evento(r_car, {"submuestra": "P11pos_P13cero_2019", "partida": "PAR13_nocot_EXEN_sh"})
     a3, y3, s3, _ = _serie_evento(r_car, {"submuestra": "P11pos_P13cero_2019", "partida": "PAR11_mas_PAR13_sh"})
-    _plot_es(ax2, a1, y1, s1, C_RED, "PAR11 no cotiz. gravables (pp)" if es else "PAR11 taxable unlisted shares (pp)", marker="o", offset=-0.09)
-    _plot_es(ax2, a2, y2, s2, C_GREEN, "PAR13 empresa familiar exenta (pp)" if es else "PAR13 exempt family business (pp)", marker="s", offset=0.0)
-    _plot_es(ax2, a3, y3, s3, C_SLATE, "Suma PAR11 + PAR13 (conservación)" if es else "Sum PAR11 + PAR13 (conservation)", marker="D", ls="--", offset=0.09, mfc="white")
-    ax2.set_title("B. Reclasificación 1 a 1 PAR11 → PAR13 (G = 2.608)" if es else "B. 1-for-1 border reclassification PAR11 → PAR13")
-    ax2.set_ylabel("Cambio en peso sobre patrimonio bruto (pp)" if es else "Change in gross wealth share (pp)")
+    _plot_es(ax2, a1, y1, s1, C_RED, "Acciones no cotizadas gravadas (pp)" if es else "Taxable unlisted shares (pp)", marker="o", offset=-0.09)
+    _plot_es(ax2, a2, y2, s2, C_GREEN, "Participaciones exentas de empresa familiar (pp)" if es else "Exempt family-business shares (pp)", marker="s", offset=0.0)
+    _plot_es(ax2, a3, y3, s3, C_SLATE, "Suma de ambas (pp)" if es else "Sum of both (pp)", marker="D", ls="--", offset=0.09, mfc="white")
+    ax2.set_title("B. Acciones no cotizadas de sus titulares en 2019" if es else "B. Unlisted equity of 2019 holders")
+    ax2.set_ylabel("Cambio del peso en el patrimonio bruto (pp)" if es else "Change in share of gross wealth (pp)")
     ax2.set_xticks(range(2019, 2024))
     ax2.set_ylim(-6.8, 6.8)
     _decorar_es(ax2)
