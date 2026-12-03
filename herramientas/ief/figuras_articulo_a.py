@@ -1,6 +1,6 @@
 """Figuras event-study y descomposición de fugas del Artículo A (L3, microdatos IEF 2016-2023).
 
-Lee exclusivamente los CSV agregados (N >= 10) en datos/:
+Lee exclusivamente los CSV agregados (N >= 20) en datos/:
   - datos/articulo_a_event_study.csv
   - datos/articulo_a_mecanismos.csv
   - datos/articulo_a_movilidad_pooled.csv

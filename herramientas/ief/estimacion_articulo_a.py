@@ -47,7 +47,7 @@ Diseño empírico (docs/movilidad_elusion/DISENO_ARTICULO_A.md):
 
 Control de secreto estadístico:
   - Ningún registro individual se imprime ni exporta.
-  - Todas las celdas descriptivas y estimaciones exigen N >= 10 sin ponderar.
+  - Todas las celdas descriptivas y estimaciones exigen N >= 20 sin ponderar (protocolo del IEF).
 
 Uso:
   python herramientas/ief/estimacion_articulo_a.py
@@ -69,7 +69,7 @@ PARQUET_DIR = Path(os.environ.get("IEF_MICRODATOS_DIR", r"C:\data\ief_microdatos
 OUT_EVENT_CSV = RAIZ / "datos" / "articulo_a_event_study.csv"
 OUT_DESC_CSV = RAIZ / "datos" / "articulo_a_cohortes_desc.csv"
 
-MIN_N_CELDA = 10
+MIN_N_CELDA = 20  # regla de publicación del protocolo del IEF (ver divulgacion.py)
 TRATADAS_3 = ("13", "01", "12")  # MAD, AND, GAL
 CONTROL_12 = ("02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "14", "17")
 COMUN_15 = TRATADAS_3 + CONTROL_12
@@ -536,7 +536,7 @@ def main():
     crear_panel_cohorte_m714(con)
     crear_panel_movilidad_placebo_renta(con)
 
-    # Descriptivos de la cohorte fija (con control N >= 10)
+    # Descriptivos de la cohorte fija (con control N >= 20)
     desc_rows = con.execute("""
     SELECT
         CASE WHEN tratada_3 = 1 THEN (CASE WHEN es_mad = 1 THEN 'MAD' ELSE 'AND_GAL' END) ELSE 'CONTROL_12' END AS region,
@@ -763,14 +763,14 @@ def main():
     ORDER BY 2, 1
     """).fetchall()
     for a, g, n_f, ent, n_m, sal in flujos:
-        # Control de secreto estadístico: ocultar conteos brutos < 10 en salidas publicables, aquí mostrar tasas si <10
-        ent_str = f"{ent:>3d}" if ent >= MIN_N_CELDA else "<10"
-        sal_str = f"{sal:>3d}" if sal >= MIN_N_CELDA else "<10"
+        # Control de secreto estadístico: ocultar conteos brutos < 20 en salidas publicables, aquí mostrar tasas si <20
+        ent_str = f"{ent:>3d}" if ent >= MIN_N_CELDA else "<20"
+        sal_str = f"{sal:>3d}" if sal >= MIN_N_CELDA else "<20"
         r_ent = 100.0 * ent / n_f if n_f > 0 else 0.0
         r_sal = 100.0 * sal / n_m if n_m > 0 else 0.0
         print(f"  {g:<10} {a}: fuera_MAD={n_f:>5,} ent={ent_str} ({r_ent:.2f}%) | en_MAD={n_m:>5,} sal={sal_str} ({r_sal:.2f}%) | neto={ent - sal:+d}")
 
-    # Guardar resultados completos en CSV (solo coeficientes agregados, todos G >= 10)
+    # Guardar resultados completos en CSV (solo coeficientes agregados, todos G >= 20)
     OUT_EVENT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with OUT_EVENT_CSV.open("w", newline="", encoding="utf-8") as fh:
         wcsv = csv.DictWriter(fh, fieldnames=list(resultados_csv[0].keys()))

@@ -8,7 +8,7 @@ Compara dos enfoques transparentes sobre la cohorte fija de MAD+AND+GAL (BI_2020
   2) Enfoque no paramétrico recortado (p99): usa el crecimiento mediano de BI en las 12 CCAA de control
      como contrafactual para 2021->2022 y 2021->2023 (evitando que 2-3 centimillonarios distorsionen la media).
 
-Actualiza datos/articulo_a_fugas_limpias.csv (solo agregados, N >= 10).
+Actualiza datos/articulo_a_fugas_limpias.csv (solo agregados, N >= 20).
 """
 from __future__ import annotations
 import csv, os, sys

@@ -11,8 +11,10 @@ Compara, para cada declarante de régimen común (15 CCAA, 2016-2023):
   - Cuota simulada del ITSGF (2022-2023)
 
 Control de secreto estadístico:
-  - Solo se escriben y muestran estadísticas agregadas de celdas con N >= 10 sin ponderar.
   - Nunca se exportan ni imprimen registros individuales.
+  - datos/ief_validacion_ip_individual.csv es de uso interno (celdas con N >= 20 sin ponderar, subceldas sin
+    filtrar) y está fuera de git. Lo publicable es datos/ief_validacion_ip_individual_publico.csv, con la regla del
+    protocolo del IEF (menos de 20 suprimido, 20-49 con nota; ver herramientas/ief/divulgacion.py).
 
 Uso:
   python herramientas/ief/validar_ip_individual.py
@@ -37,7 +39,7 @@ from motor import ip  # noqa: E402
 PARQUET_DIR = Path(os.environ.get("IEF_MICRODATOS_DIR", r"C:\data\ief_microdatos")) / "parquet"
 OUT_CSV = RAIZ / "datos" / "ief_validacion_ip_individual.csv"
 
-MIN_N_CELDA = 10
+MIN_N_CELDA = 20  # regla de publicación del protocolo del IEF (ver divulgacion.py)
 
 IEF_A_CCAA = {
     "01": "AND", "02": "ARA", "03": "AST", "04": "BAL", "05": "CAN",
@@ -336,7 +338,10 @@ def main():
         w.writerows(filas_csv)
 
     print(f"\n=== VALIDACIÓN INDIVIDUAL motor/ip.py vs. M714 ({time.time() - t0:.1f} s) ===")
-    print(f"Guardado en {OUT_CSV} ({len(filas_csv)} filas agregadas, todas N >= {MIN_N_CELDA})\n")
+    print(f"Guardado en {OUT_CSV} ({len(filas_csv)} filas agregadas, todas N >= {MIN_N_CELDA}; uso interno)")
+    from herramientas.ief.divulgacion import VALIDACION_PUBLICO, escribir_validacion_publica  # noqa: E402
+    escribir_validacion_publica(OUT_CSV, VALIDACION_PUBLICO)
+    print(f"Copia publicable (regla del IEF) en {VALIDACION_PUBLICO}\n")
 
     print("--- Por año (15 CCAA régimen común) ---")
     hdr = f"{'Año':<10} {'N':>7} {'OK_BL':>6} {'OK_CI':>6} {'OK_TL':>6} {'OK_TLi':>7} {'OK_Bon':>7} {'OK_Pag':>7} {'OK_Adj':>7} | {'CI obs':>7} {'CI sim':>7} {'Err%':>6} | {'Pag obs':>7} {'Pag sim':>7} {'Err%':>6} {'ITSGF':>6}"

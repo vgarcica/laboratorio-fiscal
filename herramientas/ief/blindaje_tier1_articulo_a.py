@@ -5,7 +5,7 @@ Ejecuta cinco pilares de robustez e identificación sin modificar motor/ip.py ni
      antes del ITSGF) -> elimina cualquier pendiente mecánica de reversión/selección en 2019-2021.
   2. Inferencia con pocas regiones tratadas:
        - Exact Fisher Randomization Inference (todas las C(14,3) = 364 permutaciones exactas sobre
-         las 14 CCAA que superan N >= 10 por celda, y rango exacto de Madrid entre las 12 CCAA).
+         las 14 CCAA que superan N >= 20 por celda, y rango exacto de Madrid entre las 12 CCAA).
        - Errores estándar agrupados por (CCAA × Grupo de riqueza, 30 clústeres) en paralelo a
          los agrupados por individuo (IDENPER).
   3. Instrumento simulado 100 % independiente del M714 (imputación del límite conjunto y del tipo
@@ -18,7 +18,7 @@ Ejecuta cinco pilares de robustez e identificación sin modificar motor/ip.py ni
 
 Control de secreto estadístico:
   - Ningún registro individual se imprime ni exporta.
-  - Todas las celdas y estimaciones exigen N >= 10 sin ponderar.
+  - Todas las celdas y estimaciones exigen N >= 20 sin ponderar (protocolo del IEF).
 
 Uso:
   python -u herramientas/ief/blindaje_tier1_articulo_a.py
@@ -143,13 +143,13 @@ def exact_fisher_ri_ddd(
 ) -> dict:
     """Inferencia exacta de aleatorización (Fisher RI) por permutación de CCAA sobre medias de celda.
 
-    Para cada CCAA c in 15 CCAA de régimen común con N >= 10 en las cuatro celdas, define:
+    Para cada CCAA c in 15 CCAA de régimen común con N >= 20 en las cuatro celdas, define:
         D_c = (Y_{c,1,post} - Y_{c,1,ref}) - (Y_{c,0,post} - Y_{c,0,ref}).
     En un DDD con 3 CCAA tratadas (MAD, AND, GAL) y las restantes controles válidas (11 CCAA en
     la cohorte 2018-2019 -> 14 CCAA totales, C(14,3) = 364 permutaciones exactas), el estimador es:
         tau_obs = mean_{c in T}(D_c) - mean_{c not in T}(D_c),
     calculando la distribución exacta bajo H0. También calculamos el rango exacto y p-valor de
-    Madrid entre las 12 CCAA válidas (MAD + controles con N>=10), ponderado por precisión y
+    Madrid entre las 12 CCAA válidas (MAD + controles con N>=20), ponderado por precisión y
     equiponderado por CCAA (Donald & Lang 2007).
     """
     mask = np.isfinite(y) & np.isin(anios, [ref_anio, post_anio])
@@ -185,7 +185,7 @@ def exact_fisher_ri_ddd(
     if "13" not in D or len(cc_ok) < 10:
         return {"ok": False}
 
-    # 1) Permutación exacta de 3 tratadas sobre todas las CCAA con N>=10 (ponderada por tamaño y equiponderada)
+    # 1) Permutación exacta de 3 tratadas sobre todas las CCAA con N>=20 (ponderada por tamaño y equiponderada)
     #    Usamos la versión ponderada por precisión W_c (que refleja el DDD micro) y la equiponderada (Donald-Lang)
     def _stat_subset(sub, weighted=True):
         s_set = set(sub)
@@ -213,7 +213,7 @@ def exact_fisher_ri_ddd(
     else:
         p_ri_w_1s = float(np.mean(dist_w <= obs_w + 1e-12))
 
-    # 2) Solo Madrid entre las 13 CCAA (MAD + controles con N>=10, excl. AND/GAL)
+    # 2) Solo Madrid entre las 13 CCAA (MAD + controles con N>=20, excl. AND/GAL)
     cc_13 = [c for c in cc_ok if c not in ("01", "12")]
     d_13 = {c: D[c] - (sum(W_c[o] * D[o] for o in cc_13 if o != c) / sum(W_c[o] for o in cc_13 if o != c)) for c in cc_13}
     obs_mad = d_13["13"]

@@ -36,3 +36,7 @@ docs/sucesiones/envio/
 docs/movilidad_elusion/borrador_*
 docs/movilidad_elusion/articulo_*
 docs/movilidad_elusion/envio/
+
+# Agregados del Panel IEF de uso interno, con celdas que no cumplen la regla de publicación del IEF (menos de 20
+# observaciones). A GitHub y Zenodo va solo la copia publicable (*_publico.csv, herramientas/ief/divulgacion.py).
+datos/ief_validacion_ip_individual.csv

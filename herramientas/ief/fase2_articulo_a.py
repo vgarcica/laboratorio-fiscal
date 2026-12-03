@@ -15,7 +15,7 @@
 
 Control de secreto estadístico:
   - Ningún registro individual se imprime ni exporta.
-  - Todas las celdas y estimaciones exigen N >= 10 sin ponderar (assert estricto).
+  - Todas las celdas y estimaciones exigen N >= 20 sin ponderar (protocolo del IEF) (assert estricto).
 
 Uso:
   python -u herramientas/ief/fase2_articulo_a.py
@@ -567,7 +567,7 @@ def modulo_b_mecanismos(con: duckdb.DuckDBPyConnection) -> list[dict]:
 
     bun_out = []
     for a, reg, bi, dM, hM, nb, pb in bun_rows:
-        assert nb >= MIN_N_CELDA, f"Celda bunching < 10: {a} {reg} {dM}-{hM}: {nb}"
+        assert nb >= MIN_N_CELDA, f"Celda bunching < {MIN_N_CELDA}: {a} {reg} {dM}-{hM}: {nb}"
         bun_out.append({"anio": a, "region": reg, "bin_idx": bi, "desde_M": dM, "hasta_M": hM, "n_bin": nb, "pct_bin": pb})
     with OUT_BUN.open("w", newline="", encoding="utf-8") as fh:
         wcsv = csv.DictWriter(fh, fieldnames=list(bun_out[0].keys()))

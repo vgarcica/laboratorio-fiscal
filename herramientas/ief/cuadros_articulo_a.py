@@ -54,7 +54,7 @@ def _find(rows: list[dict], **cond) -> dict | None:
 
 def generar(idioma: str) -> str:
     es = idioma == "es"
-    r_val = _csv("ief_validacion_ip_individual.csv")
+    r_val = _csv("ief_validacion_ip_individual_publico.csv")  # versión con la regla del IEF (divulgacion.py)
     r_mec = _csv("articulo_a_mecanismos.csv")
     r_c18 = _csv("articulo_a_tier1_cohorte1819.csv")
     r_ri = _csv("articulo_a_tier1_ri_clusters.csv")

@@ -3,7 +3,7 @@
   python herramientas/ief/diagnostico_articulo_a.py
 
 Lee los Parquet de C:/data/ief_microdatos/parquet/ con DuckDB y aplica control de divulgación estricto
-(ninguna celda con menos de MIN_N = 10 observaciones sin ponderar). Nunca imprime ni guarda registros individuales.
+(ninguna celda con menos de MIN_N = 20 observaciones sin ponderar). Nunca imprime ni guarda registros individuales.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import duckdb
 
 BASE_IEF = Path(os.environ.get("IEF_MICRODATOS_DIR", r"C:\data\ief_microdatos"))
 PQ = BASE_IEF / "parquet"
-MIN_N = 10  # umbral de control de divulgación (observaciones sin ponderar)
+MIN_N = 20  # regla de publicación del protocolo del IEF (observaciones sin ponderar)
 
 CCAA_NOM = {
     "01": "AND", "02": "ARA", "03": "AST", "04": "BAL", "05": "CAN", "06": "CNT",
