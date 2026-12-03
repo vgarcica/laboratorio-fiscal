@@ -139,3 +139,12 @@ la base general usa cada año la escala autonómica de cada comunidad, valida de
 conjunto, +1.024 a +1.033 M€ para las comunidades (975 de las bonificaciones y unos 50–58 del suelo); sin límite, +4.184 M€.
 El modelo simula 2 M€ de ITSGF residual frente a 26 M€ declarados: la pérdida del Estado está infraestimada.
 
+## Fase 1.3: datos distributivos del Panel de Hogares IEF 2023 en el laboratorio (03/12/2026)
+- Extracción en flujo del Módulo Inmobiliario 2023 (`herramientas/ief/extraer_inmobiliario.py` → `vivhab_2023.parquet` y `inm_pr_2023.parquet`, 57 MB en `C:\data\ief_microdatos\parquet\inmobiliario\`).
+- 5 CSV agregados en `datos/` (`herramientas/ief/fase13_quien_paga_ief.py`), todos verificados con el protocolo de divulgación del IEF (`N >= 20`, solo 3 celdas en `20-49` y ninguna `< 20`; `tests/test_divulgacion_ief.py`):
+  - `datos/ief_renta_riqueza_matriz.csv` y `ief_renta_riqueza_resumen.csv`: matriz empírica no paramétrica renta × riqueza sobre 37,7 M de adultos (2,81 M en muestra, 15 CCAA); sustituye la cópula gaussiana en «Quién lo paga» por defecto (`G.dist = 'ief'`).
+  - `datos/ief_pat_no_declarantes.csv` y `ief_pat_no_declarantes_meta.csv`: 15 CCAA × 14 franjas de 50.000 € (`min(N)=73`) con exención individual de vivienda habitual (300.000 €, art. 4.Nueve LIP), exclusión de planes de pensiones (art. 4.Cinco), pasivos proporcionales (art. 25) y multiplicador fiscal/catastral calibrado por CCAA (`1,08×–1,67×`).
+  - `datos/ief_irpf_tramos_ip.csv`: perfil observado de cuota IRPF de declarantes M714 por 11 tramos de base imponible (`min(N)=420`) y 4 umbrales Zucman (`10–100 M€`, `min(N)=324`: `IRPF/W = 0,237 %` desde 100 M€).
+- Modo `Legacy (EFF + cópula)` conservado en vivo en el conmutador `#g-dist` y copia v2 congelada en `laboratorio/legacy.html`.
+
+

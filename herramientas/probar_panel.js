@@ -24,7 +24,8 @@ vm.runInThisContext('const D = ' + fs.readFileSync(path.join(L, 'datos.json'), '
 vm.runInThisContext(fs.readFileSync(path.join(L, 'app.js'), 'utf8'));
 const run = c => vm.runInThisContext(c);
 const suma2 = f => `D.ccaa.reduce((s, cc) => { const v = ${f}(cc); return s + v[0] + v[1]; }, 0)`;
-run('G.resp = false; G.zt = 0');   // las pruebas comparan el efecto mecánico sin tasa Zucman; elusión y tasa, aparte
+const distInicial = run('G.dist');
+run("G.dist = 'legacy'; G.resp = false; G.zt = 0");   // el bloque clásico valida paridad exacta con motor + Legacy (EFF + cópula); el bloque out.ief valida el modo IEF 2023 por defecto
 const pat = () => run('D.ccaa.map(cc => patrimonio(cc)).reduce((s, p) => [s[0] + p[0], s[1] + p[1]], [0, 0])');
 const porCcaa = f => run(`Object.fromEntries(D.ccaa.map(cc => [cc, ${f}(cc)]))`);
 const out = {};
@@ -153,4 +154,53 @@ el('p-k').value = 3; run('tramosK()');
 // histórico con tipos simulados
 run('historico()'); out.hist = { titulo: el('h-titulo').textContent, nota: el('h-nota').textContent };
 run("H.imp = 'ISD'; historico()"); out.hist.titulo_isd = el('h-titulo').textContent; run("H.imp = 'IP'");
+// Fase 1.3: modo Microdatos IEF (2023) por defecto (matriz empírica renta x riqueza, no declarantes por CCAA e IRPF M714)
+{
+  run("G.dist = 'ief'; G.resp = false; G.lim = 'vig'; G.rmax = 0; G.zt = 0; G.zu = 1e8; G.zf = 'micro'; G.zd = 'todo'; G.au = { tar: 0, min: 0, sinbon: false }; G.arm = false; G.tra = VIGT.map(r => r.slice()); G.aho = VIGA.map(r => r.slice());");
+  el('k-pts').value = 0; el('s-niv').value = 0;
+  const qpIef = (grupos) => run(`(() => { const filas = D.ccaa.map(cc => ({ cc, patMec: patrimonio(cc) }));
+    const tot = { pat: filas.reduce((s, x) => s + x.patMec[0] + x.patMec[1], 0), cap: D.ccaa.reduce((s, cc) => { const v = capital(cc); return s + v[0] + v[1]; }, 0),
+      tra: D.ccaa.reduce((s, cc) => { const v = trabajo(cc); return s + v[0] + v[1]; }, 0), suc: D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0) };
+    const q = quienPaga(filas, k => tot[k], GRUPOS_Q['${grupos}']);
+    return { tot, pat: q.pat, cap: q.cap, tra: q.tra, suc: q.suc, sinAsignar: q.sinAsignar }; })()`);
+  const zucT2 = () => run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).z, 0)');
+  const patT2 = () => run('D.ccaa.reduce((s, cc) => { const p = patrimonio(cc); return s + p[0] + p[1]; }, 0)');
+  const di2 = () => run('D.ccaa.reduce((s, cc) => s + dIrpfIP(cc), 0)') / 1e6;
+  out.ief = { defecto_dist: distInicial };
+  // Quién lo paga: +2 pt ahorro y +1 pt trabajo en piketty, cuspide y deciles
+  el('k-pts').value = 2;
+  out.ief.aho_piketty = qpIef('piketty');
+  out.ief.aho_cuspide = qpIef('cuspide');
+  out.ief.aho_deciles = qpIef('deciles');
+  out.ief.irpf_ip = { di: di2(), pat: patT2() };
+  run("G.zt = 0.02"); out.ief.irpf_ip.zuc = zucT2();
+  el('k-pts').value = 0; out.ief.irpf_ip.zuc0 = zucT2(); run("G.zt = 0");
+  run('G.tra = VIGT.map(r => [r[0], r[1] + 1])');
+  out.ief.tra_piketty = qpIef('piketty');
+  out.ief.tra_deciles = qpIef('deciles');
+  run('G.tra = VIGT.map(r => r.slice())');
+  run('balance()'); out.ief.qp_nota = el('g-qp-n').innerHTML;
+  // No declarantes IEF 2023 por CCAA + Módulo Inmobiliario
+  out.ief.nd0 = run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).trnd.reduce((a, x) => a + x[1], 0), 0)');
+  run('G.au.min = -300'); run('balance()');
+  out.ief.min300 = {
+    nd: run('D.ccaa.reduce((s, cc) => s + patrimonio(cc).trnd.reduce((a, x) => a + x[1], 0), 0)') / 1e6,
+    pat: patT2(),
+    qp: qpIef('piketty').pat,
+    nota: el('g-split').innerHTML,
+  };
+  run('G.au.min = 0');
+  // Tasa Zucman 2 % desde 100 M€ con IRPF observado IEF 2023
+  run("G.zt = 0.02; G.zu = 1e8; G.zf = 'micro'; G.lim = 'vig'"); run('balance()');
+  out.ief.zuc = {
+    micro_vig: zucT2(),
+    irpf_pct: run('100 * zucMicro()._.irpf'),
+    nota: el('g-split').innerHTML,
+    total_n: el('g-total-n').innerHTML,
+  };
+  run("G.lim = 'sin'"); out.ief.zuc.micro_sin = zucT2();
+  run("G.zf = 'agregado'; G.lim = 'vig'"); out.ief.zuc.agr_vig = zucT2();
+  run("G.zf = 'mercado'; G.lim = 'vig'"); out.ief.zuc.mkt_vig = zucT2();
+  run("G.zt = 0; G.zf = 'micro'; G.lim = 'vig'");
+}
 console.log(JSON.stringify(out));

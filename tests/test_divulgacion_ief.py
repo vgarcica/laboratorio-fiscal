@@ -71,3 +71,54 @@ def test_resultado_de_subcelda_pequena_se_suprime():
     (r,) = validacion_publicable([fila])
     assert r["pct_ok_tl_indiv"] == ""
     assert r["n_sin_lim_cas"] == "suprimido"  # complementaria
+
+
+FASE13_CSVS = [
+    "ief_renta_riqueza_matriz.csv",
+    "ief_renta_riqueza_resumen.csv",
+    "ief_pat_no_declarantes.csv",
+    "ief_pat_no_declarantes_meta.csv",
+    "ief_irpf_tramos_ip.csv",
+]
+
+
+@pytest.mark.parametrize("nombre", FASE13_CSVS)
+def test_fase13_csvs_cumplen_regla_ief_20(nombre):
+    """Todos los CSV publicados de la Fase 1.3 cumplen el protocolo IEF: ninguna celda < 20 y nunca enteros < 50."""
+    ruta = RAIZ / "datos" / nombre
+    assert ruta.exists(), nombre
+    with ruta.open(encoding="utf-8") as fh:
+        filas = list(csv.DictReader(fh))
+    assert filas, nombre
+    cols_et = [c for c in filas[0] if c.startswith("etiqueta_n")]
+    assert cols_et, (nombre, "sin columna etiqueta_n")
+    for f in filas:
+        for c in cols_et:
+            v = f[c]
+            if v.isdigit():
+                assert int(v) >= 50, (nombre, c, v)
+            else:
+                assert v == "20-49", (nombre, c, v)
+
+
+def test_fase13_matriz_conserva_probabilidades_y_datos_json_limpio():
+    """Cada tramo de renta suma exactamente 1 en la matriz IEF, y laboratorio/datos.json no filtra identificadores."""
+    import json
+    from collections import defaultdict
+    ruta = RAIZ / "datos" / "ief_renta_riqueza_matriz.csv"
+    sumas = defaultdict(float)
+    conteos = defaultdict(int)
+    with ruta.open(encoding="utf-8") as fh:
+        for f in csv.DictReader(fh):
+            k = (f["base"], f["tramo_id"])
+            sumas[k] += float(f["prob_masa"])
+            conteos[k] += 1
+    assert len(sumas) == 17  # 9 tramos base general + 8 tramos ahorro
+    for k, s in sumas.items():
+        assert s == pytest.approx(1.0, abs=1e-4), (k, s)
+        assert conteos[k] >= 5, (k, conteos[k])
+    raw = (RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8")
+    assert "IDENPER" not in raw and "IDENHOG" not in raw and "RC_ANONIMA" not in raw
+    d = json.loads(raw)
+    assert len(d["pat_nd_ief"]) == 15 and all(len(v) == 14 for v in d["pat_nd_ief"].values())
+    assert set(d["ief"]["irpf_ip"]["zucman"]) == {"10000000", "30000000", "50000000", "100000000"}

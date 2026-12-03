@@ -385,16 +385,23 @@ patrimonio. El panel toma de ahí el número de personas y su patrimonio
 (30 y 50 M€, con una cola de Pareto entre los dos puntos) y lo que ya
 pagan de IP e ITSGF. En cada escenario, eso que pagan cambia en la misma
 proporción que en el modelo agregado para el mismo grupo (sin límite
-conjunto, se multiplica por unos 4). El IRPF por persona sale del modelo
-agregado (0,34 % del patrimonio por encima de 100 M€): la AEAT publica
-la cuota del IRPF de los declarantes del IP de cada comunidad (11.414 M€
-en las 15 en 2024), pero no por tramo, y se reparte en proporción al
-patrimonio o por igual entre declarantes, con la media como cifra
-central. La tasa nacional se reparte entre comunidades según su
-patrimonio por encima del umbral en el modelo agregado. Con el límite
-vigente, el 2 % desde 100 M€ daría unos <strong>2.870 M€</strong> (de
-2.270 a 3.470 según el reparto del IRPF) y el 3 %, unos 4.780 M€; sin
-límite conjunto, unos 2.020 y 3.930 M€.</p>
+conjunto, se multiplica por unos 4). En el modo por defecto
+(<strong>Microdatos IEF 2023</strong>), el IRPF sobre el patrimonio
+total de los grandes patrimonios se mide directamente en el cruce de
+<code>6_M714</code> y <code>2_Renta</code> del Panel de Hogares
+IEF–AEAT–INE de 2023 (<code>datos/ief_irpf_tramos_ip.csv</code>, todas
+las celdas con más de 320 observaciones muestrales): <strong>0,67
+%</strong> desde 10 M€, <strong>0,44 %</strong> desde 30 M€,
+<strong>0,37 %</strong> desde 50 M€ y <strong>0,24 %</strong> desde 100
+M€. Con ese IRPF observado y el límite conjunto vigente, el 2 % desde
+100 M€ aporta unos <strong>3.076 M€</strong> (y unos 2.119 M€ sin límite
+conjunto; 5.019 M€ a precios de mercado de Forbes). En el modo
+<strong>Legacy (EFF + cópula)</strong> se conserva el cálculo anterior,
+donde el IRPF por persona sale del modelo agregado (0,34 % del
+patrimonio por encima de 100 M€ como media entre reparto proporcional y
+por declarante, con un resultado de <strong>2.871 M€</strong>, entre
+2.270 y 3.470). La tasa nacional se reparte entre comunidades según su
+patrimonio por encima del umbral en el modelo agregado.</p>
 <p><em>Estadística agregada (cota baja).</em> El mismo cálculo con la
 distribución del IP por tramos y los exentos de cada uno de los 20
 tramos de base imponible: cuadro 5 del libro de la DGT de 2022 (las
@@ -480,73 +487,68 @@ tiempo no prueba causa.</p>
 <p><strong>Quien hoy no declara el Patrimonio.</strong> La estadística
 del impuesto solo recoge a los obligados a declarar, de modo que una
 reforma que baje el mínimo exento o el primer tramo estatal alcanzaría a
-personas que no están en los datos. El laboratorio las añade por debajo
-de 700.000 € de base (el primer tramo de la distribución) con la
-Encuesta Financiera de las Familias de 2022
-(<code>motor/eff_patrimonio.py</code>,
-<code>datos/eff_base_ip.csv</code>). La base del impuesto se aproxima
-como la riqueza neta menos la vivienda principal neta de su deuda
-(exenta hasta 300.000 € por adulto), los planes de pensiones y el
-negocio propio, repartida entre los adultos del hogar. La encuesta
-valora los inmuebles a precio de mercado y es de 2022: un factor (0,39)
-lleva su base a la del impuesto de 2024 igualando los adultos de 0,7 a 1
-M€ a los declarantes de esos tramos, y con él la encuesta da 65.900
-adultos de 1 a 2 M€, frente a 71.500 declarantes. Se reparten entre
-comunidades como sus declarantes de 0,7 a 1 M€; en cada una solo cuentan
-por debajo de su mínimo exento vigente (por encima ya declaran) y se
-descuentan los declarantes del primer tramo. Con la norma vigente no
-pagan; si una reforma les alcanza, pagan sin límite conjunto activo.
-Bajar el mínimo exento 300.000 € en todas las comunidades aportaría unos
-483 M€, de los que 112 M€ de quienes hoy no declaran, y el 9 % siguiente
-al 1 % más rico pagaría 47 M€. Es una aproximación: la encuesta no da la
-comunidad ni la base del impuesto. El panel lo indica con una nota
-cuando la reforma llega por debajo del mínimo vigente.</p>
+personas que no están en los datos. En el modo por defecto
+(<strong>Microdatos IEF 2023</strong>), las franjas de 50.000 € por
+debajo de 700.000 € se miden directamente por comunidad autónoma sobre
+los 2,81 millones de adultos muestrales del Panel de Hogares
+IEF–AEAT–INE de 2023 y su Módulo Inmobiliario
+(<code>herramientas/ief/fase13_quien_paga_ief.py</code>,
+<code>datos/ief_pat_no_declarantes.csv</code>, todas las 210 celdas con
+al menos 73 observaciones muestrales): se identifica la vivienda
+habitual por referencia catastral anonimizada (<code>VIVHAB2023</code> +
+<code>INM_PR2023</code>) para aplicar la exención individual de hasta
+300.000 € (art. 4.Nueve LIP), se excluyen los planes de pensiones (art.
+4.Cinco LIP), se deducen pasivos proporcionales a activos no exentos
+(art. 25 LIP) y se valoran los inmuebles con el multiplicador
+fiscal/catastral observado en los declarantes del Modelo 714 con base
+inferior a 2 M€ de cada comunidad (de 1,08× en Extremadura a 1,67× en
+Baleares). Validada en las ocho comunidades sin bonificación general, la
+base estimada reproduce los declarantes de 1 a 2 M€ con una ratio de
+1,23 sin factor de ajuste arbitrario. Bajar el mínimo exento 300.000 €
+en todas las comunidades aporta unos <strong>523 M€</strong>, de los que
+<strong>153 M€</strong> proceden de quienes hoy no declaran (y el 9 %
+siguiente al 1 % más rico paga 134 M€). El modo <strong>Legacy (EFF +
+cópula)</strong> conserva la estimación previa con la Encuesta
+Financiera de las Familias de 2022
+(<code>motor/eff_patrimonio.py</code>, factor <code>k = 0,39</code>: 482
+M€, 112 M€ de no declarantes), y <code>laboratorio/legacy.html</code>
+conserva congelada la versión v2 completa.</p>
 <p><strong>Quién lo paga.</strong> Reparte el cambio de recaudación de
 cada impuesto entre grupos de riqueza de los adultos: el 0,01 %, el 0,09
 % y el 0,9 % siguientes, el 9 %, el 40 % y el 50 % más pobre (o el 1 %,
 9 %, 40 % y 50 %, o deciles). Los grupos se definen sobre los 40,0
 millones de residentes de 18 o más años de las 15 comunidades a 1 de
-enero de 2025 (INE, Estadística Continua de Población, tabla 56940), la
-fecha de devengo del Patrimonio de 2024. <em>Patrimonio y Grandes
+enero de 2025 (INE, tabla 56940). <em>Patrimonio y Grandes
 Fortunas</em>: los 216.645 declarantes (el 0,54 % de los adultos),
-ordenados por su base imponible, ocupan los primeros puestos; se supone
-que quien declara es más rico que quien no declara. El cambio de cada
-tramo de base se reparte entre los grupos en proporción a los puestos
-del tramo que caen en cada uno. Con interpolación lineal dentro del
-tramo y una cola de Pareto en el último, el 0,01 % empieza en unos 17,6
-M€ de base imponible y el 0,1 %, en unos 2,6 M€. La tasa Zucman con
-microdatos se reparte en proporción al patrimonio por encima de cada
-puesto (cola de Pareto entre los dos puntos publicados). Como la base
-imponible excluye los bienes exentos, algunos titulares de empresas
-familiares estarían en un grupo más alto con su patrimonio total.
-<em>IRPF</em> (aproximación, solo en el panel): no se publican a la vez
-la renta y el patrimonio de cada persona. Una cópula gaussiana entre el
-puesto en renta y el puesto en riqueza da, para cada nivel de base, la
-probabilidad de estar en cada grupo de riqueza, con una correlación para
-la base general (0,66) y otra para la del ahorro (0,72). La Encuesta
-Financiera de las Familias de 2022 del Banco de España (microdatos,
-cinco imputaciones; renta de 2021 y riqueza neta repartidas por igual
-entre los adultos del hogar; <code>motor/eff_renta_riqueza.py</code>) da
-la parte de cada renta que recibe el 10 % de adultos más rico: el 20 %
-de la que va a la base general (trabajo, pensiones, actividades y
-alquileres) y el 52 % de la que va a la del ahorro (intereses,
-dividendos y plusvalías). Calibradas solo con la encuesta, las
-correlaciones serían 0,35 y 0,45, y los declarantes del Patrimonio
-tendrían 16.522 M€ de base del IRPF, frente a los 44.218 M€ que publica
-la AEAT para ellos (casilla 030 por comunidad más la parte de las
-ganancias del ahorro, casilla 032, en la proporción nacional): la
-encuesta recoge mal la cúspide. Por eso de la EFF se toma solo la
-diferencia entre las dos bases (en la escala z de Fisher) y el nivel se
-fija con el dato fiscal. Es la parte más incierta: en una subida de 2
-puntos del ahorro, el 1 % más rico pagaría el 44 % con esta regla y el
-16 % con las correlaciones de la encuesta sola. Con los microdatos del
-Panel de Hogares (AEAT, IEF e INE) se podría medir directamente.
-<em>Sucesiones</em> (aproximación): cada heredero cuenta en el grupo al
-que llegaría solo con su herencia (base imponible); con los datos
-públicos solo se conocen los umbrales del 0,01 % y del 0,1 %, de la
-distribución del Patrimonio, y el resto del cambio queda sin asignar.
-Con la escala estatal como mínimo al 100 %, unas cuatro quintas partes
-quedan sin asignar.</p>
+ordenados por su base imponible, ocupan los primeros puestos; quien no
+declara entra por debajo según el Panel IEF 2023 (o la EFF en modo
+Legacy). La tasa Zucman con microdatos se reparte en proporción al
+patrimonio por encima de cada puesto (cola de Pareto entre 10 y 100 M€).
+<em>IRPF — modo Microdatos IEF 2023 (por defecto)</em>: una matriz
+empírica no paramétrica
+(<code>datos/ief_renta_riqueza_matriz.csv</code>, construida sobre los
+37,7 millones de adultos ponderados del Panel IEF 2023 y verificada con
+la regla de divulgación del IEF de al menos 20 observaciones por celda)
+asigna a cada tramo cuantílico de la base general y de la base del
+ahorro su reparto observado entre los grupos de riqueza, sin cópula
+gaussiana. El 1 % más rico concentra el <strong>5,2 %</strong> de la
+base general y el <strong>43,8 %</strong> de la base del ahorro; el 10 %
+más rico, el <strong>24,3 %</strong> y el <strong>73,4 %</strong>; y el
+50 % más rico, el <strong>70,3 %</strong> y el <strong>93,8 %</strong>.
+En una subida de 1 punto en la base general estatal (4.299 M€), la mitad
+más pobre en riqueza paga el <strong>25,9 %</strong> frente al 14,1 %
+que asignaba la cópula gaussiana (que sobrestimaba la correlación
+renta-riqueza en la parte media y baja); en una subida de 2 puntos del
+ahorro (1.187 M€), el 1 % más rico paga el <strong>42,6 %</strong>
+(frente al 43,6 % con la cópula) y el 0,1 % más rico, el <strong>21,4
+%</strong> (frente al 18,5 %). El modo <strong>Legacy (EFF +
+cópula)</strong> sigue disponible en el conmutador superior para
+comparar en vivo con la aproximación anterior (cópula gaussiana
+calibrada con EFF 2022 y base IRPF de los declarantes de IP:
+correlaciones 0,66 y 0,72). <em>Sucesiones</em> (aproximación): cada
+heredero cuenta en el grupo al que llegaría solo con su herencia; solo
+se conocen los umbrales de la cúspide (0,01 % y 0,1 %) y el resto queda
+sin asignar.</p>
 <h1 id="respuesta-de-los-contribuyentes">6. Respuesta de los
 contribuyentes</h1>
 <p>Por defecto el panel muestra el efecto <strong>«Con elusión»</strong>
@@ -602,18 +604,11 @@ qué</h1>
 </thead>
 <tbody>
 <tr>
-<td>Patrimonio exacto de quien hoy no declara (en el panel, estimado con
-la EFF)</td>
-<td>La distribución por comunidad y en base imponible del impuesto. La
-EFF la da para España y a precio de mercado; el Panel de Hogares, con
-los inmuebles a valor catastral y los activos financieros de cada hogar,
-permitiría medirla</td>
-</tr>
-<tr>
-<td>Tasa Zucman exacta (en el panel, estimada)</td>
-<td>El IRPF y el patrimonio de cada contribuyente a la vez, incluidos
-los bienes exentos; la AEAT solo publica totales. Está en los microdatos
-de la AEAT, no en las estadísticas publicadas</td>
+<td>Patrimonio de quien no declara y perfil IRPF de la tasa Zucman</td>
+<td><strong>Incorporados en modo Microdatos IEF (2023)</strong> (Panel
+de Hogares + Módulo Inmobiliario, <code>datos/ief_*.csv</code>);
+pendiente solo valoración a precios de mercado de participaciones no
+cotizadas y herencias reales por comunidad (Fase 1.2)</td>
 </tr>
 <tr>
 <td>Traspasos entre fondos de inversión</td>
@@ -628,7 +623,8 @@ Impuesto sobre Sociedades</td>
 </tr>
 <tr>
 <td>IVA y Sociedades</td>
-<td>En preparación</td>
+<td>En preparación (IVA e impuestos especiales requerirán la EPF del
+INE)</td>
 </tr>
 </tbody>
 </table>

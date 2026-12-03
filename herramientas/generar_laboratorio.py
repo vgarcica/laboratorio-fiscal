@@ -314,7 +314,97 @@ def _calibrar_rho():
                          partes={k: {qq: eff[(k, f"parte_top_{qq}")] for qq in ("0.01", "0.1", "0.5")} for k in G_}),
                 partes=partes(rt, ra))
 out["qp"] = _calibrar_rho() if out.get("tra") and out.get("aho") else dict(adultos=_adultos, rho_tra=None, rho_aho=None)
-print("quién paga:", out["qp"])
+print("quién paga (legacy EFF+cópula):", out["qp"])
+
+# ---------- 3 septies. Fase 1.3: datos distributivos reales del Panel de Hogares IEF-AEAT-INE 2023
+# Leídos exclusivamente de los CSV agregados en datos/ (verificados con protocolo IEF N >= 20 por
+# herramientas/ief/fase13_quien_paga_ief.py; nunca lee microdatos). Coexisten con el modo legacy (EFF + cópula)
+# para poder conmutar en vivo dentro del panel y comparar resultados.
+def _cargar_ief_2023():
+    from pathlib import Path
+    ruta_mat = Path("datos/ief_renta_riqueza_matriz.csv")
+    if not ruta_mat.exists():
+        return None, None
+    # 1. No declarantes de IP por CCAA [0..700k € en 14 franjas de 50k], ajustados al padrón adulto 2025 de cada CCAA
+    ad25 = {r["ccaa"]: float(r["poblacion_18_o_mas"])
+            for r in csv.DictReader(open("datos/poblacion_adulta_ccaa.csv", encoding="utf-8"))}
+    meta = {r["ccaa"]: r for r in csv.DictReader(open("datos/ief_pat_no_declarantes_meta.csv", encoding="utf-8"))}
+    bordes = list(range(0, 700001, 50000))
+    por_cc = {cc: [] for cc in CC}
+    for r in csv.DictReader(open("datos/ief_pat_no_declarantes.csv", encoding="utf-8")):
+        cc = r["ccaa"]
+        if cc in por_cc:
+            esc = ad25[cc] / float(meta[cc]["adultos_ief_2023"])
+            por_cc[cc].append([float(r["adultos_ief_2023"]) * esc, float(r["base_media_eur"]), int(r["desde_eur"])])
+    pat_nd_ief = {}
+    for cc in CC:
+        por_cc[cc].sort(key=lambda x: x[2])
+        pts = [[n, m] for n, m, _ in por_cc[cc]]
+        mn = out["reg"][cc]["min"]
+        arriba = sum(x[0] for j, x in enumerate(pts) if bordes[j] >= mn)
+        for j, x in enumerate(pts):
+            if bordes[j] >= mn:
+                x[0] = 0.0
+        quitar = max(0.0, out["pat"][cc][0][0] - arriba)
+        for x in reversed(pts):
+            q_ = min(quitar, x[0]); x[0] -= q_; quitar -= q_
+        pat_nd_ief[cc] = [[round(n, 1), round(m)] for n, m in pts]
+
+    cc_sb = ("ARA", "AST", "CAN", "CAT", "CLM", "CYL", "RIO", "VAL")
+    mults = [float(meta[cc]["mult_inm_lt2m"]) for cc in CC]
+    nd_ief = dict(
+        anio=2023,
+        bordes=bordes,
+        n=round(sum(x[0] for v in pat_nd_ief.values() for x in v)),
+        mult_rango=[round(min(mults), 2), round(max(mults), 2)],
+        val_1_2=[round(sum(float(meta[cc]["est_1_2"]) for cc in cc_sb)),
+                 round(sum(float(meta[cc]["m714_1_2"]) for cc in cc_sb))],
+    )
+
+    # 2. Matriz empírica renta x riqueza (general y ahorro) y resumen de cuotas de la cúspide
+    res_ief = {}
+    for r in csv.DictReader(open("datos/ief_renta_riqueza_resumen.csv", encoding="utf-8")):
+        res_ief.setdefault(r["base"], {})[r["medida"]] = float(r["valor"])
+    mat_raw = {"general": defaultdict(list), "ahorro": defaultdict(list)}
+    tr_meta = {"general": {}, "ahorro": {}}
+    for r in csv.DictReader(open("datos/ief_renta_riqueza_matriz.csv", encoding="utf-8")):
+        b, tid = r["base"], int(r["tramo_id"])
+        tr_meta[b][tid] = (float(r["u_desde"]), float(r["u_hasta"]), float(r["parte_m714_masa"]))
+        mat_raw[b][tid].append([float(r["w_desde"]), float(r["w_hasta"]), round(float(r["prob_masa"]), 6)])
+    matriz = {}
+    for b in ("general", "ahorro"):
+        matriz[b] = [[u0, u1, round(pm, 6), mat_raw[b][tid]]
+                     for tid, (u0, u1, pm) in sorted(tr_meta[b].items())]
+
+    # 3. Perfil real de IRPF de declarantes M714 (por tramo de BI y por umbrales Zucman)
+    tr_irpf, zuc_irpf = [], {}
+    for r in csv.DictReader(open("datos/ief_irpf_tramos_ip.csv", encoding="utf-8")):
+        if r["tipo"] == "tramo_bi":
+            tr_irpf.append([round(float(r["bi_media_eur"])), round(float(r["irpf_medio_eur"]))])
+        elif r["tipo"] == "umbral_zucman":
+            zuc_irpf[str(int(float(r["desde_eur"])))] = round(float(r["irpf_sobre_wtot"]), 6)
+    tr_irpf.sort(key=lambda x: x[0])
+
+    ief = dict(
+        anio=2023,
+        adultos_ief=round(res_ief["poblacion"]["adultos_15ccaa"]),
+        n_ip_ief=round(res_ief["poblacion"]["declarantes_m714"]),
+        nd=nd_ief,
+        qp=dict(
+            matriz=matriz,
+            partes={b: {k.replace("parte_top_", ""): round(v, 4)
+                        for k, v in res_ief[b].items() if k.startswith("parte_top_")}
+                    for b in ("general", "ahorro")},
+            parte_m714={b: round(res_ief[b]["parte_declarantes_m714"], 4) for b in ("general", "ahorro")},
+            rho={b: round(res_ief[b]["rho_rangos"], 4) for b in ("general", "ahorro")},
+        ),
+        irpf_ip=dict(tramos=tr_irpf, zucman=zuc_irpf),
+    )
+    return ief, pat_nd_ief
+
+out["ief"], out["pat_nd_ief"] = _cargar_ief_2023()
+if out["ief"]:
+    print("IEF 2023 cargado: no declarantes", out["ief"]["nd"], "| zucman IRPF/W:", out["ief"]["irpf_ip"]["zucman"])
 
 # ---------- 4. Sucesiones: herederos de 2023 del modelo v2 (motor.sucesiones_plantilla: plantilla de Cataluña 2023,
 # cónyuges y cola de Pareto, sin factor de escala), con la norma vigente y la base liquidable estatal. Se agrupan los

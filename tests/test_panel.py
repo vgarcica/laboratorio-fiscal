@@ -599,3 +599,53 @@ def test_patrimonio_en_cuatro_subbloques_y_zucman_plegada():
     css = (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
     assert ".subt{" in css and "text-transform:uppercase" in css.split(".subt{")[1].split("}")[0]
     assert "text-transform:none" in css.split(".sub label,.sub .etq{")[1].split("}")[0]
+
+
+# --------------------------------------------------------------------------- Fase 1.3: Microdatos IEF 2023 + Legacy
+def test_panel_fase13_conmutador_y_copia_legacy(panel):
+    """Por defecto el panel abre en modo Microdatos IEF (2023), ofrece el conmutador en vivo con Legacy (EFF + cópula)
+    y conserva congelada la versión v2 en laboratorio/legacy.html enlazada desde «Método y límites»."""
+    html = (RAIZ / "laboratorio" / "cuerpo.html").read_text(encoding="utf-8")
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert panel["ief"]["defecto_dist"] == "ief" and "dist: 'ief'" in app
+    assert 'id="g-dist"' in html and 'data-v="ief" aria-pressed="true"' in html and 'data-v="legacy" aria-pressed="false"' in html
+    assert 'href="legacy.html"' in html and (RAIZ / "laboratorio" / "legacy.html").exists()
+
+
+def test_panel_fase13_ief_quien_paga_y_no_declarantes(panel):
+    """Con Microdatos IEF 2023: la matriz empírica conserva totales en piketty/cuspide/deciles, corrige el sesgo de la
+    cópula en la mitad más pobre (trabajo) y los no declarantes por CCAA + Módulo Inmobiliario dan 0 bajo norma vigente."""
+    x = panel["ief"]
+    for clave, imp in (("aho_piketty", "cap"), ("aho_cuspide", "cap"), ("aho_deciles", "cap"),
+                       ("tra_piketty", "tra"), ("tra_deciles", "tra")):
+        assert sum(x[clave][imp]) == pytest.approx(x[clave]["tot"][imp], rel=1e-6), clave
+        assert all(v >= -1e-9 for v in x[clave][imp]), clave
+    # En +1 pt trabajo, la mitad más pobre en riqueza paga >20 % (25,9 % real vs 14,1 % con la cópula)
+    tra_pct = [100 * v / x["tra_piketty"]["tot"]["tra"] for v in x["tra_piketty"]["tra"]]
+    assert 20 < tra_pct[3] < 32 and 4 < tra_pct[0] < 10
+    # En +2 pt ahorro, el 1 % más rico paga ~42,6 % y el 0,1 % más rico (0,01 + 0,09) supera el 20 %
+    aho_pct = [100 * v / x["aho_piketty"]["tot"]["cap"] for v in x["aho_piketty"]["cap"]]
+    aho_top01 = 100 * (x["aho_cuspide"]["cap"][0] + x["aho_cuspide"]["cap"][1]) / x["aho_cuspide"]["tot"]["cap"]
+    assert 38 < aho_pct[0] < 48 and aho_top01 > 20
+    assert "Microdatos IEF 2023" in x["qp_nota"] and "Sin cópula gaussiana" in x["qp_nota"]
+    # No declarantes IEF 2023 por CCAA + Módulo Inmobiliario
+    assert x["nd0"] == 0
+    m = x["min300"]
+    assert 120 < m["nd"] < 200 and m["pat"] > 500 and m["qp"][1] > 100
+    assert sum(m["qp"]) == pytest.approx(m["pat"], rel=1e-6)
+    assert "Panel de Hogares IEF" in m["nota"] and "Módulo Inmobiliario" in m["nota"]
+
+
+def test_panel_fase13_ief_zucman_e_interaccion_irpf(panel):
+    """Con IRPF observado de declarantes M714 en IEF 2023 (0,237 % en >= 100 M€), la tasa Zucman 2 % desde 100 M€ sube
+    de 2.871 M€ (Legacy) a ~3.076 M€, y la interacción IRPF-IP refleja la cuota real de M714 en el ahorro."""
+    z = panel["ief"]["zuc"]
+    assert z["irpf_pct"] == pytest.approx(0.2371, abs=0.005)
+    assert z["micro_vig"] == pytest.approx(3076, abs=10)
+    assert z["micro_sin"] == pytest.approx(2119, abs=10)
+    assert z["agr_vig"] == pytest.approx(1093, abs=10)
+    assert z["mkt_vig"] == pytest.approx(5019, abs=10)
+    assert z["agr_vig"] < z["micro_vig"] < z["mkt_vig"] and z["micro_sin"] < z["micro_vig"]
+    assert "Panel de Hogares IEF" in z["nota"] and "IRPF observado" in z["nota"]
+    ii = panel["ief"]["irpf_ip"]
+    assert 300 < ii["di"] < 500 and ii["pat"] < -40 and ii["zuc"] < ii["zuc0"]
