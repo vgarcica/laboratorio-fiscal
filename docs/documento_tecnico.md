@@ -2,7 +2,7 @@
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
 author: "Víctor García (Universitat Politècnica de Catalunya, Departamento de Estadística e Investigación Operativa)"
-date: "Versión de 1 de diciembre de 2026"
+date: "Versión de 3 de diciembre de 2026"
 lang: es
 ---
 
@@ -14,11 +14,12 @@ sobre Sucesiones (ISD) y el IRPF. Cubre las 15 comunidades autónomas de régime
 2026. País Vasco y Navarra quedan fuera: tienen sus propias normas y su propia estadística, y desde 2023 también
 exigen el ITSGF a sus residentes (Leyes 8/2023 y 9/2023).
 
-Tiene tres piezas:
+Tiene cuatro piezas:
 
 - una **calculadora**, que liquida el impuesto de un patrimonio o de una herencia en las 15 comunidades;
-- un **configurador**, que estima el efecto de una reforma sobre la recaudación de cada comunidad y del Estado;
-- unos **contribuyentes tipo**, que muestran a quién afecta cada reforma.
+- un **configurador**, que estima el efecto de una reforma sobre la recaudación de cada comunidad y del Estado, y quién la paga por grupos de riqueza (con conmutador en vivo entre **Microdatos IEF 2023** y **Legacy · EFF + cópula**);
+- unos **contribuyentes tipo**, que muestran a quién afecta cada reforma;
+- un **histórico (2011–2026)**, que traza la evolución del tipo medio simulado en cada comunidad junto con los periodos de gobierno.
 
 Este documento explica de dónde salen las cifras. Regla de trabajo: ninguna cifra se inventa. Lo que no se puede
 medir con los datos disponibles aparece desactivado («en gris») con el dato que falta.
@@ -33,7 +34,9 @@ medir con los datos disponibles aparece desactivado («en gris») con el dato qu
 | Agencia Tributaria (AEAT), Estadística de los declarantes del IP | Lo mismo, con el ITSGF y la composición del patrimonio | 2023–2024 |
 | AEAT, Estadística de los declarantes del IRPF | Bases y cuotas por tramos de renta y comunidad | 2011–2024 |
 | Ministerio de Hacienda, recaudación de tributos cedidos | Caja del IP y del ISD por comunidad | 2012–2023 |
-| INE, defunciones; Banco de España, Encuesta Financiera de las Familias | Fallecidos por edad y estado civil; riqueza por edad | 2009–2024 |
+| INE, defunciones; Banco de España, Encuesta Financiera de las Familias | Fallecidos por edad y estado civil; riqueza por edad (y modo Legacy) | 2009–2024 |
+| INE, Estadística Continua de Población (tabla 56940) | Población adulta (18 o más años) por comunidad autónoma | 1/1/2025 |
+| IEF, AEAT e INE, *Panel de Hogares* y *Módulo Inmobiliario* | Validación individual del IP (284.760 decl.), matriz conjunta renta × riqueza, vivienda habitual de no declarantes y perfil IRPF de declarantes de IP (agregados `N ≥ 20`) | 2016–2023 |
 | REAF, *Panorama de la Fiscalidad Autonómica y Foral* | Casos tipo para validar el motor | 2018–2026 |
 
 Contrastes externos: datos abiertos de la Agència Tributària de Catalunya (herencias devengadas en 2023) y Memoria de
@@ -246,13 +249,13 @@ Estado y las comunidades.
 **IRPF y Patrimonio juntos.** Los cambios del IRPF no se suman sin más a los del Patrimonio. Una parte la pagan los
 declarantes del Patrimonio, y quien está en el tope del límite conjunto paga entonces menos Patrimonio (y Grandes
 Fortunas) en la misma cuantía, hasta la rebaja máxima; si el IRPF baja, paga más. La tasa Zucman descuenta también ese
-IRPF. No se publica qué parte de cada distribución del IRPF son declarantes del Patrimonio: el panel calcula el cambio
-de cuota de los contribuyentes de mayor base del ahorro y de la base general (tantos como declarantes del Patrimonio
-tiene la comunidad) y lo reescala para que su base sume la que declaran (AEAT 2024; los de mayor base doblan o triplican
-la de los declarantes del Patrimonio). Se reparte entre tramos como su IRPF, y la parte de cada tramo que está en el
-tope es su fracción reducida por el límite sobre la rebaja máxima. Ejemplo: 2 puntos más en la base del ahorro aportan
-1.187 M€ de IRPF; unos 325 M€ los pagan los declarantes del Patrimonio, y el límite conjunto rebaja su Patrimonio en unos
-40 M€.
+IRPF. En el modo por defecto (**Microdatos IEF 2023**), cada tramo de renta se pondera por la proporción real de
+declarantes del Modelo 714 observada en el Panel de Hogares, ajustada a la base del IRPF que declara ese colectivo en
+cada comunidad (AEAT 2024), y se reparte entre tramos de patrimonio con la curva empírica de IRPF del Panel: 2 puntos
+más en la base del ahorro aportan 1.187 M€ de IRPF, unos **366 M€** los pagan los declarantes del Patrimonio y el límite
+conjunto rebaja su Patrimonio en unos **58 M€**. En el modo **Legacy (EFF + cópula)** se conserva la aproximación
+anterior (los contribuyentes de mayor base de cada comunidad reescalados a la base del IRPF de los declarantes del IP:
+unos 325 M€ y −40 M€ de rebaja en Patrimonio).
 
 **IRPF del trabajo.** Una escala general estatal nueva y, opcionalmente, esa misma escala como suelo de la autonómica
 (con la escala estatal vigente, las comunidades ganarían 2.346 M€, sobre todo Madrid).
@@ -318,7 +321,9 @@ todas las comunidades es una extrapolación.
 
 # 8. Figuras de los resultados
 
-Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir de los mismos datos que el laboratorio.
+Son las del artículo de datos agregados sobre Patrimonio y Grandes Fortunas (versión v1 del motor, generadas con
+`herramientas/figuras_articulo.py`); el laboratorio interactivo incorpora además los dos ajustes normativos de la
+versión v2 (Galicia DT 3.ª y art. 31.Uno LIP) y los datos distributivos del Panel de Hogares IEF 2023.
 
 ![Patrimonio y Grandes Fortunas, 2021–2024: a) recaudación de las 15 comunidades y la esperada (efecto mecánico de las normas de cada año más el crecimiento común); b) Madrid, donde los ingresos del ITSGF de 2022 pasan a ser de Patrimonio desde 2023.](figuras/fig_itsgf_agregado.png){width=100%}
 
@@ -331,8 +336,11 @@ Son las del artículo, generadas con `herramientas/figuras_articulo.py` a partir
 # 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
-datos derivados y 707 pruebas automáticas. Una de ellas ejecuta el código del panel y comprueba que da las mismas
-cifras que el motor. El repositorio público y su DOI se añadirán aquí cuando estén disponibles.
+datos derivados agregados y **732 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
+motor en ambos modos, **Microdatos IEF 2023** y **Legacy**, y la verificación automática del protocolo de divulgación del
+IEF de un mínimo de 20 observaciones sin ponderar por celda publicada). La compilación previa a la incorporación de los
+microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El repositorio público y
+su DOI se añadirán aquí cuando estén disponibles.
 
 # Referencias
 
