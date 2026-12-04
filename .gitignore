@@ -40,3 +40,17 @@ docs/movilidad_elusion/envio/
 # Agregados del Panel IEF de uso interno, con celdas que no cumplen la regla de publicación del IEF (menos de 20
 # observaciones). A GitHub y Zenodo va solo la copia publicable (*_publico.csv, herramientas/ief/divulgacion.py).
 datos/ief_validacion_ip_individual.csv
+
+# Ficheros internos de gestión, continuidad y estrategia editorial (solo en local)
+CLAUDE.md
+.claude/
+docs/HISTORIAL.md
+docs/HOJA_DE_RUTA.md
+docs/HOJA_DE_RUTA_MICRODATOS.md
+docs/PLAN.md
+docs/Memoria de solicitud*
+
+
+
+docs/movilidad_elusion/DISENO_ARTICULO_A.md
+docs/movilidad_elusion/PLAN_DIFUSION_ARTICULO_A.md
