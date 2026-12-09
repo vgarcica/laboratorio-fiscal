@@ -1,4 +1,4 @@
-"""Pruebas de robustez econométrica para el Artículo A (L3).
+"""Pruebas de robustez econométrica (cohorte 2018-19, aleatorización, clústeres, dosis y falsificación) del Artículo A.
 
 Ejecuta cinco pilares de robustez e identificación sin modificar motor/ip.py ni laboratorio/:
   1. Cohorte estrictamente pre-periodo clasificada por BI_2018_2019 (media 2018-2019, 3-4 años

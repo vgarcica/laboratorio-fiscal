@@ -1,7 +1,6 @@
 """Validación individual (persona a persona) de motor/ip.py frente a las declaraciones reales
 del Modelo 714 en el Panel de Hogares IEF-AEAT-INE (2016-2023).
 
-Fase 1.1.
 Compara, para cada declarante de régimen común (15 CCAA, 2016-2023):
   - Base liquidable: simulada vs. PAR27
   - Cuota íntegra: simulada vs. PAR29

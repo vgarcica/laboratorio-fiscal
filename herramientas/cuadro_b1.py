@@ -1,11 +1,11 @@
 """Cuadro B1 del artículo: mínimo exento, tipo marginal máximo y bonificación general del IP por comunidad.
 
-  python herramientas/cuadro_b1.py            escribe docs/cuadro_B1.md y lo inserta en el borrador
+  python herramientas/cuadro_b1.py            escribe docs/patrimonio/cuadro_B1.md y lo inserta en el borrador
   python herramientas/cuadro_b1.py --ver      solo lo muestra en pantalla
 
 Todo sale de `motor.ip.regimen(ccaa, año)`, es decir, de `params/ccaa_ip/*.json`, `params/overrides_ip.json` y
 `params/estado.json`. No hay ninguna cifra escrita a mano. El cuadro se inserta en
-`docs/borrador_articulo_IP.md` entre las marcas `<!-- B1:inicio -->` y `<!-- B1:fin -->`.
+el borrador local (`docs/patrimonio/borrador_articulo_*.md`, fuera del repositorio) entre las marcas `<!-- B1:inicio -->` y `<!-- B1:fin -->`.
 
 Formato: título encima, fuente debajo, notas con letras
 minúsculas y punto como separador decimal en los cuadros.
@@ -20,7 +20,8 @@ sys.path.insert(0, str(RAIZ))
 from motor import ip  # noqa: E402
 
 ANIOS = (2012, 2021, 2022, 2024)
-BORRADOR = RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md"
+_B = sorted((RAIZ / "docs" / "patrimonio").glob("borrador_articulo_*.md"))
+BORRADOR = _B[0] if _B else RAIZ / "docs" / "patrimonio" / "borrador_articulo.md"
 SALIDA = RAIZ / "docs" / "patrimonio" / "cuadro_B1.md"
 MARCAS = ("<!-- B1:inicio -->", "<!-- B1:fin -->")
 

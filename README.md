@@ -63,8 +63,8 @@ Salidas: `validacion_agregada_ip.csv`, `sensibilidad_mecanica_ip.csv` (CCAA y Es
 ## Pasos 4-5: comportamiento y movilidad (primera tanda)
 
 `python3 -m motor.comportamiento` → tipo simulado a distribución fija, regresiones con efectos fijos, descomposición
-de la recaudación en las reformas y controles sintéticos (Madrid-ITSGF 2022, Andalucía 2022). Resultados y
-limitaciones: con datos agregados del IP la obligación de declarar contamina
+de la recaudación en las reformas y controles sintéticos (Madrid-ITSGF 2022, Andalucía 2022). Resultado
+principal y su límite: con datos agregados del IP la obligación de declarar contamina
 la base y el número de declarantes; la descomposición de las reformas da una compensación del 23-31 % en el año.
 
 ## IRPF, armonización y panel (15/11/2026)

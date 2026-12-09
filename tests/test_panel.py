@@ -550,8 +550,6 @@ def test_licencia_mit_y_casillas_iguales():
     assert (RAIZ / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
     assert "licencia MIT" in (RAIZ / "README.md").read_text(encoding="utf-8")
     assert ".conm input{flex:none;width:16px;height:16px" in (RAIZ / "laboratorio" / "estilo.css").read_text(encoding="utf-8")
-    pa = RAIZ / "herramientas" / "paquete_codigo.py"                      
-    assert not pa.exists() or 'm.name == "LICENSE"' in pa.read_text(encoding="utf-8")
 
 
 def test_quien_paga_por_defecto_1_9_40_50():

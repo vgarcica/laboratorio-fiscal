@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from motor import itsgf_agregado as I
+from borradores import BORRADOR_IP  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -32,9 +33,9 @@ def test_serie_y_desviacion_del_itsgf():
     assert sum(v[1] for v in obs[2022].values()) + 26.2 == pytest.approx(623.6, abs=0.3)
 
 
-@pytest.mark.skipif(not (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").exists(), reason="borrador privado: no está en el repositorio")
+@pytest.mark.skipif(not BORRADOR_IP.exists(), reason="borrador privado: no está en el repositorio")
 def test_el_borrador_lleva_las_cifras():
-    texto = (RAIZ / "docs" / "patrimonio" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    texto = BORRADOR_IP.read_text(encoding="utf-8")
     tot, filas, itsgf_mec = I.analizar()
     for a in I.ANIOS:
         assert f"{m(tot[a])} M€" in texto

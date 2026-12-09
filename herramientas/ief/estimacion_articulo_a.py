@@ -1,7 +1,7 @@
 """Batería econométrica preliminar del Artículo A (L3):
 Impuesto mínimo sobre la riqueza (ITSGF 2022), movilidad interautonómica y canales de elusión.
 
-Diseño empírico (docs/movilidad_elusion/DISENO_ARTICULO_A.md):
+Diseño empírico:
   - Cohorte fija pre-reforma (elimina el sesgo de refresco muestral 2022-2023):
       * Individuos IDENPER observados en 1_iden en 2020 y 2021 (15 CCAA de régimen común),
         vivos en el ejercicio t (controlando por anno_defuncion.parquet).

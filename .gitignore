@@ -1,56 +1,21 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-.claude/settings.local.json
 # temporales de Word y de OneDrive
 ~$*
 *.tmp
-# PDF y CSV pesados del INE: se descargan con herramientas/descargar_*.py (ver biblio/FUENTES.md)
-fuentes/**/*.pdf
-# Borradores de los artículos y herramientas que contienen su texto: privados, solo en el equipo de Víctor (19/11/2026)
-docs/borrador_articulo_*
-docs/patrimonio/borrador_articulo_*
-docs/sucesiones/borrador_articulo_*
-herramientas/cambios_*.py
-docs/envio/
-docs/patrimonio/envio/
-
-# Microdatos con condiciones de uso: nunca al repositorio ni al zip
-fuentes/eff_microdatos/
-fuentes/microdatos/
-
-# Microdatos del IEF (Panel de Hogares y paneles de renta y patrimonio): condiciones de uso, nunca al repositorio
-fuentes/ief_microdatos/
-
-# Artículos de terceros descargados para la revisión de la literatura (solo en local)
-biblio/pdf_isd/
-biblio/*.pdf
 desktop.ini
 
-# Textos privados
-docs/articulo_*
-docs/patrimonio/articulo_*
-docs/resumen_largo_*
-docs/patrimonio/resumen_largo_*
-docs/sucesiones/envio/
-docs/movilidad_elusion/borrador_*
-docs/movilidad_elusion/articulo_*
-docs/movilidad_elusion/envio/
+# PDF y CSV pesados del INE: se descargan con herramientas/descargar_*.py (ver biblio/FUENTES.md)
+fuentes/**/*.pdf
+# Publicaciones de terceros (derechos de autor): solo en local
+biblio/*.pdf
+
+# Microdatos con condiciones de uso: nunca al repositorio
+fuentes/eff_microdatos/
+fuentes/microdatos/
+fuentes/ief_microdatos/
 
 # Agregados del Panel IEF de uso interno, con celdas que no cumplen la regla de publicación del IEF (menos de 20
-# observaciones). A GitHub y Zenodo va solo la copia publicable (*_publico.csv, herramientas/ief/divulgacion.py).
+# observaciones). Se publica solo la copia que la cumple (*_publico.csv, herramientas/ief/divulgacion.py).
 datos/ief_validacion_ip_individual.csv
-
-# Ficheros internos de gestión, continuidad y estrategia editorial (solo en local)
-CLAUDE.md
-.claude/
-docs/HISTORIAL.md
-docs/HOJA_DE_RUTA.md
-docs/HOJA_DE_RUTA_MICRODATOS.md
-docs/PLAN.md
-docs/Memoria de solicitud*
-
-
-
-docs/movilidad_elusion/DISENO_ARTICULO_A.md
-docs/movilidad_elusion/PLAN_DIFUSION_ARTICULO_A.md

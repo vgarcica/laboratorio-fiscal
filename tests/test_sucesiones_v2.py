@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from motor import isd, sucesiones_plantilla as SP
+from borradores import BORRADOR_IP  # noqa: E402
 
 DATOS = Path(__file__).resolve().parent.parent / "datos"
 
@@ -85,7 +86,7 @@ def test_borrador_de_sucesiones_usa_el_modelo_v2():
     for cifra in ("115.369", "−8 % y el +5 %", "0,82", "1,13 veces", "11.300 M€", "9.000 M€", "4.900 M€", "1.741 M€",
                   "2.785 M€", "fig4_sucesiones_v2.png", "| **Total** | **2.390** | **11.341** | **8.951** | **4.913** |"):
         assert cifra in s, cifra
-    pat = (raiz / "docs" / "patrimonio" / "borrador_articulo_IP.md").read_text(encoding="utf-8")
+    pat = BORRADOR_IP.read_text(encoding="utf-8")
     assert "Extensión: el Impuesto sobre Sucesiones" not in pat and "Micó-Millán" not in pat and "9.000 M€" not in pat
 
 
