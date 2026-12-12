@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Si utiliza este laboratorio, su código o sus datos derivados, cítelo con estos datos."
+type: software
+title: "Laboratorio fiscal de la tributación del capital"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+authors:
+  - family-names: "García Carrasco"
+    given-names: "Víctor"
+    affiliation: "Universitat Politècnica de Catalunya (UPC)"
+repository-code: "https://github.com/vgarcica/laboratorio-fiscal"
+url: "https://vgarcica.github.io/laboratorio-fiscal/"
+abstract: >-
+  Motor de liquidación y laboratorio web interactivo del Impuesto sobre el
+  Patrimonio, el Impuesto Temporal de Solidaridad de las Grandes Fortunas, el
+  Impuesto sobre Sucesiones y el IRPF en las 15 comunidades autónomas de régimen
+  común (2011-2026). Incluye los parámetros normativos, los datos derivados de
+  fuentes oficiales y agregados del Panel de Hogares IEF-AEAT-INE que cumplen las
+  normas de difusión del Instituto de Estudios Fiscales (ninguna celda publicada
+  con menos de 20 observaciones); no contiene microdatos. Los resultados son
+  efectos mecánicos, salvo donde se indica la respuesta de los contribuyentes.
+keywords:
+  - "impuesto sobre el patrimonio"
+  - "impuesto sobre sucesiones"
+  - "impuesto de solidaridad de las grandes fortunas"
+  - "IRPF"
+  - "federalismo fiscal"
+  - "microsimulación"
+  - "comunidades autónomas"
