@@ -144,6 +144,33 @@ conserva en `motor/sucesiones_agregado.py` para comparar.
   1.572 de la liquidación de beneficios fiscales (+11 %); 2.785 M€ en Madrid, frente a los 3.645 de la Memoria de
   2025 (−24 %).
 
+**Por qué solo 2023, y qué pasa con otros años** (`motor/sucesiones_anios.py`). Los datos abiertos de Cataluña solo
+tienen las herencias devengadas en 2023. Las memorias en PDF de la Generalitat publican el mismo cuadro, por grupo y
+tramo, para 2013 a 2016. No se ha encontrado ninguna de 2012 ni de 2017 a 2022, y la de 2011 sigue el año de
+presentación. El laboratorio usa 2023 porque es el año que simula, el más reciente y el que llega a tramos más altos. Los
+otros años sirven para medir cuánto depende el resultado de esa elección:
+
+| Cifra de 2023, M€ | Plantilla 2023 (la del laboratorio) | 2014 | 2015 | 2016 | Media de los cuatro años |
+|:--|--:|--:|--:|--:|--:|
+| Coste de los beneficios autonómicos, 15 comunidades | 8.951 | 8.159 | 8.747 | 9.137 | 8.749 |
+| Coste en Madrid | 2.785 | 2.512 | 2.604 | 2.797 | 2.675 |
+| Coste en Cataluña | 1.741 | 1.533 | 1.673 | 1.753 | 1.675 |
+| Mínimo estatal del 100 % desde 1 M€ | 3.011 | 3.024 | 2.934 | 3.279 | 3.062 |
+
+- **La forma del reparto es estable.** Las bases de 1 M€ o más (en euros de 2023, con el IPC) suman entre el 26,7 % y el
+  27,6 % de la base en 2014–2016 y el 26,8 % en 2023. Las plantillas de 2014 a 2016 predicen la cuota catalana de 2023
+  con un error de entre el +2 % y el +8 %.
+- **El nivel no lo es**, y por eso no se promedia. Con esas plantillas la base de 2023 queda entre un 13 % y un 16 % por
+  debajo de la declarada: hoy se presentan más autoliquidaciones por fallecido, y los inmuebles se valoran desde la Ley
+  11/2021 con el valor de referencia del Catastro. Una media daría tres cuartas partes del peso a herencias de hace casi
+  una década.
+- **2013 no se puede usar.** Con reducciones de hasta 500.000 € y una bonificación del 99 %, las demás reducciones no se
+  observan en la mayor parte de la base de los grupos I y II. Su plantilla se equivoca entre un +48 % y un +70 % al predecir los demás años.
+
+Cuatro años de una sola comunidad no dan un margen de error formal: la tabla es una comprobación de robustez. Las
+memorias, además, agrupan todas las bases de más de 800.000 €. Ese corte cuesta poco: si en 2023 se agrupan las de más
+de 500.000 €, el coste total baja un 0,8 % y el mínimo desde 1 M€ sube un 2,6 %.
+
 **Limitaciones.** La plantilla supone que las demás comunidades tienen la composición de herederos y el peso de la
 vivienda y de la empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la simulada) y Canarias (0,6 veces) son
 las que peor ajustan. Las cifras de Sucesiones son órdenes de magnitud.
@@ -336,7 +363,7 @@ versión v2 (Galicia DT 3.ª y art. 31.Uno LIP) y los datos distributivos del Pa
 # 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
-datos derivados agregados y **732 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
+datos derivados agregados y **740 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
 motor en ambos modos, **Microdatos IEF 2023** y **Legacy**, y la verificación automática del protocolo de divulgación del
 IEF de un mínimo de 20 observaciones sin ponderar por celda publicada). La compilación previa a la incorporación de los
 microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El repositorio público y

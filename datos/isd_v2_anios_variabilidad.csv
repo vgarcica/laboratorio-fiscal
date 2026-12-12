@@ -1,0 +1,211 @@
+anio,grupo,concepto,valor,observado
+2013,todos,autoliquidaciones,91793,sí
+2013,todos,autoliquidaciones por fallecido,1.52,sí
+2013,grupos I y II,% de la base en celdas con las demás reducciones sin identificar (base liquidable < 5 %),59.5,sí
+2013,todos,"base imponible, M€ de 2023",12353.745,sí
+2013,todos,"cuota íntegra, M€ de 2023",633.282,sí
+2013,todos,"cuota a ingresar, M€ de 2023",163.752,sí
+2013,todos,base de más de 800.000 € nominales: % de autoliquidaciones,1.496,sí
+2013,todos,base de más de 800.000 € nominales: % de la base,30.76,sí
+2013,todos,base de más de 800.000 € nominales: % de la cuota a ingresar,45.32,sí
+2013,todos,1 M€ de 2023 o más: autoliquidaciones,1278.282,Pareto
+2013,todos,1 M€ de 2023 o más: % de autoliquidaciones,1.393,Pareto
+2013,todos,"1 M€ de 2023 o más: base, M€ de 2023",3707.42,Pareto
+2013,todos,1 M€ de 2023 o más: % de la base,30.01,Pareto
+2013,G1,1 M€ de 2023 o más: autoliquidaciones,28.804,Pareto
+2013,G2_conyuge,1 M€ de 2023 o más: autoliquidaciones,291.769,Pareto
+2013,G2_sin_conyuge,1 M€ de 2023 o más: autoliquidaciones,847.602,Pareto
+2013,G3,1 M€ de 2023 o más: autoliquidaciones,74.317,Pareto
+2013,G4,1 M€ de 2023 o más: autoliquidaciones,35.79,Pareto
+2013,todos,2 M€ de 2023 o más: autoliquidaciones,439.966,Pareto
+2013,todos,2 M€ de 2023 o más: % de autoliquidaciones,0.479,Pareto
+2013,todos,"2 M€ de 2023 o más: base, M€ de 2023",2570.202,Pareto
+2013,todos,2 M€ de 2023 o más: % de la base,20.805,Pareto
+2013,G1,2 M€ de 2023 o más: autoliquidaciones,9.574,Pareto
+2013,G2_conyuge,2 M€ de 2023 o más: autoliquidaciones,97.03,Pareto
+2013,G2_sin_conyuge,2 M€ de 2023 o más: autoliquidaciones,301.988,Pareto
+2013,G3,2 M€ de 2023 o más: autoliquidaciones,24.62,Pareto
+2013,G4,2 M€ de 2023 o más: autoliquidaciones,6.755,Pareto
+2013,G1,autoliquidaciones,1948,sí
+2013,G1,"base imponible, M€ de 2023",206.097,sí
+2013,G1,"cuota íntegra, M€ de 2023",11.677,sí
+2013,G2_conyuge,autoliquidaciones,18705,sí
+2013,G2_conyuge,"base imponible, M€ de 2023",3202.167,sí
+2013,G2_conyuge,"cuota íntegra, M€ de 2023",90.292,sí
+2013,G2_sin_conyuge,autoliquidaciones,59838,sí
+2013,G2_sin_conyuge,"base imponible, M€ de 2023",7727.53,sí
+2013,G2_sin_conyuge,"cuota íntegra, M€ de 2023",440.583,sí
+2013,G3,autoliquidaciones,8912,sí
+2013,G3,"base imponible, M€ de 2023",925.22,sí
+2013,G3,"cuota íntegra, M€ de 2023",56.299,sí
+2013,G4,autoliquidaciones,2390,sí
+2013,G4,"base imponible, M€ de 2023",292.731,sí
+2013,G4,"cuota íntegra, M€ de 2023",34.43,sí
+2014,todos,autoliquidaciones,94095,sí
+2014,todos,autoliquidaciones por fallecido,1.546,sí
+2014,grupos I y II,% de la base en celdas con las demás reducciones sin identificar (base liquidable < 5 %),33.473,sí
+2014,todos,"base imponible, M€ de 2023",11756.047,sí
+2014,todos,"cuota íntegra, M€ de 2023",700.48,sí
+2014,todos,"cuota a ingresar, M€ de 2023",336.845,sí
+2014,todos,base de más de 800.000 € nominales: % de autoliquidaciones,1.249,sí
+2014,todos,base de más de 800.000 € nominales: % de la base,27.62,sí
+2014,todos,base de más de 800.000 € nominales: % de la cuota a ingresar,58.583,sí
+2014,todos,1 M€ de 2023 o más: autoliquidaciones,1095.529,Pareto
+2014,todos,1 M€ de 2023 o más: % de autoliquidaciones,1.164,Pareto
+2014,todos,"1 M€ de 2023 o más: base, M€ de 2023",3169.263,Pareto
+2014,todos,1 M€ de 2023 o más: % de la base,26.959,Pareto
+2014,G1,1 M€ de 2023 o más: autoliquidaciones,24.396,Pareto
+2014,G2_conyuge,1 M€ de 2023 o más: autoliquidaciones,294.578,Pareto
+2014,G2_sin_conyuge,1 M€ de 2023 o más: autoliquidaciones,663.919,Pareto
+2014,G3,1 M€ de 2023 o más: autoliquidaciones,82.374,Pareto
+2014,G4,1 M€ de 2023 o más: autoliquidaciones,30.262,Pareto
+2014,todos,2 M€ de 2023 o más: autoliquidaciones,373.455,Pareto
+2014,todos,2 M€ de 2023 o más: % de autoliquidaciones,0.397,Pareto
+2014,todos,"2 M€ de 2023 o más: base, M€ de 2023",2190.649,Pareto
+2014,todos,2 M€ de 2023 o más: % de la base,18.634,Pareto
+2014,G1,2 M€ de 2023 o más: autoliquidaciones,9.092,Pareto
+2014,G2_conyuge,2 M€ de 2023 o más: autoliquidaciones,104.23,Pareto
+2014,G2_sin_conyuge,2 M€ de 2023 o más: autoliquidaciones,234.636,Pareto
+2014,G3,2 M€ de 2023 o más: autoliquidaciones,17.594,Pareto
+2014,G4,2 M€ de 2023 o más: autoliquidaciones,7.903,Pareto
+2014,G1,autoliquidaciones,2024,sí
+2014,G1,"base imponible, M€ de 2023",211.155,sí
+2014,G1,"cuota íntegra, M€ de 2023",20.24,sí
+2014,G2_conyuge,autoliquidaciones,19252,sí
+2014,G2_conyuge,"base imponible, M€ de 2023",3294.599,sí
+2014,G2_conyuge,"cuota íntegra, M€ de 2023",180.81,sí
+2014,G2_sin_conyuge,autoliquidaciones,61427,sí
+2014,G2_sin_conyuge,"base imponible, M€ de 2023",7101.52,sí
+2014,G2_sin_conyuge,"cuota íntegra, M€ de 2023",385.292,sí
+2014,G3,autoliquidaciones,8834,sí
+2014,G3,"base imponible, M€ de 2023",855.372,sí
+2014,G3,"cuota íntegra, M€ de 2023",78.018,sí
+2014,G4,autoliquidaciones,2558,sí
+2014,G4,"base imponible, M€ de 2023",293.401,sí
+2014,G4,"cuota íntegra, M€ de 2023",36.121,sí
+2015,todos,autoliquidaciones,101465,sí
+2015,todos,autoliquidaciones por fallecido,1.574,sí
+2015,grupos I y II,% de la base en celdas con las demás reducciones sin identificar (base liquidable < 5 %),16.786,sí
+2015,todos,"base imponible, M€ de 2023",13135.217,sí
+2015,todos,"cuota íntegra, M€ de 2023",767.551,sí
+2015,todos,"cuota a ingresar, M€ de 2023",332.892,sí
+2015,todos,base de más de 800.000 € nominales: % de autoliquidaciones,1.287,sí
+2015,todos,base de más de 800.000 € nominales: % de la base,28.223,sí
+2015,todos,base de más de 800.000 € nominales: % de la cuota a ingresar,51.724,sí
+2015,todos,1 M€ de 2023 o más: autoliquidaciones,1227.754,Pareto
+2015,todos,1 M€ de 2023 o más: % de autoliquidaciones,1.21,Pareto
+2015,todos,"1 M€ de 2023 o más: base, M€ de 2023",3630.47,Pareto
+2015,todos,1 M€ de 2023 o más: % de la base,27.639,Pareto
+2015,G1,1 M€ de 2023 o más: autoliquidaciones,17.79,Pareto
+2015,G2_conyuge,1 M€ de 2023 o más: autoliquidaciones,336.78,Pareto
+2015,G2_sin_conyuge,1 M€ de 2023 o más: autoliquidaciones,770.957,Pareto
+2015,G3,1 M€ de 2023 o más: autoliquidaciones,73.464,Pareto
+2015,G4,1 M€ de 2023 o más: autoliquidaciones,28.763,Pareto
+2015,todos,2 M€ de 2023 o más: autoliquidaciones,422.603,Pareto
+2015,todos,2 M€ de 2023 o más: % de autoliquidaciones,0.417,Pareto
+2015,todos,"2 M€ de 2023 o más: base, M€ de 2023",2538.931,Pareto
+2015,todos,2 M€ de 2023 o más: % de la base,19.329,Pareto
+2015,G1,2 M€ de 2023 o más: autoliquidaciones,2.304,Pareto
+2015,G2_conyuge,2 M€ de 2023 o más: autoliquidaciones,115.892,Pareto
+2015,G2_sin_conyuge,2 M€ de 2023 o más: autoliquidaciones,280.04,Pareto
+2015,G3,2 M€ de 2023 o más: autoliquidaciones,16.588,Pareto
+2015,G4,2 M€ de 2023 o más: autoliquidaciones,7.779,Pareto
+2015,G1,autoliquidaciones,2191,sí
+2015,G1,"base imponible, M€ de 2023",177.0,sí
+2015,G1,"cuota íntegra, M€ de 2023",6.285,sí
+2015,G2_conyuge,autoliquidaciones,19885,sí
+2015,G2_conyuge,"base imponible, M€ de 2023",3517.244,sí
+2015,G2_conyuge,"cuota íntegra, M€ de 2023",215.888,sí
+2015,G2_sin_conyuge,autoliquidaciones,66516,sí
+2015,G2_sin_conyuge,"base imponible, M€ de 2023",8209.339,sí
+2015,G2_sin_conyuge,"cuota íntegra, M€ de 2023",413.809,sí
+2015,G3,autoliquidaciones,10202,sí
+2015,G3,"base imponible, M€ de 2023",906.254,sí
+2015,G3,"cuota íntegra, M€ de 2023",92.632,sí
+2015,G4,autoliquidaciones,2671,sí
+2015,G4,"base imponible, M€ de 2023",325.381,sí
+2015,G4,"cuota íntegra, M€ de 2023",38.936,sí
+2016,todos,autoliquidaciones,98972,sí
+2016,todos,autoliquidaciones por fallecido,1.574,sí
+2016,grupos I y II,% de la base en celdas con las demás reducciones sin identificar (base liquidable < 5 %),16.351,sí
+2016,todos,"base imponible, M€ de 2023",13143.439,sí
+2016,todos,"cuota íntegra, M€ de 2023",856.666,sí
+2016,todos,"cuota a ingresar, M€ de 2023",381.96,sí
+2016,todos,base de más de 800.000 € nominales: % de autoliquidaciones,1.309,sí
+2016,todos,base de más de 800.000 € nominales: % de la base,27.243,sí
+2016,todos,base de más de 800.000 € nominales: % de la cuota a ingresar,57.67,sí
+2016,todos,1 M€ de 2023 o más: autoliquidaciones,1221.566,Pareto
+2016,todos,1 M€ de 2023 o más: % de autoliquidaciones,1.234,Pareto
+2016,todos,"1 M€ de 2023 o más: base, M€ de 2023",3507.596,Pareto
+2016,todos,1 M€ de 2023 o más: % de la base,26.687,Pareto
+2016,G1,1 M€ de 2023 o más: autoliquidaciones,23.334,Pareto
+2016,G2_conyuge,1 M€ de 2023 o más: autoliquidaciones,345.764,Pareto
+2016,G2_sin_conyuge,1 M€ de 2023 o más: autoliquidaciones,735.051,Pareto
+2016,G3,1 M€ de 2023 o más: autoliquidaciones,80.274,Pareto
+2016,G4,1 M€ de 2023 o más: autoliquidaciones,37.143,Pareto
+2016,todos,2 M€ de 2023 o más: autoliquidaciones,414.558,Pareto
+2016,todos,2 M€ de 2023 o más: % de autoliquidaciones,0.419,Pareto
+2016,todos,"2 M€ de 2023 o más: base, M€ de 2023",2413.99,Pareto
+2016,todos,2 M€ de 2023 o más: % de la base,18.367,Pareto
+2016,G1,2 M€ de 2023 o más: autoliquidaciones,6.562,Pareto
+2016,G2_conyuge,2 M€ de 2023 o más: autoliquidaciones,127.696,Pareto
+2016,G2_sin_conyuge,2 M€ de 2023 o más: autoliquidaciones,252.531,Pareto
+2016,G3,2 M€ de 2023 o más: autoliquidaciones,18.267,Pareto
+2016,G4,2 M€ de 2023 o más: autoliquidaciones,9.502,Pareto
+2016,G1,autoliquidaciones,2139,sí
+2016,G1,"base imponible, M€ de 2023",188.548,sí
+2016,G1,"cuota íntegra, M€ de 2023",7.796,sí
+2016,G2_conyuge,autoliquidaciones,19482,sí
+2016,G2_conyuge,"base imponible, M€ de 2023",3718.001,sí
+2016,G2_conyuge,"cuota íntegra, M€ de 2023",254.823,sí
+2016,G2_sin_conyuge,autoliquidaciones,64771,sí
+2016,G2_sin_conyuge,"base imponible, M€ de 2023",7978.359,sí
+2016,G2_sin_conyuge,"cuota íntegra, M€ de 2023",456.865,sí
+2016,G3,autoliquidaciones,9929,sí
+2016,G3,"base imponible, M€ de 2023",929.422,sí
+2016,G3,"cuota íntegra, M€ de 2023",94.724,sí
+2016,G4,autoliquidaciones,2651,sí
+2016,G4,"base imponible, M€ de 2023",329.109,sí
+2016,G4,"cuota íntegra, M€ de 2023",42.459,sí
+2023,todos,autoliquidaciones,115369,sí
+2023,todos,autoliquidaciones por fallecido,1.716,sí
+2023,grupos I y II,% de la base en celdas con las demás reducciones sin identificar (base liquidable < 5 %),19.408,sí
+2023,todos,"base imponible, M€ de 2023",18059.8,sí
+2023,todos,"cuota íntegra, M€ de 2023",1126.2,sí
+2023,todos,"cuota a ingresar, M€ de 2023",742.0,sí
+2023,todos,base de más de 800.000 € nominales: % de autoliquidaciones,2.185,sí
+2023,todos,base de más de 800.000 € nominales: % de la base,30.842,sí
+2023,todos,base de más de 800.000 € nominales: % de la cuota a ingresar,57.951,sí
+2023,todos,1 M€ de 2023 o más: autoliquidaciones,1707.0,sí
+2023,todos,1 M€ de 2023 o más: % de autoliquidaciones,1.48,sí
+2023,todos,"1 M€ de 2023 o más: base, M€ de 2023",4844.1,sí
+2023,todos,1 M€ de 2023 o más: % de la base,26.823,sí
+2023,G1,1 M€ de 2023 o más: autoliquidaciones,26.0,sí
+2023,G2_conyuge,1 M€ de 2023 o más: autoliquidaciones,437.0,sí
+2023,G2_sin_conyuge,1 M€ de 2023 o más: autoliquidaciones,1071.0,sí
+2023,G3,1 M€ de 2023 o más: autoliquidaciones,124.0,sí
+2023,G4,1 M€ de 2023 o más: autoliquidaciones,49.0,sí
+2023,todos,2 M€ de 2023 o más: autoliquidaciones,542.0,sí
+2023,todos,2 M€ de 2023 o más: % de autoliquidaciones,0.47,sí
+2023,todos,"2 M€ de 2023 o más: base, M€ de 2023",3275.6,sí
+2023,todos,2 M€ de 2023 o más: % de la base,18.138,sí
+2023,G1,2 M€ de 2023 o más: autoliquidaciones,13.0,sí
+2023,G2_conyuge,2 M€ de 2023 o más: autoliquidaciones,148.0,sí
+2023,G2_sin_conyuge,2 M€ de 2023 o más: autoliquidaciones,339.0,sí
+2023,G3,2 M€ de 2023 o más: autoliquidaciones,29.0,sí
+2023,G4,2 M€ de 2023 o más: autoliquidaciones,13.0,sí
+2023,G1,autoliquidaciones,2432,sí
+2023,G1,"base imponible, M€ de 2023",362.9,sí
+2023,G1,"cuota íntegra, M€ de 2023",18.1,sí
+2023,G2_conyuge,autoliquidaciones,20690,sí
+2023,G2_conyuge,"base imponible, M€ de 2023",4708.7,sí
+2023,G2_conyuge,"cuota íntegra, M€ de 2023",295.9,sí
+2023,G2_sin_conyuge,autoliquidaciones,77868,sí
+2023,G2_sin_conyuge,"base imponible, M€ de 2023",11290.7,sí
+2023,G2_sin_conyuge,"cuota íntegra, M€ de 2023",630.5,sí
+2023,G3,autoliquidaciones,11568,sí
+2023,G3,"base imponible, M€ de 2023",1328.8,sí
+2023,G3,"cuota íntegra, M€ de 2023",129.5,sí
+2023,G4,autoliquidaciones,2811,sí
+2023,G4,"base imponible, M€ de 2023",368.7,sí
+2023,G4,"cuota íntegra, M€ de 2023",52.2,sí

@@ -98,6 +98,8 @@ motor/comportamiento.py     pasos 4-5: tipo simulado fijo, efectos fijos, descom
 motor/movilidad_irpf.py     movilidad con el IRPF por CCAA (>601.000 €) y tipo máximo autonómico
 motor/irpf_tipos.py         tipo marginal máximo autonómico del IRPF 2011-2026 (Cap. IV)
 motor/sucesiones_agregado.py  ISD agregado: defunciones INE + riqueza EFF -> recaudación simulada y escenarios
+motor/sucesiones_plantilla.py ISD v2: herederos de Cataluña 2023 como plantilla (el que usa el laboratorio)
+motor/sucesiones_anios.py   ISD v2 con las plantillas de 2013 a 2016: banda por año y validación cruzada
 motor/panel.py              rejilla de contribuyentes tipo -> salidas/panel_*.csv
 motor/trocear_pdf.py        PDF Hacienda Cap. IV -> texto literal troceado por impuesto y CCAA
 motor/consolidar_ip.py      extracciones anuales -> regímenes fusionados

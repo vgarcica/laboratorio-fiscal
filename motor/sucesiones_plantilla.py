@@ -60,7 +60,6 @@ GRUPO = {"G1": "I", "G2_conyuge": "II", "G2_sin_conyuge": "II", "G3": "III", "G4
 EDAD = {"G1": 12, "G2_sin_conyuge": 55, "G3": 60, "G4": 55}
 CLASE = {"G1": ("casado", "otros"), "G2_sin_conyuge": ("casado", "otros"), "G2_conyuge": ("casado",),
          "G3": ("soltero",), "G4": ("soltero",)}
-TOPE = 2_000_000                  # inicio del tramo abierto de la plantilla
 COLA = 1_000_000                  # herederos de la cola: base imponible de la plantilla de 1 M€ o más
 COLA_IP = 2_000_000               # patrimonio del IP con que se escala la cola (todos obligados a declarar)
 CORTES_PARETO = [1, 0.8, 0.6, 0.4, 0.2, 0.1, 0.05, 0.02, 0.01, 0.0]
@@ -84,15 +83,23 @@ PREEXISTENTE = 1_000_000
 SUBGRUPOS_G3 = {"colateral2": 3736, "colateral3": 5261, "afin_colateral": 695, "afin_linea": 237}
 
 
-def _rp_cat(g):
-    """Reducción por parentesco (y de 75 años) de Cataluña 2023 en la celda, con el motor."""
-    reg = isd._regimen_dict("CAT", ANIO_PLANTILLA, False)
+def _rp_cat(g, anio=ANIO_PLANTILLA):
+    """Reducción por parentesco (y de 75 años) de Cataluña en la celda, con la norma del año de la plantilla."""
+    reg = isd._regimen_dict("CAT", anio, False)
     if g == "G2_conyuge":
         return sum(p * (isd._reduccion_parentesco(reg, isd.Heredero(1e9, "II", e, conyuge=True))
                         + isd._reducciones_propias(reg, isd.Heredero(1e9, "II", e, conyuge=True), 1e9))
                    for e, p in ((80, P75_CONYUGE), (68, 1 - P75_CONYUGE)))
     h = isd.Heredero(1e9, GRUPO[g], EDAD[g])
     return isd._reduccion_parentesco(reg, h) + isd._reducciones_propias(reg, h, 1e9)
+
+
+def _adicional_cat(g, bi, rp, anio):
+    """Reducción adicional de Cataluña (50 % del exceso, con máximo; solo hasta el 31/1/2014): depende de la base, y el
+    motor ya la aplica, de modo que hay que descontarla de phi."""
+    reg = isd._regimen_dict("CAT", anio, False)
+    return sum(min(r["pct"] * max(0.0, bi - rp), r["maximo"]) for r in reg.get("reducciones_propias", [])
+               if r.get("tipo") == "pct_exceso_base_con_maximo" and GRUPO[g] in r["grupos"])
 
 
 def _heredero(g, b, phi, edad=None, pp=0.0, sub=""):
@@ -110,22 +117,22 @@ def _edades(g):
     return ((80, P75_CONYUGE), (68, 1 - P75_CONYUGE)) if g == "G2_conyuge" else ((None, 1.0),)
 
 
-def _qi(g, bases, phi):
-    """Cuota íntegra media (Cataluña 2023) de los herederos de la celda con esas bases (pesos iguales)."""
-    return sum(p * isd.liquidar(_heredero(g, b, phi, e), "CAT", ANIO_PLANTILLA).cuota_integra
+def _qi(g, bases, phi, anio=ANIO_PLANTILLA):
+    """Cuota íntegra media (Cataluña, norma del año) de los herederos de la celda con esas bases (pesos iguales)."""
+    return sum(p * isd.liquidar(_heredero(g, b, phi, e), "CAT", anio).cuota_integra
                for b in bases for e, p in _edades(g)) / len(bases)
 
 
-def _dispersion(g, bi, phi, qi_obs):
+def _dispersion(g, bi, phi, qi_obs, anio=ANIO_PLANTILLA):
     """d tal que los herederos bi·(1 − d) y bi·(1 + d) dan la cuota íntegra observada de la celda (0 ≤ d ≤ 0,95)."""
-    if qi_obs <= 0 or _qi(g, [bi], phi) >= qi_obs:
+    if qi_obs <= 0 or _qi(g, [bi], phi, anio) >= qi_obs:
         return 0.0
-    if _qi(g, [0.05 * bi, 1.95 * bi], phi) <= qi_obs:
+    if _qi(g, [0.05 * bi, 1.95 * bi], phi, anio) <= qi_obs:
         return 0.95
     lo, hi = 0.0, 0.95
     for _ in range(40):
         m = (lo + hi) / 2
-        lo, hi = (m, hi) if _qi(g, [bi * (1 - m), bi * (1 + m)], phi) < qi_obs else (lo, m)
+        lo, hi = (m, hi) if _qi(g, [bi * (1 - m), bi * (1 + m)], phi, anio) < qi_obs else (lo, m)
     return (lo + hi) / 2
 
 
@@ -140,31 +147,57 @@ def preexistente():
     return out
 
 
-def plantilla():
-    """[(grupo de la plantilla, número, base imponible, phi, ¿cola?)] de Cataluña 2023: dos herederos por celda con la
-    dispersión que reproduce su cuota íntegra, y cola de Pareto en el tramo abierto."""
+def filas_plantilla(anio=ANIO_PLANTILLA, abierto=None):
+    """{grupo: [(inicio del tramo, número, base imponible, base liquidable y cuota íntegra medias)]} de Cataluña: datos
+    abiertos para 2023; memorias de la Generalitat para 2013-2016 (herramientas/extraer_isd_cat_memorias.py).
+    abierto: funde los tramos desde esa base en uno solo (para medir qué se pierde con un tramo abierto más bajo)."""
+    if anio == ANIO_PLANTILLA:
+        crudas = [(r["grupo"], int(r["base_desde_miles"]) * 1000, int(r["autoliquidaciones"]), float(r["base_imponible_meur"]) * 1e6,
+                   float(r["base_liquidable_meur"]) * 1e6, float(r["cuota_integra_meur"]) * 1e6)
+                  for r in csv.DictReader(open(DATOS / "isd_cat_2023_tramos_grupo.csv", encoding="utf-8"))]
+    else:
+        crudas = [(r["grupo"], int(r["base_desde_miles"]) * 1000, int(r["autoliquidaciones"]), float(r["base_imponible_eur"]),
+                   float(r["base_liquidable_eur"]), float(r["cuota_integra_eur"]))
+                  for r in csv.DictReader(open(DATOS / "isd_cat_memorias_tramos_grupo.csv", encoding="utf-8")) if int(r["anio"]) == anio]
+    if not crudas:
+        raise ValueError(f"sin cuadro de grupo por tramo para el devengo de {anio}")
+    if abierto:
+        acc = defaultdict(lambda: [0, 0.0, 0.0, 0.0])
+        for g, d, *v in crudas:
+            for i, x in enumerate(v):
+                acc[(g, min(d, abierto))][i] += x
+        crudas = [(g, d, *v) for (g, d), v in acc.items()]
     filas = defaultdict(list)
-    for r in csv.DictReader(open(DATOS / "isd_cat_2023_tramos_grupo.csv", encoding="utf-8")):
-        n = int(r["autoliquidaciones"])
+    for g, d, n, bi, bl, qi in crudas:
         if n:
-            filas[r["grupo"]].append((int(r["base_desde_miles"]) * 1000, n, float(r["base_imponible_meur"]) * 1e6 / n,
-                                      float(r["base_liquidable_meur"]) * 1e6 / n, float(r["cuota_integra_meur"]) * 1e6 / n))
+            filas[g].append((d, n, bi / n, bl / n, qi / n))
+    return filas
+
+
+def plantilla(anio=ANIO_PLANTILLA, abierto=None):
+    """[(grupo de la plantilla, número, base imponible, phi, ¿cola?)] de Cataluña: dos herederos por celda con la
+    dispersión que reproduce su cuota íntegra, y cola de Pareto en el tramo abierto (2 M€ en 2023; 800.000 € en las
+    memorias de 2013-2016, donde la parte de la cola de COLA o más se separa con la propia Pareto)."""
+    filas = filas_plantilla(anio, abierto)
+    tope = abierto or max(f[0] for fs in filas.values() for f in fs)
     celdas = []
     for g, fs in filas.items():
-        rp = _rp_cat(g)
-        phis = [(max(0.0, bi - bl - rp) / bi if bl >= 0.05 * bi else None) for _, _, bi, bl, _ in sorted(fs)]
+        rp = _rp_cat(g, anio)
+        phis = [(max(0.0, bi - bl - rp - _adicional_cat(g, bi, rp, anio)) / bi if bl >= 0.05 * bi else None) for _, _, bi, bl, _ in sorted(fs)]
         primera = next((p for p in phis if p is not None), 0.0)
         for (desde, n, bi, _, qi), phi in zip(sorted(fs), phis):
             phi = primera if phi is None else phi
-            if desde < TOPE:
-                d = _dispersion(g, bi, phi, qi)
+            if desde < tope:
+                d = _dispersion(g, bi, phi, qi, anio)
                 c = desde >= COLA
                 celdas += [(g, n / 2, bi * (1 - d), phi, c), (g, n / 2, bi * (1 + d), phi, c)] if d else [(g, n, bi, phi, c)]
                 continue
             alfa = bi / (bi - desde)
-            for s0, s1 in zip(CORTES_PARETO[:-1], CORTES_PARETO[1:]):    # media de cada franja de supervivencia
+            s = min(1.0, (desde / COLA) ** alfa)                          # supervivencia en COLA (1 si el tramo empieza en COLA o más)
+            cortes = ([1.0] if s < 1 else []) + [s * x for x in CORTES_PARETO]
+            for s0, s1 in zip(cortes[:-1], cortes[1:]):                  # media de cada franja de supervivencia
                 m = desde * alfa / (alfa - 1) * (s0 ** (1 - 1 / alfa) - s1 ** (1 - 1 / alfa)) / (s0 - s1)
-                celdas.append((g, n * (s0 - s1), m, phi, True))
+                celdas.append((g, n * (s0 - s1), m, phi, s0 <= s))
     return celdas
 
 
@@ -194,18 +227,21 @@ def patrimonio_ip_cola(anios, umbral=COLA_IP):
 class Modelo:
     """cola: 'renta' (todos los herederos se escalan con la renta media y los fallecidos) o 'ip' (los de la cola, de
     COLA o más, se escalan para que su base total siga al patrimonio del IP de más de COLA_IP de la comunidad)."""
-    def __init__(self, cola="ip", escala="renta"):
+    def __init__(self, cola="ip", escala="renta", anio_plantilla=ANIO_PLANTILLA, abierto=None):
         """escala: 'renta' (central) o 'vivienda' (sensibilidad: las herencias medianas, por debajo de COLA en la
-        plantilla, siguen al valor tasado relativo de la vivienda libre en lugar de a la renta media relativa)."""
+        plantilla, siguen al valor tasado relativo de la vivienda libre en lugar de a la renta media relativa).
+        anio_plantilla: devengo de Cataluña del que salen los herederos (2023, central; 2013-2016, sensibilidad en
+        motor.sucesiones_anios). abierto: ver filas_plantilla."""
         self.escala = escala
+        self.ref = anio_plantilla
         self.viv = ({(int(r["anio"]), r["ccaa"]): float(r["eur_m2"])
                      for r in csv.DictReader(open(DATOS / "vivienda_tasada_ccaa.csv", encoding="utf-8"))}
                     if escala == "vivienda" else {})
         self.defu, self.eff, self.renta, self.rec = V1.cargar()
-        self.celdas = plantilla()
+        self.celdas = plantilla(anio_plantilla, abierto)
         self.pp = preexistente()
         self.cola = cola
-        self._nivel_ref = self.nivel("CAT", ANIO_PLANTILLA)
+        self._nivel_ref = self.nivel("CAT", self.ref)
         self.ip = patrimonio_ip_cola(range(2011, 2025)) if cola == "ip" else {}
 
     def fallecidos(self, cc, anio, clases):
@@ -221,9 +257,9 @@ class Modelo:
         if self.escala == "vivienda":
             rel = lambda c_, a_: self.viv[(a_, c_)] / self.viv[(a_, "TOT")]   # noqa: E731
             esc_med = (rel(cc, anio) * _riqueza_mayores(self.eff, anio)
-                       / (rel("CAT", ANIO_PLANTILLA) * _riqueza_mayores(self.eff, ANIO_PLANTILLA)))
-        fn = {cl: self.fallecidos(cc, anio, cl) / self.fallecidos("CAT", ANIO_PLANTILLA, cl) for cl in set(CLASE.values())}
-        t = self.ip.get((anio, cc)), self.ip.get((ANIO_PLANTILLA, "CAT"))
+                       / (rel("CAT", self.ref) * _riqueza_mayores(self.eff, self.ref)))
+        fn = {cl: self.fallecidos(cc, anio, cl) / self.fallecidos("CAT", self.ref, cl) for cl in set(CLASE.values())}
+        t = self.ip.get((anio, cc)), self.ip.get((self.ref, "CAT"))
         f_cola = t[0] / t[1] / esc if self.cola == "ip" and t[0] else None
         out = []
         for g, n, bi, phi, cola in self.celdas:

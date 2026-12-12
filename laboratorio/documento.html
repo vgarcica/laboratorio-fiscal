@@ -315,6 +315,92 @@ a las cifras oficiales: 1.741 M€ en Cataluña, frente a los 1.572 de la
 liquidación de beneficios fiscales (+11 %); 2.785 M€ en Madrid, frente a
 los 3.645 de la Memoria de 2025 (−24 %).</li>
 </ul>
+<p><strong>Por qué solo 2023, y qué pasa con otros años</strong>
+(<code>motor/sucesiones_anios.py</code>). Los datos abiertos de Cataluña
+solo tienen las herencias devengadas en 2023. Las memorias en PDF de la
+Generalitat publican el mismo cuadro, por grupo y tramo, para 2013 a
+2016. No se ha encontrado ninguna de 2012 ni de 2017 a 2022, y la de
+2011 sigue el año de presentación. El laboratorio usa 2023 porque es el
+año que simula, el más reciente y el que llega a tramos más altos. Los
+otros años sirven para medir cuánto depende el resultado de esa
+elección:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Cifra de 2023, M€</th>
+<th style="text-align: right;">Plantilla 2023 (la del laboratorio)</th>
+<th style="text-align: right;">2014</th>
+<th style="text-align: right;">2015</th>
+<th style="text-align: right;">2016</th>
+<th style="text-align: right;">Media de los cuatro años</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Coste de los beneficios autonómicos, 15
+comunidades</td>
+<td style="text-align: right;">8.951</td>
+<td style="text-align: right;">8.159</td>
+<td style="text-align: right;">8.747</td>
+<td style="text-align: right;">9.137</td>
+<td style="text-align: right;">8.749</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coste en Madrid</td>
+<td style="text-align: right;">2.785</td>
+<td style="text-align: right;">2.512</td>
+<td style="text-align: right;">2.604</td>
+<td style="text-align: right;">2.797</td>
+<td style="text-align: right;">2.675</td>
+</tr>
+<tr>
+<td style="text-align: left;">Coste en Cataluña</td>
+<td style="text-align: right;">1.741</td>
+<td style="text-align: right;">1.533</td>
+<td style="text-align: right;">1.673</td>
+<td style="text-align: right;">1.753</td>
+<td style="text-align: right;">1.675</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mínimo estatal del 100 % desde 1 M€</td>
+<td style="text-align: right;">3.011</td>
+<td style="text-align: right;">3.024</td>
+<td style="text-align: right;">2.934</td>
+<td style="text-align: right;">3.279</td>
+<td style="text-align: right;">3.062</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>La forma del reparto es estable.</strong> Las bases de 1 M€
+o más (en euros de 2023, con el IPC) suman entre el 26,7 % y el 27,6 %
+de la base en 2014–2016 y el 26,8 % en 2023. Las plantillas de 2014 a
+2016 predicen la cuota catalana de 2023 con un error de entre el +2 % y
+el +8 %.</li>
+<li><strong>El nivel no lo es</strong>, y por eso no se promedia. Con
+esas plantillas la base de 2023 queda entre un 13 % y un 16 % por debajo
+de la declarada: hoy se presentan más autoliquidaciones por fallecido, y
+los inmuebles se valoran desde la Ley 11/2021 con el valor de referencia
+del Catastro. Una media daría tres cuartas partes del peso a herencias
+de hace casi una década.</li>
+<li><strong>2013 no se puede usar.</strong> Con reducciones de hasta
+500.000 € y una bonificación del 99 %, las demás reducciones no se
+observan en la mayor parte de la base de los grupos I y II. Su plantilla
+se equivoca entre un +48 % y un +70 % al predecir los demás años.</li>
+</ul>
+<p>Cuatro años de una sola comunidad no dan un margen de error formal:
+la tabla es una comprobación de robustez. Las memorias, además, agrupan
+todas las bases de más de 800.000 €. Ese corte cuesta poco: si en 2023
+se agrupan las de más de 500.000 €, el coste total baja un 0,8 % y el
+mínimo desde 1 M€ sube un 2,6 %.</p>
 <p><strong>Limitaciones.</strong> La plantilla supone que las demás
 comunidades tienen la composición de herederos y el peso de la vivienda
 y de la empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la
@@ -692,7 +778,7 @@ ampliación.</figcaption>
 <h1 id="reproducibilidad">9. Reproducibilidad</h1>
 <p>Todo el cálculo está en código abierto (Python, sin servicios
 externos): motor, parámetros con su fuente normativa, datos derivados
-agregados y <strong>732 pruebas automáticas</strong> (incluyendo la
+agregados y <strong>740 pruebas automáticas</strong> (incluyendo la
 ejecución del código del panel con Node frente al motor en ambos modos,
 <strong>Microdatos IEF 2023</strong> y <strong>Legacy</strong>, y la
 verificación automática del protocolo de divulgación del IEF de un
