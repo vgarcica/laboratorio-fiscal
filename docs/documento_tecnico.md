@@ -366,8 +366,9 @@ Todo el cálculo está en código abierto (Python, sin servicios externos): moto
 datos derivados agregados y **740 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
 motor en ambos modos, **Microdatos IEF 2023** y **Legacy**, y la verificación automática del protocolo de divulgación del
 IEF de un mínimo de 20 observaciones sin ponderar por celda publicada). La compilación previa a la incorporación de los
-microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El repositorio público y
-su DOI se añadirán aquí cuando estén disponibles.
+microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El código está en
+<https://github.com/vgarcica/laboratorio-fiscal> y la versión 1.0.0 está archivada en Zenodo (García Carrasco, 2026):
+<https://doi.org/10.5281/zenodo.25138892>.
 
 # Referencias
 
@@ -382,6 +383,9 @@ Switzerland”, *American Economic Journal: Economic Policy*, 14(4): 111-150.
 
 Durán-Cabré, J. M., Esteller-Moré, A. y Mas-Montserrat, M. (2019), “Behavioural responses to the (re)introduction of
 wealth taxes. Evidence from Spain”, IEB Working Paper 2019/04.
+
+García Carrasco, V. (2026), *Laboratorio fiscal de la tributación del capital*, versión 1.0.0 [software], Zenodo,
+<https://doi.org/10.5281/zenodo.25138892>.
 
 Jakobsen, K., Jakobsen, K., Kleven, H. y Zucman, G. (2020), “Wealth Taxation and Wealth Accumulation: Theory and
 Evidence from Denmark”, *The Quarterly Journal of Economics*, 135(1): 329-388.

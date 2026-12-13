@@ -133,6 +133,15 @@ Ver `_meta` de cada JSON y el campo `provisional` de cada régimen. Un régimen 
 provisional cuando sus parámetros coinciden en dos fuentes independientes (AEAT y Hacienda
 Cap. IV) y la liquidación reproduce los ejemplos del Panorama REAF del año.
 
+## Cómo citar
+
+García Carrasco, V. (2026). *Laboratorio fiscal de la tributación del capital* (versión 1.0.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25138892
+
+Ese DOI corresponde a la versión 1.0.0, con la que se obtienen las cifras publicadas hasta ahora. El DOI
+https://doi.org/10.5281/zenodo.25138891 lleva siempre a la versión más reciente. Los datos de cita están también en
+`CITATION.cff` (botón «Cite this repository» de GitHub).
+
 ## Licencia
 
 Código, parámetros y laboratorio: licencia MIT (`LICENSE`). Los datos derivados de fuentes oficiales (AEAT, Ministerio

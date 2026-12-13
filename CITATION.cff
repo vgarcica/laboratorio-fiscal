@@ -4,6 +4,14 @@ type: software
 title: "Laboratorio fiscal de la tributación del capital"
 version: 1.0.0
 date-released: 2026-12-12
+doi: 10.5281/zenodo.25138891
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25138891
+    description: "DOI de todas las versiones (lleva siempre a la más reciente)"
+  - type: doi
+    value: 10.5281/zenodo.25138892
+    description: "DOI de la versión 1.0.0"
 license: MIT
 authors:
   - family-names: "García Carrasco"
@@ -15,11 +23,16 @@ abstract: >-
   Motor de liquidación y laboratorio web interactivo del Impuesto sobre el
   Patrimonio, el Impuesto Temporal de Solidaridad de las Grandes Fortunas, el
   Impuesto sobre Sucesiones y el IRPF en las 15 comunidades autónomas de régimen
-  común (2011-2026). Incluye los parámetros normativos, los datos derivados de
-  fuentes oficiales y agregados del Panel de Hogares IEF-AEAT-INE que cumplen las
-  normas de difusión del Instituto de Estudios Fiscales (ninguna celda publicada
-  con menos de 20 observaciones); no contiene microdatos. Los resultados son
-  efectos mecánicos, salvo donde se indica la respuesta de los contribuyentes.
+  común (2011-2026). Incluye los parámetros normativos y los datos derivados de
+  fuentes oficiales. Los resultados de Patrimonio, Grandes Fortunas e IRPF
+  combinan estadísticas publicadas con agregados de elaboración propia a partir
+  de microdatos: el Panel de Hogares IEF-AEAT-INE y la Encuesta Financiera de las
+  Familias 2022 del Banco de España. Los agregados del Panel cumplen las normas de
+  difusión del Instituto de Estudios Fiscales (ninguna celda publicada con menos
+  de 20 observaciones). El modelo de Sucesiones no usa microdatos. Los microdatos
+  no se distribuyen. Los resultados son efectos mecánicos, sin cambios de
+  conducta, salvo en Patrimonio, donde el laboratorio incluye por defecto la
+  respuesta estimada de los contribuyentes (con la opción de verlo sin ella).
 keywords:
   - "impuesto sobre el patrimonio"
   - "impuesto sobre sucesiones"
