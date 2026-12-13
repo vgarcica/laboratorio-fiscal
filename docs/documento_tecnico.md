@@ -2,7 +2,7 @@
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
 author: "Víctor García (Universitat Politècnica de Catalunya, Departamento de Estadística e Investigación Operativa)"
-date: "Versión de 3 de diciembre de 2026"
+date: "Versión de 13 de diciembre de 2026"
 lang: es
 ---
 
@@ -366,9 +366,10 @@ Todo el cálculo está en código abierto (Python, sin servicios externos): moto
 datos derivados agregados y **740 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
 motor en ambos modos, **Microdatos IEF 2023** y **Legacy**, y la verificación automática del protocolo de divulgación del
 IEF de un mínimo de 20 observaciones sin ponderar por celda publicada). La compilación previa a la incorporación de los
-microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El código está en
-<https://github.com/vgarcica/laboratorio-fiscal> y la versión 1.0.0 está archivada en Zenodo (García Carrasco, 2026):
-<https://doi.org/10.5281/zenodo.25138892>.
+microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El laboratorio
+interactivo está publicado en <https://vgarcica.github.io/laboratorio-fiscal/>, el código en
+<https://github.com/vgarcica/laboratorio-fiscal> y la versión 1.0.0 archivada en Zenodo (García Carrasco, 2026):
+<https://doi.org/10.5281/zenodo.25138892> (DOI de todas las versiones: <https://doi.org/10.5281/zenodo.25138891>).
 
 # Referencias
 

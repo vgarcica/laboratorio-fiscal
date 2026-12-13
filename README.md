@@ -1,5 +1,7 @@
 # fiscal_ccaa — tipos efectivos simulados de IP, ITSGF e ISD por CCAA
 
+**Laboratorio interactivo:** <https://vgarcica.github.io/laboratorio-fiscal/> · **Zenodo (v1.0.0):** <https://doi.org/10.5281/zenodo.25138892> (todas las versiones: <https://doi.org/10.5281/zenodo.25138891>)
+
 Paso 2 del estudio de sensibilidad recaudatoria de la imposición patrimonial autonómica.
 Produce, para las 15 CCAA de régimen común y cada ejercicio de devengo, la cuota y el tipo
 efectivo de contribuyentes tipo con una distribución fija. Es la variable de tratamiento
