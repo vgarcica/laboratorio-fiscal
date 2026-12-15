@@ -277,8 +277,13 @@ informe de FÖS (Leutner y Pampel, 2026) repite esa cifra. Las diferencias está
 todo el patrimonio o solo el exceso y en si se descuenta lo que ya se paga.
 
 **Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
-configurador (de partida, la tarifa estatal), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa
-estatal, los beneficios autonómicos cuestan unos 9.000 M€.
+configurador (de partida, la tarifa estatal del art. 21 de la Ley 29/1987, sin actualizar desde la Ley 54/1999 de PGE
+2000), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa estatal nominal, los beneficios
+autonómicos cuestan unos 8.948 M€. El configurador permite además añadir un **mínimo exento estatal adicional** (de 0 €
+por defecto hasta 1 M€, restado a la base liquidable estatal; con 200.000 € el mínimo estatal recauda 3.333 M€ y el 1 %
+más rico paga el 65,7 %; con 1 M€, 1.291 M€ y el 86,8 %) y activar la **deflactación de los tramos al IPC acumulado
+entre diciembre de 1999 y diciembre de 2023** (×1,7337, INE, series enlazadas `IPC206449` e `IPC251852`), que rebaja el
+suelo del 100 % de 8.948 a 7.520 M€ (−1.428 M€ de progresividad en frío) manteniendo editables todos los tramos.
 
 **IRPF del capital.** Puntos uniformes sobre la base del ahorro, o una escala nueva sobre la distribución calibrada. La
 escala del ahorro la fija la ley estatal en dos mitades iguales; un cambio de la escala se reparte por mitad entre el
@@ -374,7 +379,7 @@ el perfil de IRPF observado en el Panel de Hogares IEF 2023 (coherente con el mo
 # 9. Reproducibilidad
 
 Todo el cálculo está en código abierto (Python, sin servicios externos): motor, parámetros con su fuente normativa,
-datos derivados agregados y **745 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
+datos derivados agregados y **746 pruebas automáticas** (incluyendo la ejecución del código del panel con Node frente al
 motor en ambos modos, **Microdatos IEF 2023** y **Legacy**, y la verificación automática del protocolo de divulgación del
 IEF de un mínimo de 20 observaciones sin ponderar por celda publicada). La compilación previa a la incorporación de los
 microdatos del IEF se conserva congelada en `laboratorio/legacy.html` para comparación directa. El laboratorio

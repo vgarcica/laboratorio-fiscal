@@ -439,7 +439,9 @@ if out["ief"]:
 # cónyuges y cola de Pareto, sin factor de escala), con la norma vigente y la base liquidable estatal. Se agrupan los
 # herederos con el mismo grupo, el mismo coeficiente estatal y una base parecida (escalones del 12 %).
 e_isd = isd.estado_isd()
-out["isd_estatal"] = dict(tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]])
+# IPC acumulado dic 1999 -> dic 2023 (INE, series enlazadas IPC206449 + IPC251852: +73,4 % desde la última
+# actualización estatal de los tramos del art. 21 Ley 29/1987 por Ley 54/1999 de PGE 2000).
+out["isd_estatal"] = dict(tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]], ipc_2000_2023=1.7337)
 out["suc"] = {}
 if SP is None:                  # sin el modelo: se conservan los casos del datos.json ya generado
     out["suc"] = json.load(open("laboratorio/datos.json", encoding="utf-8"))["suc"]

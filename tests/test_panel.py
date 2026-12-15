@@ -669,3 +669,27 @@ def test_panel_fase12_sucesiones_ief_elimina_sin_asignar(panel):
     # Modo Legacy intacto: sigue dejando >7.000 M€ sin asignar
     leg = x["suc_legacy_piketty"]
     assert leg["sinAsignar"] > 7000 and sum(leg["suc"]) + leg["sinAsignar"] == pytest.approx(tot_ref, rel=1e-6)
+
+
+def test_panel_sucesiones_deflactacion_ipc_y_minimo_exento(panel):
+    """Las dos nuevas palancas del mínimo estatal de Sucesiones (deflactación al IPC 2000–2023 y mínimo exento estatal
+    adicional, 0 € por defecto) reducen la recaudación de forma monótona, concentran más la carga arriba y mantienen
+    sinAsignar === 0 en modo IEF 2023."""
+    x = panel["ief"]
+    tot_ref = x["suc_piketty"]["tot"]["suc"]
+    d_def = x["suc_deflactado"]
+    d_200 = x["suc_min200"]
+    d_1m = x["suc_min1000"]
+    assert 0 < d_1m["tot"] < d_200["tot"] < tot_ref
+    assert 0 < d_def["tot"] < tot_ref
+    assert 0 < x["suc_ambos"] < min(d_def["tot"], d_200["tot"])
+    # Al deflactar por ×1,7337, el último umbral (797.555 €) pasa a ~1.382.721 € en la tabla editable
+    assert "1.382.721" in d_def["tabla"] and "13.858" in d_def["tabla"]
+    assert d_200["salida"] == "200.000 €"
+    # Sigue sin haber «Sin asignar» y el mínimo exento de 1 M€ concentra la carga en la cúspide
+    for bloque in (d_def, d_200, d_1m):
+        assert bloque["qp"]["sinAsignar"] == 0
+        assert sum(bloque["qp"]["suc"]) == pytest.approx(bloque["tot"], rel=1e-6)
+    top1_base = x["suc_piketty"]["suc"][0] / tot_ref
+    top1_1m = d_1m["qp"]["suc"][0] / d_1m["tot"]
+    assert top1_1m > top1_base + 0.20

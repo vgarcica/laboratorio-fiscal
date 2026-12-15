@@ -76,7 +76,7 @@ const UMB_A = [0, 6000, 50000, 200000, 300000, 600000, 1000000, 3000000];
 const VIGT = D.tra_vig;                   // escala general estatal vigente: [[desde en €, tipo en %]]
 const UMB_T = [0, 12450, 20200, 35200, 60000, 300000, 600000, 1000000];
 const G = { pest: 'pat', lim: 'vig', arm: false, tabla: VIG.map(r => r.slice()), nucleo: VIG.map(r => r.slice()), aho: VIGA.map(r => r.slice()), tra: VIGT.map(r => r.slice()),
-  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, dist: 'ief', rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', zd: 'todo', qg: 'piketty', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]) };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
+  au: { tar: 0, min: 0, sinbon: false }, suelo: false, resp: true, dist: 'ief', rmax: 0, zt: 0, zu: 1e8, zrep: 'mid', zf: 'micro', zd: 'todo', qg: 'piketty', isd: D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]), smin: 0, sdef: false };    // palancas autonómicas: tarifas (%), mínimo exento (miles de €), bonificaciones
 const esIEF = () => G.dist === 'ief' && !!D.ief;
 const patND = () => !D.pat_nd ? null : (esIEF() && D.pat_nd_ief ? D.pat_nd_ief : D.pat_nd);
 function tarifa(tabla, base) {            // tabla: [[desde en M€, tipo en %]] sobre el patrimonio sujeto
@@ -119,13 +119,16 @@ function pintaTabla() {
 }
 // Escala del mínimo de Sucesiones: G.isd = [[desde €, tipo %]] (de partida, la tarifa estatal). El tipo aplicado a cada
 // tramo es tipo × nivel × (1 + reparto × posición del tramo respecto al centro, entre −1 y 1).
+// G.smin: mínimo exento estatal adicional (€) restado a la base liquidable estatal; G.sdef: deflactación IPC 2000–2023.
 const VIGS = D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]);
+const IPC_ISD = D.isd_estatal.ipc_2000_2023 || 1.7337;
 const factorIsd = (i, n, niv, inc) => niv * Math.max(0, 1 + (n > 1 ? inc * (i - (n - 1) / 2) / ((n - 1) / 2) : 0));
 function tarifaISD(bl, niv, inc) {
+  const b = Math.max(0, bl - G.smin), f = G.sdef ? IPC_ISD : 1;
   const t = G.isd, n = t.length; let q = 0;
   for (let i = 0; i < n; i++) {
-    const d = t[i][0], h = i + 1 < n ? t[i + 1][0] : Infinity;
-    if (bl > d) q += (Math.min(bl, h) - d) * t[i][1] / 100 * factorIsd(i, n, niv, inc);
+    const d = t[i][0] * f, h = i + 1 < n ? t[i + 1][0] * f : Infinity;
+    if (b > d) q += (Math.min(b, h) - d) * t[i][1] / 100 * factorIsd(i, n, niv, inc);
   }
   return q;
 }
@@ -135,11 +138,11 @@ function proponerIsd() {                   // umbrales tomados de la tarifa esta
     Math.round((k === 1 ? top : t0 + (top - t0) * i / (k - 1)) * 100) / 100]);
 }
 function pintaTablaIsd() {
-  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100, n = G.isd.length;
-  $('s-tabla').innerHTML = G.isd.map((r, i) => `<tr><td><input id="s-d${i}" inputmode="decimal" value="${miles(r[0])}" aria-label="Tramo ${i + 1}: desde"${i ? '' : ' disabled'}></td><td><input id="s-t${i}" inputmode="decimal" value="${dec(r[1], 2)}" aria-label="Tramo ${i + 1}: tipo"></td><td>${niv ? dec(r[1] * factorIsd(i, n, niv, inc), 2) : '—'}</td></tr>`).join('');
+  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100, n = G.isd.length, f = G.sdef ? IPC_ISD : 1;
+  $('s-tabla').innerHTML = G.isd.map((r, i) => `<tr><td><input id="s-d${i}" inputmode="decimal" value="${miles(Math.round(r[0] * f))}" aria-label="Tramo ${i + 1}: desde"${i ? '' : ' disabled'}></td><td><input id="s-t${i}" inputmode="decimal" value="${dec(r[1], 2)}" aria-label="Tramo ${i + 1}: tipo"></td><td>${niv ? dec(r[1] * factorIsd(i, n, niv, inc), 2) : '—'}</td></tr>`).join('');
   G.isd.forEach((_, i) => ['d', 't'].forEach((c, j) => $(`s-${c}${i}`).addEventListener('change', e => {
     const v = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.'));
-    if (isFinite(v) && v >= 0 && (j || i)) G.isd[i][j] = v;
+    if (isFinite(v) && v >= 0 && (j || i)) G.isd[i][j] = j === 0 ? v / f : v;
     G.isd.sort((a, b) => a[0] - b[0]); activaIsd(); pintaTablaIsd(); balance();
   })));
 }
@@ -499,6 +502,7 @@ function balance() {
   ['a-ini', 'a-top', 't-top', 's-top'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 1) + ' %');
   ['t-ini', 's-ini'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 2) + ' %');
   ['a-k', 't-k', 's-k'].forEach(id => $(id + '-o').textContent = $(id).value);
+  $('s-min-o').textContent = G.smin ? miles(G.smin) + ' €' : '0 € (solo reducciones estatales)';
   pintaTablaIsd();
   const K = ['pat', 'suc', 'cap', 'tra'], hay = k => k !== 'tra' || !!D.tra;
   const nom = { pat: 'Patrimonio', suc: 'Sucesiones', cap: 'IRPF capital', tra: 'IRPF trabajo' };
@@ -852,7 +856,9 @@ $('p-k').addEventListener('input', () => { tramosK(); pintaTabla(); balance(); }
 $('p-arm').addEventListener('change', e => { G.arm = e.target.checked; balance(); });
 $('t-suelo').addEventListener('change', e => { G.suelo = e.target.checked; balance(); });
 ['s-ini', 's-top', 's-k'].forEach(id => $(id).addEventListener('input', () => { proponerIsd(); activaIsd(); balance(); }));
-$('s-vig').addEventListener('click', () => { G.isd = VIGS.map(r => r.slice()); $('s-ini').value = 7.65; $('s-top').value = 34; $('s-k').value = 16; $('s-inc').value = 0; balance(); });
+$('s-min').addEventListener('input', e => { G.smin = +e.target.value * 1000; activaIsd(); balance(); });
+$('s-def').addEventListener('change', e => { G.sdef = e.target.checked; activaIsd(); balance(); });
+$('s-vig').addEventListener('click', () => { G.isd = VIGS.map(r => r.slice()); G.smin = 0; G.sdef = false; $('s-min').value = 0; $('s-def').checked = false; $('s-ini').value = 7.65; $('s-top').value = 34; $('s-k').value = 16; $('s-inc').value = 0; balance(); });
 $('u-tar').addEventListener('input', e => { G.au.tar = +e.target.value; balance(); });
 $('u-min').addEventListener('input', e => { G.au.min = +e.target.value; balance(); });
 $('u-bon').addEventListener('change', e => { G.au.sinbon = e.target.checked; balance(); });

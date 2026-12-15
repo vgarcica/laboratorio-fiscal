@@ -90,9 +90,12 @@
     </div>
 
     <div class="grupo" id="g-suc" hidden>
-      <p class="ayuda">Mínimo estatal en herencias: cada heredero paga al menos lo que resultaría de la escala de abajo, con las reducciones y los coeficientes estatales. De partida, la escala es la tarifa estatal vigente (art. 21 de la Ley 29/1987).</p>
+      <p class="ayuda">Mínimo estatal en herencias: cada heredero paga al menos lo que resultaría de la escala de abajo, con las reducciones y los coeficientes estatales. De partida, la escala es la tarifa estatal vigente (art. 21 de la Ley 29/1987, sin actualizar desde la Ley 54/1999).</p>
       <div class="ctl"><div class="cab"><label for="s-niv" style="margin:0">Nivel del mínimo</label><output id="s-niv-o"></output></div>
         <input type="range" id="s-niv" min="0" max="150" step="5" value="0"></div>
+      <div class="ctl"><div class="cab"><label for="s-min" style="margin:0">Mínimo exento estatal adicional</label><output id="s-min-o"></output></div>
+        <input type="range" id="s-min" min="0" max="1000" step="50" value="0"></div>
+      <label class="conm" id="s-def-l"><input type="checkbox" id="s-def"> Deflactar tramos al IPC (2000–2023: ×1,73)</label>
       <div class="ctl"><div class="cab"><label for="s-inc" style="margin:0">Reparto entre tramos</label><output id="s-inc-o"></output></div>
         <input type="range" id="s-inc" min="-50" max="50" step="5" value="0"></div>
       <div class="ctl"><div class="cab"><label for="s-ini" style="margin:0">Tipo del primer tramo</label><output id="s-ini-o"></output></div>
@@ -103,7 +106,7 @@
         <input type="range" id="s-k" min="1" max="16" step="1" value="16"></div>
       <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo (%)</th><th>Aplicado (%)</th></tr></thead><tbody id="s-tabla"></tbody></table>
       <button type="button" class="boton" id="s-vig">Volver a la tarifa estatal</button>
-      <p class="ayuda plegable" data-ancla='label[for="s-inc"]'>«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. Con menos tramos, los umbrales se toman de la tarifa estatal. Solo herencias, año 2023. Orden de magnitud.</p>
+      <p class="ayuda plegable" data-ancla='label[for="s-inc"]'>«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. El mínimo exento adicional se resta de la base liquidable estatal (que ya descuenta las reducciones de la Ley 29/1987). La casilla de deflactación reescala los umbrales de la tabla por el IPC acumulado desde diciembre de 1999 hasta diciembre de 2023 (×1,7337, INE, última actualización estatal en Ley 54/1999); los tramos siguen siendo editables siempre. Solo herencias, año 2023. Orden de magnitud.</p>
     </div>
 
     <div class="grupo" id="g-cap" hidden>

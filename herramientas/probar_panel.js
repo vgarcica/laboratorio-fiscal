@@ -210,6 +210,15 @@ run("H.imp = 'ISD'; historico()"); out.hist.titulo_isd = el('h-titulo').textCont
   run('balance()'); out.ief.suc_html = el('g-qp').innerHTML;
   run("G.dist = 'legacy'");
   out.ief.suc_legacy_piketty = qpIef('piketty');
-  run("G.dist = 'ief'"); el('s-niv').value = 0;
+  // Nuevas palancas ISD: deflactación IPC 2000-2023 y mínimo exento estatal adicional
+  run("G.dist = 'ief'; G.sdef = true; G.smin = 0"); run('balance()');
+  out.ief.suc_deflactado = { tot: run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)'), tabla: el('s-tabla').innerHTML, qp: qpIef('piketty') };
+  run("G.sdef = false; G.smin = 200000"); run('balance()');
+  out.ief.suc_min200 = { tot: run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)'), salida: el('s-min-o').textContent, qp: qpIef('piketty') };
+  run("G.smin = 1000000"); run('balance()');
+  out.ief.suc_min1000 = { tot: run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)'), qp: qpIef('piketty') };
+  run("G.sdef = true; G.smin = 200000");
+  out.ief.suc_ambos = run('D.ccaa.reduce((s, cc) => s + sucesiones(cc), 0)');
+  run("G.sdef = false; G.smin = 0"); el('s-niv').value = 0;
 }
 console.log(JSON.stringify(out));
