@@ -2,7 +2,7 @@
 title: "Laboratorio fiscal de la tributación del capital"
 subtitle: "Documento técnico: fuentes, modelo, validación y limitaciones"
 author: "Víctor García (Universitat Politècnica de Catalunya, Departamento de Estadística e Investigación Operativa)"
-date: "Versión de 13 de diciembre de 2026"
+date: "Versión de 15 de diciembre de 2026"
 lang: es
 ---
 
@@ -359,15 +359,15 @@ todas las comunidades es una extrapolación.
 
 # 8. Figuras de los resultados
 
-Son las del artículo de datos agregados sobre Patrimonio y Grandes Fortunas (versión v1 del motor, generadas con
-`herramientas/figuras_articulo.py`); el laboratorio interactivo incorpora además los dos ajustes normativos de la
-versión v2 (Galicia DT 3.ª y art. 31.Uno LIP) y los datos distributivos del Panel de Hogares IEF 2023.
+Generadas con `herramientas/figuras_articulo.py`: las de evolución y reformas proceden de las series agregadas del
+Patrimonio y Grandes Fortunas, mientras que las de margen recaudatorio y reparto por riqueza (`--modelo ief`) usan ya
+el perfil de IRPF observado en el Panel de Hogares IEF 2023 (coherente con el modo por defecto del laboratorio).
 
 ![Patrimonio y Grandes Fortunas, 2021–2024: a) recaudación de las 15 comunidades y la esperada (efecto mecánico de las normas de cada año más el crecimiento común); b) Madrid, donde los ingresos del ITSGF de 2022 pasan a ser de Patrimonio desde 2023.](figuras/fig_itsgf_agregado.png){width=100%}
 
-![Margen recaudatorio en 2024: recaudación con la norma vigente y efecto mecánico de suprimir las bonificaciones, de la armonización completa, de un impuesto mínimo del 2 % desde 100 M€ (con el patrimonio de los microdatos de la AEAT), de suprimir el límite conjunto y de combinar medidas. El impuesto mínimo y la supresión del límite no se suman: sin límite se paga más Patrimonio y el mínimo recauda menos.](figuras/fig_margen.png){width=100%}
+![Margen recaudatorio en 2024 (modo Microdatos IEF 2023): recaudación con la norma vigente y efecto mecánico de suprimir las bonificaciones, de la armonización completa, de un impuesto mínimo del 2 % desde 100 M€ (patrimonio de microdatos AEAT e IRPF observado del Panel IEF 2023), de suprimir el límite conjunto y de combinar medidas. El impuesto mínimo y la supresión del límite no se suman: sin límite se paga más Patrimonio y el mínimo recauda menos.](figuras/fig_ip_margen_ief.png){width=100%}
 
-![Quién lo paga, 2024: a) supresión del límite conjunto por grupos de riqueza de los adultos (M€); b) parte de la recaudación adicional de cada medida que paga cada grupo. El 99 % restante no paga ninguna de estas medidas.](figuras/fig_quien_paga.png)
+![Quién lo paga, 2024 (modo Microdatos IEF 2023): a) supresión del límite conjunto por grupos de riqueza (M€); b) parte de la recaudación adicional de cada medida que paga cada grupo. El 99 % restante no paga ninguna de estas medidas.](figuras/fig_ip_quien_paga_ief.png)
 
 ![Reformas autonómicas del Patrimonio, 2013–2024: efecto mecánico frente a variación observada de la recaudación, neta del crecimiento común; a) todas; b) ampliación.](figuras/fig3_reformas_v2.png){width=100%}
 
