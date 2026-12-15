@@ -1,0 +1,12 @@
+escenario,fuente,tipo,umbral,limite,total_meur,zucman_meur,zucman_min,zucman_max,personas
+minimo_2pc_100M,micro,0.02,100000000,vig,3075.8,3075.8,2271.2,3471.7,538
+minimo_2pc_100M,micro,0.02,100000000,sin,5567.0,2119.1,1314.6,2515.1,538
+minimo_3pc_100M,micro,0.03,100000000,vig,4982.8,4982.8,4178.2,5378.7,538
+minimo_3pc_100M,micro,0.03,100000000,sin,7474.0,4026.1,3221.6,4422.1,538
+minimo_2pc_100M,agregado,0.02,100000000,vig,1093.1,1093.1,760.0,1425.1,333
+minimo_2pc_100M,agregado,0.02,100000000,sin,3828.0,380.2,123.7,649.5,298
+minimo_3pc_100M,agregado,0.03,100000000,vig,1955.2,1955.2,1561.7,2287.2,333
+minimo_3pc_100M,agregado,0.03,100000000,sin,4614.3,1166.5,859.0,1436.1,301
+sin_limite,-,0,0,sin,3447.8,0,0,0,0
+armonizacion,-,0,0,vig,1030.8,0,0,0,0
+armonizacion_minimo_2pc_100M,micro,0.02,100000000,vig,3957.0,2926.3,2121.7,3322.2,538

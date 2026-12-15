@@ -1,0 +1,37 @@
+medida,grupo,t0,t1,meur
+tarifas_10,"0,01 % más rico",0,0.0001,24.86
+tarifas_10,"0,09 % siguiente",0.0001,0.001,63.87
+tarifas_10,"0,9 % siguiente",0.001,0.01,41.42
+tarifas_10,"9 % siguiente",0.01,0.1,0.00
+tarifas_10,"40 % siguiente",0.1,0.5,0.00
+tarifas_10,"50 % más pobre",0.5,1,0.00
+sin_bonificaciones,"0,01 % más rico",0,0.0001,425.36
+sin_bonificaciones,"0,09 % siguiente",0.0001,0.001,460.92
+sin_bonificaciones,"0,9 % siguiente",0.001,0.01,87.57
+sin_bonificaciones,"9 % siguiente",0.01,0.1,0.00
+sin_bonificaciones,"40 % siguiente",0.1,0.5,0.00
+sin_bonificaciones,"50 % más pobre",0.5,1,0.00
+armonizacion,"0,01 % más rico",0,0.0001,433.85
+armonizacion,"0,09 % siguiente",0.0001,0.001,496.32
+armonizacion,"0,9 % siguiente",0.001,0.01,100.61
+armonizacion,"9 % siguiente",0.01,0.1,0.00
+armonizacion,"40 % siguiente",0.1,0.5,0.00
+armonizacion,"50 % más pobre",0.5,1,0.00
+sin_limite,"0,01 % más rico",0,0.0001,2348.35
+sin_limite,"0,09 % siguiente",0.0001,0.001,1075.57
+sin_limite,"0,9 % siguiente",0.001,0.01,23.91
+sin_limite,"9 % siguiente",0.01,0.1,0.00
+sin_limite,"40 % siguiente",0.1,0.5,0.00
+sin_limite,"50 % más pobre",0.5,1,0.00
+zucman_2,"0,01 % más rico",0,0.0001,3075.80
+zucman_2,"0,09 % siguiente",0.0001,0.001,0.00
+zucman_2,"0,9 % siguiente",0.001,0.01,0.00
+zucman_2,"9 % siguiente",0.01,0.1,0.00
+zucman_2,"40 % siguiente",0.1,0.5,0.00
+zucman_2,"50 % más pobre",0.5,1,0.00
+sin_limite_y_zucman_2,"0,01 % más rico",0,0.0001,4467.49
+sin_limite_y_zucman_2,"0,09 % siguiente",0.0001,0.001,1075.57
+sin_limite_y_zucman_2,"0,9 % siguiente",0.001,0.01,23.91
+sin_limite_y_zucman_2,"9 % siguiente",0.01,0.1,0.00
+sin_limite_y_zucman_2,"40 % siguiente",0.1,0.5,0.00
+sin_limite_y_zucman_2,"50 % más pobre",0.5,1,0.00

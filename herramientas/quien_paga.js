@@ -1,6 +1,10 @@
 // Quién paga cada medida del Patrimonio, por grupos de riqueza de los adultos (artículo, apartado 5.3 y figura).
-//   node herramientas/quien_paga.js        -> datos/quien_paga.csv
+//   node herramientas/quien_paga.js                   -> datos/quien_paga.csv      (modelo legacy, por defecto)
+//   node herramientas/quien_paga.js --modelo ief      -> datos/quien_paga_ief.csv  (microdatos IEF 2023)
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const _i = process.argv.indexOf('--modelo');
+const MODELO = _i >= 0 ? process.argv[_i + 1] : 'legacy';
+if (!['legacy', 'ief'].includes(MODELO)) throw new Error(`--modelo debe ser legacy o ief (recibido: ${MODELO})`);
 const L = path.join(__dirname, '..', 'laboratorio');
 const cuerpo = fs.readFileSync(path.join(L, 'cuerpo.html'), 'utf8');
 const els = {};
@@ -23,7 +27,7 @@ vm.runInThisContext('const D = ' + fs.readFileSync(path.join(L, 'datos.json'), '
 vm.runInThisContext(fs.readFileSync(path.join(L, 'app.js'), 'utf8'));
 const run = c => vm.runInThisContext(c);
 const suma2 = f => `D.ccaa.reduce((s, cc) => { const v = ${f}(cc); return s + v[0] + v[1]; }, 0)`;
-run("G.resp = false; G.qg = 'cuspide'");
+run(`G.resp = false; G.qg = 'cuspide'; G.dist = '${MODELO}'`);
 const filas = [['medida', 'grupo', 't0', 't1', 'meur']];
 const casos = [
   ['tarifas_10', "G.au = { tar: 10, min: 0, sinbon: false }"],
@@ -42,5 +46,6 @@ for (const [m, cfg] of casos) {
   run('GRUPOS_Q.cuspide').forEach(([g, t0, t1], i) => filas.push([m, `"${g}"`, t0, t1, r[i].toFixed(2)]));
 }
 run(base);
-fs.writeFileSync(path.join(__dirname, '..', 'datos', 'quien_paga.csv'), filas.map(f => f.join(',')).join('\n') + '\n');
+const outName = MODELO === 'ief' ? 'quien_paga_ief.csv' : 'quien_paga.csv';
+fs.writeFileSync(path.join(__dirname, '..', 'datos', outName), filas.map(f => f.join(',')).join('\n') + '\n');
 console.log(filas.map(f => f.join(',')).join('\n'));
