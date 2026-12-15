@@ -276,14 +276,16 @@ pasar a los de más de 100 M€ y un tipo efectivo actual supuesto del 0,2 % del
 informe de FÖS (Leutner y Pampel, 2026) repite esa cifra. Las diferencias están en la valoración (fiscal o de mercado), en si se grava
 todo el patrimonio o solo el exceso y en si se descuenta lo que ya se paga.
 
-**Sucesiones.** Un mínimo estatal: cada heredero paga al menos lo que le correspondería con la escala del
-configurador (de partida, la tarifa estatal del art. 21 de la Ley 29/1987, sin actualizar desde la Ley 54/1999 de PGE
-2000), con las reducciones y los coeficientes estatales. Al 100 % de la tarifa estatal nominal, los beneficios
-autonómicos cuestan unos 8.948 M€. El configurador permite además añadir un **mínimo exento estatal adicional** (de 0 €
-por defecto hasta 1 M€, restado a la base liquidable estatal; con 200.000 € el mínimo estatal recauda 3.333 M€ y el 1 %
-más rico paga el 65,7 %; con 1 M€, 1.291 M€ y el 86,8 %) y activar la **deflactación de los tramos al IPC acumulado
-entre diciembre de 1999 y diciembre de 2023** (×1,7337, INE, series enlazadas `IPC206449` e `IPC251852`), que rebaja el
-suelo del 100 % de 8.948 a 7.520 M€ (−1.428 M€ de progresividad en frío) manteniendo editables todos los tramos.
+**Sucesiones.** Un mínimo estatal: cada heredero paga la mayor de dos cuotas, la vigente en su comunidad o la que
+resultaría con la escala del configurador (de partida, la tarifa estatal del art. 21 de la Ley 29/1987, sin actualizar
+desde la Ley 54/1999 de PGE 2000), con las reducciones y coeficientes estatales y manteniendo el peso observado de
+vivienda habitual (95 % hasta 500.000 € en la plantilla catalana) y empresa familiar. Al 100 % de la tarifa estatal
+nominal, los beneficios autonómicos cuestan unos 8.948 M€. El configurador permite además añadir un **mínimo exento
+estatal adicional** (de 0 € por defecto hasta 1 M€, que no se suma a los mínimos autonómicos sino que actúa sobre el
+suelo estatal: con 200.000 € el mínimo estatal recauda 3.333 M€ y el 1 % más rico paga el 65,7 %; con 1 M€, 1.291 M€ y
+el 86,8 %) y activar la **deflactación de los tramos al IPC acumulado entre diciembre de 1999 y diciembre de 2023**
+(×1,7337, INE, series enlazadas `IPC206449` e `IPC251852`), que rebaja el suelo del 100 % de 8.948 a 7.520 M€
+(−1.428 M€ de progresividad en frío) manteniendo editables todos los tramos.
 
 **IRPF del capital.** Puntos uniformes sobre la base del ahorro, o una escala nueva sobre la distribución calibrada. La
 escala del ahorro la fija la ley estatal en dos mitades iguales; un cambio de la escala se reparte por mitad entre el
@@ -373,6 +375,8 @@ el perfil de IRPF observado en el Panel de Hogares IEF 2023 (coherente con el mo
 ![Margen recaudatorio en 2024 (modo Microdatos IEF 2023): recaudación con la norma vigente y efecto mecánico de suprimir las bonificaciones, de la armonización completa, de un impuesto mínimo del 2 % desde 100 M€ (patrimonio de microdatos AEAT e IRPF observado del Panel IEF 2023), de suprimir el límite conjunto y de combinar medidas. El impuesto mínimo y la supresión del límite no se suman: sin límite se paga más Patrimonio y el mínimo recauda menos.](figuras/fig_ip_margen_ief.png){width=100%}
 
 ![Quién lo paga, 2024 (modo Microdatos IEF 2023): a) supresión del límite conjunto por grupos de riqueza (M€); b) parte de la recaudación adicional de cada medida que paga cada grupo. El 99 % restante no paga ninguna de estas medidas.](figuras/fig_ip_quien_paga_ief.png)
+
+![Quién recibe los beneficios autonómicos del Impuesto sobre Sucesiones, 2023 (modo Microdatos IEF): porcentaje de herederos y porcentaje del coste recaudatorio de los beneficios autonómicos (8.948 M€ en las 15 comunidades de régimen común) por grupo de riqueza del heredero, proyectados mediante los 58.851 pares causante–heredero del Panel de Hogares IEF–AEAT–INE (2019–2023); encima de cada barra se muestra el ahorro medio por heredero respecto a la tarifa estatal supletoria. El 10 % más rico concentra el 68,0 % del coste fiscal (y el 1 % más rico, el 34,4 %), mientras que el 50 % más pobre absorbe el 5,1 %.](figuras/fig_isd_quien_recibe_ief.png){width=100%}
 
 ![Reformas autonómicas del Patrimonio, 2013–2024: efecto mecánico frente a variación observada de la recaudación, neta del crecimiento común; a) todas; b) ampliación.](figuras/fig3_reformas_v2.png){width=100%}
 

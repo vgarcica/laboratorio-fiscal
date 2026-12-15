@@ -502,7 +502,7 @@ function balance() {
   ['a-ini', 'a-top', 't-top', 's-top'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 1) + ' %');
   ['t-ini', 's-ini'].forEach(id => $(id + '-o').textContent = dec(+$(id).value, 2) + ' %');
   ['a-k', 't-k', 's-k'].forEach(id => $(id + '-o').textContent = $(id).value);
-  $('s-min-o').textContent = G.smin ? miles(G.smin) + ' €' : '0 € (solo reducciones estatales)';
+  $('s-min-o').textContent = miles(G.smin) + ' €';
   pintaTablaIsd();
   const K = ['pat', 'suc', 'cap', 'tra'], hay = k => k !== 'tra' || !!D.tra;
   const nom = { pat: 'Patrimonio', suc: 'Sucesiones', cap: 'IRPF capital', tra: 'IRPF trabajo' };
