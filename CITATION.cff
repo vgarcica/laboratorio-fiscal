@@ -29,8 +29,11 @@ abstract: >-
   de microdatos: el Panel de Hogares IEF-AEAT-INE y la Encuesta Financiera de las
   Familias 2022 del Banco de España. Los agregados del Panel cumplen las normas de
   difusión del Instituto de Estudios Fiscales (ninguna celda publicada con menos
-  de 20 observaciones). El modelo de Sucesiones no usa microdatos. Los microdatos
-  no se distribuyen. Los resultados son efectos mecánicos, sin cambios de
+  de 20 observaciones). En Sucesiones, los totales de recaudación mantienen la
+  plantilla pública de Cataluña (ATC 2023) y su distribución por grupos de
+  riqueza en el modo IEF utiliza la matriz empírica causante-heredero del Panel
+  (todas las celdas con al menos 50 observaciones). Los microdatos no se
+  distribuyen. Los resultados son efectos mecánicos, sin cambios de
   conducta, salvo en Patrimonio, donde el laboratorio incluye por defecto la
   respuesta estimada de los contribuyentes (con la opción de verlo sin ella).
 keywords:

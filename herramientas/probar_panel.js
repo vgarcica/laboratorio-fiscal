@@ -202,5 +202,14 @@ run("H.imp = 'ISD'; historico()"); out.hist.titulo_isd = el('h-titulo').textCont
   run("G.zf = 'agregado'; G.lim = 'vig'"); out.ief.zuc.agr_vig = zucT2();
   run("G.zf = 'mercado'; G.lim = 'vig'"); out.ief.zuc.mkt_vig = zucT2();
   run("G.zt = 0; G.zf = 'micro'; G.lim = 'vig'");
+  // Fase 1.2: Sucesiones «Quién lo paga» sin «Sin asignar» en modo IEF 2023 (frente a Legacy con «Sin asignar»)
+  el('s-niv').value = 100; el('s-inc').value = 0;
+  out.ief.suc_piketty = qpIef('piketty');
+  out.ief.suc_cuspide = qpIef('cuspide');
+  out.ief.suc_deciles = qpIef('deciles');
+  run('balance()'); out.ief.suc_html = el('g-qp').innerHTML;
+  run("G.dist = 'legacy'");
+  out.ief.suc_legacy_piketty = qpIef('piketty');
+  run("G.dist = 'ief'"); el('s-niv').value = 0;
 }
 console.log(JSON.stringify(out));

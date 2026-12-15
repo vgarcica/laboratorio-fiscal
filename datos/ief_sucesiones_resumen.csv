@@ -1,0 +1,15 @@
+bloque,medida,valor,etiqueta_n
+cobertura,herederos_2021_2023_en_adultos_pct,85.82,139506
+cobertura,pares_causante_heredero_2019_2023,58851,58851
+cobertura,factor_valoracion_cat_atc,1.4486,58851
+pares_masa,parte_top_0.0001,0.0686,58851
+pares_masa,parte_top_0.001,0.1614,58851
+pares_masa,parte_top_0.01,0.3141,58851
+pares_masa,parte_top_0.1,0.6145,58851
+pares_masa,parte_top_0.5,0.9316,58851
+pares_masa,rho_rangos,0.4852,58851
+pares_herederos,parte_top_0.0001,0.0004,58851
+pares_herederos,parte_top_0.001,0.0031,58851
+pares_herederos,parte_top_0.01,0.0278,58851
+pares_herederos,parte_top_0.1,0.2198,58851
+pares_herederos,parte_top_0.5,0.78,58851

@@ -647,3 +647,25 @@ def test_panel_fase13_ief_zucman_e_interaccion_irpf(panel):
     assert "Panel de Hogares IEF" in z["nota"] and "IRPF observado" in z["nota"]
     ii = panel["ief"]["irpf_ip"]
     assert 300 < ii["di"] < 500 and ii["pat"] < -40 and ii["zuc"] < ii["zuc0"]
+
+
+def test_panel_fase12_sucesiones_ief_elimina_sin_asignar(panel):
+    """Fase 1.2: en modo Microdatos IEF (2023), la matriz empírica causante-heredero reparte todo el mínimo estatal de
+    Sucesiones entre grupos de riqueza (sinAsignar === 0 en piketty, cuspide y deciles), mientras que Legacy conserva
+    intacta la aproximación previa con «Sin asignar» y ambos modos producen exactamente la misma recaudación total."""
+    x = panel["ief"]
+    tot_ref = x["suc_piketty"]["tot"]["suc"]
+    assert tot_ref == pytest.approx(x["suc_legacy_piketty"]["tot"]["suc"], rel=1e-9)
+    for clave in ("suc_piketty", "suc_cuspide", "suc_deciles"):
+        q = x[clave]
+        assert q["sinAsignar"] == 0, clave
+        assert sum(q["suc"]) == pytest.approx(tot_ref, rel=1e-6), clave
+        assert all(v >= 0 for v in q["suc"]), clave
+    assert "Sin asignar" not in x["suc_html"]
+    assert "Sucesiones (Microdatos IEF 2023)" in x["qp_nota"] and "sin barra «Sin asignar»" in x["qp_nota"]
+    # Concentración realista en 1 / 9 / 40 / 50 %: el 1 % más rico ~34,5 %, el 10 % ~68,1 %, 50 % más pobre ~5,1 %
+    pct = [100 * v / tot_ref for v in x["suc_piketty"]["suc"]]
+    assert 30 < pct[0] < 40 and 63 < pct[0] + pct[1] < 73 and 2 < pct[3] < 10
+    # Modo Legacy intacto: sigue dejando >7.000 M€ sin asignar
+    leg = x["suc_legacy_piketty"]
+    assert leg["sinAsignar"] > 7000 and sum(leg["suc"]) + leg["sinAsignar"] == pytest.approx(tot_ref, rel=1e-6)

@@ -385,6 +385,34 @@ def _cargar_ief_2023():
             zuc_irpf[str(int(float(r["desde_eur"])))] = round(float(r["irpf_sobre_wtot"]), 6)
     tr_irpf.sort(key=lambda x: x[0])
 
+    # 4. Fase 1.2: matriz empírica de Sucesiones P(grupo_riqueza | tramo_herencia) sobre pares reales Causante-Heredero
+    suc_qp = None
+    ruta_suc_mat = Path("datos/ief_sucesiones_quien_paga.csv")
+    if ruta_suc_mat.exists():
+        s_raw = defaultdict(list)
+        s_meta = {}
+        for r in csv.DictReader(open(ruta_suc_mat, encoding="utf-8")):
+            tid = int(r["tramo_id"])
+            lo = float(r["base_desde_eur"])
+            hi = float(r["base_hasta_eur"]) if r["base_hasta_eur"] != "" else None
+            s_meta[tid] = (lo, hi)
+            s_raw[tid].append([float(r["w_desde"]), float(r["w_hasta"]), round(float(r["prob_masa"]), 6)])
+        suc_mat = [[lo, hi, s_raw[tid]] for tid, (lo, hi) in sorted(s_meta.items())]
+        s_res = {}
+        for r in csv.DictReader(open("datos/ief_sucesiones_resumen.csv", encoding="utf-8")):
+            s_res.setdefault(r["bloque"], {})[r["medida"]] = float(r["valor"])
+        suc_qp = dict(
+            matriz=suc_mat,
+            resumen=dict(
+                pares=round(s_res["cobertura"]["pares_causante_heredero_2019_2023"]),
+                cobertura_pct=round(s_res["cobertura"]["herederos_2021_2023_en_adultos_pct"], 2),
+                k_val=round(s_res["cobertura"]["factor_valoracion_cat_atc"], 4),
+                rho=round(s_res["pares_masa"]["rho_rangos"], 4),
+                partes={k.replace("parte_top_", ""): round(v, 4)
+                        for k, v in s_res["pares_masa"].items() if k.startswith("parte_top_")},
+            ),
+        )
+
     ief = dict(
         anio=2023,
         adultos_ief=round(res_ief["poblacion"]["adultos_15ccaa"]),
@@ -399,6 +427,7 @@ def _cargar_ief_2023():
             rho={b: round(res_ief[b]["rho_rangos"], 4) for b in ("general", "ahorro")},
         ),
         irpf_ip=dict(tramos=tr_irpf, zucman=zuc_irpf),
+        suc_qp=suc_qp,
     )
     return ief, pat_nd_ief
 

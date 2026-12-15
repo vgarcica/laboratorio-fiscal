@@ -79,12 +79,15 @@ FASE13_CSVS = [
     "ief_pat_no_declarantes.csv",
     "ief_pat_no_declarantes_meta.csv",
     "ief_irpf_tramos_ip.csv",
+    "ief_sucesiones_quien_paga.csv",
+    "ief_sucesiones_resumen.csv",
+    "ief_sucesiones_ccaa.csv",
 ]
 
 
 @pytest.mark.parametrize("nombre", FASE13_CSVS)
 def test_fase13_csvs_cumplen_regla_ief_20(nombre):
-    """Todos los CSV publicados de la Fase 1.3 cumplen el protocolo IEF: ninguna celda < 20 y nunca enteros < 50."""
+    """Todos los CSV publicados de las Fases 1.2 y 1.3 cumplen el protocolo IEF: ninguna celda < 20 y nunca enteros < 50."""
     ruta = RAIZ / "datos" / nombre
     assert ruta.exists(), nombre
     with ruta.open(encoding="utf-8") as fh:
@@ -98,7 +101,36 @@ def test_fase13_csvs_cumplen_regla_ief_20(nombre):
             if v.isdigit():
                 assert int(v) >= 50, (nombre, c, v)
             else:
-                assert v == "20-49", (nombre, c, v)
+                assert v in ("20-49", "suprimido"), (nombre, c, v)
+                if v == "suprimido":
+                    assert f.get("pct_g12", "") == "" and f.get("pct_colaterales", "") == "", (nombre, f)
+
+
+def test_fase12_sucesiones_matriz_conserva_probabilidades_y_datos_json():
+    """Fase 1.2: los 8 tramos de herencia suman exactamente 1, la cuota del 1 % más rico crece con la herencia y
+    laboratorio/datos.json incorpora suc_qp sin identificadores."""
+    import json
+    from collections import defaultdict
+    ruta = RAIZ / "datos" / "ief_sucesiones_quien_paga.csv"
+    sumas = defaultdict(float)
+    top1 = defaultdict(float)
+    with ruta.open(encoding="utf-8") as fh:
+        for f in csv.DictReader(fh):
+            tid = int(f["tramo_id"])
+            p = float(f["prob_masa"])
+            sumas[tid] += p
+            if float(f["w_hasta"]) <= 0.01 + 1e-9:
+                top1[tid] += p
+            assert f["etiqueta_n"].isdigit() and int(f["etiqueta_n"]) >= 50
+    assert sorted(sumas) == list(range(8))
+    for tid, s in sumas.items():
+        assert s == pytest.approx(1.0, abs=1e-4), (tid, s)
+    t1_vals = [top1[i] for i in range(8)]
+    assert t1_vals == sorted(t1_vals) and t1_vals[0] < 0.02 and t1_vals[-1] > 0.65
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    sq = d["ief"]["suc_qp"]
+    assert len(sq["matriz"]) == 8 and sq["resumen"]["pares"] >= 50_000
+    assert 0.25 < sq["resumen"]["partes"]["0.01"] < 0.40 and 0.40 < sq["resumen"]["rho"] < 0.60
 
 
 def test_fase13_matriz_conserva_probabilidades_y_datos_json_limpio():

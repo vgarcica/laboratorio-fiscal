@@ -594,8 +594,11 @@ function balance() {
   const modoQ = modoSigno(filasQ.flatMap(r => r.p.map(x => x[1]))), escQ = Math.max(...filasQ.map(r => recorrido(r.p, modoQ)), 1e-9);
   $('g-qp').innerHTML = filasQ.map(r => filaS(r.nom, r.p, escQ, modoQ, smeur(r.p.reduce((s, x) => s + x[1], 0)))).join('');
   if (esIEF()) {
-    const pG = D.ief.qp.partes.general, pA = D.ief.qp.partes.ahorro;
-    $('g-qp-n').innerHTML = `<summary>Cómo se reparte (Microdatos IEF 2023). ${G.qg === 'deciles' ? 'Decil 10: el 10 % más rico.' : ''} Patrimonio, Grandes Fortunas e IRPF con matriz conjunta del Panel de Hogares; Sucesiones, aproximado. Detalles</summary><p class="nota">Grupos de los ${miles(D.qp.adultos / 1e6)} millones de adultos de las 15 comunidades (INE, 1 de enero de 2025), por su puesto en la riqueza. <b>Patrimonio y Grandes Fortunas</b>: los ${miles(D.qp.n_ip)} declarantes, ordenados por su base imponible, ocupan los primeros puestos (menos de la mitad del 1 % más rico); quien no declara, si la reforma le alcanza, sale de su base aproximada por comunidad en el Panel de Hogares IEF–AEAT–INE de 2023 y su Módulo Inmobiliario. La tasa Zucman, con los microdatos, en proporción al patrimonio. <b>IRPF (Microdatos IEF 2023)</b>: matriz empírica no paramétrica construida directamente con la renta y la riqueza neta de las mismas personas en el Panel de Hogares IEF–AEAT–INE de 2023 (${dec(D.ief.adultos_ief / 1e6, 1)} millones de adultos en las 15 comunidades; todas las celdas cumplen el mínimo de 20 observaciones del protocolo del IEF). Sin cópula gaussiana: el 1 % más rico concentra el ${dec(100 * pG['0.01'], 1)} % de la base general y el ${dec(100 * pA['0.01'], 1)} % de la del ahorro; el 10 % más rico, el ${dec(100 * pG['0.1'], 1)} % y el ${dec(100 * pA['0.1'], 1)} %; y el 50 % más rico, el ${dec(100 * pG['0.5'], 1)} % y el ${dec(100 * pA['0.5'], 1)} %. Cambia arriba a «Legacy (EFF + cópula)» para comparar con la estimación anterior. <b>Sucesiones</b> (aproximación): cada heredero cuenta en el grupo al que llega solo con su herencia; con los datos públicos solo se conocen los umbrales de la cúspide (${dec(q.umbrales[0][1] / 1e6, 1)} M€ para el 0,01 % y ${dec(q.umbrales[1][1] / 1e6, 1)} M€ para el 0,1 %, en base imponible del Patrimonio), y el resto queda sin asignar. ${G.resp ? 'Patrimonio, con elusión: la compensación se reparte en proporción.' : ''}</p>`;
+    const pG = D.ief.qp.partes.general, pA = D.ief.qp.partes.ahorro, sR = D.ief.suc_qp ? D.ief.suc_qp.resumen : null;
+    const notaSuc = sR
+      ? `<b>Sucesiones (Microdatos IEF 2023)</b>: matriz empírica construida sobre los ${miles(sR.pares)} pares reales causante–heredero (2019–2023) del Panel de Hogares IEF–AEAT–INE (correlación de rangos herencia–riqueza ${dec(sR.rho, 2)}; todas las celdas tienen al menos 50 observaciones muestrales): el 1 % más rico recibe el ${dec(100 * sR.partes['0.01'], 1)} % de la masa heredada y el 10 % más rico el ${dec(100 * sR.partes['0.1'], 1)} %, lo que asigna toda la recaudación entre los grupos de riqueza sin barra «Sin asignar» (los totales de recaudación siguen usando la plantilla validada de Cataluña de 2023).`
+      : `<b>Sucesiones</b> (aproximación): cada heredero cuenta en el grupo al que llega solo con su herencia; con los datos públicos solo se conocen los umbrales de la cúspide (${dec(q.umbrales[0][1] / 1e6, 1)} M€ para el 0,01 % y ${dec(q.umbrales[1][1] / 1e6, 1)} M€ para el 0,1 %, en base imponible del Patrimonio), y el resto queda sin asignar.`;
+    $('g-qp-n').innerHTML = `<summary>Cómo se reparte (Microdatos IEF 2023). ${G.qg === 'deciles' ? 'Decil 10: el 10 % más rico.' : ''} Patrimonio, Grandes Fortunas, IRPF y Sucesiones con datos del Panel de Hogares${sR ? ' (sin «Sin asignar»)' : ''}. Detalles</summary><p class="nota">Grupos de los ${miles(D.qp.adultos / 1e6)} millones de adultos de las 15 comunidades (INE, 1 de enero de 2025), por su puesto en la riqueza. <b>Patrimonio y Grandes Fortunas</b>: los ${miles(D.qp.n_ip)} declarantes, ordenados por su base imponible, ocupan los primeros puestos (menos de la mitad del 1 % más rico); quien no declara, si la reforma le alcanza, sale de su base aproximada por comunidad en el Panel de Hogares IEF–AEAT–INE de 2023 y su Módulo Inmobiliario. La tasa Zucman, con los microdatos, en proporción al patrimonio. <b>IRPF (Microdatos IEF 2023)</b>: matriz empírica no paramétrica construida directamente con la renta y la riqueza neta de las mismas personas en el Panel de Hogares IEF–AEAT–INE de 2023 (${dec(D.ief.adultos_ief / 1e6, 1)} millones de adultos en las 15 comunidades; todas las celdas cumplen el mínimo de 20 observaciones del protocolo del IEF). Sin cópula gaussiana: el 1 % más rico concentra el ${dec(100 * pG['0.01'], 1)} % de la base general y el ${dec(100 * pA['0.01'], 1)} % de la del ahorro; el 10 % más rico, el ${dec(100 * pG['0.1'], 1)} % y el ${dec(100 * pA['0.1'], 1)} %; y el 50 % más rico, el ${dec(100 * pG['0.5'], 1)} % y el ${dec(100 * pA['0.5'], 1)} %. Cambia arriba a «Legacy (EFF + cópula)» para comparar con la estimación anterior. ${notaSuc} ${G.resp ? 'Patrimonio, con elusión: la compensación se reparte en proporción.' : ''}</p>`;
   } else {
     $('g-qp-n').innerHTML = `<summary>Cómo se reparte (Legacy · EFF + cópula). ${G.qg === 'deciles' ? 'Decil 10: el 10 % más rico.' : ''} Patrimonio y Grandes Fortunas, por la distribución de los declarantes; IRPF y Sucesiones, aproximados. Detalles</summary><p class="nota">Grupos de los ${miles(D.qp.adultos / 1e6)} millones de adultos de las 15 comunidades (INE, 1 de enero de 2025), por su puesto en la riqueza. <b>Patrimonio y Grandes Fortunas</b>: los ${miles(D.qp.n_ip)} declarantes, ordenados por su base imponible, ocupan los primeros puestos (menos de la mitad del 1 % más rico); se supone que quien declara es más rico que quien no declara. Quien no declara, si la reforma le alcanza, por su base aproximada en la Encuesta Financiera de las Familias. La tasa Zucman, con los microdatos, en proporción al patrimonio. <b>IRPF</b> (aproximación): no se publica la renta y el patrimonio de cada persona a la vez. Una regla estadística (cópula gaussiana) asigna a cada nivel de renta una probabilidad de estar en cada grupo de riqueza, con una correlación entre los puestos en renta y en riqueza de ${dec(D.qp.rho_tra, 2)} en la base general y de ${dec(D.qp.rho_aho, 2)} en la del ahorro. La Encuesta Financiera de las Familias de 2022 (Banco de España) da la diferencia entre las dos: el 10 % más rico recibe el ${dec(100 * D.qp.eff.partes.general['0.1'], 0)} % de la renta que va a la base general y el ${dec(100 * D.qp.eff.partes.ahorro['0.1'], 0)} % de la que va a la del ahorro. El nivel lo fija la Agencia Tributaria: los declarantes del Patrimonio declaran la base del IRPF que se publica para ellos (${miles(D.qp.objetivo_meur)} M€ en 2024); con la encuesta sola tendrían ${miles(D.qp.eff.ip_meur)} M€, porque la encuesta recoge mal la cúspide. Es la parte más incierta: en una subida de 2 puntos del ahorro, el 1 % más rico pagaría el 44 % con esta regla y el 16 % con las correlaciones de la encuesta sola. <b>Sucesiones</b> (aproximación): cada heredero cuenta en el grupo al que llega solo con su herencia; con los datos públicos solo se conocen los umbrales de la cúspide (${dec(q.umbrales[0][1] / 1e6, 1)} M€ para el 0,01 % y ${dec(q.umbrales[1][1] / 1e6, 1)} M€ para el 0,1 %, en base imponible del Patrimonio), y el resto queda sin asignar. ${G.resp ? 'Patrimonio, con elusión: la compensación se reparte en proporción.' : ''}</p>`;
   }
@@ -680,6 +683,27 @@ function repRentaIEF(pts, f, grupos, matriz) {   // modo IEF 2023: matriz empír
   }
   return r;
 }
+function repSucIEF(niv, inc, grupos, cortes, matriz) {   // modo IEF 2023: matriz empírica P(grupo_riqueza | tramo_herencia)
+  const proj = matriz.map(tr => {
+    const v = grupos.map(([, t0, t1]) => tr[2].reduce((s, [w0, w1, prob]) => {
+      const o = Math.max(0, Math.min(w1, t1) - Math.max(w0, t0));
+      return s + (o > 0 && w1 > w0 ? prob * o / (w1 - w0) : 0);
+    }, 0));
+    const tot = v.reduce((a, b) => a + b, 0);
+    return tot > 0 ? v.map(x => x / tot) : v;
+  });
+  const gTop = grupos.findIndex(([, t0, t1]) => 0.5e-4 >= t0 && 0.5e-4 < t1);
+  const r = grupos.map(() => 0);
+  for (const cc of D.ccaa) for (const [w, base, bl, coef, vig] of D.suc[cc]) {
+    const d = w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
+    if (base >= cortes[0][1] && gTop >= 0) { r[gTop] += d; continue; }
+    let idx = matriz.length - 1;
+    for (let i = 0; i < matriz.length; i++) if (matriz[i][1] === null || base < matriz[i][1]) { idx = i; break; }
+    const pr = proj[idx];
+    for (let g = 0; g < grupos.length; g++) r[g] += d * pr[g];
+  }
+  return r;
+}
 function repTramos(tr, grupos) {             // tr[i] = [declarantes, € ]; los tramos altos ocupan los primeros puestos
   const A = D.qp.adultos, r = grupos.map(() => 0); let arriba = 0;
   for (let i = tr.length - 1; i >= 0; i--) {
@@ -729,14 +753,21 @@ function quienPaga(filas, neto, grupos) {    // {tax: [M€ por grupo]}, más la
   const fTra = p => p[1] * (dTra(p[2], p[3]) + dSuelo(p[0], p[2], p[3]));
   const cap = norm(esIEF() ? repRentaIEF(PTS_AHO, fCap, grupos, D.ief.qp.matriz.ahorro) : repRenta(PTS_AHO, fCap, grupos, D.qp.rho_aho), neto('cap'));
   const tra = D.tra ? norm(esIEF() ? repRentaIEF(PTS_TRA, fTra, grupos, D.ief.qp.matriz.general) : repRenta(PTS_TRA, fTra, grupos, D.qp.rho_tra), neto('tra')) : grupos.map(() => 0);
-  // Sucesiones: umbrales de la cúspide (0,01 % y 0,1 % de los adultos) en patrimonio, de la distribución del IP
+  // Sucesiones: en modo IEF 2023, matriz empírica Causante-Heredero (sin «Sin asignar»); en Legacy, solo cúspide (0,01 % y 0,1 %)
   const A = D.qp.adultos, cortes = [[1e-4, umbralTramos(trIP, 1e-4 * A)], [1e-3, umbralTramos(trIP, 1e-3 * A)]];
-  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100, suc = grupos.map(() => 0); let sinAsignar = 0;
-  if (niv) for (const cc of D.ccaa) for (const [w, base, bl, coef, vig] of D.suc[cc]) {
-    const d = w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
-    const t = base >= cortes[0][1] ? 0.5e-4 : base >= cortes[1][1] ? 0.5e-3 : null;      // centro del grupo de la cúspide
-    const g = t === null ? -1 : grupos.findIndex(([, t0, t1]) => t >= t0 && t < t1);
-    if (g < 0) sinAsignar += d; else suc[g] += d;
+  const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100;
+  let suc = grupos.map(() => 0), sinAsignar = 0;
+  if (niv) {
+    if (esIEF() && D.ief.suc_qp) {
+      suc = repSucIEF(niv, inc, grupos, cortes, D.ief.suc_qp.matriz);
+    } else {
+      for (const cc of D.ccaa) for (const [w, base, bl, coef, vig] of D.suc[cc]) {
+        const d = w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
+        const t = base >= cortes[0][1] ? 0.5e-4 : base >= cortes[1][1] ? 0.5e-3 : null;      // centro del grupo de la cúspide
+        const g = t === null ? -1 : grupos.findIndex(([, t0, t1]) => t >= t0 && t < t1);
+        if (g < 0) sinAsignar += d; else suc[g] += d;
+      }
+    }
   }
   return { pat, suc, cap, tra, sinAsignar, umbrales: cortes };
 }

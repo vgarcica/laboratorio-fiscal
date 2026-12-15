@@ -401,11 +401,33 @@ la tabla es una comprobación de robustez. Las memorias, además, agrupan
 todas las bases de más de 800.000 €. Ese corte cuesta poco: si en 2023
 se agrupan las de más de 500.000 €, el coste total baja un 0,8 % y el
 mínimo desde 1 M€ sube un 2,6 %.</p>
-<p><strong>Limitaciones.</strong> La plantilla supone que las demás
-comunidades tienen la composición de herederos y el peso de la vivienda
-y de la empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la
-simulada) y Canarias (0,6 veces) son las que peor ajustan. Las cifras de
-Sucesiones son órdenes de magnitud.</p>
+<p><strong>Limitaciones y contraste con el Panel de Hogares IEF–AEAT–INE
+(Fase 1.2).</strong> La plantilla supone que las demás comunidades
+tienen la composición de herederos y el peso de la vivienda y de la
+empresa familiar de Cataluña. Baleares (recaudación 2,0 veces la
+simulada) y Canarias (0,6 veces) son las que peor ajustan. Los
+microdatos del Panel de Hogares (tablas <code>Causantes</code> y
+<code>Herederos</code> 2022–2024, agregados en
+<code>datos/ief_sucesiones_ccaa.csv</code> con todas las celdas
+publicadas por encima de 160 observaciones) confirman diferencias
+regionales relevantes —por ejemplo, 2,19 herederos por causante en
+Cataluña y 2,24 en Baleares frente a 3,12 en Madrid y 3,43 en Andalucía,
+y un patrimonio medio del causante 1,73 veces superior en Baleares—. Sin
+embargo, al validar un modelo alternativo de recaudación directa sobre
+<code>Causantes</code> frente a los datos oficiales de Cataluña (2023),
+Madrid (2025), Andalucía (BADEA) y la recaudación de caja de las 15
+comunidades, el ajuste empeora en 12 de las 15 comunidades por dos
+límites estructurales del fichero <code>Causantes</code>: Aragón y
+Asturias dejan sin informar el grupo de parentesco en más del 98 % de
+los registros (suprimidos en el CSV) y la valoración patrimonial previa
+al fallecimiento en <code>5_Patrimonio</code> (catastral reescalado)
+diverge del valor de referencia del ISD fuera de Cataluña, Baleares y
+Galicia. Siguiendo el criterio de no degradar la validación empírica,
+los totales de recaudación de Sucesiones mantienen la plantilla
+calibrada de Cataluña (léanse como órdenes de magnitud), mientras que el
+Panel se utiliza donde sí aporta ganancia neta verificada: la
+distribución real de <strong>«Quién lo paga»</strong> por grupos de
+riqueza (apartado 5).</p>
 <h2 id="irpf-del-ahorro-2024">4.3. IRPF del ahorro (2024)</h2>
 <p>La AEAT publica, por comunidad y tramo de renta, el número de
 declarantes con base del ahorro, la base total y la cuota del ahorro. No
@@ -653,10 +675,27 @@ ahorro (1.187 M€), el 1 % más rico paga el <strong>42,6 %</strong>
 cópula)</strong> sigue disponible en el conmutador superior para
 comparar en vivo con la aproximación anterior (cópula gaussiana
 calibrada con EFF 2022 y base IRPF de los declarantes de IP:
-correlaciones 0,66 y 0,72). <em>Sucesiones</em> (aproximación): cada
-heredero cuenta en el grupo al que llegaría solo con su herencia; solo
-se conocen los umbrales de la cúspide (0,01 % y 0,1 %) y el resto queda
-sin asignar.</p>
+correlaciones 0,66 y 0,72). <em>Sucesiones — modo Microdatos IEF 2023
+(por defecto)</em>: una matriz empírica no paramétrica
+(<code>datos/ief_sucesiones_quien_paga.csv</code> y
+<code>datos/ief_sucesiones_resumen.csv</code>, construida por
+<code>herramientas/ief/fase12_sucesiones_ief.py</code> sobre
+<strong>58.851 pares reales causante–heredero</strong> de 2019–2023
+cruzados con el rango de riqueza adulta de 2023; todas las celdas
+cumplen N ≥ 50) asigna cada tramo de herencia a los grupos de riqueza
+del heredero (correlación de rangos herencia–riqueza
+<strong>0,49</strong>; el 1 % más rico recibe el <strong>31,4 %</strong>
+de la masa heredada y el 10 % más rico el <strong>61,5 %</strong>). Con
+ello desaparece por completo la barra <strong>«Sin asignar»</strong>
+(<code>0 M€</code>): en un mínimo estatal del 100 % de la tarifa estatal
+(+8.947 M€), el 1 % más rico paga el <strong>34,5 %</strong> (3.083 M€),
+el 9 % siguiente el <strong>33,6 %</strong> (3.006 M€; entre ambos, el
+<strong>68,1 %</strong> recae sobre el 10 % más rico), el 40 % siguiente
+el <strong>26,9 %</strong> (2.404 M€) y el 50 % más pobre el <strong>5,1
+%</strong> (455 M€). En el modo <strong>Legacy (EFF + cópula)</strong>
+se conserva la aproximación anterior (solo se asignan los herederos que
+por sí solos superan los umbrales del 0,01 % y 0,1 % del Patrimonio,
+dejando 7.385 M€, el 82,5 %, «Sin asignar»).</p>
 <h1 id="respuesta-de-los-contribuyentes">6. Respuesta de los
 contribuyentes</h1>
 <p>Por defecto el panel muestra el efecto <strong>«Con elusión»</strong>
@@ -712,11 +751,13 @@ qué</h1>
 </thead>
 <tbody>
 <tr>
-<td>Patrimonio de quien no declara y perfil IRPF de la tasa Zucman</td>
+<td>Patrimonio de quien no declara, perfil IRPF de la tasa Zucman e
+incidencia distributiva de Sucesiones</td>
 <td><strong>Incorporados en modo Microdatos IEF (2023)</strong> (Panel
-de Hogares + Módulo Inmobiliario, <code>datos/ief_*.csv</code>);
-pendiente solo valoración a precios de mercado de participaciones no
-cotizadas y herencias reales por comunidad (Fase 1.2)</td>
+de Hogares + Módulo Inmobiliario + pares causante–heredero,
+<code>datos/ief_*.csv</code>); pendiente valoración a precios de mercado
+de participaciones no cotizadas y estadísticas autonómicas homogéneas de
+liquidación del ISD</td>
 </tr>
 <tr>
 <td>Traspasos entre fondos de inversión</td>
@@ -778,7 +819,7 @@ ampliación.</figcaption>
 <h1 id="reproducibilidad">9. Reproducibilidad</h1>
 <p>Todo el cálculo está en código abierto (Python, sin servicios
 externos): motor, parámetros con su fuente normativa, datos derivados
-agregados y <strong>740 pruebas automáticas</strong> (incluyendo la
+agregados y <strong>745 pruebas automáticas</strong> (incluyendo la
 ejecución del código del panel con Node frente al motor en ambos modos,
 <strong>Microdatos IEF 2023</strong> y <strong>Legacy</strong>, y la
 verificación automática del protocolo de divulgación del IEF de un
