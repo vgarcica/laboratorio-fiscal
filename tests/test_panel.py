@@ -683,8 +683,12 @@ def test_panel_sucesiones_deflactacion_ipc_y_minimo_exento(panel):
     assert 0 < d_1m["tot"] < d_200["tot"] < tot_ref
     assert 0 < d_def["tot"] < tot_ref
     assert 0 < x["suc_ambos"] < min(d_def["tot"], d_200["tot"])
-    # Al deflactar por ×1,7337, el último umbral (797.555 €) pasa a ~1.382.721 € en la tabla editable
+    # Al deflactar por ×1,7337, el último umbral (797.555 €) pasa a ~1.382.721 € y la reducción por parentesco pasa de
+    # 15.957 € a 27.664 € (rebajando el suelo del 100 % de ~8.948 M€ a ~6.950 M€, unos −570 M€ extra frente a solo tramos)
     assert "1.382.721" in d_def["tabla"] and "13.858" in d_def["tabla"]
+    assert "15.957 €" in x["suc_red_nom"] and "500.000 €" in x["suc_red_nom"]
+    assert "27.664 €" in d_def["nota_red"] and "13.858 €" in d_def["nota_red"] and "500.000 €" in d_def["nota_red"]
+    assert d_def["tot"] == pytest.approx(6950, abs=15)
     assert d_200["salida"] == "200.000 €"
     # Sigue sin haber «Sin asignar» y el mínimo exento de 1 M€ concentra la carga en la cúspide
     for bloque in (d_def, d_200, d_1m):

@@ -440,23 +440,37 @@ if out["ief"]:
 # herederos con el mismo grupo, el mismo coeficiente estatal y una base parecida (escalones del 12 %).
 e_isd = isd.estado_isd()
 # IPC acumulado dic 1999 -> dic 2023 (INE, series enlazadas IPC206449 + IPC251852: +73,4 % desde la última
-# actualización estatal de los tramos del art. 21 Ley 29/1987 por Ley 54/1999 de PGE 2000).
-out["isd_estatal"] = dict(tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]], ipc_2000_2023=1.7337)
+# actualización estatal de los tramos y reducciones de la Ley 29/1987 por Ley 54/1999 de PGE 2000).
+IPC_ISD = 1.7337
+out["isd_estatal"] = dict(
+    tarifa=[[f[0], f[2]] for f in e_isd["tarifa"]],
+    ipc_2000_2023=IPC_ISD,
+    rp_g2=round(e_isd["reducciones_parentesco"]["II"]["base"], 2),
+    rp_g3=round(e_isd["reducciones_parentesco"]["III"]["base"], 2),
+)
+reg_rp_def = {
+    "reducciones_parentesco": {
+        g: {k: v * IPC_ISD for k, v in spec.items()}
+        for g, spec in e_isd["reducciones_parentesco"].items()
+    }
+}
 out["suc"] = {}
 if SP is None:                  # sin el modelo: se conservan los casos del datos.json ya generado
     out["suc"] = json.load(open("laboratorio/datos.json", encoding="utf-8"))["suc"]
 MS = SP.Modelo() if SP else None
 for cc in (CC if SP else []):
-    acc = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
+    acc = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0, 0.0])
     for w, h in MS.herederos(cc, ANIO_ISD):
         vig = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True)
         es = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True, regimen_override={})
+        es_def = isd.liquidar(h, cc, ANIO_ISD, permitir_supletorio=True, regimen_override=reg_rp_def)
         kk = (h.grupo, round(es.coeficiente, 4), int(math.log(max(h.base_imponible, 3000) / 3000) / math.log(1.12)))
         a = acc[kk]
         a[0] += w; a[1] += w * h.base_imponible; a[2] += w * es.base_liquidable; a[3] += w * vig.a_ingresar
-    # [peso, base, base liquidable estatal, coeficiente estatal, cuota vigente]
-    out["suc"][cc] = [[round(p, 3), round(b / p), round(bl / p), coef, round(q / p, 1)]
-                      for (grupo, coef, _), (p, b, bl, q) in sorted(acc.items()) if p > 0]
+        a[4] += w * es_def.base_liquidable
+    # [peso, base, base liquidable estatal, coeficiente estatal, cuota vigente, bl estatal con parentesco deflactado]
+    out["suc"][cc] = [[round(p, 3), round(b / p), round(bl / p), coef, round(q / p, 1), round(bld / p)]
+                      for (grupo, coef, _), (p, b, bl, q, bld) in sorted(acc.items()) if p > 0]
 
 # ---------- 5. IRPF: base del ahorro por CCAA
 irpf = defaultdict(float)

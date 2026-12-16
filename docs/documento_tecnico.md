@@ -279,13 +279,15 @@ todo el patrimonio o solo el exceso y en si se descuenta lo que ya se paga.
 **Sucesiones.** Un mínimo estatal: cada heredero paga la mayor de dos cuotas, la vigente en su comunidad o la que
 resultaría con la escala del configurador (de partida, la tarifa estatal del art. 21 de la Ley 29/1987, sin actualizar
 desde la Ley 54/1999 de PGE 2000), con las reducciones y coeficientes estatales y manteniendo el peso observado de
-vivienda habitual (95 % hasta 500.000 € en la plantilla catalana) y empresa familiar. Al 100 % de la tarifa estatal
-nominal, los beneficios autonómicos cuestan unos 8.948 M€. El configurador permite además añadir un **mínimo exento
+vivienda habitual (95 % hasta 500.000 € en la plantilla catalana) y empresa familiar. Al 100 % de la tarifa estatal nominal, los beneficios autonómicos cuestan unos 8.948 M€. El configurador permite además añadir un **mínimo exento
 estatal adicional** (de 0 € por defecto hasta 1 M€, que no se suma a los mínimos autonómicos sino que actúa sobre el
 suelo estatal: con 200.000 € el mínimo estatal recauda 3.333 M€ y el 1 % más rico paga el 65,7 %; con 1 M€, 1.291 M€ y
-el 86,8 %) y activar la **deflactación de los tramos al IPC acumulado entre diciembre de 1999 y diciembre de 2023**
-(×1,7337, INE, series enlazadas `IPC206449` e `IPC251852`), que rebaja el suelo del 100 % de 8.948 a 7.520 M€
-(−1.428 M€ de progresividad en frío) manteniendo editables todos los tramos.
+el 86,8 %) y activar la **deflactación de tramos y reducciones estatales por parentesco al IPC acumulado entre diciembre
+de 1999 y diciembre de 2023** (×1,7337, INE, series enlazadas `IPC206449` e `IPC251852`: los tramos del art. 21 y las
+reducciones del art. 20.2.a —de 15.957 a 27.664 € en grupo II, de 47.859 a 82.972 € en grupo I y de 7.993 a 13.858 € en
+grupo III—; la reducción por vivienda habitual no se deflacta porque la plantilla catalana ya aplica el límite vigente
+de 2023 de 500.000 €), que rebaja el suelo del 100 % de 8.948 a 6.950 M€ (−1.998 M€ de progresividad en frío: −1.428 M€
+por tramos y −570 M€ por parentesco) manteniendo editables todos los tramos.
 
 **IRPF del capital.** Puntos uniformes sobre la base del ahorro, o una escala nueva sobre la distribución calibrada. La
 escala del ahorro la fija la ley estatal en dos mitades iguales; un cambio de la escala se reparte por mitad entre el

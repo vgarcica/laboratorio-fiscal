@@ -95,7 +95,7 @@
         <input type="range" id="s-niv" min="0" max="150" step="5" value="0"></div>
       <div class="ctl"><div class="cab"><label for="s-min" style="margin:0">Mínimo exento estatal adicional</label><output id="s-min-o"></output></div>
         <input type="range" id="s-min" min="0" max="1000" step="50" value="0"></div>
-      <label class="conm" id="s-def-l"><input type="checkbox" id="s-def"> Deflactar tramos al IPC (2000–2023: ×1,73)</label>
+      <label class="conm" id="s-def-l"><input type="checkbox" id="s-def"> Deflactar tramos y parentesco al IPC (2000–2023: ×1,73)</label>
       <div class="ctl"><div class="cab"><label for="s-inc" style="margin:0">Reparto entre tramos</label><output id="s-inc-o"></output></div>
         <input type="range" id="s-inc" min="-50" max="50" step="5" value="0"></div>
       <div class="ctl"><div class="cab"><label for="s-ini" style="margin:0">Tipo del primer tramo</label><output id="s-ini-o"></output></div>
@@ -105,8 +105,9 @@
       <div class="ctl"><div class="cab"><label for="s-k" style="margin:0">Número de tramos</label><output id="s-k-o"></output></div>
         <input type="range" id="s-k" min="1" max="16" step="1" value="16"></div>
       <table class="tramos"><thead><tr><th>Desde (€)</th><th>Tipo (%)</th><th>Aplicado (%)</th></tr></thead><tbody id="s-tabla"></tbody></table>
+      <p class="ayuda" id="s-red-n"></p>
       <button type="button" class="boton" id="s-vig">Volver a la tarifa estatal</button>
-      <p class="ayuda plegable" data-ancla='label[for="s-inc"]'>«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. El mínimo exento estatal adicional no se suma a los autonómicos: cada heredero paga la mayor de dos cuotas, la de su comunidad o la del suelo estatal (donde ya se descuentan las reducciones de la Ley 29/1987 y el peso observado de vivienda habitual —95 % hasta 500.000 € en la plantilla catalana— y empresa familiar). La casilla de deflactación reescala los umbrales de la tabla por el IPC acumulado desde diciembre de 1999 hasta diciembre de 2023 (×1,7337, INE, última actualización estatal en Ley 54/1999); los tramos siguen siendo editables siempre. Solo herencias, año 2023. Orden de magnitud.</p>
+      <p class="ayuda plegable" data-ancla='label[for="s-inc"]'>«Aplicado» es el tipo que resulta del nivel y del reparto: el reparto sube los tipos de los tramos altos y baja los de los bajos, o al revés. El mínimo exento estatal adicional no se suma a los autonómicos: cada heredero paga la mayor de dos cuotas, la de su comunidad o la del suelo estatal (donde ya se descuentan las reducciones estatales por parentesco de la Ley 29/1987 y el peso observado de vivienda habitual —95 % hasta 500.000 € en la plantilla catalana— y empresa familiar). La casilla de deflactación reescala tanto los umbrales de la tabla como las reducciones estatales por parentesco (art. 20.2.a: de 15.957 a 27.664 € en grupo II, de 47.859 a 82.972 € en grupo I y de 7.993 a 13.858 € en grupo III) por el IPC acumulado desde diciembre de 1999 hasta diciembre de 2023 (×1,7337, INE, última actualización estatal en Ley 54/1999); la vivienda habitual no se deflacta porque ya incorpora el tope catalán vigente de 2023 (500.000 €). Los tramos siguen siendo editables siempre. Solo herencias, año 2023. Orden de magnitud.</p>
     </div>
 
     <div class="grupo" id="g-cap" hidden>

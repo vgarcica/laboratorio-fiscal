@@ -122,6 +122,7 @@ function pintaTabla() {
 // G.smin: mínimo exento estatal adicional (€) restado a la base liquidable estatal; G.sdef: deflactación IPC 2000–2023.
 const VIGS = D.isd_estatal.tarifa.map(r => [r[0], Math.round(r[1] * 1e4) / 100]);
 const IPC_ISD = D.isd_estatal.ipc_2000_2023 || 1.7337;
+const RP_G2 = D.isd_estatal.rp_g2 || 15956.87, RP_G3 = D.isd_estatal.rp_g3 || 7993.46;
 const factorIsd = (i, n, niv, inc) => niv * Math.max(0, 1 + (n > 1 ? inc * (i - (n - 1) / 2) / ((n - 1) / 2) : 0));
 function tarifaISD(bl, niv, inc) {
   const b = Math.max(0, bl - G.smin), f = G.sdef ? IPC_ISD : 1;
@@ -140,6 +141,7 @@ function proponerIsd() {                   // umbrales tomados de la tarifa esta
 function pintaTablaIsd() {
   const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100, n = G.isd.length, f = G.sdef ? IPC_ISD : 1;
   $('s-tabla').innerHTML = G.isd.map((r, i) => `<tr><td><input id="s-d${i}" inputmode="decimal" value="${miles(Math.round(r[0] * f))}" aria-label="Tramo ${i + 1}: desde"${i ? '' : ' disabled'}></td><td><input id="s-t${i}" inputmode="decimal" value="${dec(r[1], 2)}" aria-label="Tramo ${i + 1}: tipo"></td><td>${niv ? dec(r[1] * factorIsd(i, n, niv, inc), 2) : '—'}</td></tr>`).join('');
+  if ($('s-red-n')) $('s-red-n').textContent = `Reducción por parentesco${G.sdef ? ' deflactada' : ''} (hijos/cónyuge): ${miles(Math.round(RP_G2 * f))} € (grupo III: ${miles(Math.round(RP_G3 * f))} €). Vivienda habitual (plantilla Cataluña 2023): 95 % hasta 500.000 € (ya en euros de 2023).`;
   G.isd.forEach((_, i) => ['d', 't'].forEach((c, j) => $(`s-${c}${i}`).addEventListener('change', e => {
     const v = parseFloat(e.target.value.replace(/\./g, '').replace(',', '.'));
     if (isFinite(v) && v >= 0 && (j || i)) G.isd[i][j] = j === 0 ? v / f : v;
@@ -434,7 +436,10 @@ function pintaTablaAh() {
 function sucesiones(cc) {
   const niv = $('s-niv').value / 100, inc = $('s-inc').value / 100; if (!niv) return 0;
   let d = 0;
-  for (const [w, , bl, coef, vig] of D.suc[cc]) d += w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig);
+  for (const [w, , bl, coef, vig, bld] of D.suc[cc]) {
+    const b = G.sdef && bld !== undefined ? bld : bl;
+    d += w * (Math.max(vig, tarifaISD(b, niv, inc) * coef) - vig);
+  }
   return d / 1e6;
 }
 // IRPF capital: [comunidades, Estado]. Los puntos adicionales son un recargo estatal. La escala del ahorro la fija la ley
@@ -698,8 +703,9 @@ function repSucIEF(niv, inc, grupos, cortes, matriz) {   // modo IEF 2023: matri
   });
   const gTop = grupos.findIndex(([, t0, t1]) => 0.5e-4 >= t0 && 0.5e-4 < t1);
   const r = grupos.map(() => 0);
-  for (const cc of D.ccaa) for (const [w, base, bl, coef, vig] of D.suc[cc]) {
-    const d = w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
+  for (const cc of D.ccaa) for (const [w, base, bl, coef, vig, bld] of D.suc[cc]) {
+    const b = G.sdef && bld !== undefined ? bld : bl;
+    const d = w * (Math.max(vig, tarifaISD(b, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
     if (base >= cortes[0][1] && gTop >= 0) { r[gTop] += d; continue; }
     let idx = matriz.length - 1;
     for (let i = 0; i < matriz.length; i++) if (matriz[i][1] === null || base < matriz[i][1]) { idx = i; break; }
@@ -765,8 +771,9 @@ function quienPaga(filas, neto, grupos) {    // {tax: [M€ por grupo]}, más la
     if (esIEF() && D.ief.suc_qp) {
       suc = repSucIEF(niv, inc, grupos, cortes, D.ief.suc_qp.matriz);
     } else {
-      for (const cc of D.ccaa) for (const [w, base, bl, coef, vig] of D.suc[cc]) {
-        const d = w * (Math.max(vig, tarifaISD(bl, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
+      for (const cc of D.ccaa) for (const [w, base, bl, coef, vig, bld] of D.suc[cc]) {
+        const b = G.sdef && bld !== undefined ? bld : bl;
+        const d = w * (Math.max(vig, tarifaISD(b, niv, inc) * coef) - vig) / 1e6; if (!d) continue;
         const t = base >= cortes[0][1] ? 0.5e-4 : base >= cortes[1][1] ? 0.5e-3 : null;      // centro del grupo de la cúspide
         const g = t === null ? -1 : grupos.findIndex(([, t0, t1]) => t >= t0 && t < t1);
         if (g < 0) sinAsignar += d; else suc[g] += d;
