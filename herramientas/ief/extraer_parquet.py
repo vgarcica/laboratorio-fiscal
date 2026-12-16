@@ -278,7 +278,7 @@ def _tarea_fijo(tarea: tuple[str, Path, int, list[tuple[str, int, int, str, int]
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tablas", default="10_iden,adicionales,6_m714,1_iden,5_patrimonio",
-                    help="Lista separada por comas: 10_iden, adicionales, 6_m714, 1_iden, 5_patrimonio, 2_renta")
+                    help="Lista separada por comas: 10_iden, adicionales, relaciones, 6_m714, 1_iden, 5_patrimonio, 2_renta")
     ap.add_argument("--anios", default="2016-2023", help="Rango (ej. 2016-2023) o lista (ej. 2021,2022,2023)")
     ap.add_argument("--workers", type=int, default=1, help="Procesos en paralelo por año (recomendado 4-6 para 2_renta)")
     ap.add_argument("--forzar", action="store_true")
@@ -301,6 +301,18 @@ def main(argv=None):
             tiene_cabecera=True,
             forzar=args.forzar,
         )
+
+    if "relaciones" in tablas:
+        print("=== 001 Relaciones (lazos familiares 2016-2023) ===")
+        cols_rel = [("IDEN_M", pa.int64()), ("Relacion", pa.string()), ("IDEN_R", pa.int64())]
+        for tag, suf in (("2016_2019", "2016_2019"), ("2020", "2020"), ("2021", "2021"), ("2022", "2022"), ("2023", "2023")):
+            extraer_csv_rar(
+                rf"P HOGARES 2023\001 Relaciones\Relaciones_{suf}.txt",
+                PARQUET_DIR / "relaciones" / f"relaciones_{tag}.parquet",
+                cols_rel,
+                tiene_cabecera=True,
+                forzar=args.forzar,
+            )
 
     if "adicionales" in tablas:
         print("=== 002 Ficheros adicionales (AnnoDefuncion, Causantes, Herederos) ===")

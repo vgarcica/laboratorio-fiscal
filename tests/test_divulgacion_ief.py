@@ -32,6 +32,27 @@ def test_articulo_a_sin_celdas_pequenas(ruta):
                 assert float(f[c]) >= N_MIN_PUBLICAR, (Path(ruta).name, c, "celda con menos de 20")
 
 
+@pytest.mark.parametrize("ruta", sorted(glob.glob(str(RAIZ / "datos" / "articulo_b_*.csv"))))
+def test_articulo_b_sin_celdas_pequenas(ruta):
+    """Todos los CSV publicados del Artículo B cumplen la regla IEF (N >= 20, sin enteros < 50 en etiqueta_n*)."""
+    with open(ruta, encoding="utf-8") as fh:
+        filas = list(csv.DictReader(fh))
+    assert filas, Path(ruta).name
+    cols_et = [c for c in filas[0] if c.startswith("etiqueta_n")]
+    for f in filas:
+        for c in COLUMNAS_N & set(f):
+            if f[c] not in ("", None):
+                assert float(f[c]) >= N_MIN_PUBLICAR, (Path(ruta).name, c, "celda con menos de 20")
+        for c in cols_et:
+            v = f[c]
+            if v.isdigit():
+                assert int(v) >= 50, (Path(ruta).name, c, v)
+            else:
+                assert v in ("20-49", "<20", "suprimido"), (Path(ruta).name, c, v)
+                if v in ("<20", "suprimido"):
+                    assert f.get("valor", "") == "", (Path(ruta).name, f)
+
+
 def test_validacion_publica_sin_tamanos_pequenos():
     ruta = RAIZ / "datos" / "ief_validacion_ip_individual_publico.csv"
     with ruta.open(encoding="utf-8") as fh:

@@ -17,7 +17,8 @@ def _casos():
 # Normas posteriores a la publicación del REAF (febrero-marzo) con efectos en ese ejercicio
 EXCEPCIONES = {(2019, "AND", "donacion"): "DL 1/2019 (vigor 11-4-2019): bonificación 99 % inter vivos I-II",
                (2018, "ARA", "herencia"): "Ley 10/2018 (vigor 1-11-2018): reducción propia hasta 500.000",
-               (2021, "CYL", "herencia"): "Ley 3/2021 (vigor 9-5-2021): bonificación 99 % mortis causa I-II"}
+               (2021, "CYL", "herencia"): "Ley 3/2021 (vigor 9-5-2021): bonificación 99 % mortis causa I-II",
+               (2021, "CYL", "donacion"): "Ley 3/2021 (vigor 9-5-2021): bonificación 99 % inter vivos I-II"}
 
 @pytest.mark.parametrize("anio,ccaa,mod,esperado", list(_casos()))
 def test_reaf_isd(anio, ccaa, mod, esperado):

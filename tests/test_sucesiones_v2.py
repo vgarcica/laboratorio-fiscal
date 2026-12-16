@@ -163,3 +163,25 @@ def test_norma_estatal_cotejada_con_el_boe():
     r = e["reducciones_parentesco"]
     assert (r["I"]["base"], r["I"]["por_anio_menor_21"], r["I"]["maximo"], r["III"]["base"]) == (15956.87, 3990.72, 47858.59, 7993.46)
     assert e["otras_reducciones"]["vivienda_habitual"] == {"pct": 0.95, "maximo_por_sujeto": 122606.47}
+
+
+def test_donaciones_auditadas_fase0_y_calendario_isd():
+    """Fase 0 del Artículo B: CYL 2021 (Ley 3/2021, vigor 9-5-2021) y EXT 2022 (DL 2/2022) reflejan sus bonificaciones
+    en Donaciones G I-II sin alterar Sucesiones, y datos/isd_reformas_calendario.csv cubre 15 CCAA x 10 años."""
+    # CYL 2021: 99 % bonificacion en donaciones I-II (antes de 2021 sin bonificacion)
+    cyl20 = isd.liquidar(isd.Heredero(500_000, "II", 30), "CYL", 2020, modalidad="donacion")
+    cyl21 = isd.liquidar(isd.Heredero(500_000, "II", 30), "CYL", 2021, modalidad="donacion")
+    assert cyl20.bonificacion == 0 and cyl21.bonificacion == pytest.approx(0.99 * cyl21.cuota_tributaria)
+    # EXT 2022: 99 % hasta 300k y 50 % de 300k a 600k; por encima de 600k sin bonificacion (coherente con REAF 800k)
+    ext21_500 = isd.liquidar(isd.Heredero(500_000, "II", 30), "EXT", 2021, modalidad="donacion")
+    ext22_500 = isd.liquidar(isd.Heredero(500_000, "II", 30), "EXT", 2022, modalidad="donacion")
+    ext22_800 = isd.liquidar(isd.Heredero(800_000, "II", 30), "EXT", 2022, modalidad="donacion")
+    assert ext21_500.bonificacion == 0 and ext22_500.bonificacion > 0.75 * ext22_500.cuota_tributaria
+    assert ext22_800.bonificacion == 0
+    # Calendario normativo 2016-2025
+    cal = list(csv.DictReader(open(DATOS / "isd_reformas_calendario.csv", encoding="utf-8")))
+    assert len(cal) == 150
+    por_k = {(r["ccaa"], int(r["anio"])): r for r in cal}
+    assert por_k[("CYL", 2021)]["reforma_don"] == "corte" and por_k[("EXT", 2022)]["reforma_don"] == "corte"
+    assert por_k[("AND", 2018)]["reforma_suc"] == "corte" and por_k[("AND", 2019)]["reforma_don"] == "corte"
+    assert por_k[("CAT", 2020)]["reforma_suc"] == "subida" and por_k[("CAN", 2020)]["reforma_suc"] == "subida"

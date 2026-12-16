@@ -182,10 +182,22 @@
      "pct": 0.99
     }
    },
+   "donaciones": {
+    "bonificacion": {
+     "I": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     },
+     "II": {
+      "tipo": "porcentaje",
+      "pct": 0.99
+     }
+    }
+   },
    "fuentes": [
     "Cap. IV 2021 (Ley 3/2021, vigor 9-5-2021)"
    ],
-   "notas": "REAF 2021 (febrero) es anterior a la Ley 3/2021.",
+   "notas": "REAF 2021 (febrero) es anterior a la Ley 3/2021 (vigor 9-5-2021), que introdujo la bonificación del 99 % tanto en sucesiones como en donaciones I-II (art. 20 bis TR D.Leg. 1/2013).",
    "provisional": true
   },
   {

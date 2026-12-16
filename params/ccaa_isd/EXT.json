@@ -126,7 +126,7 @@
   {
    "vigencia": [
     2018,
-    2022
+    2021
    ],
    "reducciones_parentesco": {
     "I": {
@@ -161,14 +161,14 @@
     }
    },
    "fuentes": [
-    "Cap. IV 2018-2022 ISD_EXT (Ley 1/2018, vigor 25-1-2018)"
+    "Cap. IV 2018-2021 ISD_EXT (Ley 1/2018, vigor 25-1-2018)"
    ],
    "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011).",
    "provisional": true
   },
   {
    "vigencia": [
-    2023,
+    2022,
     2023
    ],
    "reducciones_parentesco": {
@@ -250,9 +250,9 @@
     }
    },
    "fuentes": [
-    "Cap. IV 2023-2026 ISD_EXT (donaciones: art. 30 TR DLeg 1/2018)"
+    "Cap. IV 2022-2023 ISD_EXT (donaciones: art. 30 TR DLeg 1/2018, DF cuarta.Tres Decreto-Ley 2/2022, vigor 2022)"
    ],
-   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011). Donaciones I-II desde 2023: 99 % hasta BL 300.000 y 50 % del exceso, si BL <= 600.000.",
+   "notas": "Vivienda: se usa la reducción estatal (como el REAF); la mejora autonómica por escala de valor (100-95 %) tiene requisitos no verificados para el caso tipo. Reducción propia I-II: total de reducciones hasta 175.000 si BI <= 600.000 y patrimonio preexistente <= 300.000 (Ley 19/2010, vigor 2011). Donaciones I-II desde 2022 (DL 2/2022): 99 % hasta BL 300.000 y 50 % del exceso, si BL <= 600.000.",
    "provisional": true
   },
   {
