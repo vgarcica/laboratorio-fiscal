@@ -1,0 +1,13 @@
+especificacion,modelo,variable,coef_pp,se_pp,p_valor,N_obs,G_indiv,etiqueta_n
+C1_alto_don_G12_500k,pooled_CCAAxAnio_FE,hijo_en_ccaa_bajo_don,4.0692,0.5012,0.0,77286,18938,1531
+C1_alto_don_G12_500k,pooled_CCAAxAnio_FE,hijo_en_otra_ccaa_alta_placebo,0.7435,0.4764,0.1186,77286,18938,697
+C1_alto_don_G12_500k,pooled_CCAAxAnio_FE,diff_bajo_menos_alta,3.3256,0.674,0.0,77286,18938,697
+C1_alto_don_G12_1M,pooled_CCAAxAnio_FE,hijo_en_ccaa_bajo_don,5.0214,0.7469,0.0,43338,10285,895
+C1_alto_don_G12_1M,pooled_CCAAxAnio_FE,hijo_en_otra_ccaa_alta_placebo,1.1092,0.7368,0.1323,43338,10285,384
+C1_alto_don_G12_1M,pooled_CCAAxAnio_FE,diff_bajo_menos_alta,3.9122,1.0196,0.0001,43338,10285,384
+C1_alto_don_G34_placebo,pooled_CCAAxAnio_FE,hijo_en_ccaa_bajo_don,0.2802,0.1516,0.0645,77286,18938,1531
+C1_alto_don_G34_placebo,pooled_CCAAxAnio_FE,hijo_en_otra_ccaa_alta_placebo,-0.1316,0.0768,0.0865,77286,18938,697
+C1_alto_don_G34_placebo,pooled_CCAAxAnio_FE,diff_bajo_menos_alta,0.4118,0.1633,0.0117,77286,18938,697
+C2_dinamico_FE_G12_500k,FE_indiv_CCAAxAnio,ahorro_donatario_por_10pp,1.3685,0.5784,0.018,73075,14727,1832
+C2_dinamico_FE_G12_1M,FE_indiv_CCAAxAnio,ahorro_donatario_por_10pp,0.9703,0.9096,0.2861,41204,8151,1041
+C2_dinamico_FE_G34_plac,FE_indiv_CCAAxAnio,ahorro_donatario_por_10pp,0.2015,0.1343,0.1337,73075,14727,1832

@@ -34,7 +34,7 @@ def test_articulo_a_sin_celdas_pequenas(ruta):
 
 @pytest.mark.parametrize("ruta", sorted(glob.glob(str(RAIZ / "datos" / "articulo_b_*.csv"))))
 def test_articulo_b_sin_celdas_pequenas(ruta):
-    """Todos los CSV publicados del Artículo B cumplen la regla IEF (N >= 20, sin enteros < 50 en etiqueta_n*)."""
+    """Todos los CSV publicados del Artículo B cumplen la regla IEF (N >= 20, sin enteros < 50 en ninguna columna)."""
     with open(ruta, encoding="utf-8") as fh:
         filas = list(csv.DictReader(fh))
     assert filas, Path(ruta).name
@@ -42,7 +42,7 @@ def test_articulo_b_sin_celdas_pequenas(ruta):
     for f in filas:
         for c in COLUMNAS_N & set(f):
             if f[c] not in ("", None):
-                assert float(f[c]) >= N_MIN_PUBLICAR, (Path(ruta).name, c, "celda con menos de 20")
+                assert float(f[c]) >= 50, (Path(ruta).name, c, "entero < 50 en columna N")
         for c in cols_et:
             v = f[c]
             if v.isdigit():
