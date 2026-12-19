@@ -2,8 +2,7 @@
 desde los CSV agregados con control de divulgación en datos/.
 
 Sin códigos internos de bases de datos (M714, PAR11, 5_Patrimonio) en títulos ni leyendas;
-diseño académico limpio listo para Journal of Regional Science / Review of Income and Wealth
-y para el Documento de Trabajo en español.
+diseño académico limpio para el artículo y para el documento de trabajo en español.
 
 Salidas:
   docs/sucesiones_movilidad/figuras/en/fig1_...png ... fig5_...png

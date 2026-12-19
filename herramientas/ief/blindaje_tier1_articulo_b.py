@@ -1,7 +1,6 @@
 """Fase 5A — Blindaje econométrico Tier-1 del Artículo B (ISD: movilidad, donaciones y spillover IP).
 
-Ejecuta cuatro bloques de robustez exigidos por revistas internacionales de primer nivel
-(Journal of Regional Science, Review of Income and Wealth, OBES):
+Ejecuta cuatro bloques de robustez:
   T1. Triple diferencia formal por edad (60+ vs. <55 años) sobre el spillover Donaciones -> IP
       (MUR 18, AND 19-21, CNT 19, CYL 21) con FE completos Stack×CCAA×Año + Stack×Edad×Año + Indiv.,
       eliminando el ciclo autonómico común pre-reforma (k=-2 ~ 0), más Fisher RI exacto sobre las
