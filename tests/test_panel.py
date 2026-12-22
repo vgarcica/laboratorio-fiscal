@@ -405,24 +405,44 @@ def test_panel_elusion_por_defecto_e_historico_visible(panel):
 
 
 
-def test_historico_escalones_en_la_franja_del_gobierno_que_aprobo_la_norma():
-    """Cada norma que fecha un escalón cae dentro del periodo del gobierno entrante (no del que gobernaba el 1 de enero),
-    y el tipo simulado cambia de verdad ese año. El panel dibuja escalones, no rectas entre años."""
+def test_historico_escalones_en_la_fecha_de_cada_norma():
+    """Los escalones de normas que empezaron a regir con el año comenzado van en su fecha: el tipo simulado cambia de verdad
+    ese año y, si hubo cambio de gobierno, la fecha cae en el periodo del gobierno que la aprobó."""
     d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
-    gob = lambda cc, t: next(p for p in d["gob"][cc] if p[0] <= t < p[1])      # noqa: E731
-    n = 0
+    gob = lambda cc, t: next((p for p in d["gob"][cc] if p[0] <= t < p[1]), None)      # noqa: E731
+    n, relevo = 0, {("IP", "ARA", 2015), ("IP", "ARA", 2023), ("IP", "AST", 2012), ("IP", "BAL", 2015), ("IP", "EXT", 2023),
+                    ("ISD", "AND", 2019), ("ISD", "BAL", 2023), ("ISD", "CAN", 2023), ("ISD", "VAL", 2023)}
     for imp, por_cc in d["hist_normas"].items():
         for cc, anios in por_cc.items():
-            for a, (f, norma, _) in anios.items():
+            for a, (f, norma, texto, _) in anios.items():
                 a = int(a)
-                assert a <= f < a + 1 and gob(cc, f) is not gob(cc, a) and gob(cc, f)[0] > a, (imp, cc, a)
+                assert a < f < a + 1 and texto.endswith(f"/{a}"), (imp, cc, a)
+                if (imp, cc, a) in relevo:
+                    assert gob(cc, f) is not gob(cc, a) and gob(cc, f)[0] > a, (imp, cc, a)
                 series = d["hist_t"][imp].values()
                 v = lambda s, y: s[cc][str(y)][0] if imp == "IP" else s[cc][str(y)]   # noqa: E731
                 assert any(abs(v(s, a) - v(s, a - 1)) > 0.005 for s in series), (imp, cc, a)
                 n += 1
-    assert n == 9 and all(per[-1][1] == 2026.0 for per in d["gob"].values())
+    assert n == 43 and all(per[-1][1] == 2026.0 for per in d["gob"].values())
+    fecha = lambda imp, cc, a: d["hist_normas"][imp][cc][str(a)][2]      # noqa: E731
+    assert fecha("ISD", "AND", 2019) == "11/4/2019" and fecha("IP", "AND", 2022) == "22/9/2022"
+    assert fecha("ISD", "CYL", 2021) == "9/5/2021" and d["hist_normas"]["ISD"]["VAL"]["2023"][3] == "28/5/2023"
     app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
     assert "inicio(cc, a)" in app and "x(a + 0.5)" in app
+
+
+def test_historico_itsgf_desde_su_entrada_en_vigor():
+    """La Ley 38/2022 está en vigor desde el 29-12-2022: ni la línea vertical ni el ITSGF pueden empezar el 1 de enero."""
+    d = json.loads((RAIZ / "laboratorio" / "datos.json").read_text(encoding="utf-8"))
+    app = (RAIZ / "laboratorio" / "app.js").read_text(encoding="utf-8")
+    assert d["hist_itsgf"][1] == "29/12/2022" and 2022.99 < d["hist_itsgf"][0] < 2023
+    assert "xg = x(tg)" in app and "tramo(de, tg, soloIP(cc))" in app and "x(2022)" not in app
+
+
+def test_tarifa_de_baleares_2014_completa():
+    """Hacienda (2014, cap. IV): el último tramo de Baleares era el 2,5 % desde 10.909.915,99 €, como en 2011-2013."""
+    cuota = lambda a: ip.liquidar(ip.Contribuyente.tipo(30e6, a, None), "BAL", a).ip_a_ingresar      # noqa: E731
+    assert cuota(2014) == pytest.approx(cuota(2013), abs=1)
 
 
 def test_panel_tramos_nuevos_por_debajo(panel):

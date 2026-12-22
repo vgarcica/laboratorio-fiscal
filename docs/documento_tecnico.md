@@ -314,14 +314,15 @@ patrimonio (30 M€), 100.000 €. La carga sobre el patrimonio es la suma de IR
 **Histórico.** No es una palanca: muestra, para un contribuyente fijo, el tipo medio que resulta de la norma de cada
 comunidad y año entre 2011 y 2026, con el mismo motor de liquidación. En Patrimonio, un patrimonio sujeto de 1, 3, 10
 o 100 M€, con renta alta (el límite conjunto no actúa) o con una renta del 1 % del patrimonio; la cuota autonómica
-sola, que es lo que decide la comunidad, o sumando el ITSGF desde 2022; una línea vertical marca el primer año del
-ITSGF (devengo de 2022). En Sucesiones, un hijo de 30 años que hereda
+sola, que es lo que decide la comunidad, o sumando el ITSGF; una línea vertical marca su entrada en vigor, el 29 de
+diciembre de 2022 (Ley 38/2022), dos días antes de su primer devengo, y solo se suma desde esa fecha. En Sucesiones, un hijo de 30 años que hereda
 una base imponible de 200.000 € a 2 M€, sin reducciones por vivienda ni empresa familiar. A diferencia de la
 recaudación, el tipo simulado no depende de cuánta riqueza haya ni del ciclo. Cada año se dibuja como un escalón que
-empieza el 1 de enero (en Patrimonio vale la norma vigente el 31 de diciembre). Cuando un gobierno entrante aprobó la
-norma a mitad de año, el escalón empieza en la fecha de la norma, para que caiga en la franja de quien la aprobó: son
-nueve casos, con la norma, la fecha y la fuente en `datos/normas_historico.json` (Hacienda, *Tributación Autonómica*,
-capítulo IV, y el boletín oficial). Las franjas llegan hasta 2025. Los periodos de gobierno que se
+empieza el 1 de enero (en Patrimonio vale la norma vigente el 31 de diciembre). Cuando la norma empezó a regir con el
+año ya comenzado, el escalón empieza en la fecha de entrada en vigor o de efectos, o en la de publicación si se aplica a
+hechos anteriores (así, la ley valenciana de noviembre de 2023, con efectos desde el 28 de mayo). Son 43 casos, con la
+norma, la fecha y la fuente en `datos/normas_historico.json` (Hacienda, *Tributación Autonómica*, capítulo IV, y el
+boletín oficial). Las franjas llegan hasta 2025. Los periodos de gobierno que se
 superponen están recopilados a mano y pendientes de cotejar con fuente oficial; coincidir en el tiempo no prueba causa.
 
 **Quien hoy no declara el Patrimonio.** La estadística del impuesto solo recoge a los obligados a declarar, de modo que una reforma que baje el mínimo exento o el primer tramo estatal alcanzaría a personas que no están en los datos. En el modo por defecto (**Microdatos IEF 2023**), las franjas de 50.000 € por debajo de 700.000 € se miden directamente por comunidad autónoma sobre los 2,81 millones de adultos muestrales del Panel de Hogares IEF–AEAT–INE de 2023 y su Módulo Inmobiliario (`herramientas/ief/fase13_quien_paga_ief.py`, `datos/ief_pat_no_declarantes.csv`, todas las 210 celdas con al menos 73 observaciones muestrales): se identifica la vivienda habitual por referencia catastral anonimizada (`VIVHAB2023` + `INM_PR2023`) para aplicar la exención individual de hasta 300.000 € (art. 4.Nueve LIP), se excluyen los planes de pensiones (art. 4.Cinco LIP), se deducen pasivos proporcionales a activos no exentos (art. 25 LIP) y se valoran los inmuebles con el multiplicador fiscal/catastral observado en los declarantes del Modelo 714 con base inferior a 2 M€ de cada comunidad (de 1,08× en Extremadura a 1,67× en Baleares). Validada en las ocho comunidades sin bonificación general, la base estimada reproduce los declarantes de 1 a 2 M€ con una ratio de 1,23 sin factor de ajuste arbitrario. Bajar el mínimo exento 300.000 € en todas las comunidades aporta unos **523 M€**, de los que **153 M€** proceden de quienes hoy no declaran (y el 9 % siguiente al 1 % más rico paga 134 M€). El modo **Legacy (EFF + cópula)** conserva la estimación previa con la Encuesta Financiera de las Familias de 2022 (`motor/eff_patrimonio.py`, factor `k = 0,39`: 482 M€, 112 M€ de no declarantes), y `laboratorio/legacy.html` conserva congelada la versión v2 completa.

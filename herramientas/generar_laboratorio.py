@@ -498,12 +498,18 @@ for cc in CC:
             hist_t["ISD"].setdefault(str(int(b)), {}).setdefault(cc, {})[a] = round(100 * l.a_ingresar / b, 4)
 out["hist_t"] = hist_t
 out["gob"] = json.load(open("datos/gobiernos_ccaa.json", encoding="utf-8"))["periodos"]
-# Normas que fechan un escalón del Histórico (año con cambio de gobierno): {imp: {cc: {año: [fecha decimal, norma, fecha]}}}
+# Normas que rigen con el año ya comenzado: {imp: {cc: {año: [fecha decimal, norma, fecha, efectos retroactivos o ""]}}}
+_dec = lambda f: round(f[0] + (f[1] - 1) / 12 + (f[2] - 1) / 365, 3)      # noqa: E731
+_txt = lambda f: f"{f[2]}/{f[1]}/{f[0]}"                                  # noqa: E731
+_fecha = lambda s: tuple(int(x) for x in s.split("-"))                    # noqa: E731
+normas = json.load(open("datos/normas_historico.json", encoding="utf-8"))
 out["hist_normas"] = {}
-for n in json.load(open("datos/normas_historico.json", encoding="utf-8"))["normas"]:
-    a, m, d = (int(x) for x in n["fecha"].split("-"))
+for n in normas["normas"]:
+    f = _fecha(n["fecha"])
     out["hist_normas"].setdefault(n["impuesto"], {}).setdefault(n["ccaa"], {})[str(n["anio"])] = [
-        round(a + (m - 1) / 12 + (d - 1) / 365, 3), n["norma"], f"{d}/{m}/{a}"]
+        _dec(f), n["norma"], _txt(f), _txt(_fecha(n["efectos"])) if "efectos" in n else ""]
+_f = _fecha(normas["_meta"]["itsgf"]["fecha"])
+out["hist_itsgf"] = [_dec(_f), _txt(_f)]      # entrada en vigor del Impuesto de Grandes Fortunas
 json.dump(out, open('laboratorio/datos.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
 print(len(json.dumps(out)), 'bytes; MU', out["mu"])
 tot_now = sum(p[0] * (p[5] + p[6]) for cc in CC for p in out["pat"][cc]) / 1e6

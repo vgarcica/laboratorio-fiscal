@@ -214,6 +214,11 @@
      5454958.0,
      72789.58,
      0.021
+    ],
+    [
+     10909915.99,
+     187343.7,
+     0.025
     ]
    ],
    "bonificacion": {
@@ -221,7 +226,7 @@
    },
    "fuentes": [
     "Hacienda Cap. IV 2014, IP_BAL.txt",
-    "Hacienda Cap. IV 2014, IP_BAL.txt línea 20"
+    "Hacienda Cap. IV 2014, IP_BAL.txt líneas 20-44"
    ],
    "provisional": true
   },

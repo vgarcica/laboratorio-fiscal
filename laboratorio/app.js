@@ -802,7 +802,7 @@ function historico() {
   const vals = D.ccaa.flatMap(cc => Object.values(d[cc] || {})), ymax = Math.max(0.1, ...vals) * 1.08, ymin = 0;
   const L = 46, R = 150, T = 12, B = 30, W = 1000 - L - R, Hh = 420 - T - B;
   // eje de calendario: el año a ocupa [a, a + 1); el tipo de cada año se dibuja como un escalón que empieza el 1 de enero
-  // o, si la norma la aprobó a mitad de año un gobierno entrante, en la fecha de la norma (D.hist_normas)
+  // o, si la norma empezó a regir con el año ya comenzado, en esa fecha (D.hist_normas)
   const x = a => L + (a - a0) / (a1 + 1 - a0) * W, y = v => T + Hh - (v - ymin) / (ymax - ymin) * Hh;
   const NH = (D.hist_normas || {})[H.imp] || {}, inicio = (cc, a) => (NH[cc] && NH[cc][a]) ? NH[cc][a][0] : a;
   let s = '';
@@ -811,12 +811,18 @@ function historico() {
   const paso = [0.1, 0.25, 0.5, 1, 2, 5, 10].find(p => ymax / p <= 7) || 10;
   for (let v = 0; v <= ymax + 1e-9; v += paso) s += `<line x1="${L}" x2="${L + W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linea)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${dec(v, paso < 1 ? (paso < 0.5 ? 2 : 1) : 0)} %</text>`;
   an.forEach(a => s += `<text x="${x(a + 0.5)}" y="${T + Hh + 18}" text-anchor="middle">${a}</text>`);
-  // Impuesto de Grandes Fortunas (Ley 38/2022): primer devengo, 31-12-2022; como el resto de normas, desde el escalón de 2022
-  if (H.imp === 'IP') { const xg = x(2022); s += `<line class="itsgf" x1="${xg}" x2="${xg}" y1="${T}" y2="${T + Hh}" stroke="var(--estado)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${xg - 5}" y="${T + 12}" text-anchor="end" style="fill:var(--estado)">Grandes Fortunas</text>`; }
+  // Impuesto de Grandes Fortunas (Ley 38/2022): en vigor desde el 29-12-2022, primer devengo el 31-12-2022
+  const tg = D.hist_itsgf[0], conGF = H.imp === 'IP' && H.gf === 1, xg = x(tg);
+  const soloIP = cc => D.hist_t.IP[H.ren + '|' + H.b.IP][cc][2022][0];      // en 2022, antes de la ley, solo el Patrimonio
+  if (H.imp === 'IP') { s += `<line class="itsgf" x1="${xg}" x2="${xg}" y1="${T}" y2="${T + Hh}" stroke="var(--estado)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${xg - 5}" y="${T + 12}" text-anchor="end" style="fill:var(--estado)">Grandes Fortunas</text>`; }
   const orden = D.ccaa.slice().sort((p, q) => (d[q]?.[a1] ?? 0) - (d[p]?.[a1] ?? 0)), rot = H.cc ? [H.cc] : orden.slice(0, 5);
   for (const cc of D.ccaa.filter(c => c !== H.cc).concat(H.cc ? [H.cc] : [])) {
     const ys = an.filter(a => d[cc] && d[cc][a] !== undefined);
-    const pts = ys.map((a, i) => { const xa = x(inicio(cc, a)).toFixed(1), xb = x(i + 1 < ys.length ? inicio(cc, ys[i + 1]) : a + 1).toFixed(1), yy = y(d[cc][a]).toFixed(1); return `${xa},${yy} ${xb},${yy}`; }).join(' ');
+    const tramo = (de, ha, v) => `${x(de).toFixed(1)},${y(v).toFixed(1)} ${x(ha).toFixed(1)},${y(v).toFixed(1)}`;
+    const pts = ys.map((a, i) => {
+      const de = inicio(cc, a), ha = i + 1 < ys.length ? inicio(cc, ys[i + 1]) : a + 1;
+      return conGF && a === 2022 ? tramo(de, tg, soloIP(cc)) + ' ' + tramo(tg, ha, d[cc][a]) : tramo(de, ha, d[cc][a]);
+    }).join(' ');
     const sel = cc === H.cc;
     s += `<polyline points="${pts}" fill="none" stroke="${sel ? 'var(--tinta)' : 'var(--ccaa)'}" stroke-width="${sel ? 3 : 1.4}" opacity="${H.cc && !sel ? .25 : sel ? 1 : .75}" stroke-linejoin="miter"/>`;
   }
@@ -830,11 +836,13 @@ function historico() {
   $('h-titulo').textContent = `${H.imp === 'IP' ? (H.gf ? 'Patrimonio y Grandes Fortunas' : 'Impuesto sobre el Patrimonio') : 'Impuesto sobre Sucesiones'}: tipo medio de ${quien}, ${a0}–${a1}`;
   $('h-ley').innerHTML = H.cc ? [...new Set(D.gob[H.cc].map(p => p[2]))].map(t => `<span><i style="background:${COL[t]};opacity:.5"></i>${ETQ[t]}: ${[...new Set(D.gob[H.cc].filter(p => p[2] === t).map(p => p[3]))].join(', ')}</span>`).join('') : '<span>Las cinco comunidades con el tipo más alto en el último año llevan etiqueta.</span>';
   const nIP = (H.ren === 'sin' ? 'Con renta alta el límite conjunto con el IRPF no actúa.' : 'Con una renta del 1 % del patrimonio actúa el límite conjunto con el IRPF.') +
-    (H.gf ? ' Desde 2022 incluye el Impuesto de Grandes Fortunas, que es estatal: lo que sube entonces en las comunidades que bonifican no es decisión suya.' : ' Solo la cuota autonómica: lo que decide la comunidad.');
-  const fech = H.cc && NH[H.cc] ? Object.entries(NH[H.cc]).filter(([a]) => d[H.cc][a] !== undefined && d[H.cc][a - 1] !== undefined && Math.abs(d[H.cc][a] - d[H.cc][a - 1]) > 0.005) : [];
+    (H.gf ? ' Desde el ' + D.hist_itsgf[1] + ' incluye el Impuesto de Grandes Fortunas, que es estatal: lo que sube entonces en las comunidades que bonifican no es decisión suya.' : ' Solo la cuota autonómica: lo que decide la comunidad.');
+  const valor = a => (conGF && +a === 2022 ? soloIP(H.cc) : d[H.cc][a]);     // lo que vale el escalón al empezar
+  const fech = H.cc && NH[H.cc] ? Object.entries(NH[H.cc]).filter(([a]) => d[H.cc][a] !== undefined && d[H.cc][a - 1] !== undefined && Math.abs(valor(a) - d[H.cc][a - 1]) > 0.005) : [];
   $('h-nota').textContent = (H.imp === 'IP' ? nIP : 'Cuota a ingresar sobre la base imponible, con las reducciones y bonificaciones de la norma de cada año; sin reducciones por vivienda ni empresa familiar.') +
     ' Calculado con el motor de liquidación; 2025 y 2026, con las normas aprobadas hasta hoy. Cada año es un escalón: el tipo cambia el 1 de enero' + (H.imp === 'IP' ? ' (el Patrimonio se devenga el 31 de diciembre, y vale la norma vigente ese día)' : '') +
-    ', salvo cuando un gobierno entrante aprobó la norma a mitad de año: entonces el escalón está en la fecha de la norma' + (fech.length ? ' (' + fech.map(([a, v]) => v[1] + ', para ' + a).join('; ') + ')' : '') +
+    ', salvo cuando la norma empezó a regir con el año ya comenzado: entonces el escalón está en esa fecha, o en la de publicación si se aplica a hechos anteriores' +
+    (fech.length ? ' (' + fech.map(([, v]) => v[1] + ': ' + v[2] + (v[3] ? ', con efectos desde el ' + v[3] : '')).join('; ') + ')' : '') +
     '. Franjas de gobierno hasta 2025, pendientes de cotejar con fuente oficial; coincidir en el tiempo no prueba causa.';
   $('h-ccaa').innerHTML = `<button type="button" data-v="" aria-pressed="${!H.cc}">Todas</button>` + D.ccaa.map(cc => `<button type="button" data-v="${cc}" aria-pressed="${cc === H.cc}">${D.nombres[cc]}</button>`).join('');
   $('h-ccaa').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { H.cc = b.dataset.v || null; historico(); }));

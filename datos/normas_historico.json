@@ -1,19 +1,405 @@
 {
   "_meta": {
-    "descripcion": "Normas que fechan los escalones del Histórico cuando el gobierno de la comunidad cambió en el mismo año en que cambia el tipo simulado. El tipo de un año es el de la norma vigente en el devengo (IP: 31 de diciembre; ISD: norma del año), y por defecto el escalón se dibuja el 1 de enero. En estos casos la norma la aprobó el gobierno entrante a mitad de año, y el escalón se dibuja en la fecha de la norma, para que caiga en la franja del gobierno que la aprobó.",
-    "metodo": "Se listan los cambios del tipo simulado (datos.json hist_t) en un año con cambio de presidencia. La norma sale de Hacienda, Tributación Autonómica, capítulo IV, de ese año (fuentes/txt/<año>/); la fecha es la de la norma (su título), comprobada en el BOE o en el diario oficial autonómico y en notas de despachos que lo citan.",
-    "sin_entrada": "Los cambios con renta del 1 % en CAT 2016, CLM, CNT, EXT y VAL 2015 no responden a una norma autonómica del IP de ese año, sino al IRPF (reforma estatal de 2015 y escalas autonómicas), que interviene a través del límite conjunto: se dejan el 1 de enero.",
-    "cotejado": "17/11/2026"
+    "descripcion": "Normas que fechan los escalones del Histórico. El tipo de un año es el de la norma vigente en el devengo del Patrimonio (31 de diciembre) o al cierre del año en Sucesiones. Por defecto el escalón se dibuja el 1 de enero; cuando la norma empezó a regir con el año ya comenzado, en la fecha de este fichero.",
+    "fecha": "La fecha es la de entrada en vigor o de efectos de la norma. Si la norma se aplica a hechos anteriores a su aprobación, es la de su publicación (ARA 2023, AST 2012, EXT 2023 y VAL 2012 en el IP; VAL 2023 en el ISD, con el campo «efectos»).",
+    "itsgf": {
+      "norma": "Ley 38/2022, de 27 de diciembre",
+      "fecha": "2022-12-29",
+      "primer_devengo": "2022-12-31",
+      "fuente": "BOE-A-2022-22684, disposición final octava: en vigor el día siguiente al de su publicación (28-12-2022)"
+    },
+    "metodo": "Se listan todos los cambios del tipo simulado (datos.json hist_t) y se busca su norma en Hacienda, Tributación Autonómica, capítulo IV, de ese año (fuentes/txt/<año>/), que da la fecha de vigor; el BOE o el boletín autonómico, donde se cita.",
+    "sin_entrada": "Se dejan el 1 de enero los cambios de normas que entraron en vigor ese día y los que no son autonómicos: escala estatal del IP de 2021 (Ley 11/2020) y, con renta del 1 %, los del IRPF de 2012, 2015 y 2016, que intervienen a través del límite conjunto.",
+    "cotejado": "22/12/2026"
   },
   "normas": [
-    {"impuesto": "IP", "ccaa": "ARA", "anio": 2015, "norma": "Ley 10/2015, de 28 de diciembre, de medidas para el mantenimiento de los servicios públicos", "fecha": "2015-12-28", "medida": "Mínimo exento de 500.000 € con efectos desde 31-12-2015", "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2016-822"},
-    {"impuesto": "IP", "ccaa": "ARA", "anio": 2023, "norma": "Ley 17/2023, de 22 de diciembre, de Presupuestos para 2024", "fecha": "2023-12-22", "medida": "Mínimo exento de 700.000 € con efectos desde 2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOE-A-2024-903"},
-    {"impuesto": "IP", "ccaa": "AST", "anio": 2012, "norma": "Ley 4/2012, de 28 de diciembre, de medidas urgentes en materia de personal, tributaria y presupuestaria", "fecha": "2012-12-28", "medida": "Tarifa propia, vigor 1-1-2012", "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2013-1925"},
-    {"impuesto": "IP", "ccaa": "BAL", "anio": 2015, "norma": "Ley 12/2015, de 29 de diciembre, de Presupuestos para 2016", "fecha": "2015-12-29", "medida": "Tarifa y mínimo exento con efectos desde 31-12-2015", "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2016-824"},
-    {"impuesto": "IP", "ccaa": "EXT", "anio": 2023, "norma": "Decreto-ley 4/2023, de 12 de septiembre, de medidas urgentes para reducir la carga tributaria", "fecha": "2023-09-12", "medida": "Bonificación del 100 % con efectos en 2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; DOE de 15-9-2023"},
-    {"impuesto": "ISD", "ccaa": "AND", "anio": 2019, "norma": "Decreto-ley 1/2019, de 9 de abril", "fecha": "2019-04-09", "medida": "Bonificación del 99 %, vigor 11-4-2019", "fuente": "Hacienda, Tributación Autonómica 2019, cap. IV; BOJA extraordinario n.º 8, de 11-4-2019"},
-    {"impuesto": "ISD", "ccaa": "BAL", "anio": 2023, "norma": "Decreto ley 4/2023, de 18 de julio (después, Ley 11/2023)", "fecha": "2023-07-18", "medida": "Bonificación del 100 % para descendientes, cónyuge y ascendientes, vigor 18-7-2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOIB de 18-7-2023"},
-    {"impuesto": "ISD", "ccaa": "CAN", "anio": 2023, "norma": "Decreto ley 5/2023, de 4 de septiembre", "fecha": "2023-09-04", "medida": "Bonificación del 99,9 % sin tope, efectos desde 6-9-2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOC de 5-9-2023"},
-    {"impuesto": "ISD", "ccaa": "VAL", "anio": 2023, "norma": "Ley 6/2023, de 22 de noviembre", "fecha": "2023-11-22", "medida": "Bonificación del 99 % con efectos retroactivos desde 28-5-2023", "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; DOGV de 23-11-2023"}
+    {
+      "impuesto": "IP",
+      "ccaa": "AND",
+      "anio": 2012,
+      "norma": "Ley 3/2012, de 21 de septiembre",
+      "fecha": "2012-10-02",
+      "medida": "Tipos multiplicados por 1,10, con efectos desde 1-1-2012; vigor 2-10-2012",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2012-13126"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "AND",
+      "anio": 2022,
+      "norma": "Decreto-ley 7/2022, de 20 de septiembre",
+      "fecha": "2022-09-22",
+      "medida": "Bonificación del 100 %, vigor 22-9-2022",
+      "fuente": "Hacienda, Tributación Autonómica 2022, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "AND",
+      "anio": 2023,
+      "norma": "Ley 12/2023",
+      "fecha": "2023-12-30",
+      "medida": "Bonificación por la diferencia con el ITSGF, vigor 30-12-2023",
+      "fuente": "Hacienda, Tributación Autonómica 2024, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "AND",
+      "anio": 2024,
+      "norma": "Ley 7/2024",
+      "fecha": "2024-12-31",
+      "medida": "Escala estatal mientras rija el ITSGF, vigor 31-12-2024",
+      "fuente": "Hacienda, Tributación Autonómica 2024, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "ARA",
+      "anio": 2015,
+      "norma": "Ley 10/2015, de 28 de diciembre, de medidas para el mantenimiento de los servicios públicos",
+      "fecha": "2015-12-31",
+      "medida": "Mínimo exento de 500.000 €, vigor 31-12-2015",
+      "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2016-822"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "ARA",
+      "anio": 2023,
+      "norma": "Ley 17/2023, de 22 de diciembre, de Presupuestos para 2024",
+      "fecha": "2023-12-29",
+      "medida": "Mínimo exento de 700.000 € con efectos desde 2023; la fecha es la de publicación (BOA de 29-12-2023)",
+      "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOE-A-2024-903"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "AST",
+      "anio": 2012,
+      "norma": "Ley 4/2012, de 28 de diciembre, de medidas urgentes en materia de personal, tributaria y presupuestaria",
+      "fecha": "2012-12-29",
+      "medida": "Tarifa propia, con efectos desde 1-1-2012; la fecha es la de publicación (BOPA de 29-12-2012)",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2013-1925"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "BAL",
+      "anio": 2012,
+      "norma": "Ley 15/2012",
+      "fecha": "2012-12-31",
+      "medida": "Suprime la bonificación del 100 % con efectos desde 31-12-2012",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "BAL",
+      "anio": 2015,
+      "norma": "Ley 12/2015, de 29 de diciembre, de Presupuestos para 2016",
+      "fecha": "2015-12-31",
+      "medida": "Tarifa y mínimo exento, vigor 31-12-2015",
+      "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2016-824"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "CAT",
+      "anio": 2012,
+      "norma": "Decreto-ley 7/2012",
+      "fecha": "2012-12-29",
+      "medida": "Mínimo exento de 500.000 € y tarifa propia, vigor 29-12-2012",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "CAT",
+      "anio": 2022,
+      "norma": "Decreto-ley 16/2022, de 20 de diciembre",
+      "fecha": "2022-12-23",
+      "medida": "Tramo del 3,48 % mientras rija el ITSGF, vigor 23-12-2022",
+      "fuente": "Hacienda, Tributación Autonómica 2022, cap. IV; DOGC de 22-12-2022"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "CNT",
+      "anio": 2017,
+      "norma": "Ley 9/2017, de 26 de diciembre",
+      "fecha": "2017-12-30",
+      "medida": "Tarifa propia, vigor 30-12-2017",
+      "fuente": "Hacienda, Tributación Autonómica 2017, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "EXT",
+      "anio": 2012,
+      "norma": "Ley 2/2012, de 28 de junio",
+      "fecha": "2012-06-29",
+      "medida": "Tarifa propia, vigor 29-6-2012, para el devengo de 31-12-2012",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2012-9283"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "EXT",
+      "anio": 2016,
+      "norma": "Ley 8/2016, de 12 de diciembre",
+      "fecha": "2016-12-15",
+      "medida": "Mínimo exento de 500.000 € con efectos desde 1-1-2016; vigor 15-12-2016",
+      "fuente": "Hacienda, Tributación Autonómica 2016, cap. IV; DOE de 14-12-2016"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "EXT",
+      "anio": 2023,
+      "norma": "Decreto-ley 4/2023, de 12 de septiembre, de medidas urgentes para reducir la carga tributaria",
+      "fecha": "2023-09-15",
+      "medida": "Bonificación del 100 % con efectos en 2023; la fecha es la de publicación (DOE de 15-9-2023)",
+      "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; DOE de 15-9-2023"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "GAL",
+      "anio": 2013,
+      "norma": "Ley 2/2013, de 27 de febrero",
+      "fecha": "2013-03-01",
+      "medida": "Tarifa propia, vigor 1-3-2013",
+      "fuente": "Hacienda, Tributación Autonómica 2013, cap. IV; BOE-A-2013-4088"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "MAD",
+      "anio": 2023,
+      "norma": "Ley 12/2023, de 15 de diciembre",
+      "fecha": "2023-12-22",
+      "medida": "Bonificación por la diferencia con el ITSGF, vigor 22-12-2023",
+      "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOE-A-2024-5609"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "MUR",
+      "anio": 2013,
+      "norma": "Ley 6/2013, de 8 de julio",
+      "fecha": "2013-07-11",
+      "medida": "Tarifa propia, vigor 11-7-2013",
+      "fuente": "Hacienda, Tributación Autonómica 2013, cap. IV; BOE-A-2013-8990"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "MUR",
+      "anio": 2025,
+      "norma": "Ley 3/2025",
+      "fecha": "2025-07-25",
+      "medida": "Tarifa y bonificación por la diferencia con el ITSGF; vigor 25-7-2025, tarifa con efectos desde 1-1-2025",
+      "fuente": "Hacienda, Tributación Autonómica 2025, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "RIO",
+      "anio": 2018,
+      "norma": "Ley 2/2018, de 30 de enero",
+      "fecha": "2018-02-01",
+      "medida": "Bonificación del 75 %, vigor 1-2-2018",
+      "fuente": "Hacienda, Tributación Autonómica 2018, cap. IV; BOE-A-2018-1917"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "VAL",
+      "anio": 2012,
+      "norma": "Ley 10/2012, de 21 de diciembre",
+      "fecha": "2012-12-27",
+      "medida": "Suprime la bonificación del 100 % para 2012; la fecha es la de publicación (DOCV de 27-12-2012)",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2013-663"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "VAL",
+      "anio": 2025,
+      "norma": "Ley 5/2025",
+      "fecha": "2025-12-31",
+      "medida": "Mínimo exento de 1.000.000 €, vigor 31-12-2025",
+      "fuente": "Hacienda, Tributación Autonómica 2025, cap. IV"
+    },
+    {
+      "impuesto": "IP",
+      "ccaa": "VAL",
+      "anio": 2026,
+      "norma": "Ley 5/2026",
+      "fecha": "2026-08-11",
+      "medida": "Mínimo exento de 2.000.000 €, vigor 11-8-2026",
+      "fuente": "Hacienda, Tributación Autonómica 2026, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "AND",
+      "anio": 2019,
+      "norma": "Decreto-ley 1/2019, de 9 de abril",
+      "fecha": "2019-04-11",
+      "medida": "Bonificación del 99 %, vigor 11-4-2019",
+      "fuente": "Hacienda, Tributación Autonómica 2019, cap. IV; BOJA extraordinario n.º 8, de 11-4-2019"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "ARA",
+      "anio": 2018,
+      "norma": "Ley 10/2018",
+      "fecha": "2018-11-01",
+      "medida": "Reducción de hasta 500.000 € para los grupos I y II, vigor 1-11-2018",
+      "fuente": "Hacienda, Tributación Autonómica 2018, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "AST",
+      "anio": 2017,
+      "norma": "Ley 7/2017",
+      "fecha": "2017-06-01",
+      "medida": "Reducción de hasta 300.000 € para los grupos I y II, efectos desde 1-6-2017 (de enero a mayo, 200.000 €)",
+      "fuente": "Hacienda, Tributación Autonómica 2017, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "BAL",
+      "anio": 2023,
+      "norma": "Decreto ley 4/2023, de 18 de julio (después, Ley 11/2023)",
+      "fecha": "2023-07-18",
+      "medida": "Bonificación del 100 % para descendientes, cónyuge y ascendientes, vigor 18-7-2023",
+      "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOIB de 18-7-2023"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CAN",
+      "anio": 2012,
+      "norma": "Ley 4/2012, de 25 de junio",
+      "fecha": "2012-07-01",
+      "medida": "Suprime la bonificación del 99,9 %, efectos desde 1-7-2012",
+      "fuente": "Hacienda, Tributación Autonómica 2012, cap. IV; BOE-A-2012-9282"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CAN",
+      "anio": 2023,
+      "norma": "Decreto ley 5/2023, de 4 de septiembre",
+      "fecha": "2023-09-06",
+      "medida": "Bonificación del 99,9 % sin tope, efectos desde 6-9-2023",
+      "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; BOC de 5-9-2023"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CAT",
+      "anio": 2014,
+      "norma": "Ley 2/2014, de 27 de enero",
+      "fecha": "2014-02-01",
+      "medida": "Reducciones más bajas y bonificación decreciente con la base, efectos desde 1-2-2014",
+      "fuente": "Hacienda, Tributación Autonómica 2014, cap. IV; BOE-A-2014-2999"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CAT",
+      "anio": 2020,
+      "norma": "Ley 5/2020",
+      "fecha": "2020-05-01",
+      "medida": "Coeficientes por patrimonio preexistente y bonificación más baja del grupo II, vigor 1-5-2020",
+      "fuente": "Hacienda, Tributación Autonómica 2020, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CLM",
+      "anio": 2016,
+      "norma": "Ley 3/2016",
+      "fecha": "2016-06-01",
+      "medida": "Bonificación decreciente con la base liquidable para los grupos I y II, vigor 1-6-2016",
+      "fuente": "Hacienda, Tributación Autonómica 2016, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CYL",
+      "anio": 2017,
+      "norma": "Ley 2/2017, de 4 de julio",
+      "fecha": "2017-07-07",
+      "medida": "Reducción variable de hasta 300.000 €, vigor 7-7-2017",
+      "fuente": "Hacienda, Tributación Autonómica 2017, cap. IV; BOE-A-2017-9778"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "CYL",
+      "anio": 2021,
+      "norma": "Ley 3/2021, de 28 de abril",
+      "fecha": "2021-05-09",
+      "medida": "Bonificación del 99 %, vigor 9-5-2021",
+      "fuente": "Hacienda, Tributación Autonómica 2021, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "EXT",
+      "anio": 2015,
+      "norma": "Ley 1/2015, de 10 de febrero",
+      "fecha": "2015-02-12",
+      "medida": "Bonificación del 99, 95 o 90 % según la base, vigor 12-2-2015",
+      "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV; BOE-A-2015-2340"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "EXT",
+      "anio": 2018,
+      "norma": "Ley 1/2018, de 23 de enero",
+      "fecha": "2018-01-25",
+      "medida": "Bonificación del 99 %, efectos desde 25-1-2018",
+      "fuente": "Hacienda, Tributación Autonómica 2018, cap. IV; BOE-A-2018-1918"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "MUR",
+      "anio": 2013,
+      "norma": "Ley 6/2013, de 8 de julio",
+      "fecha": "2013-07-11",
+      "medida": "Suprime la deducción del grupo II, efectos desde 11-7-2013",
+      "fuente": "Hacienda, Tributación Autonómica 2013, cap. IV; BOE-A-2013-8990"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "MUR",
+      "anio": 2015,
+      "norma": "Decreto-ley 1/2015",
+      "fecha": "2015-08-08",
+      "medida": "Deducción del 50 % para el grupo II, vigor 8-8-2015",
+      "fuente": "Hacienda, Tributación Autonómica 2015, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "MUR",
+      "anio": 2017,
+      "norma": "Ley 1/2017",
+      "fecha": "2017-01-12",
+      "medida": "Deducción del 60 % para el grupo II, vigor 12-1-2017",
+      "fuente": "Hacienda, Tributación Autonómica 2017, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "RIO",
+      "anio": 2020,
+      "norma": "Ley 2/2020, de 30 de enero",
+      "fecha": "2020-02-01",
+      "medida": "Deducción del 99 % hasta 400.000 € y del 50 % por encima, vigor 1-2-2020",
+      "fuente": "Hacienda, Tributación Autonómica 2020, cap. IV; BOE-A-2020-1939"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "RIO",
+      "anio": 2024,
+      "norma": "Ley 2/2024, de 7 de febrero",
+      "fecha": "2024-02-09",
+      "medida": "Deducción del 99 % sin límite de base, vigor 9-2-2024",
+      "fuente": "Hacienda, Tributación Autonómica 2024, cap. IV; BOE-A-2024-3101"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "VAL",
+      "anio": 2013,
+      "norma": "Decreto-ley 4/2013, de 2 de agosto",
+      "fecha": "2013-08-06",
+      "medida": "La bonificación de los grupos I y II baja del 99 al 75 %, vigor 6-8-2013",
+      "fuente": "Hacienda, Tributación Autonómica 2013, cap. IV"
+    },
+    {
+      "impuesto": "ISD",
+      "ccaa": "VAL",
+      "anio": 2023,
+      "norma": "Ley 6/2023, de 22 de noviembre",
+      "fecha": "2023-11-23",
+      "medida": "Bonificación del 99 % con efectos retroactivos desde 28-5-2023; la fecha es la de publicación (DOGV de 23-11-2023)",
+      "fuente": "Hacienda, Tributación Autonómica 2023, cap. IV; DOGV de 23-11-2023",
+      "efectos": "2023-05-28"
+    }
   ]
 }
