@@ -96,9 +96,9 @@ if not IEF:
     fig.tight_layout(); fig.savefig(OUT + "fig3_reformas.png"); plt.close(fig); print("reformas en fig 3:", len(pts), "de ellas excluidas:", sum(p[3] for p in pts))
 
     # Figura 3, versión ancha: a) todas las reformas; b) ampliación sin las dos mayores, con todas las etiquetas
-    DESPL = {"AND 21": (3, 5), "GAL 19": (-32, 4), "GAL 22": (5, -2), "ARA 23": (5, 3), "MUR 23": (-12, -10),
+    DESPL = {"AND 21": (3, 5), "GAL 19": (-10, -10), "GAL 22": (5, -2), "ARA 23": (5, 3), "MUR 23": (-12, -10),
              "CNT 24": (5, -4), "GAL 13": (-16, 9), "RIO 20": (4, 4), "ARA 15": (-30, 0), "VAL 21": (4, -9),
-             "BAL 15": (5, 2), "GAL 23": (5, -3), "VAL 16": (-14, 6), "RIO 15": (5, -9), "ARA 16": (4, -9)}
+             "BAL 15": (5, 2), "GAL 23": (-32, 4), "VAL 16": (-14, 6), "RIO 15": (5, -9), "ARA 16": (4, -9)}
     ETQ = {"RIO 15": "RIO 15 · EXT 23", "EXT 23": None}
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(6.6, 3.4), gridspec_kw=dict(width_ratios=[1, 1.25]))
     for ax, (lo, hi) in ((a1, (-lim, lim)), (a2, (-30, 45))):

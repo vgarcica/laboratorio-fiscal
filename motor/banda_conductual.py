@@ -4,12 +4,12 @@
 
 De dónde sale. `motor.comportamiento` compara, en cada reforma autonómica del IP de 2013-2024, el efecto mecánico
 con la variación observada de la recaudación, neta del crecimiento común (`datos/descomposicion_recaudacion_ip.csv`).
-En las diez subidas, la recaudación del primer año queda un 23 % por debajo del efecto mecánico en conjunto; reforma a
+En las diez subidas, la recaudación del primer año queda un 22,5 % por debajo del efecto mecánico en conjunto; reforma a
 reforma, la pérdida va del 3 % al 43 % (rango intercuartílico). Se excluyen, como allí, Andalucía 2022 y Galicia
 2022-2023.
 
 Qué se hace. Los escenarios del cuadro 2 son todos subidas. A su efecto mecánico se le aplica:
-  central   la compensación agregada de las subidas (−23 %);
+  central   la compensación agregada de las subidas (−22,5 %);
   banda     su intervalo del 90 % por remuestreo de las reformas (bootstrap, 10.000 réplicas; desde el 19/11/2026;
             antes, el rango intercuartílico reforma a reforma, −3 % a −43 %, que mide la dispersión entre reformas y no
             la incertidumbre de la cifra que se aplica).
@@ -194,7 +194,7 @@ def main():
         w.writeheader()
         for r in filas:
             w.writerow({k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()})
-    print(f"\n  {'Escenario':<30}{'año':>5}{'mecánico':>16}{'con respuesta (−23 %)':>24}{'intervalo del 90 %':>24}")
+    print(f"\n  {'Escenario':<30}{'año':>5}{'mecánico':>16}{'con respuesta (−22,5 %)':>24}{'intervalo del 90 %':>24}")
     for r in filas:
         rg = lambda a, b: f"{a:.0f}" if round(a) == round(b) else f"{a:.0f} a {b:.0f}"      # noqa: E731
         print(f"  {r['escenario']:<30}{r['anio']:>5}{rg(r['mec_min'], r['mec_max']):>16}"

@@ -285,7 +285,7 @@ def test_panel_contribuyentes_tipo(panel):
 
 
 def test_panel_respuesta_de_los_contribuyentes(panel):
-    """Con respuesta: el Patrimonio aplica la compensación observada en las subidas (−23,5 %; intervalo del 90 % por remuestreo, −31 % a −13 %).
+    """Con respuesta: el Patrimonio aplica la compensación observada en las subidas (−22,5 %; intervalo del 90 % por remuestreo, −31 % a −12 %).
     Sin límite conjunto, la compensación se reduce un 92,6 % (vía del límite, Mas-Montserrat et al., 2025)."""
     from motor import banda_conductual as B
     c = B.compensacion()["subidas"]

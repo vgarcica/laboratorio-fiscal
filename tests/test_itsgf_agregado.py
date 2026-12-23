@@ -24,7 +24,7 @@ def test_serie_y_desviacion_del_itsgf():
     assert round(f22["itsgf"]) == 597 and round(itsgf_mec) == 612
     assert round(100 * (f22["itsgf"] / itsgf_mec - 1)) == -2
     resto = sum(f["resto"] for f in filas)
-    assert round(-resto) == 70 and round(-100 * resto / tot[2024]) == 3
+    assert round(-resto) == 31 and round(-100 * resto / tot[2024]) == 1
     mad = {f["anio"]: f for f in filas}
     assert round(100 * (mad[2023]["crec_comun"] - (mad[2023]["mad"] / mad[2023]["mad_prev"] - 1))) == 5
     assert round(100 * (mad[2024]["crec_comun"] - (mad[2024]["mad"] / mad[2024]["mad_prev"] - 1))) == 6

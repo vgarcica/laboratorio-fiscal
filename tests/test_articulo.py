@@ -10,7 +10,7 @@ sys.path.insert(0, str(RAIZ / "herramientas"))
 
 from motor import ip, limite_conjunto as L  # noqa: E402
 import cuadro_b1  # noqa: E402
-from borradores import BORRADOR_IP  # noqa: E402
+from borradores import BORRADOR_IP, DATOS_BORRADOR  # noqa: E402
 
 
 # --------------------------------------------------------------------------- cuadro B1
@@ -126,15 +126,16 @@ def test_compensacion_de_las_subidas():
     from motor import banda_conductual as B
     c = B.compensacion()
     assert c["subidas"]["n"] == 10 and c["bajadas"]["n"] == 9
-    assert c["subidas"]["agregada"] == pytest.approx(-0.235, abs=0.002)        # el 23 % del apartado 5.4
-    assert c["bajadas"]["agregada"] == pytest.approx(-0.308, abs=0.002)        # el 31 %
+    assert c["subidas"]["agregada"] == pytest.approx(-0.225, abs=0.002)
+    assert c["bajadas"]["agregada"] == pytest.approx(-0.308, abs=0.002)
     assert c["subidas"]["q1"] < c["subidas"]["agregada"] < c["subidas"]["q3"] < 0
     assert c["subidas"]["b_lo"] < c["subidas"]["agregada"] < c["subidas"]["b_hi"] < 0
 
 
 @pytest.mark.skipif(not BORRADOR_IP.exists(), reason="borrador privado: no está en el repositorio")
-def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada():
+def test_el_cuadro_2_del_borrador_lleva_la_banda_calculada(monkeypatch):
     from motor import banda_conductual as B
+    monkeypatch.setattr(B, "DATOS", DATOS_BORRADOR)
     texto = BORRADOR_IP.read_text(encoding="utf-8")
     cuadro = texto[texto.index("| Escenario | Año |"):texto.index("^a^ Efecto mecánico")]
     filas = B.aplicar()

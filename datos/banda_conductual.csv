@@ -1,8 +1,8 @@
 escenario,anio,mec_min,mec_max,veces,aplica,central_min,central_max,banda_inf,banda_sup
-Tarifas +10 %,2022,93.7,118.9,2.9,True,71.7,91.0,64.6,103.0
-Tarifas +10 %,2024,114.5,142.4,3.5,True,87.6,109.0,78.8,123.4
-Mínimo exento −100.000 €,2022,109.9,114.2,2.8,True,84.1,87.4,75.7,99.0
-Supresión de bonificaciones,2022,1381.3,1381.3,33.9,False,1057.0,1057.0,951.6,1196.9
-Supresión de bonificaciones,2023,739.5,739.5,18.1,False,565.9,565.9,509.5,640.8
-Supresión de bonificaciones,2024,914.9,914.9,22.5,False,700.1,700.1,630.3,792.8
-Armonización completa,2024,964.2,972.8,23.9,False,737.8,744.4,664.3,843.0
+Tarifas +10 %,2022,93.7,118.9,2.9,True,72.6,92.1,64.9,105.1
+Tarifas +10 %,2024,105.7,130.4,3.2,True,81.9,101.0,73.2,115.3
+Mínimo exento −100.000 €,2022,109.9,114.2,2.8,True,85.2,88.5,76.1,101.0
+Supresión de bonificaciones,2022,1381.3,1381.3,33.9,False,1070.4,1070.4,956.1,1221.8
+Supresión de bonificaciones,2023,786.7,786.7,19.3,False,609.6,609.6,544.5,695.9
+Supresión de bonificaciones,2024,974.7,974.7,23.9,False,755.3,755.3,674.6,862.1
+Armonización completa,2024,1024.1,1032.6,25.3,False,793.5,800.2,708.8,913.4
